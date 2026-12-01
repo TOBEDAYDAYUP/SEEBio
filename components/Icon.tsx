@@ -1,0 +1,59 @@
+const paths: Record<string, string> = {
+  overview: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+  companies:
+    "M3 21h18 M5 21V7l9-4v18 M14 10h5v11 M8 9v1m3-2v1m-3 4v1m3-2v1m-3 4v1m3-2v1",
+  drugs: "M5 19a5 5 0 0 1 0-7l7-7a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7 0z M8 9l7 7",
+  diseases: "M2 12h5l3-7 4 14 3-7h5",
+  trials: "M8 3h8m-6 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3 M7 15h10",
+  catalysts: "M3 6h18v15H3z M7 3v6m10-6v6M3 11h18",
+  screener: "M3 6h18M3 12h18M3 18h18 M8 3v6m8 0v6m-7 0v6",
+  opportunity: "M3 20V5m0 15h18M6 15l5-5 4 2 6-8",
+  compare: "M3 20h18M5 17v-6h3v6zm6 0V4h3v13zm6 0V8h3v9z",
+  ai: "m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z",
+  watchlist:
+    "m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3-5.7-3-5.7 3 1.1-6.3L3 9.7l6.3-.9z",
+  saved: "M6 3h12v18l-6-4-6 4z",
+  alerts: "M4 17h16l-2-3V9a6 6 0 0 0-12 0v5z M10 20q2 3 4 0",
+  methodology: "M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 0-4-2-9 0z M12 6v13",
+  sources:
+    "M4 6c0-4 16-4 16 0s-16 4-16 0zm0 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0",
+  settings: "M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4",
+  search: "M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0",
+  menu: "M3 5h18M3 12h18M3 19h18",
+  chevron: "m9 6 6 6-6 6",
+  play: "m8 5 11 7-11 7z",
+  layers: "m12 3 10 5-10 5L2 8z M2 12l10 5 10-5M2 16l10 5 10-5",
+  globe:
+    "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2c6 5 6 15 0 20-6-5-6-15 0-20",
+  close: "m5 5 14 14M19 5 5 19",
+  user: "M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 8 0 1 1 16 0",
+  chart: "M3 4v16h18M6 15l4-5 4 2 6-7",
+  network: "M5 5h4v4H5zm10 1h4v4h-4zM10 16h4v4h-4zM9 7h6M7 9l4 7m6-6-4 6",
+  target:
+    "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0",
+  panel: "M3 4h18v16H3z M9 4v16",
+  check: "m4 12 5 5L20 6",
+};
+export default function Icon({
+  name,
+  size = 18,
+}: {
+  name: string;
+  size?: number;
+}) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.55"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={paths[name] || paths.layers} />
+    </svg>
+  );
+}

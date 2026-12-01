@@ -1,0 +1,51 @@
+.stack {
+  display: grid;
+  gap: 16px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
+  gap: 15px 24px;
+  margin: 16px 0 22px;
+}
+.fields dt,
+.meta,
+.timeline small {
+  color: #94a8b8;
+  font-size: 0.8rem;
+}
+.fields dd {
+  margin: 4px 0 0;
+  line-height: 1.45;
+}
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.timeline li {
+  padding: 15px 0;
+  border-top: 1px solid #2a3944;
+  scroll-margin-top: 72px;
+}
+.timeline li:first-child {
+  border-top: 0;
+}
+.timeline li:last-child {
+  padding-bottom: 0;
+}
+.timeline li:target {
+  border-left: 2px solid #48c8ac;
+  padding-left: 14px;
+}
+.timeline p {
+  margin: 6px 0;
+  line-height: 1.5;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+}
