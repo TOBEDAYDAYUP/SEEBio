@@ -1,20 +1,20 @@
 import Icon from "../components/Icon";
-import Preview from "../components/Preview";
+import { MarketPreview } from "../components/MarketPreview";
 const features = [
   [
     "companies",
     "Company intelligence",
-    "Explore company fundamentals, product revenue, and the portfolios behind them.",
+    "Connect stock prices, product references, registered studies, and company disclosures.",
   ],
   [
     "trials",
     "Drug & pipeline intelligence",
-    "Follow each asset from clinical development to its approved indications.",
+    "Review FDA product applications and study-specific development stages.",
   ],
   [
     "diseases",
     "Disease & market intelligence",
-    "Model patient populations and explore ten-year demand scenarios.",
+    "Explore registered conditions and model demand in each company’s market opportunity tab.",
   ],
   [
     "compare",
@@ -23,8 +23,8 @@ const features = [
   ],
   [
     "catalysts",
-    "Catalyst tracking",
-    "Follow clinical readouts, regulatory reviews, and upcoming milestones.",
+    "Study milestones",
+    "Track expected primary completion dates for registered clinical studies.",
   ],
   [
     "ai",
@@ -33,10 +33,12 @@ const features = [
   ],
 ];
 const href = (v: string) => "/workspace?view=" + v;
-import { Catalog } from "../components/Catalog";
-import { researchProvider } from "../lib/provider";
+
+import { readCoverage } from "../lib/coverage";
 export default async function Home() {
-  const snapshot = await researchProvider.getSnapshot();
+  const snapshot = await readCoverage();
+  const featured =
+    snapshot.companies.find((c) => c.id === "lly") || snapshot.companies[0];
   return (
     <main className="landing">
       <header className="publichead">
@@ -80,18 +82,24 @@ export default async function Home() {
               </a>
               <a
                 className="secondary"
-                href={href("companies") + "&id=asterion"}
+                href={href("companies") + "&id=" + featured.id}
               >
                 <Icon name="play" size={15} />
-                View Research Demo
+                View Company Research
               </a>
             </div>
           </div>
           <div className="heroart">
             <img src="/brand/cell-field.svg" alt="" className="cells" />
-            <Catalog snapshot={snapshot}>
-              <Preview />
-            </Catalog>
+            <MarketPreview
+              ticker={featured.ticker}
+              name={featured.name}
+              products={featured.drugs.length}
+              trials={
+                snapshot.trials.filter((t) => t.ticker === featured.id).length
+              }
+              points={snapshot.prices[featured.id] || []}
+            />
           </div>
         </div>
       </section>
@@ -100,8 +108,20 @@ export default async function Home() {
           <span className="eyebrow">Research coverage</span>
           {[
             ["companies", String(snapshot.companies.length), "Companies"],
-            ["drugs", String(snapshot.drugs.length), "Drug assets"],
-            ["diseases", String(snapshot.diseases.length), "Indications"],
+            [
+              "drugs",
+              String(
+                snapshot.companies.reduce((n, c) => n + c.drugs.length, 0),
+              ),
+              "FDA product references",
+            ],
+            [
+              "diseases",
+              String(
+                new Set(snapshot.trials.flatMap((t) => t.conditions)).size,
+              ),
+              "Study conditions",
+            ],
             ["trials", String(snapshot.trials.length), "Clinical trials"],
           ].map(([icon, n, label]) => (
             <a href={href(icon)} key={label}>
@@ -110,7 +130,7 @@ export default async function Home() {
             </a>
           ))}
           <small>
-            <i className="dot" /> Demo dataset
+            <i className="dot" /> Public sources
           </small>
         </div>
       </div>
@@ -146,7 +166,7 @@ export default async function Home() {
               ["Clinical evidence", "trials"],
               ["Patient population", "diseases"],
               ["Opportunity", "opportunity"],
-              ["Financials", "companies&id=asterion&tab=financials"],
+              ["Financials", "companies&id=" + featured.id + "&tab=filings"],
             ].map(([n, v], i) => (
               <a href={href(v)} key={n}>
                 {n}

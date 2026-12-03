@@ -7,7 +7,8 @@
     "build": "next build --webpack",
     "start": "next start",
     "check": "tsc --noEmit",
-    "site": "SEEBIO_STATIC=1 next build --webpack"
+    "site": "SEEBIO_STATIC=1 next build --webpack",
+    "postsite": "python3 scripts/export-history.py"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.126",

@@ -1,0 +1,140 @@
+.issuer {
+  min-width: 0;
+}
+.back {
+  display: inline-block;
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.header h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(1.85rem, 4vw, 3rem);
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+.header a {
+  font-size: 0.85rem;
+}
+.header button {
+  flex: none;
+}
+.header button[aria-pressed="true"] {
+  color: var(--teal);
+  background: var(--active-surface, #183a32);
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  margin: 23px 0 20px;
+}
+.tabs a {
+  padding: 11px 8px;
+  font-size: 0.9rem;
+  font-weight: 550;
+  white-space: nowrap;
+  color: var(--muted) !important;
+  border-bottom: 2px solid transparent;
+}
+.tabs a[aria-current="page"] {
+  color: var(--teal) !important;
+  border-color: var(--teal);
+}
+.card {
+  min-width: 0;
+  margin-top: 16px;
+}
+.card h2 {
+  margin: 7px 0 16px;
+  font-size: 1.35rem;
+}
+.card td {
+  vertical-align: top;
+}
+.card td small {
+  display: block;
+  margin-top: 4px;
+}
+.studyTitle {
+  min-width: 185px;
+  max-width: 380px;
+  margin: 4px 0;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.metrics > a {
+  margin: 0 !important;
+  padding: 16px 18px;
+}
+.metrics span,
+.result span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.metrics strong,
+.result strong {
+  display: block;
+  font-size: 1.65rem;
+  letter-spacing: -0.035em;
+  margin-top: 4px;
+}
+.form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.form label {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.form :is(input, select) {
+  min-width: 0;
+  width: 100%;
+}
+.result {
+  border-block: 1px solid var(--line);
+  padding: 16px 0;
+  margin: 20px 0;
+}
+.result strong {
+  color: var(--teal);
+}
+.card summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.card details p {
+  margin-top: 9px;
+}
+@media (max-width: 580px) {
+  .header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .metrics {
+    gap: 6px;
+  }
+  .metrics > a {
+    padding: 11px 8px;
+  }
+  .metrics span {
+    font-size: 0.76rem;
+  }
+}

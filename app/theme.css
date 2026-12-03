@@ -1,0 +1,335 @@
+/* The night palette is defined alongside each component in globals.css.
+   Day tokens reuse the same semantic roles across the public site and workspace. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #f5f8f8;
+  --surface: #ffffff;
+  --secondary-surface: #edf3f3;
+  --input-surface: #ffffff;
+  --hover-surface: #e1eeee;
+  --hero-surface: #f2f8f5;
+  --hero-tint: #d3ece0;
+  --preview-surface: #fffffffa;
+  --preview-shadow: #36594e21;
+  --active-surface: #d9efe7;
+  --track: #e4edeb;
+  --rule: #c6d5d5;
+  --control-stroke: #839a9d;
+  --accent-stroke: #87b5a7;
+  --text: #172b30;
+  --secondary-text: #374f54;
+  --quiet-text: #4b6268;
+  --accent-ink: #096955;
+  --accent-mark: #0e856a;
+  --button-surface: #086853;
+  --button-ink: #ffffff;
+  --button-hover: #085442;
+  --negative-ink: #a03141;
+}
+
+:root[data-theme="light"]
+  img:is(
+    [src$="/brand/logo.svg"],
+    [src$="/brand/logo-dark.svg"],
+    [src$="/brand/auth.svg"]
+  ) {
+  content: url("/brand/logo-light.svg");
+}
+.appearance-panel h2 {
+  margin-bottom: 0.35rem;
+}
+.appearance-panel p {
+  margin: 0 0 1rem;
+}
+.appearance-options {
+  display: inline-flex;
+  gap: 3px;
+  max-width: 100%;
+  background: var(--secondary-surface, #0c171b);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 4px;
+}
+.appearance-options button {
+  padding: 0.55rem 0.85rem;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  border-radius: 5px;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+.appearance-options button:hover {
+  color: var(--fg);
+}
+.appearance-options button[aria-pressed="true"] {
+  color: var(--accent-ink, #93efd2);
+  background: var(--active-surface, #1a3e34);
+  border-color: var(--accent-stroke, #386b5b);
+}
+.appearance-quick {
+  position: relative;
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  color: var(--muted);
+}
+.appearance-quick:hover,
+.appearance-quick:focus-within {
+  color: var(--fg);
+  background: var(--hover-surface, #213036);
+}
+.appearance-quick:focus-within {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.appearance-quick select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  padding: 0;
+}
+.appearance-quick option {
+  background: var(--panel);
+  color: var(--fg);
+}
+
+:root[data-theme="light"] .co-detail,
+:root[data-theme="light"] .co-card h2 {
+  color: var(--fg);
+}
+:root[data-theme="light"] :is(.co-card, .co-metrics .metric) {
+  background: var(--panel);
+  border-color: var(--line);
+}
+:root[data-theme="light"]
+  :is(.co-card td, .co-card th, .co-row, .co-tabs, .co-timeline li div) {
+  border-color: var(--line);
+}
+:root[data-theme="light"] .co-card :is(select, input),
+:root[data-theme="light"] :is(.co-fin-period, .co-fin-controls) select,
+:root[data-theme="light"] .workbody .panel :is(input[type="number"], select) {
+  background: var(--input-surface);
+  color: var(--text);
+  border-color: var(--control-stroke);
+}
+:root[data-theme="light"]
+  :is(
+    .co-detail .co-back,
+    .co-detail .co-card a,
+    .co-tag,
+    .co-score,
+    .co-stage span,
+    .workbody .panel a,
+    .workbody .panel details a
+  ) {
+  color: var(--teal);
+}
+:root[data-theme="light"]
+  :is(
+    .co-card p,
+    .co-heading p,
+    .co-card small,
+    .co-scrub,
+    .co-metrics .metric span,
+    .co-card th,
+    .co-ranges button,
+    .co-factor,
+    .co-tabs button,
+    .co-fin-controls label,
+    .co-fin-period label,
+    .co-timeline time,
+    .co-timeline li div span
+  ) {
+  color: var(--muted);
+}
+:root[data-theme="light"] .co-watch,
+:root[data-theme="light"] .co-factor[aria-pressed="true"],
+:root[data-theme="light"] .co-ranges button[aria-pressed="true"] {
+  color: var(--teal);
+  background: var(--active-surface);
+  border-color: var(--accent-stroke);
+}
+:root[data-theme="light"] .co-tabs button.active {
+  color: var(--teal);
+  border-bottom-color: var(--teal);
+}
+:root[data-theme="light"] .co-detail :focus-visible {
+  outline-color: var(--teal);
+}
+:root[data-theme="light"] :is(.co-bar, .co-stage i) {
+  background: var(--track);
+}
+:root[data-theme="light"] .co-stage i.reached {
+  background: var(--accent-mark);
+}
+
+/* Clinical and epidemiological views use CSS modules. Target their semantic elements. */
+:root[data-theme="light"]
+  .workbody
+  .panel
+  :is(figcaption, label, dt, small, time),
+:root[data-theme="light"] .workbody [aria-live="polite"] span,
+:root[data-theme="light"] .workbody .panel div:has(> strong) > span:first-child,
+:root[data-theme="light"] .workbody .panel ol div:has(> time) {
+  color: var(--muted);
+}
+:root[data-theme="light"] .workbody .panel [aria-label="Forecast scenario"] {
+  background: var(--secondary-surface);
+  border-color: var(--line);
+}
+:root[data-theme="light"]
+  .workbody
+  .panel
+  [aria-label="Forecast scenario"]
+  button {
+  color: var(--secondary-text);
+}
+:root[data-theme="light"]
+  .workbody
+  .panel
+  [aria-label="Forecast scenario"]
+  button[aria-pressed="true"] {
+  background: var(--active-surface);
+  color: var(--teal);
+}
+:root[data-theme="light"] .workbody .panel :is(details, ol li) {
+  border-color: var(--line);
+}
+:root[data-theme="light"] .workbody .panel li:target {
+  border-left-color: var(--accent-mark);
+}
+:root[data-theme="light"]
+  .workbody
+  .panel
+  figure
+  figcaption
+  span:first-child
+  i {
+  border-color: #3166a4;
+}
+:root[data-theme="light"]
+  .workbody
+  .panel
+  figure
+  figcaption
+  span:nth-child(2)
+  i {
+  border-color: var(--teal);
+}
+:root[data-theme="light"]
+  .workbody
+  .panel
+  figure
+  figcaption
+  span:nth-child(3)
+  i {
+  background: #a0cdbf;
+}
+
+:root[data-theme="light"] :is(.preview, .workbody) svg text {
+  fill: var(--quiet-text);
+}
+:root[data-theme="light"]
+  :is(.preview, .workbody)
+  svg
+  :is(
+    [stroke="#294343"],
+    [stroke="#293949"],
+    [stroke="#32424c"],
+    [stroke="#28363e"],
+    [stroke="#30434a"]
+  ) {
+  stroke: #a9bec0;
+}
+:root[data-theme="light"] svg :is([stroke="#82b2f9"], [stroke="#77aadb"]) {
+  stroke: #3166a4;
+}
+:root[data-theme="light"] svg [fill="#82b2f9"] {
+  fill: #3166a4;
+}
+:root[data-theme="light"]
+  svg
+  :is(
+    [stroke="#57e4c4"],
+    [stroke="#47c9ae"],
+    [stroke="#62d7b7"],
+    [stroke="#4cd8bc"],
+    [stroke="#4dd6b9"],
+    [stroke="#64c9ac"]
+  ) {
+  stroke: #06735d;
+}
+:root[data-theme="light"]
+  svg
+  :is([fill="#86f3d8"], [fill="#b7f6e7"], [fill="#62dbc1"], [fill="#83e5cd"]) {
+  fill: #06735d;
+}
+:root[data-theme="light"] svg [stroke="#eb8f91"] {
+  stroke: var(--negative-ink);
+}
+:root[data-theme="light"] svg [stroke="#549888"] {
+  stroke: #527e72;
+}
+:root[data-theme="light"] .cells {
+  opacity: 0.38;
+}
+:root[data-theme="light"] input::placeholder,
+:root[data-theme="light"] textarea::placeholder {
+  color: #566b70;
+  opacity: 1;
+}
+:root[data-theme="light"] .workbody a.primary {
+  color: var(--button-ink);
+}
+:root[data-theme="light"] .workbody a.secondary {
+  color: var(--text);
+}
+:root .workbody:has(.co-detail) {
+  min-width: 0;
+}
+:root .workbody .panel {
+  overflow-wrap: anywhere;
+}
+.workspace button:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+@media (max-width: 490px) {
+  .publichead {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .publichead > div {
+    gap: 6px;
+  }
+  .publichead .logo {
+    width: 119px;
+  }
+  .publichead .primary.small {
+    padding-inline: 10px;
+  }
+  .appearance-options button {
+    padding-inline: 0.6rem;
+  }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .sidelogo img {
+    max-width: 100%;
+  }
+}
+@media (max-width: 380px) {
+  .publichead .logo {
+    width: 102px;
+  }
+  .publichead .appearance-quick {
+    width: 30px;
+    flex-basis: 30px;
+  }
+}

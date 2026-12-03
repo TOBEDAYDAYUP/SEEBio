@@ -1,4 +1,12 @@
 export default {
+  env: {
+    NEXT_PUBLIC_STATIC_COVERAGE: process.env.SEEBIO_STATIC === "1" ? "1" : "0",
+  },
+  outputFileTracingIncludes: {
+    "/api/history/*": ["./database/*.sqlite"],
+    "/api/coverage": ["./database/*.sqlite"],
+    "/api/interpret": ["./database/*.sqlite"],
+  },
   outputFileTracingRoot: process.cwd(),
   ...(process.env.SEEBIO_STATIC === "1"
     ? { output: "export", trailingSlash: true }

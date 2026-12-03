@@ -2,21 +2,20 @@
 import { useCatalog } from "./Catalog";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { score, factorNames } from "../lib/research";
+
 import Icon from "./Icon";
-import Overview from "./Overview";
-import Notes from "./Notes";
-import Interpret from "./Interpret";
+import StockDesk, { stockLink } from "./StockDesk";
+import { PublicRecords } from "./PublicRecords";
+import { ThemeSettings } from "./Theme";
+import type { Coverage } from "../lib/coverage-types";
+
 import { CompanyView } from "./Company";
-import { DiseaseView, Opportunity } from "./Disease";
-import { Dir, Asset, EventRecord, Table, A, url } from "./Records";
+import { DiseaseView } from "./Disease";
+import { Asset, EventRecord, url } from "./Records";
 const groups = [
-  [
-    "Research",
-    ["overview", "companies", "drugs", "diseases", "trials", "catalysts"],
-  ],
-  ["Analysis", ["screener", "opportunity", "compare", "ai"]],
-  ["Personal workspace", ["watchlist", "saved", "alerts"]],
+  ["Research", ["overview", "companies"]],
+  ["Analysis", ["screener", "compare", "ai"]],
+  ["Personal workspace", ["watchlist", "alerts"]],
   ["Platform", ["methodology", "sources", "settings"]],
 ] as const;
 const labels: Record<string, string> = {
@@ -31,7 +30,7 @@ const labels: Record<string, string> = {
   compare: "Compare",
   ai: "AI Research",
   watchlist: "Watchlist",
-  saved: "Saved Research",
+
   alerts: "Alerts",
   methodology: "Methodology",
   sources: "Data Sources",
@@ -62,16 +61,49 @@ function useList(key: string) {
   };
   return { items, toggle };
 }
-function Search({ close }: { close: () => void }) {
-  const { entries } = useCatalog();
+function Search({ close, data }: { close: () => void; data: Coverage | null }) {
   const [q, set] = useState(""),
     ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     ref.current?.showModal();
   }, []);
-  const matches = entries
-    .filter((x) => (x.n + " " + x.sub).toLowerCase().includes(q.toLowerCase()))
-    .slice(0, 14);
+  const query = q.toLowerCase().trim();
+  const matches = (data?.companies || [])
+    .filter((c) =>
+      [c.ticker, c.name, ...c.drugs.map((p) => p.name)].some((t) =>
+        t.toLowerCase().includes(query),
+      ),
+    )
+    .sort((a, b) => Number(b.id === query) - Number(a.id === query))
+    .slice(0, 14)
+    .map((c) => ({
+      id: c.id,
+      n: c.name,
+      sub: c.ticker,
+      v: "companies",
+      href: stockLink(
+        c,
+        query && c.drugs.some((d) => d.name.toLowerCase().includes(query))
+          ? "products"
+          : "overview",
+      ),
+    }));
+  if (query && matches.length < 14)
+    for (const t of data?.trials || []) {
+      if (
+        [t.id, t.title, ...t.conditions, ...t.interventions].some((v) =>
+          v.toLowerCase().includes(query),
+        )
+      )
+        matches.push({
+          id: t.id,
+          n: t.title,
+          sub: t.id,
+          v: "trials",
+          href: t.source,
+        });
+      if (matches.length >= 14) break;
+    }
   return (
     <dialog
       ref={ref}
@@ -95,7 +127,7 @@ function Search({ close }: { close: () => void }) {
       </div>
       <div className="searchresults">
         {matches.map((x) => (
-          <a key={x.v + x.id} href={url(x.v, x.id)}>
+          <a key={x.v + x.id} href={x.href}>
             <Icon name={x.v} />
             <span>
               {x.n}
@@ -109,148 +141,33 @@ function Search({ close }: { close: () => void }) {
     </dialog>
   );
 }
-function Compare() {
-  const { companies } = useCatalog();
-  const [a, setA] = useState(companies[0].id),
-    [b, setB] = useState(companies[1].id);
-  const ca = companies.find((c) => c.id === a)!,
-    cb = companies.find((c) => c.id === b)!;
-  return (
-    <>
-      <div className="toolbar">
-        {[
-          [a, setA, b],
-          [b, setB, a],
-        ].map(([value, set, other], i) => (
-          <select
-            key={i}
-            aria-label={"Comparison company " + (i + 1)}
-            value={value as string}
-            onChange={(e) => (set as (s: string) => void)(e.target.value)}
-          >
-            {companies
-              .filter((x) => x.id !== other)
-              .map((x) => (
-                <option value={x.id} key={x.id}>
-                  {x.name}
-                </option>
-              ))}
-          </select>
-        ))}
-      </div>
-      <Table
-        heads={["Metric", ca.name, cb.name]}
-        rows={[
-          [
-            "Research profile",
-            <A v="companies" id={a}>
-              {ca.ticker}
-            </A>,
-            <A v="companies" id={b}>
-              {cb.ticker}
-            </A>,
-          ],
-          ...(["cap", "revenue", "rd", "earnings"] as const).map((k, i) => [
-            ["Market cap", "Annual revenue", "R&D expense", "Net income"][i],
-            "$" + ca[k] + "B",
-            "$" + cb[k] + "B",
-          ]),
-          ["Fundamental score", score(ca), score(cb)],
-          ...factorNames.map((n, i) => [n, ca.factors[i], cb.factors[i]]),
-        ]}
-      />
-    </>
-  );
-}
-function Research() {
-  const { entries, companies } = useCatalog();
-  const [q, setQ] = useState(""),
-    [answer, setAnswer] = useState("");
-  const matches = entries.filter(
-    (x) =>
-      answer.toLowerCase().includes(x.n.toLowerCase()) ||
-      answer.toLowerCase().includes(x.sub.toLowerCase()),
-  );
-  return (
-    <div className="panel">
-      <span className="eyebrow">Evidence lookup</span>
-      <h2>Explore the research snapshot</h2>
-      <p>
-        Local search retrieves matching evidence from the demo dataset.
-        Generative interpretation requires a configured provider.
-      </p>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          setAnswer(q.trim());
-        }}
-        className="toolbar"
-      >
-        <input
-          required
-          aria-label="Research question"
-          placeholder="What is ASTR’s financial profile?"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-        />
-        <button className="primary">Find evidence</button>
-      </form>
-      {answer && (
-        <>
-          <h3>Evidence for “{answer}”</h3>
-          <Interpret key={answer} question={answer} />
-          {matches.map((x) => (
-            <p key={x.v + x.id}>
-              <A v={x.v} id={x.id}>
-                {x.n}
-              </A>{" "}
-              · {x.sub}
-              {x.v === "companies" &&
-                " · Annual revenue $" +
-                  companies.find((c) => c.id === x.id)?.revenue +
-                  "B"}
-            </p>
-          ))}
-          {!matches.length && (
-            <p>
-              No matching evidence. Include a company name, ticker, drug, or
-              disease.
-            </p>
-          )}
-        </>
-      )}
-    </div>
-  );
-}
 function Information({ view }: { view: string }) {
-  const { provenance } = useCatalog();
   if (view === "sources")
     return (
-      <div className="panel">
-        <span className="eyebrow">Provenance register</span>
-        <h2>Demonstration snapshot</h2>
-        <p>{provenance.description}</p>
+      <section className="panel">
+        <h2>Research data sources</h2>
         <p>
-          Snapshot {provenance.asOf} · Model version {provenance.version}
+          US listings are selected by Nasdaq pharmaceutical and
+          biological-products industry classifications. FDA references are
+          matched to named applicants; references may include discontinued
+          products.
         </p>
-        <a href="/api/research">Inspect source records (JSON)</a>
-        <h3>Public reference portals</h3>
         <p>
-          These portals are available for independent research. The demo records
-          have no corresponding public filings or trial registrations.
+          Trial coverage samples registered studies by matched lead sponsor. The
+          watchlist checks the registry for newer records. Daily closes are
+          historical observations with dates shown on each chart.
         </p>
         <div className="actions">
-          {[
-            ["SEC EDGAR", "https://www.sec.gov/edgar/search/"],
-            ["ClinicalTrials.gov", "https://clinicaltrials.gov/"],
-            ["Drugs@FDA", "https://www.accessdata.fda.gov/scripts/cder/daf/"],
-          ].map(([n, u]) => (
-            <a key={u} href={u}>
-              {n}
-            </a>
-          ))}
+          <a href="https://www.nasdaq.com/market-activity/stocks/screener">
+            Nasdaq directory
+          </a>
+          <a href="https://www.accessdata.fda.gov/scripts/cder/daf/">
+            Drugs@FDA
+          </a>
+          <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a>
+          <a href="/coverage.json">Coverage snapshot</a>
         </div>
-      </div>
+      </section>
     );
   const paragraphs: Record<string, [string, string][]> = {
     methodology: [
@@ -280,7 +197,7 @@ function Information({ view }: { view: string }) {
     privacy: [
       [
         "Workspace storage",
-        "Watchlists, saved research and alert selections are stored in this browser. Opening the public demonstration requires no personal information.",
+        "Followed stocks, share quantities, and display preferences are saved in this browser. Public research is accessible without an account.",
       ],
     ],
     terms: [
@@ -318,17 +235,39 @@ function Information({ view }: { view: string }) {
   );
 }
 export default function Workspace() {
-  const { entries, catalysts, provenance } = useCatalog();
+  const [data, setData] = useState<Coverage | null>(null),
+    [failed, setFailed] = useState(false),
+    [retry, setRetry] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    setFailed(false);
+    fetch(
+      process.env.NEXT_PUBLIC_STATIC_COVERAGE === "1"
+        ? "/coverage.json"
+        : "/api/coverage",
+      { signal: controller.signal },
+    )
+      .then((r) => {
+        if (!r.ok) throw Error();
+        return r.json();
+      })
+      .then(setData)
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true);
+      });
+    return () => controller.abort();
+  }, [retry]);
+
+  const { entries, provenance } = useCatalog();
   const qs = useSearchParams(),
-    v = qs?.get("view") || "overview",
+    v =
+      qs?.get("view") === "saved" ? "watchlist" : qs?.get("view") || "overview",
     id = qs?.get("id") || "",
     rec = entries.find((x) => x.v === v && x.id === id);
   const [collapsed, setCollapsed] = useState(false),
     [mobile, setMobile] = useState(false),
     [search, setSearch] = useState(false);
-  const saved = useList("seebio-saved"),
-    watch = useList("seebio-watchlist"),
-    alerts = useList("seebio-alerts");
+  const watch = useList("seebio-watchlist");
   const [dense, setDense] = useState(false);
   useEffect(() => {
     setDense(localStorage.getItem("seebio-density") === "compact");
@@ -344,16 +283,19 @@ export default function Workspace() {
     window.addEventListener("keydown", f);
     return () => window.removeEventListener("keydown", f);
   }, []);
-  const token = v + "/" + id,
-    title = rec?.n || labels[v] || "Record unavailable";
+  const title = rec?.n || labels[v] || "Record unavailable";
   let content: React.ReactNode;
-  if (id && !rec && v !== "opportunity")
-    content = (
-      <p>
-        Research record unavailable. <a href={url(v)}>Return to directory</a>
-      </p>
-    );
-  else if (rec)
+  const desk = [
+    "overview",
+    "watchlist",
+    "companies",
+    "screener",
+    "compare",
+    "ai",
+    "opportunity",
+  ];
+  const directory = ["drugs", "trials", "catalysts", "diseases"];
+  if (rec)
     content =
       v === "companies" ? (
         <CompanyView id={id} initialTab={qs?.get("tab") || ""} />
@@ -364,83 +306,47 @@ export default function Workspace() {
       ) : (
         <EventRecord id={id} view={v} />
       );
-  else if (v === "overview") content = <Overview />;
-  else if (
-    [
-      "companies",
-      "drugs",
-      "diseases",
-      "trials",
-      "catalysts",
-      "screener",
-      "watchlist",
-    ].includes(v)
-  )
-    content = (
-      <>
-        {v === "watchlist" && (
-          <p className="muted">
-            Follow companies using the watchlist control on a company profile.
-          </p>
-        )}
-        <Dir
-          key={v}
-          view={v}
-          ids={v === "watchlist" ? watch.items : undefined}
-        />
-      </>
-    );
-  else if (v === "compare") content = <Compare />;
-  else if (v === "opportunity")
-    content = <Opportunity initialDisease={id || undefined} />;
-  else if (v === "ai") content = <Research />;
-  else if (v === "saved")
-    content = (
-      <>
-        <Notes />
+  else if (desk.includes(v) || directory.includes(v) || v === "alerts") {
+    if (!data)
+      content = failed ? (
         <div className="panel">
-          {saved.items.length === 0 ? (
-            <p>Save a research record from its detail page to find it here.</p>
-          ) : (
-            saved.items.map((k) => {
-              const x = entries.find((e) => e.v + "/" + e.id === k);
-              return (
-                x && (
-                  <div className="listitem" key={k}>
-                    <A v={x.v} id={x.id}>
-                      {x.n}
-                    </A>
-                    <button onClick={() => saved.toggle(k)}>Remove</button>
-                  </div>
-                )
-              );
-            })
-          )}
+          Unable to load the coverage database.{" "}
+          <button onClick={() => setRetry((n) => n + 1)}>Retry</button>
         </div>
-      </>
-    );
-  else if (v === "alerts")
+      ) : (
+        <p role="status">Loading research coverage…</p>
+      );
+    else if (desk.includes(v))
+      content = (
+        <StockDesk
+          key={v}
+          data={data}
+          view={v}
+          id={id}
+          tab={qs?.get("tab") || ""}
+          follow={watch.items}
+          toggle={watch.toggle}
+        />
+      );
+    else if (v === "alerts")
+      content = (
+        <section className="panel">
+          <h2>Followed study milestones</h2>
+          <p>Estimated primary completion dates for your followed stocks.</p>
+          <PublicRecords
+            view="catalysts"
+            data={{
+              ...data,
+              trials: data.trials.filter((t) => watch.items.includes(t.ticker)),
+            }}
+          />
+        </section>
+      );
+    else content = <PublicRecords key={v} view={v} data={data} />;
+  } else if (v === "settings")
     content = (
       <div className="panel">
-        <h3>Catalyst reminders</h3>
-        <p>Select events to follow in this browser.</p>
-        {catalysts.map((e) => (
-          <label className="listitem" key={e.id}>
-            <span>
-              {e.date} · {e.title}
-            </span>
-            <input
-              type="checkbox"
-              checked={alerts.items.includes(e.id)}
-              onChange={() => alerts.toggle(e.id)}
-            />
-          </label>
-        ))}
-      </div>
-    );
-  else if (v === "settings")
-    content = (
-      <div className="panel">
+        <ThemeSettings />
         <h3>Workspace preferences</h3>
         <label className="listitem">
           Compact table rows
@@ -456,7 +362,7 @@ export default function Workspace() {
             }}
           />
         </label>
-        <p>Data mode · Demonstration</p>
+        <p>Data mode · Public research database</p>
         <a href="/sign-in">Account access</a>
       </div>
     );
@@ -544,26 +450,20 @@ export default function Workspace() {
                   : title}
               </h1>
             </div>
-            {rec ? (
-              <button onClick={() => saved.toggle(token)}>
-                <Icon name="saved" />
-                {saved.items.includes(token) ? "Saved" : "Save research"}
-              </button>
-            ) : (
-              <span className="pill">Demo dataset</span>
-            )}
+            {rec && <span className="pill">Illustrative archive</span>}
           </div>
           <div className="dateline">
-            <i className="dot" /> Demonstration data · Snapshot{" "}
-            {new Date(provenance.asOf + "T12:00:00Z").toLocaleDateString(
-              "en-US",
-              { dateStyle: "long", timeZone: "UTC" },
-            )}
+            <i className="dot" />
+            {rec
+              ? "Archived demonstration · " + provenance.asOf
+              : data
+                ? "Coverage imported " + data.asOf
+                : "Research workspace"}
           </div>
           {content}
         </main>
       </div>
-      {search && <Search close={() => setSearch(false)} />}
+      {search && <Search data={data} close={() => setSearch(false)} />}
     </div>
   );
 }

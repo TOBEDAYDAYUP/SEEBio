@@ -1,4 +1,9 @@
 import "./globals.css";
+import "./theme.css";
+import { ThemeProvider } from "../components/Theme";
+
+// Apply the preference before first paint, including on statically generated pages.
+const initialTheme = `(()=>{let mode="system";try{mode=localStorage.getItem("seebio-theme")}catch{}document.documentElement.dataset.theme=mode==="dark"||mode==="light"?mode:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})();`;
 export const metadata = {
   metadataBase: new URL(
     process.env.SITE_ORIGIN ||
@@ -14,8 +19,13 @@ export const metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initialTheme }} />
+      </head>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }
