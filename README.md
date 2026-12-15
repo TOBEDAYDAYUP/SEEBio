@@ -32,3 +32,11 @@ Evidence lookup runs locally. On the Next.js server deployment, signed-in users 
 ## Deployment
 
 Vercel can build the repository with the Next.js preset. Set `SITE_ORIGIN` to the deployment origin for sharing metadata. The private Sites demonstration uses `npm run site` to export the public frontend and catalog to `out/`. It runs with a public-data snapshot and browser-local persistence. The Next.js interpretation route requires server hosting.
+
+## Local synthetic investment lab
+
+Run `make setup`, `make demo`, then `make dev` and open http://127.0.0.1:8765/. See the [experiment commands](lab/README.md) and [中文原理与快速开始](lab/GUIDE.md).
+
+## Shared development
+
+Start with [AGENTS.md](AGENTS.md), the [project map](PROJECT_MAP.md) and [handoff](HANDOFF.md). Read both logs in full. The shared local writer lease applies to both agents. Use [managed experiments](docs/EXPERIMENT_DESIGN.md) for all new runs. The original CLI examples in lab/README.md document historical runs. See [current findings](reports/CURRENT_RESEARCH_REPORT.md) and [known issues](docs/KNOWN_ISSUES.md) before using the separate stock workspace.

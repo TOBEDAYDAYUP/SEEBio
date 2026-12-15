@@ -226,7 +226,7 @@ function Filings({ company }: { company: PublicCompany }) {
         <p>Individual filings have yet to be indexed for this issuer.</p>
       )}
       <p>
-        Standardized financial figures are unavailable in this snapshot. Open
+        Open
         the original filing to review statements, reporting periods and
         currencies.
       </p>
@@ -513,6 +513,11 @@ export function Issuer({
       </nav>
       {selected === "overview" && (
         <>
+          {company.profile && <section className={"panel " + styles.card}>
+            <div className="eyebrow">{[company.profile.industry, company.profile.region].filter(Boolean).join(" · ")}</div>
+            <h2>Company profile</h2>
+            <p>{company.profile.description}</p><Source href={company.profile.source}>Nasdaq company profile</Source>
+          </section>}
           <div className={styles.metrics}>
             {[
               ["products", "Referenced products", company.drugs.length],
@@ -530,6 +535,10 @@ export function Issuer({
             ))}
           </div>
           <PriceChart points={prices} ticker={company.ticker} />
+          {company.filings[0] && <section className={"panel " + styles.card}>
+            <div className="eyebrow">Latest indexed disclosure · {company.filings[0].date}</div>
+            <h2><Source href={company.filings[0].source}>{company.filings[0].title}</Source></h2>
+          </section>}
           {updated && (
             <section className={"panel " + styles.card}>
               <div className="eyebrow">

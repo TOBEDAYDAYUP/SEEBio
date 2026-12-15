@@ -46,6 +46,22 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
     } finally {
       market.close();
     }
+    const evidence = openResearchDatabase("evidence.sqlite");
+    try {
+      for (const row of evidence.prepare("select * from profiles").all()) {
+        const company = byId.get(String(row.ticker));
+        if (company) company.profile = {
+          description: String(row.description), industry: String(row.industry), region: String(row.region),
+          source: "https://www.nasdaq.com/market-activity/stocks/" + company.id + "/company-profile",
+        };
+      }
+      for (const row of evidence.prepare("select * from disclosures order by date desc").all()) {
+        const company = byId.get(String(row.ticker));
+        if (company && !company.filings.some(f => f.source === row.source))
+          company.filings.push({date: String(row.date), title: "Form " + row.form, source: String(row.source)});
+      }
+      for (const company of byId.values()) company.filings.sort((a,b) => b.date.localeCompare(a.date));
+    } finally { evidence.close(); }
     return {
       asOf: String(db.prepare("SELECT as_of FROM metadata").get()?.as_of),
       companies: [...byId.values()],

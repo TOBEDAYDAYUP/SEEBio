@@ -2,6 +2,10 @@ import type { PublicCatalog } from "./public-types";
 export type ClosePoint = {
   date: string;
   close: number;
+  open?: number | null;
+  high?: number | null;
+  low?: number | null;
+  volume?: number | null;
   currency: string;
   source: string;
 };

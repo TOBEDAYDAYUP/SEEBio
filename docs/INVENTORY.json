@@ -1,0 +1,389 @@
+{
+  "files": {
+    "app/api/research/route.ts": [
+      5,
+      "2c878b7177536c4be03b42da5ea5086679267583bc7e5f84624af7a045e0aa88"
+    ],
+    "app/coverage.json/route.ts": [
+      5,
+      "637bcf3566e9e63dce37d22f0606f6f81d6dcd6a6e5c671ab12dd44a4db6aeb5"
+    ],
+    "app/globals.css": [
+      1313,
+      "b7a48ed64f09f4872f05f75a0ef99ad47cea1d28876a0a775304af8981981f3f"
+    ],
+    "app/layout.tsx": [
+      31,
+      "d62e12bc0273413d4610efe7c9c38f90167d5010be664c6582a7a3494a39128e"
+    ],
+    "app/page.tsx": [
+      218,
+      "325c8ed212cc391b81b2e11c2d43e4ce3f5a1b93341e735bf8b2d3cd254faa32"
+    ],
+    "app/sign-in/page.tsx": [
+      149,
+      "3c19b466acc72bde430d73fc3b9c6e5603f1f351a6ed654ff00ddd05eda3a5d8"
+    ],
+    "app/theme.css": [
+      335,
+      "5551cc3d348771d00fd7351a18f7c7ed1df09bd0590145aea4ca4f6d91c2618f"
+    ],
+    "app/workspace/page.tsx": [
+      15,
+      "1f9d7aefac6c6be5d0fa43d2eec73ee56e552ccfb80115506f09cb4c5a673be3"
+    ],
+    "pages/api/coverage.ts": [
+      17,
+      "6fedc80c9f09a73c9083db8502c05a760028a050167b446c7ec2395156badb29"
+    ],
+    "pages/api/filings/[symbol].ts": [
+      21,
+      "aa8deeb69d15e225dd9a7df46a43346f90579d7061f7e3c62c9a083694a2e58f"
+    ],
+    "pages/api/history/[symbol].ts": [
+      19,
+      "47afbe1df97ac30528e1b6d05bb7777db31878ad72794af60e3bf9b872e6c5cb"
+    ],
+    "pages/api/interpret.ts": [
+      86,
+      "81c718329c38b221bbb7c7251910e0f195bbd975e490b829e7123f642e40679f"
+    ],
+    "scripts/check_depletion.py": [
+      31,
+      "60ce3dbbdce29265daf96bd5a58aad5284d7a35ef588e8d1db754ff52e220d3b"
+    ],
+    "scripts/experiment_index.py": [
+      23,
+      "68d3cd65d0bc1686de3d96b848d3bdac4cde55b897d88776a50c5a28370c3e76"
+    ],
+    "scripts/export-history.py": [
+      24,
+      "6c29751d514c051bf88c72eff44bdf3cef3111894d6a8b95d4d240179da08a3b"
+    ],
+    "scripts/inventory.py": [
+      25,
+      "07909618db2f66b3479a4be10802fd994d24ea03b706bd5a9f81419a269660d7"
+    ],
+    "scripts/refresh-evidence.py": [
+      54,
+      "9476b8509f120a390ac953793f62d318311d24a53ed8a4909f8c9e2e53b1305b"
+    ],
+    "scripts/refresh-listings.py": [
+      69,
+      "cbabf14d22cb01cc8d99bd71f5fa9c7ffa603fd8bd56a3a9182792c2b6b812af"
+    ],
+    "scripts/refresh-prices.py": [
+      120,
+      "74bd5650db6f367722242192f63f6309ee6c00ced84ee4afa498e2c511ea657b"
+    ],
+    "scripts/refresh-public.py": [
+      67,
+      "ff028e82734d57d678e8f00477c852453de957a695a8042528e045a281b8e315"
+    ],
+    "scripts/refresh-trials.py": [
+      80,
+      "9ab7d8b8c8e876c2b38aa24f57dfa660b04da344a6c23b79f6f67d6b706818d3"
+    ],
+    "scripts/report_index.py": [
+      22,
+      "e5e4bfd41b9ab4124ef982cfedd78ea1576b67a2619ebe179eebc56cbd5750ac"
+    ],
+    "lib/auth.ts": [
+      4,
+      "958438679f9106138b795fa3bf2ba7a9220fef7e24f4d138f3a1a94d659bd292"
+    ],
+    "lib/clinical.ts": [
+      293,
+      "ff5b497f57dcc908fdac525ceddb4e173bba71a1a557d896391f74e209b30bb1"
+    ],
+    "lib/coverage-types.ts": [
+      36,
+      "3415cc456a85319c03c6047960f87223e88f6639ec232bc3aeecc0d42754ae1b"
+    ],
+    "lib/coverage.ts": [
+      38,
+      "1f5bd68699f0df00be2a1c25bdfb272a4a0fe550807d48dc4ba4484ce66b15ee"
+    ],
+    "lib/factors.ts": [
+      75,
+      "95cda58fa845e3ece0be299cccc3d2138ece2fa00d1cbb02308b7f95dc33e825"
+    ],
+    "lib/filing-feed.ts": [
+      55,
+      "933a6acf987b54cb9096cdf22e4783516a004b9d2d63eba159933d113eac8067"
+    ],
+    "lib/financials.ts": [
+      248,
+      "8fb0cda1b56e2e0aa56858104437d3892ca47b0e97e05f74a7b16d1a506e1c45"
+    ],
+    "lib/market.ts": [
+      50,
+      "fa0ea26e40ce53ed5cc62bf17d07df2bfb2d6b1432fdac917ed8b06b1644f72c"
+    ],
+    "lib/prices.ts": [
+      36,
+      "928171990cde772f0c990a37dd86179ebf9b43017223c559c82422d1e32d5a26"
+    ],
+    "lib/provider.ts": [
+      31,
+      "98f3c766bbc5ea5f8237fcfa558d29e51c5c817b5ee346018e7251804a3639a2"
+    ],
+    "lib/public-data.ts": [
+      72,
+      "bff0ecd8d12f462af50c4501d00487be523e6aa96379598893ba515ec678afd8"
+    ],
+    "lib/public-types.ts": [
+      11,
+      "4b23e0b1f9803ab76221ba5c852058af0700389943bfda04e120b140537dc23d"
+    ],
+    "lib/research.ts": [
+      655,
+      "5263251f05db4fc066f6ee2a5aae9cdd6da91b9991d30fe6c9d6360995ee012b"
+    ],
+    "lib/sqlite.ts": [
+      7,
+      "e7f2064da1908215843d48a2735d1c6af50a9aa8c75caf08ea17710134d60121"
+    ],
+    "components/Catalog.tsx": [
+      53,
+      "2112bd2231d6013b463d55fb84a2e9654f532ffd2484a323797857f3f07be9dc"
+    ],
+    "components/ClinicalEvidence.module.css": [
+      51,
+      "318227949eea9bc4fe13a0ea94406945045cbfe61f7deb74e3d20f19abb1dc21"
+    ],
+    "components/ClinicalEvidence.tsx": [
+      241,
+      "9ad8c293848eb8b451f841587bfb386fdc104be4190ec52d995d336bded0d8ac"
+    ],
+    "components/Company.tsx": [
+      1077,
+      "b9c64ece9e9cf6a4f1d66faa74f2664d26ffd06d80b730134cfe98003c163e38"
+    ],
+    "components/CompanyFactors.module.css": [
+      37,
+      "4c734fe63a2b47b9a2dcd6eb8171eb4201691bf7b58fb214b2c86b493fec3b04"
+    ],
+    "components/CompanyFactors.tsx": [
+      108,
+      "c56a23bb1bb8ca0bd3164865de226c291c22133a96f783be91261d0228f48e9d"
+    ],
+    "components/Disease.module.css": [
+      162,
+      "6afe8734f85cda503b46af49c75b2f80aa9e0cd15fdd447cb5757ef6cf91dd3d"
+    ],
+    "components/Disease.tsx": [
+      460,
+      "086651783cc2c22aaa9f0ab8f255f4e9bafe4333b8953db344cb6e972995d6fa"
+    ],
+    "components/Icon.tsx": [
+      59,
+      "5afd933723878c24a9b6fd24a9b37369d157991e80a8aa3bbf342706d169f731"
+    ],
+    "components/Interpret.tsx": [
+      42,
+      "2a84c75ce77a6c15b8a21fb3ab2ac844637b985cbee58788a2e6a8a448cde243"
+    ],
+    "components/Issuer.module.css": [
+      140,
+      "add081070197a9cb98481a3a1a3ea193ca5b77d36a124b8698d112b045680d92"
+    ],
+    "components/Issuer.tsx": [
+      566,
+      "d0780696a85f98901e284f50d169cd5f96ee2705c94410ca008d1c2fa1fa8b13"
+    ],
+    "components/MarketPreview.tsx": [
+      41,
+      "8d34fbc264e03165fe242fa92259546cbd9754dd907e5b9e4e3f69ee73cea9c1"
+    ],
+    "components/Notes.tsx": [
+      92,
+      "420e1ce86bc9d2c68a2251000cf135d0b3629a53413c73a9837c8cc63723b008"
+    ],
+    "components/Overview.tsx": [
+      210,
+      "39a6df582847936868bdaa8de374a3818f071ea92fc547073a40b2b8ea7c7557"
+    ],
+    "components/Preview.tsx": [
+      197,
+      "7a554f865b93f0f832409db1d9e077e37ccd320196ef4167bfde59ac8b53c7b9"
+    ],
+    "components/PriceChart.module.css": [
+      1,
+      "1574024e3c33bab418e52d3874aae8ebb3156716196235eb57793ae14726c7d3"
+    ],
+    "components/PriceChart.tsx": [
+      254,
+      "c10a06001aecc8a4c80a1af0a6e60a50f4c3f008be33f5b63b8e1fa86e3abc69"
+    ],
+    "components/PublicRecords.tsx": [
+      131,
+      "19c30ca4d61d8b18afaf2275f4a7037ea399b6a349b3edf7f512d05022e6ed57"
+    ],
+    "components/Records.tsx": [
+      573,
+      "aa6e649a786272043c26bce639f95320c8450e16a6454babb751786b13f7dd39"
+    ],
+    "components/ResearchFeed.tsx": [
+      240,
+      "47fc49ad3f941bf670e7bcef38dcb0a904d5fed023f95ea1262200622d51596a"
+    ],
+    "components/Screens.tsx": [
+      181,
+      "e7154c73d97fefb200abb8c8625383aca5a24345badb025f273b1f8f8a7e0796"
+    ],
+    "components/StockDesk.tsx": [
+      645,
+      "49eb581060be219a5658fba07836d06d5a45a214a65e77db41fe60fc28930059"
+    ],
+    "components/Theme.tsx": [
+      155,
+      "0a340378b25b77e1779b4bb8fd824acae1ac7893c4782663c8f7a1bceedc5b07"
+    ],
+    "components/Workspace.tsx": [
+      469,
+      "bea3a22f8bfea4a9bff2ac38f6d6ba4ff77e486919131e0bc8bcb6d9b9faa957"
+    ],
+    "components/company.css": [
+      389,
+      "8f2fd54ad91f477864a787372cd7c4b1f42a213e520658637cfc394b1ad032f4"
+    ],
+    "types/node-sqlite.d.ts": [
+      11,
+      "4684f52661f716b5841966cf0812d6bd90ee024d19a9ec0c0bdd2558ea3d0b20"
+    ],
+    "database/schema.sql": [
+      29,
+      "97e963b386bbc3d7f208d9de5a00c46b092b694ee31ebc049a26372efc40178e"
+    ],
+    "tests/test_archive.py": [
+      45,
+      "6fe024709b9a5fe4c9a536cd34b584bd3d57664d8ff88c2ad2b81d0b39add23a"
+    ],
+    "tests/test_handoff.py": [
+      33,
+      "0696bf5746715b317fc566f0b97bb70582581508108f67df2a5945d62e829557"
+    ],
+    "tests/test_lab.py": [
+      92,
+      "07062b15c5473fb9a3d9068642fcbe811f959767ac966669caa081a4745d879e"
+    ],
+    "lab/__init__.py": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "lab/api.py": [
+      91,
+      "c18d2767c53de14cef19f2f2c96249258ecd79d1220a35836a7b4605f9ef1c0f"
+    ],
+    "lab/archive.py": [
+      106,
+      "354d6d2b23bd626668f2b965ecb4046dabcbd48a75c5435300b2d315b4ff40c3"
+    ],
+    "lab/audit.py": [
+      34,
+      "e4be8d32b10bdc9bbb774448108a580d83da768e5499355987944984bde0b121"
+    ],
+    "lab/device.py": [
+      35,
+      "0aaa56f3a5d5b3b7c8e6db91f247550dca932e1fa0134e6f147c3e2f3a1e2320"
+    ],
+    "lab/environment.py": [
+      98,
+      "262a6712779171986d5f16c982594e8d47e6ab6db4151e8c50f54c92703b1fa2"
+    ],
+    "lab/finance.py": [
+      119,
+      "e9f886f512fb4c805ca7fd6d9e144f008f330f579b6a2b4673ca12c43eafa1d5"
+    ],
+    "lab/index.html": [
+      115,
+      "8a027a0e6789801c4f9b5aa098016435a13f9309b71e2a5836d412cff82258d5"
+    ],
+    "lab/neural.py": [
+      69,
+      "e50284fcf543eb7104ec4c59a7612cea6a95523b272d3c4524cfb38baddf5c1c"
+    ],
+    "lab/report.py": [
+      76,
+      "07e7c8e5a6fc2cb71e556a4216ab7759c22e83b397a7a1aed99a2e5b50a5f99f"
+    ],
+    "lab/run.py": [
+      121,
+      "849ec89b19ee074d1ce8880106a715bac01bb4b63755670fac9ac9af02389a6d"
+    ],
+    "lab/search.py": [
+      91,
+      "17d4050a86f5fc95227bc9310ff5349a2e7f079e299ee516446e22be3c0a2e1b"
+    ],
+    "configs/base.json": [
+      16,
+      "f7f9e8993c128f0618b490c56d2fbaf816148fecc9fb0a0602b99cd142bff301"
+    ],
+    "handoff.py": [
+      64,
+      "d6d63ae615cdf9109ccba99efd792d20bfa0fefd25a558e020a8180cbb34c483"
+    ],
+    "Makefile": [
+      22,
+      "ac4194d08a8310e9757baf897dfac5a1bd6a805ac7fab1fac16a4c73dbfbf0d3"
+    ],
+    "requirements.lock": [
+      32,
+      "5fb5f8d86266ac89d0d0cbb26e53dce480b62469f26284d66ccf3e8744e283bf"
+    ],
+    "package.json": [
+      27,
+      "ea3f731c43a8576ae71213f17a59491404c70acb555cb4d054ee29eb7beb1df6"
+    ],
+    "package-lock.json": [
+      1336,
+      "8eca26908723d2bea127ff595a2bd90d09e90c5959f7d7925ba7553dc700fd6f"
+    ],
+    "next.config.mjs": [
+      15,
+      "5e25b5ec291d898c42ba4d5a85a7f3c59eba5429a4cf41f600c306185b6b6427"
+    ],
+    "tsconfig.json": [
+      36,
+      "5376c66f9324303692e49269484a2516874322215d60cc31b3ddac2783a28c00"
+    ]
+  },
+  "databases": {
+    "public.sqlite": {
+      "integrity": "ok",
+      "rows": {
+        "companies": 673,
+        "products": 1437,
+        "metadata": 1
+      }
+    },
+    "prices.sqlite": {
+      "integrity": "ok",
+      "rows": {
+        "releases": 1,
+        "closes": 4284
+      }
+    },
+    "trials.sqlite": {
+      "integrity": "ok",
+      "rows": {
+        "trials": 432
+      }
+    },
+    "market.sqlite": {
+      "integrity": "ok",
+      "rows": {
+        "daily": 321262,
+        "filings": 120
+      }
+    },
+    "evidence.sqlite": {
+      "integrity": "ok",
+      "rows": {
+        "profiles": 672,
+        "disclosures": 3667
+      }
+    }
+  }
+}

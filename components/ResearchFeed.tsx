@@ -61,7 +61,10 @@ export function ResearchFeed({
     [extra, setExtra] = useState<Update[]>([]),
     [message, setMessage] = useState(""),
     [pending, setPending] = useState(false);
-  const ids = companies
+  const [feedScope, setFeedScope] = useState("following");
+  const market = !companies.length || feedScope === "coverage";
+  const visibleCompanies = market ? data.companies : companies;
+  const ids = (market ? [] : companies)
     .map((c) => c.id)
     .sort()
     .join("|");
@@ -160,9 +163,9 @@ export function ResearchFeed({
       controller.abort();
     };
   }, [refresh, sponsors, ids]);
-  const selectedIds = new Set(companies.map((c) => c.id));
+  const selectedIds = new Set(visibleCompanies.map((c) => c.id));
   const imported: Update[] = [
-    ...companies.flatMap((c) =>
+    ...visibleCompanies.flatMap((c) =>
       (c.filings || []).map((f) => ({
         ...f,
         ticker: c.id,
@@ -180,7 +183,7 @@ export function ResearchFeed({
       })),
   ];
   const ordered = [
-    ...extra.filter((e) => selectedIds.has(e.ticker)),
+    ...(market ? [] : extra).filter((e) => selectedIds.has(e.ticker)),
     ...imported,
   ].sort((a, b) => b.date.localeCompare(a.date));
   const seen = new Set<string>();
@@ -195,17 +198,21 @@ export function ResearchFeed({
     <section className="panel research-feed">
       <div className="section-title">
         <div>
-          <span className="eyebrow">Followed companies</span>
+          <span className="eyebrow">{market ? "All covered companies" : "Followed companies"}</span>
           <h2>Latest research updates</h2>
         </div>
-        <button
-          disabled={pending || !companies.length}
+        <select aria-label="Research feed coverage" value={market ? "coverage" : "following"} onChange={e => setFeedScope(e.target.value)}>
+          {companies.length > 0 && <option value="following">Followed stocks</option>}
+          <option value="coverage">All coverage</option>
+        </select>
+        {!market && <button
+          disabled={pending}
           onClick={() => setRefresh((n) => n + 1)}
         >
           Refresh
-        </button>
+        </button>}
       </div>
-      {companies.length > 0 && <small role="status">{message}</small>}
+      {!market && <small role="status">{message}</small>}
       {rows.map((r) => (
         <article key={r.source}>
           <div>

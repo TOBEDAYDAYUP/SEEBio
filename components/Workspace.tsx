@@ -347,7 +347,7 @@ export default function Workspace() {
     content = (
       <div className="panel">
         <ThemeSettings />
-        <h3>Workspace preferences</h3>
+        <h3 style={{ marginTop: "2rem" }}>Workspace preferences</h3>
         <label className="listitem">
           Compact table rows
           <input

@@ -1,0 +1,16 @@
+{
+ "units":"USD million / quarter","cash":500,"fee":2,"rate":0.1,"horizon":40,
+ "seed":42,"paths":100000,"mode":"sale","peak":500,"ramp":4,"margin":0.4,"exclusive":10,"decay":0.5,
+ "stages":[{"p":0.7,"cost":20,"duration":4},{"p":0.4,"cost":50,"duration":6},{"p":0.65,"cost":150,"duration":10},{"p":0.85,"cost":30,"duration":4}],
+ "projects":[
+ {"stage":0,"sale":1000,"scale":1,"delay":0},
+ {"stage":0,"sale":1400,"scale":1.2,"delay":1},
+ {"stage":0,"sale":950,"scale":0.85,"delay":0},
+ {"stage":0,"sale":1800,"scale":1.4,"delay":1},
+ {"stage":1,"sale":750,"scale":0.9,"delay":1},
+ {"stage":1,"sale":1200,"scale":1.1,"delay":0},
+ {"stage":1,"sale":960,"scale":1,"delay":0},
+ {"stage":2,"sale":820,"scale":1,"delay":0},
+ {"stage":2,"sale":1100,"scale":1.25,"delay":1},
+ {"stage":3,"sale":420,"scale":1,"delay":0}]
+}

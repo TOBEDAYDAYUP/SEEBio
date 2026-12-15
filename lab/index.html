@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEE BIO · 研发投资实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#163345;font:15px/1.55 system-ui}header{background:#102d3d;color:white;padding:22px 5%;display:flex;align-items:center;gap:20px;flex-wrap:wrap}b.logo{font-size:24px;letter-spacing:2px;font-weight:950}header small{margin-left:auto;color:#90e6d4}main{max-width:1350px;margin:auto;padding:24px 4%}nav,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button,a,select,input{font:inherit;border:1px solid #ccd9df;border-radius:7px;background:white;color:inherit;padding:8px 12px;max-width:100%}button,a{cursor:pointer;text-decoration:none}button:hover,a:hover{border-color:#08796d}button.active,.primary{background:#08796d;color:white;border-color:#08796d}button:disabled{opacity:.5}h1{font-size:26px;margin:24px 0 4px}h2{font-size:18px;margin:0 0 12px}small,p,label{color:#536d7a}section,aside,article{min-width:0;background:white;border:1px solid #dbe4e9;border-radius:13px;padding:20px;margin-top:16px}.layout{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:20px;align-items:start}label{display:block;font-size:13px}label input:not([type=checkbox]),label select{display:block;width:100%;margin-top:4px;color:#102d3d}.fields,.charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.charts{margin-top:20px}.charts>div{min-width:0}summary{cursor:pointer;font-weight:600;margin:16px 0 8px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:9px 8px;text-align:right;border-bottom:1px solid #e5ebee}td:first-child,th:first-child{text-align:left}th{color:#56717e;background:#f6f9fa}td input{width:78px;padding:4px}svg{width:100%;display:block;margin-top:8px}strong{display:block;font-size:24px;color:#08796d}.metric{background:#f1f8f7;padding:12px;border-radius:8px;min-width:112px;flex:1}.status{margin-top:14px;overflow-wrap:anywhere}#output{min-width:0}#controls{margin-top:18px}#controls button{flex:1}pre{white-space:pre-wrap}progress{width:100%}details .fields{margin-bottom:12px}@media(max-width:820px){.layout,.charts{grid-template-columns:1fr}header small{margin-left:0}main{padding:16px}nav button{padding:8px}aside,section{padding:14px}}
+</style>
+<header><b class="logo">SEE BIO</b>研发投资实验室<small>合成数据 · USD 百万美元 · 季度</small></header>
+<main><nav></nav><h1 id="title"></h1><div id="subtitle"></div><div class="layout"><aside id="settings"></aside><div id="output"></div></div></main>
+<script>
+const $=id=>document.getElementById(id), names=['Random','Greedy','rNPV','Flat','MCTS','Neural','Milestone']
+const cases={base:'基准',half:'现金减半',cost:'成本上升 25%',delay:'阶段延迟两季',shock:'未知共同冲击',extended:'延长 12 季'}
+const pages=['固定计划估值','策略实验','决策回放'], fmt=x=>x==null?'—':Number(x).toFixed(2), pct=x=>fmt(x*100)+'%'
+let config,view=0,token=0,job,traceRows
+const table=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+function input(obj,key,label){
+ return '<label>'+label+'<input type="number" step="any" value="'+obj[key]+'" onchange="config.'+key+'=this.valueAsNumber"></label>'
+}
+function editor(key,labels){
+ let rows=config[key]
+ return table(['#',...labels],rows.map((item,i)=>[i+1,...Object.keys(item).map(k=>'<input aria-label="'+key+i+k+'" type="number" step="any" value="'+item[k]+'" onchange="config.'+key+'['+i+'].'+k+'=this.valueAsNumber">')]))
+}
+const options=obj=>Object.entries(obj).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')
+function page(i){
+ view=i;token++;job=null
+ document.querySelector('nav').innerHTML=pages.map((p,j)=>'<button class="'+(i===j?'active':'')+'" onclick="page('+j+')">'+p+'</button>').join('')
+ $('title').textContent=pages[i]
+ $('subtitle').textContent=['项目 1 连续推进，无管理费。现金仅用于测算资金缺口。','每季最多启动一个阶段，期末未完成权益按零清算。','按季度查看可用资金、根节点估值和实际结果。'][i]
+ $('output').innerHTML=''
+ if(i===2){replay();return}
+ $('settings').innerHTML='<h2>实验参数</h2><div class="fields">'+Object.entries({cash:'初始现金',rate:'年折现率',seed:'种子',...(i?{fee:'季度管理费',horizon:'季度数'}:{paths:'模拟路径数'})}).map(([k,v])=>input(config,k,v)).join('')+
+ (i?'<label>评测路径数<input id="n" type="number" value="10"></label><label>搜索次数<select id="budget"><option>32</option><option>128</option><option>8</option></select></label><label>限额<select id="ms"><option value="0">转移次数</option><option value="3">3 ms</option><option value="10">10 ms</option></select></label><label>情景<select id="case">'+options(cases)+'</select></label>':'')+
+ '</div><details open><summary>获批回款</summary><select id="mode" onchange="config.mode=this.value;$(\'dcf\').hidden=this.value===\'sale\'"><option value="sale">固定出售款</option><option value="dcf">商业 DCF</option></select><div id="dcf"><div class="fields">'+Object.entries({peak:'峰值年销售',ramp:'爬坡年数',margin:'利润率',exclusive:'独占年数',decay:'到期年衰减率'}).map(([k,v])=>input(config,k,v)).join('')+'</div></div></details>'+
+ '<details><summary>阶段假设</summary>'+editor('stages',['概率','成本','季度'])+'</details><details><summary>项目表 · 阶段 0–3</summary>'+editor('projects',['阶段','出售款','成本倍数','额外季度'])+'</details>'+
+ (i?'<details open><summary>策略</summary><div class="row">'+names.map((x,j)=>'<label><input type="checkbox" value="'+x+'" '+(j<6?'checked':'')+'>'+x+'</label>').join('')+'</div></details>':'')+
+ '<div id="controls" class="row"><button id="run" class="primary" onclick="start()">运行实验</button><button id="cancel" disabled onclick="cancelJob()">取消</button></div><div class="status" id="message"></div>'
+ $('mode').value=config.mode;$('dcf').hidden=config.mode==='sale'
+ const last=localStorage.getItem('lab'+i)
+ if(last) poll(last,token)
+ else if(i) poll('standard',token)
+ else poll('demo',token)
+}
+async function get(url,opts){
+ const r=await fetch(url,opts),data=await r.json()
+ if(!r.ok)throw Error(Array.isArray(data.detail)?data.detail.map(e=>e.loc.join('.')+' '+e.msg).join(', '):data.detail)
+ return data
+}
+async function start(){
+ const t=++token
+ try{
+ const request={config,kind:view?'experiment':'valuation',names:view?[...document.querySelectorAll('input:checked')].map(e=>e.value):['Random']}
+ if(view)Object.assign(request,{scenario:$('case').value,n:+$('n').value,budget:+$('budget').value,ms:+$('ms').value})
+ $('run').disabled=true
+ const data=await get('/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)})
+ localStorage.setItem('lab'+(request.kind==='valuation'?0:1),data.id)
+ if(t===token)poll(data.id,t)
+ }catch(e){if(t===token){$('message').textContent=e.message;$('run').disabled=false}}
+}
+async function cancelJob(){if(job)await get('/jobs/'+job,{method:'DELETE'})}
+async function poll(id,t){
+ try{
+ const r=await get('/jobs/'+id)
+ if(t!==token)return
+ job=id
+ const busy=r.state==='running'
+ $('run').disabled=busy;$('cancel').disabled=!busy
+ $('message').textContent=({running:'计算中',complete:'已完成',failed:'运行失败 '+r.error,cancelled:'已取消'})[r.state]+(r.progress?' · '+r.progress.done+'/'+r.progress.total:'')
+ if(busy){$('output').innerHTML='<section>正在计算…<progress></progress></section>';setTimeout(()=>poll(id,t),600);return}
+ if(!r.summary){$('output').textContent='暂无已完成结果';return}
+ const c=r.config.model||r.config
+ $('output').innerHTML='<section><div class="row"><h2>实验结果</h2><a href="/jobs/'+id+'/export">导出 ZIP</a><button id="reuse">载入本次参数</button></div><p>种子 '+c.seed+' · '+(r.config.n||c.paths)+' 条路径 · 折现率 '+pct(c.rate)+' · '+c.mode+' · 现金 '+c.cash+(view?' · '+cases[r.config.cases[0]]+' · '+(r.config.ms?r.config.ms+' ms':r.config.budget+' 次搜索'):'')+'</p>'+(view?comparison(r.summary):valuation(r.summary))+'</section>'
+ $('reuse').onclick=()=>{config=c;page(view);if(view){$('n').value=r.config.n;$('budget').value=r.config.budget;$('case').value=r.config.cases[0];$('ms').value=r.config.ms;document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=r.config.names.includes(e.value))}}
+ }catch(e){if(t===token){$('message').textContent='暂无结果 · '+e.message;$('run').disabled=false}}
+}
+function graph(label,values,lo,hi,bars=false){
+ const top=Math.max(...values,0.000001)
+ return '<div><b>'+label+'</b><svg viewBox="0 0 330 160"><path d="M10 125H320" stroke="#ccd9df"/>'+values.map((v,i)=>{
+ const x=10+i*310/values.length,y=125-100*v/top
+ return '<rect x="'+x+'" y="'+y+'" width="'+(310/values.length*(bars?.88:1))+'" height="'+(125-y)+'" fill="'+(bars?'#08796d':'#507fa7')+'"><title>'+v+'</title></rect>'
+ }).join('')+'<text x="10" y="15">'+fmt(top)+'</text><text x="10" y="148">'+lo+'</text><text x="320" y="148" text-anchor="end">'+hi+'</text></svg></div>'
+}
+function valuation(s){
+ return '<div class="row">'+[['模拟均值',s.mean],['解析 rNPV',s.analytic],['标准误',s.se],['最差 5% 均值',s.tail]].map(([l,v])=>'<div class="metric">'+l+'<strong>'+fmt(v)+'</strong></div>').join('')+'</div><p>负 NPV 概率 '+pct(s.negative)+' · 均值减解析值 '+fmt(s.difference)+'</p>'+table(['P5','P25','中位数','P75','P95'],[[s.p5,s.p25,s.median,s.p75,s.p95].map(fmt)])+'<div class="charts">'+graph('NPV 分布 · 路径数',s.histogram,fmt(s.edges[0]),fmt(s.edges.at(-1)),true)+graph('NPV 累计概率',s.cdf,fmt(s.edges[0]),fmt(s.edges.at(-1)))+graph('累计资金不足概率 · 季度',s.funding_gap,1,s.funding_gap.length)+'</div><h2>路径 '+s.example+' · 逐笔核账</h2>'+table(['时点','现金流','累计现值'],s.ledger.map(row=>row.map(fmt)))
+}
+function comparison(rows){
+ const lo=Math.min(...rows.map(r=>r.mean)),hi=Math.max(...rows.map(r=>r.mean))
+ return table(['策略','均值','中位数','耗尽','获批','尾部均值','秒','路径/秒'],rows.map(r=>[r.name,fmt(r.mean),fmt(r.median),pct(r.ruin),pct(r.approved),fmt(r.tail),r.seconds.toFixed(3),fmt(r.n/r.seconds)]))+
+ rows.filter(r=>r.ci).map(r=>'<p>'+r.name+' − '+r.reference+'　<b>'+fmt(r.delta)+'</b>　95% 配对区间 ['+r.ci.map(fmt).join(', ')+']</p>').join('')+
+ '<p>未运行 · '+(names.filter(n=>!rows.some(r=>r.name===n)).join(' / ')||'无')+'</p><h2>风险与收益</h2><small>纵轴为平均 NPV，横轴为现金耗尽率</small><svg viewBox="0 0 560 248"><path d="M60 15V215H540" stroke="#acc0c9" fill="none"/><text x="0" y="24">'+Math.round(hi)+'</text><text y="213">'+Math.round(lo)+'</text><text x="60" y="238">0%</text><text x="490" y="238">100%</text>'+rows.map((r,i)=>'<g transform="translate('+(65+r.ruin*455)+','+(25+178*(hi-r.mean)/(hi-lo||1))+')"><circle r="5" fill="#08796d"/><text x="'+(r.ruin>.8?-65:9)+'" y="'+(i%2?12:-5)+'" font-size="12">'+r.name+'</text></g>').join('')+'</svg><button onclick="page(2)">查看决策回放</button>'
+}
+const action=a=>+a===-1?'等待':'项目 '+(+a+1)
+async function replay(){
+ const id=localStorage.getItem('lab1')||'standard',t=token
+ $('settings').textContent='加载中…'
+ try{
+ const r=await get('/jobs/'+id)
+ if(t!==token)return
+ if(!r.summary){$('settings').textContent='请先完成策略实验';return}
+ $('settings').innerHTML='<h2>路径选择</h2><div class="fields"><label>策略<select id="strategy">'+options(Object.fromEntries(r.config.names.map(n=>[n,n])))+'</select></label><label>路径编号 0–'+(r.config.n-1)+'<input type="number" min="0" max="'+(r.config.n-1)+'" id="path" value="0"></label></div><p>'+cases[r.config.cases[0]]+' · 种子 '+r.config.model.seed+' · '+r.config.n+' 条</p><label>季度<input id="quarter" type="range" min="1" value="1"></label>'
+ if(r.config.names.includes('MCTS'))$('strategy').value='MCTS'
+ async function load(){
+ try{
+ const rows=await get('/jobs/'+id+'/trace/'+r.config.cases[0]+'/'+$('path').value)
+ if(t!==token)return
+ traceRows=rows.find(x=>x.name===$('strategy').value).trace
+ $('quarter').max=traceRows.length;draw()
+ }catch(e){$('output').textContent='路径不可用'}
+ }
+ function draw(){
+ const q=traceRows[$('quarter').value-1]
+ $('output').innerHTML='<section><h2>第 '+q.quarter+' 季 · '+action(q.action)+'</h2>'+table(['期初','管理费','阶段支出','回款','期末'],[[q.opening,q.fee,q.cost,q.income,q.closing].map(fmt)])+'<p>季末结果 · '+(q.events.map(([i,k,ok])=>action(i)+' 阶段 '+k+(ok?' 成功':' 失败')).join('，')||'无到期事件')+'</p><h2>可选动作</h2>'+table(['动作','访问','估值 / 规则分数'],q.legal.map(a=>[action(a),q.branches[a]?.visits??'—',fmt(q.branches[a]?.value??q.scores?.[a])]))+'<h2>期末项目</h2>'+table(['项目','状态','剩余季'],q.jobs.map(([k,n],i)=>[i+1,({'-1':'失败','-2':'终止',4:'获批'})[k]||['I','II','III','审批'][k]+(n?' 执行中':' 待启动'),n]))+'</section>'
+ }
+ $('path').onchange=$('strategy').onchange=load;$('quarter').oninput=draw;await load()
+ }catch(e){$('settings').textContent='请先运行策略实验'}
+}
+get('/default').then(c=>{config=c;page(0)})
+</script></html>

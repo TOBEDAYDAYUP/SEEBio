@@ -1,0 +1,32 @@
+# 给双 Agent 下一轮开发的交接（Codex / Antigravity）
+
+2026-12-15 Toronto。本项目由 OpenAI Codex 与 Google Antigravity（即使底层切换 Claude 亦保持 `antigravity` 身份）共同维护。工作前必须完整阅读 `AGENTS.md` 规定的全部文件及双方完整日志（`logs/codex.md`、`logs/antigravity.md`），先运行 `python3 handoff.py review` 核实状态，改动/测试前取锁并仅在会话内存保存 `$TOKEN`。
+
+## 现场与已完成核验
+- **Git 与目录**：根目录 `/Users/tommy123/Documents/ChatGPT/SEEBio`，`main...origin/main [ahead 1]`（HEAD `ac520a2`），工作区保留 15 个已跟踪文件的历史未提交修改及实验室/网站未跟踪文件。**严禁未经授权清理工作区、提交归属不明改动或推送远端**。
+- **Codex 交接成果（2026-12-15）**：完成 M0–M5 实验室代码、双 Agent 协作文档、互斥锁 `handoff.py`、版本化归档 `lab/archive.py`、独立重放 `scripts/check_depletion.py`、中文报告 `reports/CURRENT_RESEARCH_REPORT.md` 与 `experiments/index.json`。
+- **Antigravity 首次独立技术审查（2026-12-15）**：
+  - 复核通过：`make test` 11/11 通过（3.17s，1 项 Starlette 弃用警告）；`scripts.check_depletion` 确认 `143/1000`（14.3%，Wilson 95% CI `[12.27%, 16.61%]`）完全可复现（53.68s）；无未来信息泄漏；M1/M2 解析及精确值、CPU/MPS 复现一致；`handoff.py` 互斥可靠。
+  - **重要遗留进程提醒**：现场存在 PID `5339`（`uvicorn lab.api:app --host 127.0.0.1 --port 8765`，13:41 启动，加载旧版内存代码）。如需重启 API 或占用了 8765 端口，需先向用户确认或使用 8766 端口独立验证。
+  - **审查新发现摘要**（详细路径、行号与量化证据见 `logs/antigravity.md` 与 `docs/KNOWN_ISSUES.md`）：
+    1. `[P0]` `npm run check` 在 `components/CompanyFactors.tsx:7` 报 `TS2724`（`reportFor` 缺失）；该文件及 `lib/factors.ts` 为未跟踪零引用半成品，且 5 个 SQLite 库均无结构化财报表。
+    2. `[P1]` `MCTS - Flat` 在基准下仅 `+7.78`（95% CI `[-15.38, +30.91]`，无显著差异）；`SCALE=1000` 与绝对折现使 `MCTS(32)` 近似均匀采样，从而在 `cost`/`delay` 下错选负 rNPV 早期项目导致排序反转（提高预算至 128/256 可恢复）。另发现 `lab/search.py:80` 限时截断误回传 `0.0`、`budget<len(actions)` 顺序饥饿，以及 4/5 压力情景下 `Milestone` 均值高于 `MCTS`。
+    3. `[P1]` `Neural` 劣化（`-66.10`）源于 PUCT `FPU=0` 引发 `q=0` 动作饥饿（5/11 动作 0 访问，98.2% 路径僵化走 `2→7→9`）、12 回合样本第 3 轮后过拟合仍存末轮权重、特征缺失成本/时长/概率，且总转移数少 `7.5×`。
+    4. `[P1/P2]` `lab/archive.py` 不验写锁 token、不检 `cancel` 标记、`algorithm` 硬编码、`model.pt` 非原子写；`lab/api.py` 重启后将仍在跑子进程误判 `failed`；`lab/finance.py` DCF 单位/项目差异未接入、`demo()` 跨路径取样隐患。
+
+## 最短操作路径
+在根目录使用 `.venv/bin/python`（取锁后执行测试/实验）：
+- `make test`：运行 11 项 Python 单元测试（含锁、归档、环境与 API）。
+- `.venv/bin/python -m scripts.check_depletion`：只读逐季重放核验 `143/1000`。
+- `make dev`（端口 `8765`；若 `PID 5339` 仍在运行，请用 `.venv/bin/python -m uvicorn lab.api:app --host 127.0.0.1 --port 8766`）。
+- 归档实验：`make demo`、`make smoke`、`make benchmark`、`make train`、`make experiment ARGS="--n 10 --budget 32"`、`.venv/bin/python -m lab.archive --resume ID`、`make report`。
+- 网站类型检查：`npm run check`（当前阻塞于 `components/CompanyFactors.tsx:7`）。
+
+## 下一阶段修复优先级建议
+1. **P0（网站编译）**：向用户确认 `components/CompanyFactors.tsx`、`lib/factors.ts` 与未提交改动的归属及财报数据源方案后，修复 `TS2724` 并验证 `npm run check` 与 `npm run build`。
+2. **P1（搜索与公平实验）**：征得模型/算法修改授权后，修复 `lab/search.py`（未访问顺序打乱、限时截断安全退出、UCT 探索尺度与 PUCT FPU）及 `lab/neural.py`（早停、特征、压力重训），并在多种子、等转移/大样本等墙钟下复核 `cost`/`delay`/`Neural`。
+3. **P1（工程可靠性）**：加固 `lab/archive.py` 锁校验与 `cancel` 检查、`lab/api.py` 进程存活性识别、`tests/test_archive.py` 中途断点测试，并清理确认遗留的旧进程与无效中断目录。
+## 2026-12-15 最新进展（P0 / P1 修复后待统一整理文档）
+- **P0 已解决**：`PID 5339` 已停止；`lib/factors.ts` 补齐 `reportFor`（无财报源时全 `null` 不造假），`tests/factors.test.ts` 3/3 通过，`npm run check` 与 `npm run build` 均通过。
+- **P1 已解决并完成多种子归档验证**：已更新 `lab/search.py`、`lab/neural.py`、`lab/run.py`、`lab/archive.py` 与 `tests/test_lab.py`（`make test` 14/14 通过）。6 组新归档均通过逐季现金流审计：`base` 多种子（`n=300`）`MCTS=470.59`、`Neural=450.48`（`Neural - MCTS` CI 跨零），`half` 场景 `Neural=471.64` 显著优于 `MCTS=379.64`，`cost`/`delay`/`shock`/`extended` 全部反超 `Milestone`。详见 `logs/antigravity.md`。
+- **当前待办**：按用户计划，下一轮先执行工程文档统一整理（同步 `docs/`、`reports/CURRENT_RESEARCH_REPORT.md`、`CHANGELOG.md`、`ROADMAP.md` 等），并酌情处理 P2 工程加固项（归档锁校验、`cancel` 校验、API 重启状态、DCF 单位）。
