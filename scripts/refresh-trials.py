@@ -26,6 +26,8 @@ SPONSORS = {
     "bcrx": "BioCryst Pharmaceuticals", "srpt": "Sarepta Therapeutics, Inc.",
     "bbio": "BridgeBio Pharma, Inc.", "rare": "Ultragenyx Pharmaceutical Inc",
     "halo": "Halozyme Therapeutics", "axsm": "Axsome Therapeutics, Inc.",
+    "jnj": "Janssen Research & Development, LLC", "mrna": "ModernaTX, Inc.",
+    "teva": "Teva Branded Pharmaceutical Products R&D, Inc.", "jazz": "Jazz Pharmaceuticals",
 }
 # Restrict displayed information to registered study metadata.
 FIELDS = "NCTId,BriefTitle,LeadSponsorName,Condition,Phase,OverallStatus,LastUpdatePostDate,PrimaryCompletionDate,PrimaryCompletionDateType,InterventionName,InterventionType"

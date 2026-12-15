@@ -1,11 +1,27 @@
 :root {
   color-scheme: dark;
-  --bg: var(--canvas, #0a1115);
-  --panel: var(--surface, #101b20);
-  --line: var(--rule, #26343a);
-  --fg: var(--text, #f2f6f5);
-  --muted: var(--quiet-text, #9baaae);
-  --teal: var(--accent-ink, #55d9ba);
+  --canvas: #0a1115;
+  --surface: #101b20;
+  --secondary-surface: #132026;
+  --input-surface: #142126;
+  --hover-surface: #223236;
+  --active-surface: #183b34;
+  --track: #213032;
+  --rule: #26343a;
+  --control-stroke: #344348;
+  --accent-stroke: #315149;
+  --text: #f2f6f5;
+  --secondary-text: #acbabc;
+  --quiet-text: #9baaae;
+  --accent-ink: #55d9ba;
+  --accent-mark: #22c55e;
+  --negative-ink: #ef4444;
+  --bg: var(--canvas);
+  --panel: var(--surface);
+  --line: var(--rule);
+  --fg: var(--text);
+  --muted: var(--quiet-text);
+  --teal: var(--accent-ink);
   font-family:
     Inter,
     Geist,

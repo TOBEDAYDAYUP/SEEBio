@@ -512,7 +512,7 @@ export function Issuer({
         ))}
       </nav>
       {selected === "overview" && (
-        <>
+        <div className={styles.stack}>
           {company.profile && <section className={"panel " + styles.card}>
             <div className="eyebrow">{[company.profile.industry, company.profile.region].filter(Boolean).join(" · ")}</div>
             <h2>Company profile</h2>
@@ -552,7 +552,7 @@ export function Issuer({
               </Source>
             </section>
           )}
-        </>
+        </div>
       )}
       {selected === "products" && <Products company={company} />}
       {selected === "pipeline" && <Pipeline key={company.id} trials={scoped} />}

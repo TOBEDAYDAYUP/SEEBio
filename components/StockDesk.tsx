@@ -83,7 +83,7 @@ function StockDirectory({
     [min, setMin] = useState(0),
     [clinical, setClinical] = useState(false),
     [quoted, setQuoted] = useState(false),
-    [order, setOrder] = useState("ticker"),
+    [order, setOrder] = useState("products"),
     [page, setPage] = useState(0),
     [name, setName] = useState(""),
     [saved, setSaved] = useState<Record<string, string>>({});
@@ -113,9 +113,13 @@ function StockDirectory({
         Number(b.id === q.trim().toLowerCase()) -
           Number(a.id === q.trim().toLowerCase()) ||
         (order === "products"
-          ? b.drugs.length - a.drugs.length
+          ? b.drugs.length - a.drugs.length ||
+            (counts.get(b.id) || 0) - (counts.get(a.id) || 0) ||
+            a.ticker.localeCompare(b.ticker)
           : order === "trials"
-            ? (counts.get(b.id) || 0) - (counts.get(a.id) || 0)
+            ? (counts.get(b.id) || 0) - (counts.get(a.id) || 0) ||
+              b.drugs.length - a.drugs.length ||
+              a.ticker.localeCompare(b.ticker)
             : a.ticker.localeCompare(b.ticker)),
     );
   const size = 25,

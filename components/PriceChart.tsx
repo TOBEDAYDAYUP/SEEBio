@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import type { ClosePoint } from "../lib/coverage-types";
 import styles from "./PriceChart.module.css";
@@ -48,11 +48,10 @@ function useHistory(ticker: string, initial: ClosePoint[] = empty) {
   };
 }
 
-const periods = ["1D", "5D", "1M", "3M", "6M", "YTD", "1Y", "2Y", "Max"] as const;
+const periods = ["1M", "3M", "6M", "YTD", "1Y", "2Y", "Max"] as const;
 type Period = (typeof periods)[number];
 function visibleDates(rows: ClosePoint[], period: Period) {
   if (period === "Max" || !rows.length) return rows;
-  if (period === "1D" || period === "5D") return rows.slice(period === "1D" ? -1 : -5);
   const end = rows[rows.length - 1].date;
   const day = new Date(end + "T12:00:00Z");
   if (period === "YTD") day.setUTCMonth(0, 1);
@@ -64,11 +63,43 @@ function visibleDates(rows: ClosePoint[], period: Period) {
     day.setUTCDate(Math.min(lastDay, day.getUTCDate()));
   }
   const begin = day.toISOString().slice(0, 10);
-  return rows.filter(row => row.date >= begin);
+  const filtered = rows.filter(row => row.date >= begin);
+  return filtered.length ? filtered : rows;
 }
 type Candle = ClosePoint & {open:number; high:number; low:number};
 function candle(p: ClosePoint): p is Candle {
   return p.open != null && p.high != null && p.low != null;
+}
+function toWeekly(rows: ClosePoint[]): ClosePoint[] {
+  const buckets = new Map<string, ClosePoint[]>();
+  for (const r of rows) {
+    const d = new Date(r.date + "T12:00:00Z");
+    const offset = (d.getUTCDay() + 6) % 7;
+    d.setUTCDate(d.getUTCDate() - offset);
+    const key = d.toISOString().slice(0, 10);
+    const arr = buckets.get(key);
+    if (arr) arr.push(r);
+    else buckets.set(key, [r]);
+  }
+  const out: ClosePoint[] = [];
+  for (const grp of buckets.values()) {
+    const first = grp[0], last = grp[grp.length - 1];
+    const opens = grp.map(p => p.open).filter((v): v is number => v != null);
+    const highs = grp.map(p => p.high ?? p.close);
+    const lows = grp.map(p => p.low ?? p.close);
+    const vols = grp.map(p => p.volume).filter((v): v is number => v != null);
+    out.push({
+      date: last.date,
+      open: opens.length ? opens[0] : first.close,
+      high: Math.max(...highs),
+      low: Math.min(...lows),
+      close: last.close,
+      volume: vols.length ? vols.reduce((a, b) => a + b, 0) : null,
+      currency: last.currency,
+      source: last.source,
+    });
+  }
+  return out;
 }
 function segmentDistance(px: number, py: number, ax: number, ay: number, bx: number, by: number) {
   const dx = bx-ax, dy = by-ay;
@@ -76,16 +107,23 @@ function segmentDistance(px: number, py: number, ax: number, ay: number, bx: num
   return Math.hypot(px-(ax+t*dx),py-(ay+t*dy));
 }
 const formatVolume = (volume: number) => new Intl.NumberFormat("en-US", {notation: "compact", maximumFractionDigits: 1}).format(volume);
+function formatAxisTick(value: number, comparing: boolean, span: number) {
+  if (comparing) return value.toLocaleString("en-US", {maximumFractionDigits: 2}) + "%";
+  if (Math.abs(value) >= 10000) return new Intl.NumberFormat("en-US", {notation: "compact", maximumFractionDigits: 1}).format(value);
+  return value.toLocaleString("en-US", {maximumFractionDigits: span < 5 || value < 2 ? 2 : 0});
+}
 
 export function PriceChart({points, ticker}: {points:ClosePoint[]; ticker:string}) {
   return <InteractiveChart key={ticker} points={points} ticker={ticker.toUpperCase()}/>;
 }
 
 function InteractiveChart({points, ticker}: {points:ClosePoint[]; ticker:string}) {
+  const gradId = useId().replace(/:/g, "");
   const history = useHistory(ticker, points);
-  const [period,setPeriod] = useState<Period>("3M");
-  const [style,setStyle] = useState<"line"|"candles">("candles");
+  const [period,setPeriod] = useState<Period>("6M");
+  const [style,setStyle] = useState<"line"|"candles">("line");
   const [showVolume,setVolume] = useState(true);
+  const [logScale,setLogScale] = useState<boolean|null>(null);
   const [compareInput,setCompareInput]=useState(""),[peer,setPeer]=useState(""),[error,setError]=useState("");
   const comparison=useHistory(peer);
   const [selection,setSelection]=useState<{date:string; pinned:boolean}|null>(null);
@@ -105,8 +143,11 @@ function InteractiveChart({points, ticker}: {points:ClosePoint[]; ticker:string}
   const peerMap=new Map(comparison.rows.map(row=>[row.date,row]));
   const common=peer ? visible.filter(row=>peerMap.has(row.date)) : [];
   const comparing=common.length>0;
-  const series=comparing ? common : visible;
-  const plotCandles=style==="candles" && series.some(candle);
+  const rawSeries=comparing ? common : visible;
+  const wantCandles=style==="candles" && rawSeries.some(candle);
+  const weekly=wantCandles && rawSeries.length>130;
+  const series=weekly ? toWeekly(rawSeries) : rawSeries;
+  const plotCandles=wantCandles && series.some(candle);
   const hasVolume=series.some(row=>row.volume!=null), volume=showVolume&&hasVolume;
   const base=series[0].close, peerBase=peerMap.get(series[0].date)?.close;
   const norm=(v:number,origin=base)=>comparing ? (v/origin-1)*100 : v;
@@ -115,31 +156,38 @@ function InteractiveChart({points, ticker}: {points:ClosePoint[]; ticker:string}
     return comparing ? [...lows,norm(peerMap.get(p.date)!.close,peerBase)] : lows;
   });
   const low=Math.min(...values), high=Math.max(...values);
-  const pad=(high-low)*.08 || Math.max(.01,Math.abs(high)*.008);
-  const floor=low-pad, ceil=high+pad;
-  const left=width<440?43:56, right=width-9, top=12, bottom=width<440?152:192;
+  const useLog=!comparing && low>0 && (logScale ?? (high/low>=20));
+  const tr=(val:number)=>useLog ? Math.log10(Math.max(1e-9,val)) : val;
+  const inv=(tVal:number)=>useLog ? Math.pow(10,tVal) : tVal;
+  const tLow=tr(low), tHigh=tr(high);
+  const tPad=(tHigh-tLow)*.08 || (useLog ? .02 : Math.max(.01,Math.abs(tHigh)*.008));
+  const tFloor=tLow-tPad, tCeil=tHigh+tPad;
+  const left=width<440?48:62, right=width-9, top=12, bottom=width<440?152:192;
   const vTop=bottom+13, vBottom=vTop+(width<440?32:45), axisBottom=volume?vBottom:bottom;
   const height=axisBottom+26;
   const step=(right-left)/series.length;
   const x=(i:number)=>left+(i+.5)*step;
-  const y=(val:number)=>top+(ceil-val)/(ceil-floor)*(bottom-top);
+  const y=(val:number)=>top+(tCeil-tr(val))/(tCeil-tFloor)*(bottom-top);
   const closeY=(i:number)=>y(norm(series[i].close));
   const peerY=(i:number)=>y(norm(peerMap.get(series[i].date)!.close,peerBase));
   const linePath=(at:(i:number)=>number)=>series.map((_,i)=>(i?"L":"M")+x(i).toFixed(2)+" "+at(i).toFixed(2)).join(" ");
-  const bodyWidth=Math.min(16,Math.max(.8,step*.62));
+  const areaPath=series.length>1 ? `M${x(0).toFixed(2)} ${bottom.toFixed(2)} ` + series.map((_,i)=>`L${x(i).toFixed(2)} ${closeY(i).toFixed(2)}`).join(" ") + ` L${x(series.length-1).toFixed(2)} ${bottom.toFixed(2)} Z` : "";
+  const bodyWidth=Math.min(16,Math.max(2,step*.65));
   const maxVolume=Math.max(1,...series.map(p=>p.volume??0));
   const selected=selection ? series.findIndex(row=>row.date===selection.date) : -1;
   const current=series[selected<0?series.length-1:selected];
   const locked=selected>=0 && selection?.pinned===true;
-  const prior=history.rows[history.rows.findIndex(row=>row.date===current.date)-1];
+  const priorIdx=rawSeries.findIndex(row=>row.date===current.date)-1;
+  const prior=priorIdx>=0 ? rawSeries[priorIdx] : history.rows[history.rows.findIndex(row=>row.date===current.date)-1];
   const rangeReturn=series.length>1 ? (series.at(-1)!.close/base-1)*100 : null;
   const sessionReturn=prior ? (current.close/prior.close-1)*100 : null;
+  const isDown=!comparing && rangeReturn!==null && rangeReturn<0;
+  const trendColor=isDown ? "var(--negative-ink)" : "var(--accent-mark)";
 
   function hit(svg:SVGSVGElement, clientX:number,clientY:number) {
     const matrix=svg.getScreenCTM();
     if (!matrix) return -1;
     const p=new DOMPoint(clientX,clientY).matrixTransform(matrix.inverse());
-    // SVG units are translated into screen pixels so the snap radius survives resizing and zoom.
     const sx=Math.hypot(matrix.a,matrix.b),sy=Math.hypot(matrix.c,matrix.d),radius=10;
     const nearest=Math.round((p.x-left)/step-.5);
     const margin=Math.ceil(radius/(sx*step))+2;
@@ -155,7 +203,6 @@ function InteractiveChart({points, ticker}: {points:ClosePoint[]; ticker:string}
         distance=Math.min(wick,body);
       }else{
         distance=Math.hypot(dx,(p.y-closeY(i))*sy);
-        // Snap to the nearest end of a line segment, only on its own half.
         if(!plotCandles){
           for(const j of [i-1,i+1]){
             if(j<0||j>=series.length||dx>Math.abs(p.x-x(j))*sx)continue;
@@ -189,16 +236,17 @@ function InteractiveChart({points, ticker}: {points:ClosePoint[]; ticker:string}
 
   return <section className={"panel prices "+styles.chart} aria-label={ticker+" daily market chart"}>
     <div className={styles.title}><div>
-      <span className="eyebrow">{ticker} · {latest.currency} · Daily</span>
+      <span className="eyebrow">{ticker} · {latest.currency} · {weekly?"Weekly":"Daily"}{useLog?" · Log":""}</span>
       <h2>{price(current.close,current.currency)}</h2>
-      <span className={styles.asof}>{current.date} <b className={(sessionReturn??0)>=0?styles.up:styles.down}>{percent(sessionReturn)}</b> vs previous close</span>
-    </div><span className={styles.growth}>{period} change <b>{percent(rangeReturn)}</b></span></div>
+      <span className={styles.asof}>{current.date} <b className={(sessionReturn??0)>=0?styles.up:styles.down}>{percent(sessionReturn)}</b> vs previous {weekly?"week":"close"}</span>
+    </div><span className={styles.growth}>{period} change <b className={rangeReturn!==null?(rangeReturn>=0?styles.up:styles.down):undefined}>{percent(rangeReturn)}</b></span></div>
     <div className={styles.controls}>
       <div className={styles.group} role="group" aria-label="Chart period">{periods.map(p=><button key={p} aria-pressed={period===p} onClick={()=>{setPeriod(p);setSelection(null)}}>{p}</button>)}</div>
       <div className={styles.group} role="group" aria-label="Chart display">
         <button aria-pressed={!plotCandles} onClick={()=>{setStyle("line");setSelection(null)}}>Line</button>
-        <button aria-pressed={plotCandles} disabled={!series.some(candle)} onClick={()=>{setStyle("candles");setSelection(null)}}>Candles</button>
+        <button aria-pressed={plotCandles} disabled={!rawSeries.some(candle)} onClick={()=>{setStyle("candles");setSelection(null)}}>Candles</button>
         <button aria-pressed={volume} disabled={!hasVolume} onClick={()=>setVolume(!showVolume)}>Volume</button>
+        <button aria-pressed={useLog} disabled={comparing||low<=0} onClick={()=>setLogScale(!useLog)}>Log</button>
       </div>
     </div>
     <dl className={styles.ohlc} aria-label={"Trading session "+current.date}>
@@ -211,21 +259,35 @@ function InteractiveChart({points, ticker}: {points:ClosePoint[]; ticker:string}
         aria-valuetext={current.date+" close "+price(current.close,current.currency)+(locked?" pinned":"")}
         onKeyDown={keyDown} onPointerMove={hover} onPointerLeave={()=>{if(!locked)setSelection(null)}}
         onClick={e=>{if(locked){setSelection(null);return} const i=hit(e.currentTarget,e.clientX,e.clientY);setSelection(i<0?null:{date:series[i].date,pinned:true})}}>
-        {[0,.25,.5,.75,1].map(f=>{const value=ceil-f*(ceil-floor);return <g key={f}>
+        <defs>
+          <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={trendColor} stopOpacity="0.28"/>
+            <stop offset="100%" stopColor={trendColor} stopOpacity="0.01"/>
+          </linearGradient>
+        </defs>
+        {[0,.25,.5,.75,1].map(f=>{const value=inv(tCeil-f*(tCeil-tFloor));return <g key={f}>
           <line x1={left} x2={right} y1={y(value)} y2={y(value)} className={styles.grid}/>
-          <text x={left-6} y={y(value)+4} textAnchor="end">{value.toLocaleString("en-US",{maximumFractionDigits:comparing||ceil-floor<5?2:0})}{comparing?"%":""}</text>
+          <text x={left-6} y={y(value)+4} textAnchor="end">{formatAxisTick(value,comparing,high-low)}</text>
         </g>})}
         {plotCandles ? series.map((p,i)=>{
           if(!candle(p))return <circle key={p.date} cx={x(i)} cy={closeY(i)} r={2} fill="var(--muted)"/>;
           const op=y(norm(p.open)),cl=closeY(i),color=p.close>=p.open?"var(--accent-mark)":"var(--negative-ink)";
-          return <g key={p.date} data-session={p.date}><line x1={x(i)} x2={x(i)} y1={y(norm(p.high))} y2={y(norm(p.low))} stroke={color}/>
-            <rect x={x(i)-bodyWidth/2} y={Math.min(op,cl)} width={bodyWidth} height={Math.max(1,Math.abs(op-cl))} fill={color}/></g>
-        }) : <><path d={linePath(closeY)} className={styles.mainLine}/>{series.length===1&&<circle cx={x(0)} cy={closeY(0)} r={3} fill="var(--teal)"/>}</>}
+          return <g key={p.date} data-session={p.date}><line x1={x(i)} x2={x(i)} y1={y(norm(p.high))} y2={y(norm(p.low))} stroke={color} strokeWidth={1.25}/>
+            <rect x={x(i)-bodyWidth/2} y={Math.min(op,cl)} width={bodyWidth} height={Math.max(1.5,Math.abs(op-cl))} fill={color}/></g>
+        }) : <>
+          {!comparing&&areaPath&&<path d={areaPath} fill={`url(#${gradId})`}/>}
+          <path d={linePath(closeY)} className={styles.mainLine} style={comparing?undefined:{stroke:trendColor}}/>
+          {series.length===1&&<circle cx={x(0)} cy={closeY(0)} r={3.5} fill={trendColor}/>}
+        </>}
         {comparing&&<path d={linePath(peerY)} className={styles.peerLine}/>}
         {volume&&<g><line x1={left} x2={right} y1={vTop} y2={vTop} className={styles.grid}/>
           <text x={left-6} y={vTop+11} textAnchor="end">{formatVolume(maxVolume)}</text>
-          {series.map((p,i)=>p.volume==null?null:<rect key={p.date} x={x(i)-bodyWidth/2} width={bodyWidth}
-            y={vBottom-p.volume/maxVolume*(vBottom-vTop)} height={p.volume/maxVolume*(vBottom-vTop)} fill="var(--accent-mark)" opacity=".5"/>)}</g>}
+          {series.map((p,i)=>{
+            if(p.volume==null)return null;
+            const vColor=p.open!=null&&p.close<p.open?"var(--negative-ink)":"var(--accent-mark)";
+            return <rect key={p.date} x={x(i)-bodyWidth/2} width={bodyWidth}
+              y={vBottom-p.volume/maxVolume*(vBottom-vTop)} height={p.volume/maxVolume*(vBottom-vTop)} fill={vColor} opacity=".42"/>;
+          })}</g>}
         {selected>=0&&<g data-crosshair={locked?"pinned":"hover"} className={styles.crosshair}>
           <line x1={x(selected)} x2={x(selected)} y1={top} y2={axisBottom}/>
           <line x1={left} x2={right} y1={closeY(selected)} y2={closeY(selected)}/>

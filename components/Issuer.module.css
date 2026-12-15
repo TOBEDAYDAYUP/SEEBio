@@ -138,3 +138,18 @@
     font-size: 0.76rem;
   }
 }
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.stack > * {
+  margin: 0 !important;
+}
+.card p:last-of-type {
+  margin-bottom: 10px;
+}
+.card h2:last-child {
+  margin-bottom: 0;
+}
