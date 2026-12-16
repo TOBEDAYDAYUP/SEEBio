@@ -201,9 +201,9 @@ function Pipeline({ trials }: { trials: RegistryTrial[] }) {
             <thead>
               <tr>
                 <th>Study</th>
-                <th>Registered interventions</th>
+                <th>Interventions</th>
                 <th>Conditions</th>
-                <th>Phase / status</th>
+                <th>Stage</th>
                 <th>Completion</th>
               </tr>
             </thead>

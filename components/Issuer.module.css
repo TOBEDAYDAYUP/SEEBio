@@ -105,7 +105,8 @@
 }
 .card th,
 .card td {
-  padding: 10px 10px;
+  padding: 9px 8px;
+  font-size: 13px;
 }
 .card td {
   vertical-align: top;
@@ -120,8 +121,8 @@
   white-space: nowrap;
 }
 .studyTitle {
-  min-width: 145px;
-  max-width: 320px;
+  min-width: 130px;
+  max-width: 260px;
   margin: 4px 0;
   font-weight: 550;
 }
