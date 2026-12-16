@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import type { PublicCompany } from "../lib/public-types";
 import type { ClosePoint, RegistryTrial } from "../lib/coverage-types";
 import {
@@ -599,10 +600,14 @@ export function Issuer({
   followed,
   toggle,
 }: IssuerProps) {
+  const router = useRouter();
   const [focusAsset, setFocusAsset] = useState("");
   const [activeTabOverride, setActiveTabOverride] = useState<string | null>(
     null,
   );
+  useEffect(() => {
+    setActiveTabOverride(null);
+  }, [tab]);
   const key = (activeTabOverride ?? tab).trim().toLowerCase();
   const aliases: Record<string, string> = {
     financials: "filings",
@@ -765,6 +770,7 @@ export function Issuer({
           onModelProduct={(name) => {
             setFocusAsset(name);
             setActiveTabOverride("markets");
+            router.replace(issuerLink(company.id, "markets"), { scroll: false });
           }}
         />
       )}

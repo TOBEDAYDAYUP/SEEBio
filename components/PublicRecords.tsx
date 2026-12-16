@@ -114,7 +114,7 @@ export function PublicRecords({
             </span>
           )}
         </div>,
-        p.approvalDate || "—",
+        <span style={{ whiteSpace: "nowrap" }}>{p.approvalDate || "—"}</span>,
         p.protectionExpiry ? (
           <div>
             <span
@@ -140,7 +140,12 @@ export function PublicRecords({
         ) : (
           "—"
         ),
-        <a href={p.source} target="_blank" rel="noreferrer">
+        <a
+          style={{ whiteSpace: "nowrap" }}
+          href={p.source}
+          target="_blank"
+          rel="noreferrer"
+        >
           Drugs@FDA ↗
         </a>,
       ];

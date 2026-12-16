@@ -12,8 +12,9 @@ const {
   runCompanyMcts,
 } = require("../lib/valuation.ts") as typeof import("../lib/valuation");
 
-test("classifyArchetype distinguishes oncology, rare, and ANDA generics", () => {
+test("classifyArchetype distinguishes oncology, immunology, rare, and ANDA generics", () => {
   assert.equal(classifyArchetype("Lung carcinoma study", "NDA").name, "Oncology");
+  assert.equal(classifyArchetype("Golimumab study in Ulcerative Colitis", "BLA").name, "Immunology");
   assert.equal(classifyArchetype("Metformin generic tablet", "ANDA").name, "Generic (ANDA)");
   assert.equal(classifyArchetype("Cystic fibrosis modulator", "NDA").name, "Rare / Orphan");
 });

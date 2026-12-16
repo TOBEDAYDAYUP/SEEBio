@@ -491,7 +491,7 @@ export function GlobalMctsDesk({ data }: { data: Coverage }) {
           <span className="badge badge-up">MCTS 470.59 vs rNPV 157.13</span>
         </div>
         <p className="muted" style={{ fontSize: "13px", marginBottom: "14px" }}>
-          Under capital constraints and quarterly overhead, static rNPV misallocates early R&amp;D starts (`14.3%` audited baseline cash depletion across 1,000 paths). Select any company below to run live MCTS pipeline allocation alongside its SEC-anchored commercial product models:
+          Under capital constraints and quarterly overhead, static rNPV misallocates early R&amp;D starts (14.3% audited baseline cash depletion across 1,000 paths). Select any company below to run live MCTS pipeline allocation alongside its SEC-anchored commercial product models:
         </p>
         <div className="toolbar" style={{ marginBottom: "10px" }}>
           <label style={{ flex: "1 1 260px" }}>

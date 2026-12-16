@@ -120,7 +120,7 @@ export function classifyArchetype(
 ): ArchetypeSpec {
   const s = text.toLowerCase();
   if (
-    /carcinoma|leukemia|lymphoma|myeloma|sarcoma|melanoma|tumor|oncolog|neoplasm|cancer|chemo|mab\b|tinib\b|ciclib\b/.test(
+    /carcinoma|leukemia|lymphoma|myeloma|sarcoma|melanoma|tumor|oncolog|neoplasm|cancer|chemo|tinib\b|ciclib\b|platin\b|taxel\b/.test(
       s,
     )
   ) {

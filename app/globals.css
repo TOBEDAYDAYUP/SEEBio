@@ -1867,3 +1867,7 @@ dialog.study-dialog {
   border-top: 1px solid var(--line);
   background: var(--secondary-surface);
 }
+dialog.study-dialog a.primary,
+.workbody a.primary {
+  color: var(--button-ink) !important;
+}
