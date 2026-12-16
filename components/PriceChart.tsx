@@ -209,7 +209,7 @@ function InteractiveChart({
   const useLog=!comparing && low>0 && (logScale ?? (high/low>=20));
   const tr=(val:number)=>useLog ? Math.log10(Math.max(1e-9,val)) : val;
   const inv=(tVal:number)=>useLog ? Math.pow(10,tVal) : tVal;
-  const linearTicks = !useLog && !comparing ? niceTicks(low, high, compact ? 4 : 5) : null;
+  const linearTicks = !useLog ? niceTicks(low, high, compact ? 4 : 5) : null;
   const tLow = linearTicks ? linearTicks[0] : tr(low);
   const tHigh = linearTicks ? linearTicks[linearTicks.length - 1] : tr(high);
   const tPad = linearTicks

@@ -103,6 +103,10 @@
   margin: 7px 0 16px;
   font-size: 1.35rem;
 }
+.card th,
+.card td {
+  padding: 10px 10px;
+}
 .card td {
   vertical-align: top;
   overflow-wrap: break-word;
@@ -112,9 +116,12 @@
   display: block;
   margin-top: 4px;
 }
+.card td a {
+  white-space: nowrap;
+}
 .studyTitle {
-  min-width: 210px;
-  max-width: 400px;
+  min-width: 145px;
+  max-width: 320px;
   margin: 4px 0;
   font-weight: 550;
 }

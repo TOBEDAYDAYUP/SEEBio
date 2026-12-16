@@ -611,10 +611,15 @@ function EvidenceLookup({ data }: { data: Coverage }) {
     : [];
   const stopWords = new Set(["what", "is", "new", "for", "and", "the", "compare", "pipeline", "filings", "trials", "clinical", "with"]);
   const meaningfulTerms = words.filter((w) => w.length >= 3 && !stopWords.has(w));
+  const companyIds = new Set(companies.map((c) => c.id));
+  const nonCompanyTerms = meaningfulTerms.filter((term) => !companyIds.has(term));
   const matchingTrials =
-    asked && meaningfulTerms.length
+    asked && (nonCompanyTerms.length > 0 || companyIds.size > 0)
       ? data.trials
           .filter((t) => {
+            if (companyIds.size > 0 && nonCompanyTerms.length === 0) {
+              return companyIds.has(t.ticker);
+            }
             const hay = [
               t.id,
               t.title,
@@ -624,7 +629,7 @@ function EvidenceLookup({ data }: { data: Coverage }) {
             ]
               .join(" ")
               .toLowerCase();
-            return meaningfulTerms.some((term) => hay.includes(term));
+            return nonCompanyTerms.some((term) => hay.includes(term));
           })
           .slice(0, 8)
       : [];
@@ -688,7 +693,7 @@ function EvidenceLookup({ data }: { data: Coverage }) {
           ) : (
             <>
               {companies.length > 0 && (
-                <div className="grid2">
+                <div className={companies.length === 1 ? undefined : "grid2"}>
                   {companies.map((c) => {
                     const p = data.prices[c.id]?.at(-1);
                     const cTrials = data.trials.filter((t) => t.ticker === c.id);
