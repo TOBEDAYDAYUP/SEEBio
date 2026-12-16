@@ -1767,3 +1767,103 @@ dialog::backdrop {
     grid-template-columns: 1fr;
   }
 }
+.bellcard-link {
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s, background 0.15s;
+}
+.bellcard-link:hover {
+  border-color: var(--accent-stroke);
+  background: var(--hover-surface);
+  transform: translateY(-1px);
+}
+.chipbtn-active,
+.chipbtn[aria-pressed="true"] {
+  background: var(--active-surface);
+  border-color: var(--accent-stroke);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.text-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent-ink);
+  text-align: left;
+  font-weight: 550;
+  white-space: normal;
+  display: inline;
+  cursor: pointer;
+}
+.text-link-btn:hover {
+  background: none;
+  text-decoration: underline;
+}
+dialog.study-dialog {
+  width: min(760px, 95vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+}
+.study-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--secondary-surface);
+}
+.study-dialog-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+.study-dialog-body h2 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+.study-section + .study-section {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.study-section h3 {
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--quiet-text);
+  margin-bottom: 8px;
+}
+.study-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 13.5px;
+}
+.study-list p {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+}
+.study-criteria {
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.5;
+  background: var(--secondary-surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 8px;
+  max-height: 220px;
+  overflow: auto;
+}
+.study-dialog-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--secondary-surface);
+}

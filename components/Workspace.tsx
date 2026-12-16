@@ -14,7 +14,7 @@ import { DiseaseView } from "./Disease";
 import { Asset, EventRecord, url } from "./Records";
 const groups = [
   ["Research", ["overview", "companies", "drugs", "trials", "diseases", "catalysts"]],
-  ["Analysis", ["compare", "ai"]],
+  ["Analysis", ["compare", "mcts"]],
   ["Portfolio", ["watchlist"]],
 ] as const;
 const footViews = ["methodology", "sources", "settings"] as const;
@@ -28,6 +28,7 @@ const labels: Record<string, string> = {
   screener: "Stock Screener",
   opportunity: "Market Opportunity",
   compare: "Compare",
+  mcts: "MCTS Valuation",
   ai: "AI Research",
   watchlist: "Watchlist",
 
@@ -294,6 +295,7 @@ export default function Workspace() {
     "companies",
     "screener",
     "compare",
+    "mcts",
     "ai",
     "opportunity",
   ];

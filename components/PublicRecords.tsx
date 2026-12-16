@@ -1,7 +1,13 @@
 "use client";
 import { useState } from "react";
-import type { Coverage } from "../lib/coverage-types";
+import type { Coverage, RegistryTrial } from "../lib/coverage-types";
+import {
+  matchesHorizon,
+  remainingYears,
+  type HorizonFilter,
+} from "../lib/valuation";
 import { Table } from "./Records";
+import { StudyModal } from "./StudyModal";
 import { stockLink } from "./StockDesk";
 
 function statusClass(status: string) {
@@ -16,6 +22,15 @@ function formatLabel(value: string) {
     .replace(/^\w/, (c) => c.toUpperCase());
 }
 
+const HORIZONS: [HorizonFilter, string][] = [
+  ["all", "All"],
+  ["exp1", "Expiring ≤ 1Y"],
+  ["exp5", "Expiring ≤ 5Y"],
+  ["exp10", "Expiring ≤ 10Y"],
+  ["protected", "Active Protection"],
+  ["active", "Active Rx"],
+];
+
 export function PublicRecords({
   data,
   view,
@@ -24,7 +39,10 @@ export function PublicRecords({
   view: string;
 }) {
   const [q, set] = useState(""),
-    [page, setPage] = useState(0);
+    [horizon, setHorizon] = useState<HorizonFilter>("all"),
+    [sort, setSort] = useState("approved_desc"),
+    [page, setPage] = useState(0),
+    [selectedTrial, setSelectedTrial] = useState<RegistryTrial | null>(null);
   const text = q.trim().toLowerCase();
   const companyLink = (id: string, tab: string) => {
     const c = data.companies.find((x) => x.id === id);
@@ -35,22 +53,98 @@ export function PublicRecords({
       </a>
     );
   };
-  const matches = (...s: string[]) => s.join(" ").toLowerCase().includes(text);
+  const matches = (...s: (string | null | undefined)[]) =>
+    s.filter(Boolean).join(" ").toLowerCase().includes(text);
   let heads: string[], rows: React.ReactNode[][];
   if (view === "drugs") {
-    heads = ["Product", "Listing", "FDA applicant", "Source"];
-    rows = data.companies.flatMap((c) =>
-      c.drugs
-        .filter((p) => matches(p.name, c.ticker, c.name, p.applicant))
-        .map((p) => [
-          <strong>{p.name}</strong>,
-          companyLink(c.id, "products"),
-          p.applicant,
-          <a href={p.source} target="_blank" rel="noreferrer">
-            Drugs@FDA ↗
-          </a>,
-        ]),
-    );
+    heads = [
+      "Product",
+      "Listing",
+      "Type / Status",
+      "Approved",
+      "Patent / Exclusivity",
+      "Source",
+    ];
+    const items = data.companies
+      .flatMap((c) =>
+        c.drugs
+          .filter(
+            (p) =>
+              matches(p.name, p.ingredient, c.ticker, c.name, p.applicant) &&
+              matchesHorizon(p, horizon, data.asOf),
+          )
+          .map((p) => ({ c, p })),
+      )
+      .sort((a, b) => {
+        if (sort === "approved_desc") {
+          return (
+            (b.p.approvalDate || "").localeCompare(a.p.approvalDate || "") ||
+            a.p.name.localeCompare(b.p.name)
+          );
+        }
+        if (sort === "expiry_asc") {
+          const ax = a.p.protectionExpiry || "9999-12-31";
+          const bx = b.p.protectionExpiry || "9999-12-31";
+          return ax.localeCompare(bx) || a.p.name.localeCompare(b.p.name);
+        }
+        return a.p.name.localeCompare(b.p.name);
+      });
+
+    rows = items.map(({ c, p }) => {
+      const rem = remainingYears(p.protectionExpiry, data.asOf);
+      return [
+        <div>
+          <strong>{p.name}</strong>
+          {p.ingredient && <small className="subline">{p.ingredient}</small>}
+        </div>,
+        companyLink(c.id, "products"),
+        <div style={{ display: "flex", gap: "4px", flexWrap: "wrap" }}>
+          {p.applType && (
+            <span className="badge badge-neutral">{p.applType}</span>
+          )}
+          {p.status && (
+            <span
+              className={
+                p.status === "Discontinued"
+                  ? "badge badge-neutral"
+                  : "badge badge-up"
+              }
+            >
+              {p.status}
+            </span>
+          )}
+        </div>,
+        p.approvalDate || "—",
+        p.protectionExpiry ? (
+          <div>
+            <span
+              className={
+                rem !== null && rem >= 0 && rem <= 5
+                  ? "badge badge-down"
+                  : rem !== null && rem > 5
+                    ? "badge badge-accent"
+                    : "badge badge-neutral"
+              }
+            >
+              {p.protectionExpiry}
+            </span>
+            <small className="subline">
+              {rem !== null
+                ? rem >= 0
+                  ? `${rem.toFixed(1)}y left`
+                  : "Expired"
+                : ""}{" "}
+              {p.protectionKind ? `· ${p.protectionKind}` : ""}
+            </small>
+          </div>
+        ) : (
+          "—"
+        ),
+        <a href={p.source} target="_blank" rel="noreferrer">
+          Drugs@FDA ↗
+        </a>,
+      ];
+    });
   } else if (view === "diseases") {
     heads = ["Registered condition", "Linked stocks", "Studies"];
     const conditions = new Map<string, { ids: Set<string>; n: number }>();
@@ -81,9 +175,7 @@ export function PublicRecords({
       "Study",
       "Listing",
       "Conditions",
-      view === "catalysts"
-        ? "Primary completion"
-        : "Registry update",
+      view === "catalysts" ? "Primary completion" : "Registry update",
       "Status",
     ];
     rows = data.trials
@@ -108,9 +200,13 @@ export function PublicRecords({
       )
       .map((t) => [
         <div>
-          <a href={t.source} target="_blank" rel="noreferrer">
+          <button
+            type="button"
+            className="text-link-btn"
+            onClick={() => setSelectedTrial(t)}
+          >
             {t.title}
-          </a>
+          </button>
           <small className="subline">
             {t.id} · {formatLabel(t.phase || "NA")}
           </small>
@@ -133,18 +229,50 @@ export function PublicRecords({
         <input
           style={{ minWidth: "240px", flex: "1 1 260px", maxWidth: "420px" }}
           aria-label="Search records"
-          placeholder="Search drug, trial NCT ID, condition, or ticker"
+          placeholder="Search drug, ingredient, trial NCT ID, condition, or ticker"
           value={q}
           onChange={(e) => {
             set(e.target.value);
             setPage(0);
           }}
         />
+        {view === "drugs" && (
+          <select
+            aria-label="Sort drugs"
+            value={sort}
+            onChange={(e) => {
+              setSort(e.target.value);
+              setPage(0);
+            }}
+          >
+            <option value="approved_desc">Approval: Newest → Oldest</option>
+            <option value="expiry_asc">Patent Expiry: Soonest → Latest</option>
+            <option value="name">Product Name: A → Z</option>
+          </select>
+        )}
         <small>{rows.length.toLocaleString("en-US")} records</small>
       </div>
+      {view === "drugs" && (
+        <div className="chips" style={{ marginBottom: "14px" }}>
+          {HORIZONS.map(([k, label]) => (
+            <button
+              key={k}
+              type="button"
+              className="chipbtn"
+              aria-pressed={horizon === k}
+              onClick={() => {
+                setHorizon(k);
+                setPage(0);
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       {view === "catalysts" && (
         <p className="muted" style={{ marginBottom: "14px", fontSize: "13px" }}>
-          Estimated primary completion dates come from ClinicalTrials.gov. Results publication dates are tracked separately.
+          Estimated primary completion dates come from ClinicalTrials.gov. Click any study to inspect protocol details, endpoints, and eligibility.
         </p>
       )}
       <Table heads={heads} rows={rows.slice(p * 30, p * 30 + 30)} />
@@ -159,6 +287,12 @@ export function PublicRecords({
           Next
         </button>
       </div>
+      {selectedTrial && (
+        <StudyModal
+          trial={selectedTrial}
+          onClose={() => setSelectedTrial(null)}
+        />
+      )}
     </>
   );
 }

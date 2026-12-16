@@ -1,12 +1,15 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { PublicCompany } from "../lib/public-types";
-import type { Coverage } from "../lib/coverage-types";
+import type { Coverage, RegistryTrial } from "../lib/coverage-types";
 import { PriceChart, price, move, percent } from "./PriceChart";
 import { ResearchFeed } from "./ResearchFeed";
 import { PublicRecords } from "./PublicRecords";
 import { Table } from "./Records";
 import { Issuer } from "./Issuer";
+import { StudyModal } from "./StudyModal";
+import { GlobalMctsDesk } from "./ValuationModel";
 import Interpret from "./Interpret";
 
 export const stockLink = (c: PublicCompany, tab = "overview") =>
@@ -796,6 +799,8 @@ function ExecutiveOverview({
   follow: string[];
   toggle: (id: string) => void;
 }) {
+  const router = useRouter();
+  const [modalTrial, setModalTrial] = useState<RegistryTrial | null>(null);
   const followed = data.companies.filter((c) => follow.includes(c.id));
   const totalProducts = data.companies.reduce((n, c) => n + c.drugs.length, 0);
   const conditionCount = new Set(data.trials.flatMap((t) => t.conditions)).size;
@@ -855,24 +860,39 @@ function ExecutiveOverview({
           const p = hist.at(-1);
           const m = move(hist);
           const isFollowed = follow.includes(c.id);
+          const targetUrl = stockLink(c);
           return (
-            <article className="bellcard" key={c.id}>
+            <article
+              className="bellcard bellcard-link"
+              key={c.id}
+              role="link"
+              tabIndex={0}
+              onClick={() => router.push(targetUrl)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  router.push(targetUrl);
+                }
+              }}
+            >
               <div className="bellhead">
                 <div style={{ minWidth: 0 }}>
                   <div style={{ display: "flex", gap: "6px", alignItems: "center" }}>
-                    <a className="ticker-tag" href={stockLink(c)}>
-                      {c.ticker}
-                    </a>
+                    <span className="ticker-tag">{c.ticker}</span>
                     <span className="badge badge-neutral">{c.exchange}</span>
                   </div>
-                  <a className="bellname" href={stockLink(c)} title={c.name}>
+                  <span className="bellname" title={c.name}>
                     {c.name}
-                  </a>
+                  </span>
                 </div>
                 <button
+                  type="button"
                   className="small"
                   aria-pressed={isFollowed}
-                  onClick={() => toggle(c.id)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggle(c.id);
+                  }}
                 >
                   {isFollowed ? "✓" : "+ Follow"}
                 </button>
@@ -942,15 +962,14 @@ function ExecutiveOverview({
                     </a>
                     <small>{t.conditions[0] || t.id}</small>
                   </div>
-                  <a
-                    className="catalyst-title"
+                  <button
+                    type="button"
+                    className="text-link-btn catalyst-title"
                     title={t.title}
-                    href={t.source}
-                    target="_blank"
-                    rel="noreferrer"
+                    onClick={() => setModalTrial(t)}
                   >
                     {t.title}
-                  </a>
+                  </button>
                 </div>
                 <span className="badge badge-accent">{t.completion}</span>
               </div>
@@ -962,6 +981,9 @@ function ExecutiveOverview({
         </section>
         <ResearchFeed companies={followed} data={data} />
       </div>
+      {modalTrial && (
+        <StudyModal trial={modalTrial} onClose={() => setModalTrial(null)} />
+      )}
     </>
   );
 }
@@ -1002,6 +1024,7 @@ export default function StockDesk({
         company={c}
         trials={data.trials.filter((t) => t.ticker === id)}
         prices={data.prices[id] || []}
+        asOf={data.asOf}
         tab={tab}
         followed={follow.includes(id)}
         toggle={() => toggle(id)}
@@ -1021,6 +1044,7 @@ export default function StockDesk({
       />
     );
   if (view === "compare") return <Compare data={data} />;
+  if (view === "mcts") return <GlobalMctsDesk data={data} />;
   if (view === "ai") return <EvidenceLookup data={data} />;
   if (view === "overview")
     return <ExecutiveOverview data={data} follow={follow} toggle={toggle} />;

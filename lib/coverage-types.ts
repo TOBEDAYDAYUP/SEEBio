@@ -23,9 +23,24 @@ export type RegistryTrial = {
   completion: string | null;
   certainty: string | null;
 };
+export type FinancialObservation = {
+  value: number;
+  unit: string;
+  date: string;
+  source: string;
+};
 export type Coverage = PublicCatalog & {
   trials: RegistryTrial[];
   prices: Record<string, ClosePoint[]>;
+  financials?: Record<
+    string,
+    Partial<
+      Record<
+        "revenue" | "operatingIncome" | "netIncome" | "rd" | "cash",
+        FinancialObservation | null
+      >
+    >
+  >;
 };
 export type Update = {
   date: string;

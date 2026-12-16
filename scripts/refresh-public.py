@@ -1,4 +1,4 @@
-"""Build an atomic public issuer and FDA application snapshot from primary sources."""
+"""Build an atomic public issuer, enriched FDA/Orange Book product, and SEC XBRL financial snapshot."""
 import argparse
 import csv
 import datetime
@@ -10,93 +10,530 @@ import re
 import sqlite3
 import subprocess
 import tempfile
+import time
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUTS = {
-    'nasdaq.json': 'https://api.nasdaq.com/api/screener/stocks?tableonly=true&download=true&limit=25000',
-    'fda.zip': 'https://www.fda.gov/media/89850/download',
-    'nasdaqlisted.txt': 'https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt',
-    'otherlisted.txt': 'https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt',
+    "nasdaq.json": "https://api.nasdaq.com/api/screener/stocks?tableonly=true&download=true&limit=25000",
+    "fda.zip": "https://www.fda.gov/media/89850/download",
+    "orange_book.zip": "https://www.fda.gov/media/76860/download",
+    "nasdaqlisted.txt": "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt",
+    "otherlisted.txt": "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt",
+    "sec_tickers.json": "https://www.sec.gov/files/company_tickers.json",
 }
-INDUSTRIES = {'Biotechnology: Pharmaceutical Preparations','Biotechnology: Biological Products (No Diagnostic Substances)','Other Pharmaceuticals','Pharmaceuticals and Biotechnology'}
+SEC_UA = "SEEBIO Research Workspace contact@seebio.org"
+INDUSTRIES = {
+    "Biotechnology: Pharmaceutical Preparations",
+    "Biotechnology: Biological Products (No Diagnostic Substances)",
+    "Other Pharmaceuticals",
+    "Pharmaceuticals and Biotechnology",
+}
 ALIASES = {
-    'LLY': ['LILLY', 'ELI LILLY CO', 'ELI LILLY AND CO'],
-    'MRK': ['MERCK AND CO INC', 'MERCK SHARP AND DOHME LLC', 'MERCK SHARP DOHME'],
-    'PFE': ['PFIZER', 'PFIZER INC', 'PFIZER LABS', 'WYETH PHARMS', 'WYETH PHARMS INC', 'WYETH AYERST', 'HOSPIRA', 'HOSPIRA INC', 'SEAGEN'],
-    'ABBV': ['ABBVIE', 'ABBVIE INC'],
-    'AMGN': ['AMGEN', 'AMGEN INC', 'HORIZON', 'HORIZON THERAP US'],
-    'GILD': ['GILEAD', 'GILEAD SCIENCES'],
-    'GSK': ['GLAXOSMITHKLINE'],
-    'NVO': ['NOVO NORDISK'],
-    'VRTX': ['VERTEX PHARMS'],
-    'NVS': ['NOVARTIS PHARMS'],
-    'REGN': ['REGENERON PHARMS'],
-    'BMY': ['BRISTOL MYERS SQUIBB', 'CELGENE', 'CELGENE CORP'],
-    'BIIB': ['BIOGEN'],
-    'AZN': ['ASTRAZENECA'],
-    'SNY': ['SANOFI AVENTIS US', 'GENZYME', 'GENZYME CORP', 'GENZYME SANOFI'],
-    'TAK': ['TAKEDA PHARMS USA'],
-    'JNJ': ['JOHNSON AND JOHNSON', 'JANSSEN PHARMS', 'JANSSEN BIOTECH', 'JANSSEN PRODS', 'ORTHO MCNEIL JANSSEN', 'JANSSEN PHARMA', 'JANSSEN R AND D', 'JANSSEN RES AND DEV', 'JANSSEN LP', 'ACTELION', 'CENTOCOR INC', 'CENTOCOR ORTHO BIOTECH INC', 'ALZA', 'SCIOS LLC'],
-    'ABT': ['ABBOTT', 'ABBOTT LABS'],
-    'TEVA': ['TEVA', 'TEVA PHARMS USA', 'TEVA PHARMS', 'TEVA PHARMS USA INC', 'TEVA BRANDED PHARM', 'TEVA PARENTERAL', 'IVAX SUB TEVA PHARMS', 'WATSON LABS TEVA'],
-    'BMRN': ['BIOMARIN', 'BIOMARIN PHARM'],
-    'ALNY': ['ALNYLAM PHARMS INC'],
-    'JAZZ': ['JAZZ', 'JAZZ PHARMS', 'JAZZ PHARMS INC', 'JAZZ PHARMS THERAP', 'JAZZ PHARMS RES'],
-    'NBIX': ['NEUROCRINE'],
-    'SRPT': ['SAREPTA THERAPS INC'],
-    'ACAD': ['ACADIA PHARMS INC'],
-    'RARE': ['ULTRAGENYX PHARM INC'],
-    'IONS': ['IONIS PHARMS INC'],
-    'INCY': ['INCYTE CORP'],
-    'UTHR': ['UNITED THERAP'],
-    'EXEL': ['EXELIXIS', 'EXELIXIS INC'],
-    'ARGX': ['ARGENX BV'],
-    'HALO': ['HALOZYME THERAP'],
-    'AXSM': ['AXSOME', 'AXSOME MALTA'],
-    'BCRX': ['BIOCRYST'],
+    "LLY": ["LILLY", "ELI LILLY CO", "ELI LILLY AND CO"],
+    "MRK": ["MERCK AND CO INC", "MERCK SHARP AND DOHME LLC", "MERCK SHARP DOHME"],
+    "PFE": [
+        "PFIZER",
+        "PFIZER INC",
+        "PFIZER LABS",
+        "WYETH PHARMS",
+        "WYETH PHARMS INC",
+        "WYETH AYERST",
+        "HOSPIRA",
+        "HOSPIRA INC",
+        "SEAGEN",
+    ],
+    "ABBV": ["ABBVIE", "ABBVIE INC"],
+    "AMGN": ["AMGEN", "AMGEN INC", "HORIZON", "HORIZON THERAP US"],
+    "GILD": ["GILEAD", "GILEAD SCIENCES"],
+    "GSK": ["GLAXOSMITHKLINE"],
+    "NVO": ["NOVO NORDISK"],
+    "VRTX": ["VERTEX PHARMS"],
+    "NVS": ["NOVARTIS PHARMS"],
+    "REGN": ["REGENERON PHARMS"],
+    "BMY": ["BRISTOL MYERS SQUIBB", "CELGENE", "CELGENE CORP"],
+    "BIIB": ["BIOGEN"],
+    "AZN": ["ASTRAZENECA"],
+    "SNY": ["SANOFI AVENTIS US", "GENZYME", "GENZYME CORP", "GENZYME SANOFI"],
+    "TAK": ["TAKEDA PHARMS USA"],
+    "JNJ": [
+        "JOHNSON AND JOHNSON",
+        "JANSSEN PHARMS",
+        "JANSSEN BIOTECH",
+        "JANSSEN PRODS",
+        "ORTHO MCNEIL JANSSEN",
+        "JANSSEN PHARMA",
+        "JANSSEN R AND D",
+        "JANSSEN RES AND DEV",
+        "JANSSEN LP",
+        "ACTELION",
+        "CENTOCOR INC",
+        "CENTOCOR ORTHO BIOTECH INC",
+        "ALZA",
+        "SCIOS LLC",
+    ],
+    "ABT": ["ABBOTT", "ABBOTT LABS"],
+    "TEVA": [
+        "TEVA",
+        "TEVA PHARMS USA",
+        "TEVA PHARMS",
+        "TEVA PHARMS USA INC",
+        "TEVA BRANDED PHARM",
+        "TEVA PARENTERAL",
+        "IVAX SUB TEVA PHARMS",
+        "WATSON LABS TEVA",
+    ],
+    "BMRN": ["BIOMARIN", "BIOMARIN PHARM"],
+    "ALNY": ["ALNYLAM PHARMS INC"],
+    "JAZZ": ["JAZZ", "JAZZ PHARMS", "JAZZ PHARMS INC", "JAZZ PHARMS THERAP", "JAZZ PHARMS RES"],
+    "NBIX": ["NEUROCRINE"],
+    "SRPT": ["SAREPTA THERAPS INC"],
+    "ACAD": ["ACADIA PHARMS INC"],
+    "RARE": ["ULTRAGENYX PHARM INC"],
+    "IONS": ["IONIS PHARMS INC"],
+    "INCY": ["INCYTE CORP"],
+    "UTHR": ["UNITED THERAP"],
+    "EXEL": ["EXELIXIS", "EXELIXIS INC"],
+    "ARGX": ["ARGENX BV"],
+    "HALO": ["HALOZYME THERAP"],
+    "AXSM": ["AXSOME", "AXSOME MALTA"],
+    "BCRX": ["BIOCRYST"],
 }
-def norm(text):
-    words=re.findall(r'[A-Z0-9]+',text.upper())
-    while words and words[-1] in {'INC','PLC','LLC','CORP','LTD','LIMITED','CORPORATION','COMPANY','CO'}: words.pop()
-    return ' '.join(words)
-def load(folder):
-    listings={}
-    for file,field in [('nasdaqlisted.txt','Symbol'),('otherlisted.txt','ACT Symbol')]:
-        with (folder/file).open() as f:
-            for r in csv.DictReader(f,delimiter='|'):
-                if r.get('Test Issue')=='N':
-                    listings[r[field]]='NASDAQ' if field=='Symbol' else {'N':'NYSE','A':'NYSE American','P':'NYSE Arca','Z':'Cboe','V':'IEX'}.get(r['Exchange'],'Other US exchange')
-    if not listings: raise ValueError('Invalid exchange directory')
-    dbfile=ROOT/'database/public.sqlite'
-    with tempfile.NamedTemporaryFile(dir=dbfile.parent,delete=False) as temp: tmp=Path(temp.name)
+MKT_PRIORITY = {"1": ("Rx", 4), "2": ("OTC", 3), "4": ("Tentative", 2), "3": ("Discontinued", 1)}
+
+
+def norm(text: str) -> str:
+    words = re.findall(r"[A-Z0-9]+", text.upper())
+    while words and words[-1] in {
+        "INC",
+        "PLC",
+        "LLC",
+        "CORP",
+        "LTD",
+        "LIMITED",
+        "CORPORATION",
+        "COMPANY",
+        "CO",
+    }:
+        words.pop()
+    return " ".join(words)
+
+
+def parse_date(raw: str | None) -> str | None:
+    if not raw:
+        return None
+    s = raw.strip()
+    if not s:
+        return None
+    if "prior to jan 1, 1982" in s.lower():
+        return "1981-12-31"
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})", s)
+    if m:
+        return m.group(1)
+    for fmt in ("%b %d, %Y", "%B %d, %Y", "%m/%d/%Y"):
+        try:
+            return datetime.datetime.strptime(s, fmt).date().isoformat()
+        except ValueError:
+            pass
+    return None
+
+
+def add_years(iso_date: str, years: int) -> str | None:
+    try:
+        d = datetime.date.fromisoformat(iso_date)
+    except ValueError:
+        return None
+    try:
+        return d.replace(year=d.year + years).isoformat()
+    except ValueError:
+        return d.replace(year=d.year + years, day=28).isoformat()
+
+
+def fetch_sec_frame(concept: str, unit: str, period: str) -> dict[int, tuple[float, str]]:
+    url = f"https://data.sec.gov/api/xbrl/frames/us-gaap/{concept}/{unit}/{period}.json"
+    try:
+        raw = subprocess.check_output(
+            ["curl", "-fsSL", "--retry", "2", "--max-time", "25", "-H", f"User-Agent: {SEC_UA}", url],
+            stderr=subprocess.DEVNULL,
+        )
+        data = json.loads(raw)
+    except (subprocess.SubprocessError, ValueError):
+        return {}
+    out: dict[int, tuple[float, str]] = {}
+    for item in data.get("data", []):
+        cik = item.get("cik")
+        val = item.get("val")
+        end = item.get("end") or period
+        if isinstance(cik, int) and isinstance(val, (int, float)):
+            out[cik] = (float(val), str(end))
+    return out
+
+
+def build_sec_financials(tickers: set[str], sec_tickers_path: Path) -> dict[str, dict]:
+    if not sec_tickers_path.exists():
+        return {}
+    try:
+        raw = json.loads(sec_tickers_path.read_text())
+    except ValueError:
+        return {}
+    ticker_to_cik: dict[str, int] = {}
+    for entry in raw.values():
+        t = str(entry.get("ticker", "")).upper()
+        cik = entry.get("cik_str")
+        if t in tickers and isinstance(cik, int):
+            ticker_to_cik[t] = cik
+    if not ticker_to_cik:
+        return {}
+
+    frames: dict[tuple[str, str], dict[int, tuple[float, str]]] = {}
+    annual_concepts = [
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "Revenues",
+        "SalesRevenueNet",
+        "OperatingIncomeLoss",
+        "NetIncomeLoss",
+        "ResearchAndDevelopmentExpense",
+    ]
+    for period in ("CY2025", "CY2024"):
+        for concept in annual_concepts:
+            frames[(concept, period)] = fetch_sec_frame(concept, "USD", period)
+            time.sleep(0.12)
+
+    cash_periods = ("CY2025Q3I", "CY2025Q2I", "CY2024Q4I")
+    for cp in cash_periods:
+        frames[("CashAndCashEquivalentsAtCarryingValue", cp)] = fetch_sec_frame(
+            "CashAndCashEquivalentsAtCarryingValue", "USD", cp
+        )
+        time.sleep(0.12)
+
+    def rev_for(cik: int, period: str) -> float | None:
+        for c in ("RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"):
+            hit = frames.get((c, period), {}).get(cik)
+            if hit is not None:
+                return hit[0]
+        return None
+
+    out: dict[str, dict] = {}
+    for t, cik in ticker_to_cik.items():
+        chosen_period = None
+        for p in ("CY2025", "CY2024"):
+            if (
+                rev_for(cik, p) is not None
+                or frames.get(("OperatingIncomeLoss", p), {}).get(cik) is not None
+                or frames.get(("NetIncomeLoss", p), {}).get(cik) is not None
+                or frames.get(("ResearchAndDevelopmentExpense", p), {}).get(cik) is not None
+            ):
+                chosen_period = p
+                break
+        cash_val = None
+        cash_date = None
+        for cp in cash_periods:
+            hit = frames.get(("CashAndCashEquivalentsAtCarryingValue", cp), {}).get(cik)
+            if hit is not None:
+                cash_val, cash_date = hit[0], hit[1]
+                break
+        if chosen_period or cash_val is not None:
+            p = chosen_period or "CY2024"
+            out[t] = {
+                "cik": cik,
+                "period": p,
+                "revenue_usd": rev_for(cik, p),
+                "operating_income_usd": (frames.get(("OperatingIncomeLoss", p), {}).get(cik) or (None,))[0],
+                "net_income_usd": (frames.get(("NetIncomeLoss", p), {}).get(cik) or (None,))[0],
+                "rd_usd": (frames.get(("ResearchAndDevelopmentExpense", p), {}).get(cik) or (None,))[0],
+                "cash_usd": cash_val,
+                "cash_date": cash_date,
+                "source": f"https://www.sec.gov/edgar/browse/?CIK={str(cik).zfill(10)}",
+            }
+    return out
+
+
+def load(folder: Path, skip_sec: bool = False):
+    listings: dict[str, str] = {}
+    for file, field in [("nasdaqlisted.txt", "Symbol"), ("otherlisted.txt", "ACT Symbol")]:
+        with (folder / file).open() as f:
+            for r in csv.DictReader(f, delimiter="|"):
+                if r.get("Test Issue") == "N":
+                    listings[r[field]] = (
+                        "NASDAQ"
+                        if field == "Symbol"
+                        else {
+                            "N": "NYSE",
+                            "A": "NYSE American",
+                            "P": "NYSE Arca",
+                            "Z": "Cboe",
+                            "V": "IEX",
+                        }.get(r["Exchange"], "Other US exchange")
+                    )
+    if not listings:
+        raise ValueError("Invalid exchange directory")
+
+    # Parse Orange Book (patents, exclusivities, fallback approval dates)
+    ob_approval: dict[str, str] = {}
+    ob_type: dict[str, str] = {}
+    ob_patents: dict[str, str] = {}
+    ob_patent_nums: dict[str, set[str]] = {}
+    ob_exclusivity: dict[str, str] = {}
+    ob_path = folder / "orange_book.zip"
+    if ob_path.exists():
+        with zipfile.ZipFile(ob_path) as oz:
+            def ob_rows(name: str):
+                return csv.DictReader(
+                    io.StringIO(oz.read(name).decode("cp1252", errors="replace")),
+                    delimiter="~",
+                )
+
+            for r in ob_rows("products.txt"):
+                app = r.get("Appl_No", "").strip().zfill(6)
+                dt = parse_date(r.get("Approval_Date"))
+                if dt and (app not in ob_approval or dt < ob_approval[app]):
+                    ob_approval[app] = dt
+                t = r.get("Appl_Type", "").strip().upper()
+                if t == "N":
+                    ob_type.setdefault(app, "NDA")
+                elif t == "A":
+                    ob_type.setdefault(app, "ANDA")
+            for r in ob_rows("patent.txt"):
+                if r.get("Delist_Flag", "").strip().upper() == "Y":
+                    continue
+                app = r.get("Appl_No", "").strip().zfill(6)
+                dt = parse_date(r.get("Patent_Expire_Date_Text"))
+                if dt and (app not in ob_patents or dt > ob_patents[app]):
+                    ob_patents[app] = dt
+                pno = r.get("Patent_No", "").strip()
+                if pno:
+                    ob_patent_nums.setdefault(app, set()).add(pno)
+            for r in ob_rows("exclusivity.txt"):
+                app = r.get("Appl_No", "").strip().zfill(6)
+                dt = parse_date(r.get("Exclusivity_Date"))
+                if dt and (app not in ob_exclusivity or dt > ob_exclusivity[app]):
+                    ob_exclusivity[app] = dt
+
+    dbfile = ROOT / "database/public.sqlite"
+    with tempfile.NamedTemporaryFile(dir=dbfile.parent, delete=False) as temp:
+        tmp = Path(temp.name)
     try:
         with sqlite3.connect(tmp) as db:
-            db.executescript('CREATE TABLE companies(ticker TEXT PRIMARY KEY,name TEXT,exchange TEXT,source TEXT); CREATE TABLE products(ticker TEXT REFERENCES companies, name TEXT, applicant TEXT, application TEXT, PRIMARY KEY(ticker,name,application)); CREATE TABLE metadata(as_of TEXT);')
-            db.execute('PRAGMA foreign_keys=ON')
-            owners={}
-            for r in json.loads((folder/'nasdaq.json').read_text())['data']['rows']:
-                t=r['symbol']; name=r['name']
-                if r['industry'].strip() not in INDUSTRIES or t not in listings or re.search(r'warrants?|preferred stock|rights to|units consisting',name,re.I):continue
-                name=re.split(r' (?:Common (?:Stock|Shares)|Ordinary Shares|American Depositary|ADS representing|Class [AB] Common)',name,flags=re.I)[0]
-                db.execute('insert into companies values(?,?,?,?)',(t,name,listings[t],'https://www.nasdaq.com'+r['url']))
-                for alias in [name,*ALIASES.get(t,[])]:owners.setdefault(norm(alias),set()).add(t)
-            with zipfile.ZipFile(folder/'fda.zip') as z:
-                def rows(name):return csv.DictReader(io.StringIO(z.read(name+'.txt').decode('cp1252',errors='replace')),delimiter='\t')
-                applications={r['ApplNo']:r['SponsorName'] for r in rows('Applications')}
-                for r in rows('Products'):
-                    app=r['ApplNo']; applicant=applications.get(app,''); ts=owners.get(norm(applicant),set())
-                    if len(ts)==1 and r['DrugName'].strip():db.execute('insert or ignore into products values(?,?,?,?)',(next(iter(ts)),r['DrugName'].strip(),applicant,app))
-            counts=[db.execute('select count(*) from '+t).fetchone()[0] for t in ('companies','products')]
-            if min(counts)<100:raise ValueError('Unexpected upstream coverage; previous database retained')
-            db.execute('insert into metadata values(?)',(datetime.date.today().isoformat(),))
-        os.replace(tmp,dbfile)
-        print('Issuer listings, FDA product/application references:',*counts)
-    finally:tmp.unlink(missing_ok=True)
-if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--inputs',type=Path);args=parser.parse_args()
+            db.executescript(
+                """
+                CREATE TABLE companies(ticker TEXT PRIMARY KEY, name TEXT, exchange TEXT, source TEXT);
+                CREATE TABLE products(
+                    ticker TEXT REFERENCES companies,
+                    name TEXT,
+                    applicant TEXT,
+                    application TEXT,
+                    appl_type TEXT,
+                    ingredient TEXT,
+                    form TEXT,
+                    marketing_status TEXT,
+                    approval_date TEXT,
+                    patent_expiry TEXT,
+                    exclusivity_expiry TEXT,
+                    protection_expiry TEXT,
+                    protection_kind TEXT,
+                    patent_count INTEGER,
+                    PRIMARY KEY(ticker, name, application)
+                );
+                CREATE TABLE company_financials(
+                    ticker TEXT PRIMARY KEY REFERENCES companies,
+                    cik INTEGER,
+                    period TEXT,
+                    revenue_usd REAL,
+                    operating_income_usd REAL,
+                    net_income_usd REAL,
+                    rd_usd REAL,
+                    cash_usd REAL,
+                    cash_date TEXT,
+                    source TEXT
+                );
+                CREATE TABLE metadata(as_of TEXT);
+                """
+            )
+            db.execute("PRAGMA foreign_keys=ON")
+            owners: dict[str, set[str]] = {}
+            covered_tickers: set[str] = set()
+            for r in json.loads((folder / "nasdaq.json").read_text())["data"]["rows"]:
+                t = r["symbol"]
+                name = r["name"]
+                if (
+                    r["industry"].strip() not in INDUSTRIES
+                    or t not in listings
+                    or re.search(r"warrants?|preferred stock|rights to|units consisting", name, re.I)
+                ):
+                    continue
+                name = re.split(
+                    r" (?:Common (?:Stock|Shares)|Ordinary Shares|American Depositary|ADS representing|Class [AB] Common)",
+                    name,
+                    flags=re.I,
+                )[0]
+                db.execute(
+                    "insert into companies values(?,?,?,?)",
+                    (t, name, listings[t], "https://www.nasdaq.com" + r["url"]),
+                )
+                covered_tickers.add(t)
+                for alias in [name, *ALIASES.get(t, [])]:
+                    owners.setdefault(norm(alias), set()).add(t)
+
+            with zipfile.ZipFile(folder / "fda.zip") as z:
+                def fda_rows(name: str):
+                    return csv.DictReader(
+                        io.StringIO(z.read(name + ".txt").decode("cp1252", errors="replace")),
+                        delimiter="\t",
+                    )
+
+                applications = {
+                    r["ApplNo"].strip(): (r.get("SponsorName", "").strip(), r.get("ApplType", "").strip().upper())
+                    for r in fda_rows("Applications")
+                }
+                orig_ap: dict[str, str] = {}
+                any_ap: dict[str, str] = {}
+                if "Submissions.txt" in z.namelist():
+                    for r in fda_rows("Submissions"):
+                        if r.get("SubmissionStatus", "").strip().upper() != "AP":
+                            continue
+                        dt = parse_date(r.get("SubmissionStatusDate"))
+                        if not dt:
+                            continue
+                        app_norm = r["ApplNo"].strip().zfill(6)
+                        if app_norm not in any_ap or dt < any_ap[app_norm]:
+                            any_ap[app_norm] = dt
+                        if r.get("SubmissionType", "").strip().upper() == "ORIG":
+                            if app_norm not in orig_ap or dt < orig_ap[app_norm]:
+                                orig_ap[app_norm] = dt
+
+                mkt_by_prod: dict[tuple[str, str], tuple[str, int]] = {}
+                if "MarketingStatus.txt" in z.namelist():
+                    for r in fda_rows("MarketingStatus"):
+                        app_norm = r["ApplNo"].strip().zfill(6)
+                        pno = r.get("ProductNo", "").strip()
+                        mid = r.get("MarketingStatusID", "").strip()
+                        label, rank = MKT_PRIORITY.get(mid, ("Unknown", 0))
+                        key = (app_norm, pno)
+                        if key not in mkt_by_prod or rank > mkt_by_prod[key][1]:
+                            mkt_by_prod[key] = (label, rank)
+
+                agg: dict[tuple[str, str, str], dict] = {}
+                for r in fda_rows("Products"):
+                    app_raw = r["ApplNo"].strip()
+                    drug_name = r.get("DrugName", "").strip()
+                    if not drug_name:
+                        continue
+                    applicant, appl_type = applications.get(app_raw, ("", ""))
+                    ts = owners.get(norm(applicant), set())
+                    if len(ts) != 1:
+                        continue
+                    ticker = next(iter(ts))
+                    app_norm = app_raw.zfill(6)
+                    pno = r.get("ProductNo", "").strip()
+                    mkt_label, mkt_rank = mkt_by_prod.get((app_norm, pno), ("Unknown", 0))
+                    ing = r.get("ActiveIngredient", "").strip()
+                    form = r.get("Form", "").strip()
+                    key = (ticker, drug_name, app_raw)
+                    cur = agg.get(key)
+                    if cur is None:
+                        agg[key] = {
+                            "applicant": applicant,
+                            "app_norm": app_norm,
+                            "appl_type": appl_type or ob_type.get(app_norm, ""),
+                            "ingredient": ing,
+                            "form": form,
+                            "mkt_label": mkt_label,
+                            "mkt_rank": mkt_rank,
+                        }
+                    else:
+                        if ing and len(ing) > len(cur["ingredient"]):
+                            cur["ingredient"] = ing
+                        if form and not cur["form"]:
+                            cur["form"] = form
+                        if mkt_rank > cur["mkt_rank"]:
+                            cur["mkt_label"] = mkt_label
+                            cur["mkt_rank"] = mkt_rank
+
+                for (ticker, drug_name, app_raw), meta in agg.items():
+                    app_norm = meta["app_norm"]
+                    appl_type = meta["appl_type"]
+                    approval_date = (
+                        orig_ap.get(app_norm)
+                        or any_ap.get(app_norm)
+                        or ob_approval.get(app_norm)
+                    )
+                    pat_exp = ob_patents.get(app_norm)
+                    exc_exp = ob_exclusivity.get(app_norm)
+                    ob_max = max([d for d in (pat_exp, exc_exp) if d], default=None)
+                    if ob_max:
+                        prot_exp, prot_kind = ob_max, "Orange Book"
+                    elif appl_type == "BLA" and approval_date:
+                        prot_exp, prot_kind = add_years(approval_date, 12), "BLA 12Y statutory"
+                    else:
+                        prot_exp, prot_kind = None, None
+                    db.execute(
+                        "insert or ignore into products values(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        (
+                            ticker,
+                            drug_name,
+                            meta["applicant"],
+                            app_raw,
+                            appl_type or None,
+                            meta["ingredient"] or None,
+                            meta["form"] or None,
+                            meta["mkt_label"] if meta["mkt_label"] != "Unknown" else None,
+                            approval_date,
+                            pat_exp,
+                            exc_exp,
+                            prot_exp,
+                            prot_kind,
+                            len(ob_patent_nums.get(app_norm, ())),
+                        ),
+                    )
+
+            if not skip_sec:
+                sec_data = build_sec_financials(covered_tickers, folder / "sec_tickers.json")
+                for ticker, fin in sec_data.items():
+                    db.execute(
+                        "insert or replace into company_financials values(?,?,?,?,?,?,?,?,?,?)",
+                        (
+                            ticker,
+                            fin["cik"],
+                            fin["period"],
+                            fin["revenue_usd"],
+                            fin["operating_income_usd"],
+                            fin["net_income_usd"],
+                            fin["rd_usd"],
+                            fin["cash_usd"],
+                            fin["cash_date"],
+                            fin["source"],
+                        ),
+                    )
+
+            counts = [
+                db.execute("select count(*) from " + t).fetchone()[0]
+                for t in ("companies", "products", "company_financials")
+            ]
+            if counts[0] < 100 or counts[1] < 100:
+                raise ValueError("Unexpected upstream coverage; previous database retained")
+            db.execute("insert into metadata values(?)", (datetime.date.today().isoformat(),))
+        os.replace(tmp, dbfile)
+        print("Companies, Enriched FDA Products, SEC Financials:", *counts)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inputs", type=Path)
+    parser.add_argument("--skip-sec", action="store_true")
+    args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
-        folder=args.inputs or Path(tmp)
+        folder = args.inputs or Path(tmp)
         if not args.inputs:
-            for name,url in INPUTS.items():subprocess.run(['curl','-fsSL','--retry','2','--max-time','90','-A','Mozilla/5.0',url,'-o',str(folder/name)],check=True)
-        load(folder)
+            for name, url in INPUTS.items():
+                if args.skip_sec and name == "sec_tickers.json":
+                    continue
+                cmd = ["curl", "-fsSL", "--retry", "2", "--max-time", "90"]
+                if "sec.gov" in url:
+                    cmd += ["-H", f"User-Agent: {SEC_UA}"]
+                else:
+                    cmd += ["-A", "Mozilla/5.0"]
+                cmd += [url, "-o", str(folder / name)]
+                subprocess.run(cmd, check=True)
+        load(folder, skip_sec=args.skip_sec)

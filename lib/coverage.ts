@@ -27,10 +27,25 @@ export async function readCoverage(): Promise<Coverage> {
           }) satisfies RegistryTrial,
       );
     const ids = new Set(catalog.companies.map((c) => c.id));
+    const financials: NonNullable<Coverage["financials"]> = {};
+    for (const c of catalog.companies) {
+      if (!c.financials) continue;
+      const f = c.financials;
+      const obs = (v: number | null, dt = f.period) =>
+        v === null ? null : { value: v, unit: "USD", date: dt, source: f.source };
+      financials[c.id] = {
+        revenue: obs(f.revenueUsd),
+        operatingIncome: obs(f.operatingIncomeUsd),
+        netIncome: obs(f.netIncomeUsd),
+        rd: obs(f.rdUsd),
+        cash: obs(f.cashUsd, f.cashDate || f.period),
+      };
+    }
     return {
       ...catalog,
       trials: trials.filter((t) => ids.has(t.ticker)),
       prices: await recentPrices(catalog.companies.map((c) => c.ticker)),
+      financials,
     };
   } finally {
     db.close();

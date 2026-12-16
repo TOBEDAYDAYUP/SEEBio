@@ -1,10 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { PublicCompany } from "../lib/public-types";
 import type { ClosePoint, RegistryTrial } from "../lib/coverage-types";
+import {
+  matchesHorizon,
+  modelCompanyProducts,
+  type HorizonFilter,
+} from "../lib/valuation";
 import { PriceChart, move, percent, price } from "./PriceChart";
+import { StudyModal } from "./StudyModal";
+import { CompanyValuationDesk } from "./ValuationModel";
 import styles from "./Issuer.module.css";
 
 const tabs = [
@@ -12,13 +19,14 @@ const tabs = [
   ["products", "Products"],
   ["pipeline", "Pipeline"],
   ["filings", "Filings"],
-  ["markets", "Market model"],
+  ["markets", "Market & MCTS"],
 ] as const;
 
 type IssuerProps = {
   company: PublicCompany;
   trials: RegistryTrial[];
   prices: ClosePoint[];
+  asOf?: string;
   tab: string;
   followed: boolean;
   toggle: () => void;
@@ -42,6 +50,15 @@ function displayStatus(value: string) {
     .replace(/phase\s*(\d)/gi, "Phase $1")
     .replace(/^\w/, (c) => c.toUpperCase());
 }
+function compactUsd(v: number | null | undefined) {
+  if (v === null || v === undefined || !Number.isFinite(v)) return "—";
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    notation: Math.abs(v) >= 1e6 ? "compact" : "standard",
+    maximumFractionDigits: Math.abs(v) >= 1e6 ? 2 : 0,
+  }).format(v);
+}
 function Source({
   href,
   children,
@@ -57,44 +74,177 @@ function Source({
   );
 }
 
-function filingForm(title: string) {
-  const m = title.match(/\b(10-K|10-Q|8-K|20-F|6-K|DEF\s*14A|S-1|S-3|424B\d*)\b/i);
-  return m ? m[1].toUpperCase() : "Filing";
-}
+const PRODUCT_HORIZONS: [HorizonFilter, string][] = [
+  ["all", "All"],
+  ["exp1", "Expiring ≤ 1Y"],
+  ["exp5", "Expiring ≤ 5Y"],
+  ["exp10", "Expiring ≤ 10Y"],
+  ["protected", "Active Protection"],
+  ["active", "Active Rx"],
+];
 
-function Products({ company }: { company: PublicCompany }) {
+function Products({
+  company,
+  asOf,
+  onModelProduct,
+}: {
+  company: PublicCompany;
+  asOf: string;
+  onModelProduct: (drugName: string) => void;
+}) {
   const [q, setQ] = useState("");
+  const [horizon, setHorizon] = useState<HorizonFilter>("all");
+  const [sort, setSort] = useState("approved_desc");
   const [page, setPage] = useState(0);
-  const needle = q.trim().toLowerCase();
-  const filtered = company.drugs.filter((d) =>
-    (d.name + " " + d.applicant).toLowerCase().includes(needle),
+
+  const modeled = useMemo(
+    () => modelCompanyProducts(company, asOf),
+    [company, asOf],
   );
+
+  const horizonCounts = useMemo(() => {
+    const m: Record<HorizonFilter, number> = {
+      all: modeled.length,
+      exp1: 0,
+      exp5: 0,
+      exp10: 0,
+      protected: 0,
+      active: 0,
+    };
+    for (const item of modeled) {
+      if (matchesHorizon(item.drug, "exp1", asOf)) m.exp1++;
+      if (matchesHorizon(item.drug, "exp5", asOf)) m.exp5++;
+      if (matchesHorizon(item.drug, "exp10", asOf)) m.exp10++;
+      if (matchesHorizon(item.drug, "protected", asOf)) m.protected++;
+      if (matchesHorizon(item.drug, "active", asOf)) m.active++;
+    }
+    return m;
+  }, [modeled, asOf]);
+
+  const needle = q.trim().toLowerCase();
+  const filtered = useMemo(() => {
+    const list = modeled.filter(
+      (item) =>
+        matchesHorizon(item.drug, horizon, asOf) &&
+        `${item.drug.name} ${item.drug.applicant} ${item.drug.ingredient || ""} ${item.drug.form || ""}`
+          .toLowerCase()
+          .includes(needle),
+    );
+    return list.sort((a, b) => {
+      if (sort === "approved_desc") {
+        return (
+          (b.drug.approvalDate || "").localeCompare(
+            a.drug.approvalDate || "",
+          ) || a.drug.name.localeCompare(b.drug.name)
+        );
+      }
+      if (sort === "approved_asc") {
+        return (
+          (a.drug.approvalDate || "9999").localeCompare(
+            b.drug.approvalDate || "9999",
+          ) || a.drug.name.localeCompare(b.drug.name)
+        );
+      }
+      if (sort === "expiry_asc") {
+        return (
+          (a.drug.protectionExpiry || "9999-12-31").localeCompare(
+            b.drug.protectionExpiry || "9999-12-31",
+          ) || a.drug.name.localeCompare(b.drug.name)
+        );
+      }
+      if (sort === "expiry_desc") {
+        return (
+          (b.drug.protectionExpiry || "").localeCompare(
+            a.drug.protectionExpiry || "",
+          ) || a.drug.name.localeCompare(b.drug.name)
+        );
+      }
+      if (sort === "sales_desc") {
+        return (
+          b.estSalesUsd - a.estSalesUsd ||
+          a.drug.name.localeCompare(b.drug.name)
+        );
+      }
+      if (sort === "margin_desc") {
+        return (
+          b.estMarginPct - a.estMarginPct ||
+          b.estSalesUsd - a.estSalesUsd ||
+          a.drug.name.localeCompare(b.drug.name)
+        );
+      }
+      if (sort === "dcf_desc") {
+        return (
+          b.estDcfUsd - a.estDcfUsd || a.drug.name.localeCompare(b.drug.name)
+        );
+      }
+      return a.drug.name.localeCompare(b.drug.name);
+    });
+  }, [modeled, horizon, asOf, needle, sort]);
+
   const size = 25;
   const last = Math.max(0, Math.ceil(filtered.length / size) - 1);
   const p = Math.min(page, last);
   const shown = filtered.slice(p * size, (p + 1) * size);
+
   return (
     <section className={"panel " + styles.card}>
-      <div className="eyebrow">Drugs@FDA</div>
-      <h2>Product references</h2>
+      <div className="eyebrow">
+        Drugs@FDA + FDA Orange Book + SEC XBRL Anchored Model
+      </div>
+      <h2>Product references &amp; protection cliff</h2>
       {company.drugs.length > 0 && (
-        <div className="toolbar">
-          <input
-            type="search"
-            style={{ minWidth: "220px", flex: "1 1 240px", maxWidth: "380px" }}
-            aria-label="Filter company products"
-            placeholder="Filter by product or FDA applicant"
-            value={q}
-            onChange={(e) => {
-              setQ(e.target.value);
-              setPage(0);
-            }}
-          />
-          <small>
-            {filtered.length.toLocaleString("en-US")} of{" "}
-            {company.drugs.length.toLocaleString("en-US")} products
-          </small>
-        </div>
+        <>
+          <div className="toolbar">
+            <input
+              type="search"
+              style={{ minWidth: "220px", flex: "1 1 240px", maxWidth: "360px" }}
+              aria-label="Filter company products"
+              placeholder="Filter by product, ingredient, or applicant"
+              value={q}
+              onChange={(e) => {
+                setQ(e.target.value);
+                setPage(0);
+              }}
+            />
+            <select
+              aria-label="Sort products"
+              value={sort}
+              onChange={(e) => {
+                setSort(e.target.value);
+                setPage(0);
+              }}
+            >
+              <option value="approved_desc">Approval: Newest → Oldest</option>
+              <option value="approved_asc">Approval: Oldest → Newest</option>
+              <option value="expiry_asc">Patent Expiry: Soonest → Latest</option>
+              <option value="expiry_desc">Patent Expiry: Latest → Soonest</option>
+              <option value="sales_desc">Est. Sales: High → Low</option>
+              <option value="margin_desc">Est. Margin: High → Low</option>
+              <option value="dcf_desc">Market DCF: High → Low</option>
+              <option value="name">Name: A → Z</option>
+            </select>
+            <small>
+              <strong>{filtered.length.toLocaleString("en-US")}</strong> of{" "}
+              {company.drugs.length.toLocaleString("en-US")} products
+            </small>
+          </div>
+          <div className="chips" style={{ marginBottom: "14px" }}>
+            {PRODUCT_HORIZONS.map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                className="chipbtn"
+                aria-pressed={horizon === key}
+                onClick={() => {
+                  setHorizon(key);
+                  setPage(0);
+                }}
+              >
+                {label} ({horizonCounts[key].toLocaleString("en-US")})
+              </button>
+            ))}
+          </div>
+        </>
       )}
       {shown.length ? (
         <>
@@ -102,23 +252,105 @@ function Products({ company }: { company: PublicCompany }) {
             <table>
               <thead>
                 <tr>
-                  <th>Drug or asset</th>
-                  <th>Named FDA applicant</th>
-                  <th>Source</th>
+                  <th>Product &amp; Ingredient</th>
+                  <th>Approved</th>
+                  <th>Patent / Exclusivity</th>
+                  <th className="num">Est. Sales</th>
+                  <th className="num">Est. Margin</th>
+                  <th className="num">Market Model</th>
                 </tr>
               </thead>
               <tbody>
-                {shown.map((d) => (
-                  <tr key={d.name + d.source}>
-                    <td>
-                      <strong>{d.name}</strong>
-                    </td>
-                    <td>{d.applicant}</td>
-                    <td>
-                      <Source href={d.source}>Drugs@FDA ↗</Source>
-                    </td>
-                  </tr>
-                ))}
+                {shown.map((item) => {
+                  const d = item.drug;
+                  const rem = item.remainingProtectionYears;
+                  return (
+                    <tr key={item.key}>
+                      <td>
+                        <div style={{ display: "flex", gap: "6px", alignItems: "center", flexWrap: "wrap" }}>
+                          <strong>{d.name}</strong>
+                          {d.applType && (
+                            <span className="badge badge-neutral">
+                              {d.applType}
+                            </span>
+                          )}
+                          {d.status && (
+                            <span
+                              className={
+                                d.status === "Discontinued"
+                                  ? "badge badge-neutral"
+                                  : "badge badge-up"
+                              }
+                            >
+                              {d.status}
+                            </span>
+                          )}
+                        </div>
+                        <small className="subline">
+                          {d.ingredient ? `${d.ingredient} · ` : ""}
+                          <Source href={d.source}>Appl #{d.application} ↗</Source>
+                        </small>
+                      </td>
+                      <td style={{ whiteSpace: "nowrap" }}>
+                        {d.approvalDate || "—"}
+                      </td>
+                      <td>
+                        {d.protectionExpiry ? (
+                          <div>
+                            <span
+                              className={
+                                rem !== null && rem >= 0 && rem <= 5
+                                  ? "badge badge-down"
+                                  : rem !== null && rem > 5
+                                    ? "badge badge-accent"
+                                    : "badge badge-neutral"
+                              }
+                            >
+                              {d.protectionExpiry}
+                            </span>
+                            <small className="subline">
+                              {rem !== null
+                                ? rem >= 0
+                                  ? `${rem.toFixed(1)}y left`
+                                  : "Expired"
+                                : ""}{" "}
+                              {d.protectionKind ? `· ${d.protectionKind}` : ""}
+                            </small>
+                          </div>
+                        ) : (
+                          "—"
+                        )}
+                      </td>
+                      <td className="num">
+                        {item.estSalesUsd > 0 ? (
+                          <div>
+                            <strong>{compactUsd(item.estSalesUsd)}</strong>
+                            <small className="subline">Model est.</small>
+                          </div>
+                        ) : (
+                          "—"
+                        )}
+                      </td>
+                      <td className="num">
+                        {item.estSalesUsd > 0
+                          ? `${item.estMarginPct.toFixed(1)}%`
+                          : "—"}
+                      </td>
+                      <td className="num">
+                        <div style={{ display: "inline-grid", gap: "4px", justifyItems: "end" }}>
+                          <strong>{compactUsd(item.estDcfUsd)}</strong>
+                          <button
+                            type="button"
+                            className="small"
+                            onClick={() => onModelProduct(d.name)}
+                          >
+                            Model →
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -139,14 +371,12 @@ function Products({ company }: { company: PublicCompany }) {
       ) : (
         <p>
           {company.drugs.length
-            ? "No product references match your filter."
+            ? "No product references match these filters."
             : "Product-level references are unavailable in this company snapshot."}
         </p>
       )}
       <small>
-        Each reference links a product and application to its recorded FDA
-        applicant. Current sales, active marketing and regional rights require
-        separate evidence.
+        Approval dates and marketing status come from Drugs@FDA; patent &amp; exclusivity dates come from the FDA Orange Book (plus 12Y statutory exclusivity for BLA biologics). Product-level sales, margin, and DCF are quantitative estimates ({modeled[0]?.basis || "Model est."}) anchored to disclosed SEC totals where available.
       </small>
     </section>
   );
@@ -155,6 +385,7 @@ function Products({ company }: { company: PublicCompany }) {
 function Pipeline({ trials }: { trials: RegistryTrial[] }) {
   const [q, setQ] = useState("");
   const [phase, setPhase] = useState("All phases");
+  const [activeStudy, setActiveStudy] = useState<RegistryTrial | null>(null);
   const needle = q.trim().toLowerCase();
   const records = trials.filter(
     (t) =>
@@ -211,10 +442,23 @@ function Pipeline({ trials }: { trials: RegistryTrial[] }) {
               {records.map((t) => (
                 <tr key={t.id}>
                   <td>
-                    <Source href={t.source}>{t.id}</Source>
-                    <div className={styles.studyTitle}>{t.title}</div>
+                    <button
+                      type="button"
+                      className="text-link-btn"
+                      onClick={() => setActiveStudy(t)}
+                    >
+                      {t.id} · {t.title}
+                    </button>
                     <small>
-                      {t.sponsor} · Updated {t.date}
+                      {t.sponsor} · Updated {t.date} ·{" "}
+                      <button
+                        type="button"
+                        className="text-link-btn"
+                        style={{ fontSize: "inherit" }}
+                        onClick={() => setActiveStudy(t)}
+                      >
+                        Protocol details →
+                      </button>
                     </small>
                   </td>
                   <td>{t.interventions.join(", ") || "Unspecified"}</td>
@@ -242,21 +486,63 @@ function Pipeline({ trials }: { trials: RegistryTrial[] }) {
         </p>
       )}
       <small>
-        Each phase belongs to its registered study. Completion dates refer to
-        the registry milestone. Results may appear separately.
+        Click any study to inspect its ClinicalTrials.gov protocol summary, arms, primary endpoints, and eligibility criteria.
       </small>
+      {activeStudy && (
+        <StudyModal trial={activeStudy} onClose={() => setActiveStudy(null)} />
+      )}
     </section>
   );
+}
+
+function filingForm(title: string) {
+  const m = title.match(/\b(10-K|10-Q|8-K|20-F|6-K|DEF\s*14A|S-1|S-3|424B\d*)\b/i);
+  return m ? m[1].toUpperCase() : "Filing";
 }
 
 function Filings({ company }: { company: PublicCompany }) {
   const filings = [...(company.filings ?? [])].sort((a, b) =>
     b.date.localeCompare(a.date),
   );
+  const f = company.financials;
   return (
     <section className={"panel " + styles.card}>
-      <div className="eyebrow">Financial evidence</div>
-      <h2>Financial statements & filings</h2>
+      <div className="eyebrow">SEC EDGAR XBRL &amp; Disclosures</div>
+      <h2>Financial statements &amp; filings</h2>
+      {f && (
+        <div className="kpigrid" style={{ marginBottom: "18px" }}>
+          <div className="kpicard">
+            <span>Revenue ({f.period})</span>
+            <strong>{compactUsd(f.revenueUsd)}</strong>
+            <small>
+              <Source href={f.source}>SEC XBRL ↗</Source>
+            </small>
+          </div>
+          <div className="kpicard">
+            <span>Operating income</span>
+            <strong>{compactUsd(f.operatingIncomeUsd)}</strong>
+            <small>
+              {f.revenueUsd && f.operatingIncomeUsd != null
+                ? `${((f.operatingIncomeUsd / f.revenueUsd) * 100).toFixed(1)}% op margin`
+                : f.period}
+            </small>
+          </div>
+          <div className="kpicard">
+            <span>R&amp;D expense</span>
+            <strong>{compactUsd(f.rdUsd)}</strong>
+            <small>
+              {f.revenueUsd && f.rdUsd != null
+                ? `${((f.rdUsd / f.revenueUsd) * 100).toFixed(1)}% of sales`
+                : f.period}
+            </small>
+          </div>
+          <div className="kpicard">
+            <span>Cash &amp; equivalents</span>
+            <strong>{compactUsd(f.cashUsd)}</strong>
+            <small>{f.cashDate || f.period}</small>
+          </div>
+        </div>
+      )}
       {filings.length > 0 ? (
         <div className="tablewrap">
           <table>
@@ -268,19 +554,19 @@ function Filings({ company }: { company: PublicCompany }) {
               </tr>
             </thead>
             <tbody>
-              {filings.map((f) => (
-                <tr key={f.source + f.date}>
-                  <td style={{ whiteSpace: "nowrap" }}>{f.date}</td>
+              {filings.map((item) => (
+                <tr key={item.source + item.date}>
+                  <td style={{ whiteSpace: "nowrap" }}>{item.date}</td>
                   <td>
                     <span
                       className="badge badge-neutral"
                       style={{ marginRight: "8px" }}
                     >
-                      {filingForm(f.title)}
+                      {filingForm(item.title)}
                     </span>
-                    <Source href={f.source}>{f.title}</Source>
+                    <Source href={item.source}>{item.title}</Source>
                   </td>
-                  <td>{sourceName(f.source)}</td>
+                  <td>{sourceName(item.source)}</td>
                 </tr>
               ))}
             </tbody>
@@ -290,9 +576,7 @@ function Filings({ company }: { company: PublicCompany }) {
         <p>Individual filings have yet to be indexed for this issuer.</p>
       )}
       <p>
-        Open
-        the original filing to review statements, reporting periods and
-        currencies.
+        Open the original filing to review complete footnotes, segment revenue, and accounting policies.
       </p>
       <Source
         href={
@@ -300,222 +584,8 @@ function Filings({ company }: { company: PublicCompany }) {
           encodeURIComponent('"' + company.name + '"')
         }
       >
-        Search SEC EDGAR for {company.name}
+        Search SEC EDGAR for {company.name} ↗
       </Source>
-    </section>
-  );
-}
-
-function Scenario({
-  company,
-  trials,
-}: {
-  company: PublicCompany;
-  trials: RegistryTrial[];
-}) {
-  const product = company.drugs[0];
-  const first = product
-    ? "product:0"
-    : trials[0]
-      ? "trial:" + trials[0].id
-      : "custom";
-  const [context, setContext] = useState(first);
-  const [asset, setAsset] = useState(
-    !product && trials[0]?.interventions.length === 1
-      ? trials[0].interventions[0]
-      : "",
-  );
-  const [indication, setIndication] = useState(
-    !product && trials[0]?.conditions.length === 1
-      ? trials[0].conditions[0]
-      : "",
-  );
-  const [patients, setPatients] = useState("");
-  const [price, setPrice] = useState("");
-  const [share, setShare] = useState("");
-  const study = context.startsWith("trial:")
-    ? trials.find((t) => t.id === context.slice(6))
-    : undefined;
-  const drug = context.startsWith("product:")
-    ? company.drugs[Number(context.slice(8))]
-    : undefined;
-  const reference = study?.source ?? drug?.source;
-  const assetName = drug?.name ?? asset.trim();
-  const eligible = Number(patients),
-    annualPrice = Number(price),
-    fraction = Number(share) / 100;
-  const computed = eligible * fraction * annualPrice;
-  const valid =
-    assetName.length > 0 &&
-    indication.trim().length > 0 &&
-    patients !== "" &&
-    price !== "" &&
-    share !== "" &&
-    Number.isSafeInteger(eligible) &&
-    eligible >= 0 &&
-    Number.isFinite(annualPrice) &&
-    annualPrice >= 0 &&
-    Number.isFinite(fraction) &&
-    fraction >= 0 &&
-    fraction <= 1 &&
-    Number.isFinite(computed);
-  function switchContext(value: string) {
-    const selected = value.startsWith("trial:")
-      ? trials.find((t) => t.id === value.slice(6))
-      : undefined;
-    setContext(value);
-    setAsset(
-      selected?.interventions.length === 1 ? selected.interventions[0] : "",
-    );
-    setIndication(
-      selected?.conditions.length === 1 ? selected.conditions[0] : "",
-    );
-    setPatients("");
-    setPrice("");
-    setShare("");
-  }
-  return (
-    <section className={"panel " + styles.card}>
-      <div className="eyebrow">User-defined scenario · USD</div>
-      <h2>Market opportunity</h2>
-      <p>
-        Estimate annual gross opportunity for an asset and indication linked to{" "}
-        {company.name}. Supply an eligible patient count for your chosen
-        geography and treatment setting.
-      </p>
-      <div className={styles.form}>
-        <label>
-          Research context
-          <select
-            value={context}
-            onChange={(e) => switchContext(e.target.value)}
-          >
-            {company.drugs.length > 0 && (
-              <optgroup label="Company products">
-                {company.drugs.map((p, i) => (
-                  <option value={"product:" + i} key={p.name + p.source}>
-                    {p.name}
-                  </option>
-                ))}
-              </optgroup>
-            )}
-            {trials.length > 0 && (
-              <optgroup label="Registered studies">
-                {trials.map((t) => (
-                  <option value={"trial:" + t.id} key={t.id}>
-                    {t.id} · {t.title}
-                  </option>
-                ))}
-              </optgroup>
-            )}
-            <option value="custom">Enter a research hypothesis</option>
-          </select>
-        </label>
-        {!drug && (
-          <label>
-            Asset or intervention
-            <input
-              value={asset}
-              onChange={(e) => setAsset(e.target.value)}
-              list="issuer-interventions"
-              placeholder="Enter the asset name"
-            />
-            <datalist id="issuer-interventions">
-              {study?.interventions.map((n) => (
-                <option key={n} value={n} />
-              ))}
-            </datalist>
-          </label>
-        )}
-        <label>
-          Indication / patient subgroup
-          <input
-            value={indication}
-            onChange={(e) => setIndication(e.target.value)}
-            list="issuer-indications"
-            placeholder="Enter the target population"
-          />
-          <datalist id="issuer-indications">
-            {study?.conditions.map((n) => (
-              <option key={n} value={n} />
-            ))}
-          </datalist>
-        </label>
-        <label>
-          Eligible patients
-          <input
-            type="number"
-            min="0"
-            step="1"
-            placeholder="Patients"
-            value={patients}
-            onChange={(e) => setPatients(e.target.value)}
-          />
-        </label>
-        <label>
-          Treatment penetration (%)
-          <input
-            type="number"
-            min="0"
-            max="100"
-            step="any"
-            placeholder="0–100"
-            value={share}
-            onChange={(e) => setShare(e.target.value)}
-          />
-        </label>
-        <label>
-          Annual price per treated patient (USD)
-          <input
-            type="number"
-            min="0"
-            step="any"
-            placeholder="USD per patient-year"
-            value={price}
-            onChange={(e) => setPrice(e.target.value)}
-          />
-        </label>
-      </div>
-      {reference && (
-        <small>
-          Research context from{" "}
-          <Source href={reference}>{study?.id ?? drug?.name}</Source>.
-          Population, penetration and price are user assumptions.
-        </small>
-      )}
-      <div className={styles.result} aria-live="polite">
-        <span>Annual gross opportunity</span>
-        <strong>
-          {valid
-            ? Intl.NumberFormat("en-US", {
-                style: "currency",
-                currency: "USD",
-                maximumFractionDigits: 0,
-              }).format(computed)
-            : "—"}
-        </strong>
-        <small>
-          {valid
-            ? assetName +
-              " · " +
-              indication +
-              " · " +
-              Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(
-                eligible * fraction,
-              ) +
-              " modeled treated patients"
-            : "Enter an asset, indication and valid scenario inputs to calculate the result."}
-        </small>
-      </div>
-      <details>
-        <summary>Calculation and limitations</summary>
-        <p>
-          Eligible patients × treatment penetration × annual price per patient.
-          This one-year scenario excludes rebates, treatment discontinuation,
-          geographic rights and timing. A registry entry alone does not
-          establish an approved indication or commercial ownership.
-        </p>
-      </details>
     </section>
   );
 }
@@ -524,11 +594,16 @@ export function Issuer({
   company,
   trials,
   prices,
+  asOf = new Date().toISOString().slice(0, 10),
   tab,
   followed,
   toggle,
 }: IssuerProps) {
-  const key = tab.trim().toLowerCase();
+  const [focusAsset, setFocusAsset] = useState("");
+  const [activeTabOverride, setActiveTabOverride] = useState<string | null>(
+    null,
+  );
+  const key = (activeTabOverride ?? tab).trim().toLowerCase();
   const aliases: Record<string, string> = {
     financials: "filings",
     opportunity: "markets",
@@ -605,6 +680,7 @@ export function Issuer({
             scroll={false}
             href={issuerLink(company.id, id)}
             aria-current={selected === id ? "page" : undefined}
+            onClick={() => setActiveTabOverride(id)}
           >
             <span>{label}</span>
             {tabCounts[id] !== undefined && <b>{tabCounts[id]}</b>}
@@ -623,6 +699,7 @@ export function Issuer({
                 key={id}
                 className="panel"
                 href={issuerLink(company.id, String(id))}
+                onClick={() => setActiveTabOverride(String(id))}
               >
                 <span>{label}</span>
                 <strong>{value}</strong>
@@ -656,7 +733,10 @@ export function Issuer({
                       {company.filings[0].title}
                     </Source>
                   </h2>
-                  <Link href={issuerLink(company.id, "filings")}>
+                  <Link
+                    href={issuerLink(company.id, "filings")}
+                    onClick={() => setActiveTabOverride("filings")}
+                  >
                     View all {company.filings.length} filings →
                   </Link>
                 </section>
@@ -678,11 +758,26 @@ export function Issuer({
           )}
         </div>
       )}
-      {selected === "products" && <Products company={company} />}
+      {selected === "products" && (
+        <Products
+          company={company}
+          asOf={asOf}
+          onModelProduct={(name) => {
+            setFocusAsset(name);
+            setActiveTabOverride("markets");
+          }}
+        />
+      )}
       {selected === "pipeline" && <Pipeline key={company.id} trials={scoped} />}
       {selected === "filings" && <Filings company={company} />}
       {selected === "markets" && (
-        <Scenario key={company.id} company={company} trials={scoped} />
+        <CompanyValuationDesk
+          key={company.id}
+          company={company}
+          trials={scoped}
+          asOf={asOf}
+          initialAsset={focusAsset}
+        />
       )}
     </article>
   );

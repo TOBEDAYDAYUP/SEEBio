@@ -9,6 +9,7 @@ const paths: Record<string, string> = {
   screener: "M3 6h18M3 12h18M3 18h18 M8 3v6m8 0v6m-7 0v6",
   opportunity: "M3 20V5m0 15h18M6 15l5-5 4 2 6-8",
   compare: "M3 20h18M5 17v-6h3v6zm6 0V4h3v13zm6 0V8h3v9z",
+  mcts: "M5 5h4v4H5zm10 1h4v4h-4zM10 16h4v4h-4zM9 7h6M7 9l4 7m6-6-4 6",
   ai: "m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z",
   watchlist:
     "m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3-5.7-3-5.7 3 1.1-6.3L3 9.7l6.3-.9z",

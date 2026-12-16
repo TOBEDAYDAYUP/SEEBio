@@ -1,5 +1,11 @@
 import { openResearchDatabase } from "./sqlite";
 import type { PublicCatalog, PublicCompany } from "./public-types";
+
+const numOrNull = (v: unknown) =>
+  typeof v === "number" && Number.isFinite(v) ? v : null;
+const strOrNull = (v: unknown) =>
+  typeof v === "string" && v.trim() ? v.trim() : null;
+
 export async function readPublicCatalog(): Promise<PublicCatalog> {
   const db = openResearchDatabase("public.sqlite");
   try {
@@ -18,19 +24,65 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
         filings: [],
       });
     }
+    const prodCols = new Set(
+      db
+        .prepare("PRAGMA table_info(products)")
+        .all()
+        .map((c) => String(c.name)),
+    );
+    const enriched = prodCols.has("protection_expiry");
     for (const p of db
       .prepare("SELECT * FROM products ORDER BY name,application")
       .all()) {
-      byId
-        .get(String(p.ticker))
-        ?.drugs.push({
-          name: String(p.name),
-          applicant: String(p.applicant),
-          source:
-            "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=" +
-            p.application,
-        });
+      byId.get(String(p.ticker))?.drugs.push({
+        name: String(p.name),
+        applicant: String(p.applicant),
+        application: String(p.application),
+        source:
+          "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=" +
+          p.application,
+        ...(enriched
+          ? {
+              applType: strOrNull(p.appl_type),
+              ingredient: strOrNull(p.ingredient),
+              form: strOrNull(p.form),
+              status: strOrNull(p.marketing_status),
+              approvalDate: strOrNull(p.approval_date),
+              patentExpiry: strOrNull(p.patent_expiry),
+              exclusivityExpiry: strOrNull(p.exclusivity_expiry),
+              protectionExpiry: strOrNull(p.protection_expiry),
+              protectionKind: strOrNull(p.protection_kind),
+              patentCount:
+                typeof p.patent_count === "number" ? p.patent_count : 0,
+            }
+          : {}),
+      });
     }
+    const hasFinTable = Boolean(
+      db
+        .prepare(
+          "SELECT 1 FROM sqlite_master WHERE type='table' AND name='company_financials'",
+        )
+        .get(),
+    );
+    if (hasFinTable) {
+      for (const f of db.prepare("SELECT * FROM company_financials").all()) {
+        const company = byId.get(String(f.ticker));
+        if (!company) continue;
+        company.financials = {
+          cik: Number(f.cik),
+          period: String(f.period),
+          revenueUsd: numOrNull(f.revenue_usd),
+          operatingIncomeUsd: numOrNull(f.operating_income_usd),
+          netIncomeUsd: numOrNull(f.net_income_usd),
+          rdUsd: numOrNull(f.rd_usd),
+          cashUsd: numOrNull(f.cash_usd),
+          cashDate: strOrNull(f.cash_date),
+          source: String(f.source),
+        };
+      }
+    }
+
     const market = openResearchDatabase("market.sqlite");
     try {
       for (const f of market
@@ -50,18 +102,33 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
     try {
       for (const row of evidence.prepare("select * from profiles").all()) {
         const company = byId.get(String(row.ticker));
-        if (company) company.profile = {
-          description: String(row.description), industry: String(row.industry), region: String(row.region),
-          source: "https://www.nasdaq.com/market-activity/stocks/" + company.id + "/company-profile",
-        };
+        if (company)
+          company.profile = {
+            description: String(row.description),
+            industry: String(row.industry),
+            region: String(row.region),
+            source:
+              "https://www.nasdaq.com/market-activity/stocks/" +
+              company.id +
+              "/company-profile",
+          };
       }
-      for (const row of evidence.prepare("select * from disclosures order by date desc").all()) {
+      for (const row of evidence
+        .prepare("select * from disclosures order by date desc")
+        .all()) {
         const company = byId.get(String(row.ticker));
-        if (company && !company.filings.some(f => f.source === row.source))
-          company.filings.push({date: String(row.date), title: "Form " + row.form, source: String(row.source)});
+        if (company && !company.filings.some((f) => f.source === row.source))
+          company.filings.push({
+            date: String(row.date),
+            title: "Form " + row.form,
+            source: String(row.source),
+          });
       }
-      for (const company of byId.values()) company.filings.sort((a,b) => b.date.localeCompare(a.date));
-    } finally { evidence.close(); }
+      for (const company of byId.values())
+        company.filings.sort((a, b) => b.date.localeCompare(a.date));
+    } finally {
+      evidence.close();
+    }
     return {
       asOf: String(db.prepare("SELECT as_of FROM metadata").get()?.as_of),
       companies: [...byId.values()],

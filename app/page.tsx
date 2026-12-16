@@ -28,9 +28,9 @@ const features = [
     "Track expected primary completion dates for registered clinical studies.",
   ],
   [
-    "ai",
-    "AI research",
-    "Explore evidence and trace each research answer back to its inputs.",
+    "mcts",
+    "MCTS & rNPV valuation",
+    "Simulate capital-constrained R&D decision trees alongside automated product market models.",
   ],
 ];
 const href = (v: string) => "/workspace?view=" + v;
