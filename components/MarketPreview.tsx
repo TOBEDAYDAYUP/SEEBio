@@ -26,14 +26,16 @@ export function MarketPreview({
         <h3>
           {name} <small>{ticker}</small>
         </h3>
-        <PriceChart ticker={ticker} points={points} />
-        <div className="pvforecast">
-          <span>FDA product references</span>
-          <b>{products}</b>
-        </div>
-        <div className="pvforecast">
-          <span>Registered studies in coverage</span>
-          <b>{trials}</b>
+        <PriceChart ticker={ticker} points={points} compact />
+        <div className="pvstats">
+          <div>
+            <span>FDA product references</span>
+            <strong>{products.toLocaleString("en-US")}</strong>
+          </div>
+          <div>
+            <span>Registered studies in coverage</span>
+            <strong>{trials.toLocaleString("en-US")}</strong>
+          </div>
         </div>
       </div>
     </div>

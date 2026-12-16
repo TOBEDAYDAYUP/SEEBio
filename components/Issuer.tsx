@@ -4,15 +4,15 @@ import Link from "next/link";
 import { useState } from "react";
 import type { PublicCompany } from "../lib/public-types";
 import type { ClosePoint, RegistryTrial } from "../lib/coverage-types";
-import { PriceChart } from "./PriceChart";
+import { PriceChart, move, percent, price } from "./PriceChart";
 import styles from "./Issuer.module.css";
 
 const tabs = [
   ["overview", "Overview"],
   ["products", "Products"],
-  ["pipeline", "Clinical pipeline"],
-  ["filings", "Financials & filings"],
-  ["markets", "Market opportunity"],
+  ["pipeline", "Pipeline"],
+  ["filings", "Filings"],
+  ["markets", "Market model"],
 ] as const;
 
 type IssuerProps = {
@@ -57,35 +57,90 @@ function Source({
   );
 }
 
+function filingForm(title: string) {
+  const m = title.match(/\b(10-K|10-Q|8-K|20-F|6-K|DEF\s*14A|S-1|S-3|424B\d*)\b/i);
+  return m ? m[1].toUpperCase() : "Filing";
+}
+
 function Products({ company }: { company: PublicCompany }) {
+  const [q, setQ] = useState("");
+  const [page, setPage] = useState(0);
+  const needle = q.trim().toLowerCase();
+  const filtered = company.drugs.filter((d) =>
+    (d.name + " " + d.applicant).toLowerCase().includes(needle),
+  );
+  const size = 25;
+  const last = Math.max(0, Math.ceil(filtered.length / size) - 1);
+  const p = Math.min(page, last);
+  const shown = filtered.slice(p * size, (p + 1) * size);
   return (
     <section className={"panel " + styles.card}>
       <div className="eyebrow">Drugs@FDA</div>
       <h2>Product references</h2>
-      {company.drugs.length ? (
-        <div className="tablewrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Drug or asset</th>
-                <th>Named FDA applicant</th>
-              </tr>
-            </thead>
-            <tbody>
-              {company.drugs.map((d) => (
-                <tr key={d.name + d.source}>
-                  <td>
-                    <Source href={d.source}>{d.name}</Source>
-                  </td>
-                  <td>{d.applicant}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      {company.drugs.length > 0 && (
+        <div className="toolbar">
+          <input
+            type="search"
+            style={{ minWidth: "220px", flex: "1 1 240px", maxWidth: "380px" }}
+            aria-label="Filter company products"
+            placeholder="Filter by product or FDA applicant"
+            value={q}
+            onChange={(e) => {
+              setQ(e.target.value);
+              setPage(0);
+            }}
+          />
+          <small>
+            {filtered.length.toLocaleString("en-US")} of{" "}
+            {company.drugs.length.toLocaleString("en-US")} products
+          </small>
         </div>
+      )}
+      {shown.length ? (
+        <>
+          <div className="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Drug or asset</th>
+                  <th>Named FDA applicant</th>
+                  <th>Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                {shown.map((d) => (
+                  <tr key={d.name + d.source}>
+                    <td>
+                      <strong>{d.name}</strong>
+                    </td>
+                    <td>{d.applicant}</td>
+                    <td>
+                      <Source href={d.source}>Drugs@FDA ↗</Source>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {last > 0 && (
+            <div className="toolbar">
+              <button disabled={!p} onClick={() => setPage(p - 1)}>
+                Previous
+              </button>
+              <small>
+                Page {p + 1} of {last + 1}
+              </small>
+              <button disabled={p >= last} onClick={() => setPage(p + 1)}>
+                Next
+              </button>
+            </div>
+          )}
+        </>
       ) : (
         <p>
-          Product-level references are unavailable in this company snapshot.
+          {company.drugs.length
+            ? "No product references match your filter."
+            : "Product-level references are unavailable in this company snapshot."}
         </p>
       )}
       <small>
@@ -117,8 +172,9 @@ function Pipeline({ trials }: { trials: RegistryTrial[] }) {
         <div className="toolbar">
           <input
             type="search"
+            style={{ minWidth: "220px", flex: "1 1 240px", maxWidth: "360px" }}
             aria-label="Filter company studies"
-            placeholder="Search drug, condition or NCT ID"
+            placeholder="Search drug, condition, or NCT ID"
             value={q}
             onChange={(e) => setQ(e.target.value)}
           />
@@ -164,7 +220,9 @@ function Pipeline({ trials }: { trials: RegistryTrial[] }) {
                   <td>{t.interventions.join(", ") || "Unspecified"}</td>
                   <td>{t.conditions.join(", ") || "Unspecified"}</td>
                   <td>
-                    {displayStatus(t.phase)}
+                    <span className="badge badge-accent">
+                      {displayStatus(t.phase)}
+                    </span>
                     <small>{displayStatus(t.status)}</small>
                   </td>
                   <td>
@@ -212,8 +270,14 @@ function Filings({ company }: { company: PublicCompany }) {
             <tbody>
               {filings.map((f) => (
                 <tr key={f.source + f.date}>
-                  <td>{f.date}</td>
+                  <td style={{ whiteSpace: "nowrap" }}>{f.date}</td>
                   <td>
+                    <span
+                      className="badge badge-neutral"
+                      style={{ marginRight: "8px" }}
+                    >
+                      {filingForm(f.title)}
+                    </span>
                     <Source href={f.source}>{f.title}</Source>
                   </td>
                   <td>{sourceName(f.source)}</td>
@@ -480,24 +544,59 @@ export function Issuer({
       t.ticker === company.id,
   );
   const updated = [...scoped].sort((a, b) => b.date.localeCompare(a.date))[0];
+  const latestClose = prices.at(-1);
+  const dailyMove = move(prices);
+  const tabCounts: Record<string, number | undefined> = {
+    products: company.drugs.length,
+    pipeline: scoped.length,
+    filings: company.filings?.length ?? 0,
+  };
   return (
     <article className={styles.issuer}>
       <Link className={styles.back} href="/workspace?view=companies">
-        ‹ Companies
+        ‹ Back to Companies
       </Link>
       <header className={styles.header}>
         <div>
-          <div className="eyebrow">
-            {company.exchange} · {company.ticker}
+          <div className={styles.headerMeta}>
+            <span className="ticker-tag">{company.ticker}</span>
+            {company.exchange && (
+              <span className="badge badge-neutral">{company.exchange}</span>
+            )}
+            <Source href={company.source}>
+              {sourceName(company.source)} ↗
+            </Source>
           </div>
           <h1>{company.name}</h1>
-          <Source href={company.source}>
-            Issuer source · {sourceName(company.source)}
-          </Source>
         </div>
-        <button aria-pressed={followed} onClick={toggle}>
-          {followed ? "✓ Following" : "+ Follow company"}
-        </button>
+        <div className={styles.headerRight}>
+          {latestClose && (
+            <div className={styles.priceQuote}>
+              <strong>{price(latestClose.close, latestClose.currency)}</strong>
+              <small>
+                <span
+                  className={
+                    dailyMove == null
+                      ? "badge badge-neutral"
+                      : dailyMove >= 0
+                        ? "badge badge-up"
+                        : "badge badge-down"
+                  }
+                >
+                  {percent(dailyMove)}
+                </span>{" "}
+                <span className="muted">{latestClose.date}</span>
+              </small>
+            </div>
+          )}
+          <button
+            className={followed ? "secondary small" : "primary small"}
+            aria-pressed={followed}
+            onClick={toggle}
+          >
+            {followed ? "✓ Following" : "+ Follow company"}
+          </button>
+        </div>
       </header>
       <nav className={styles.tabs} aria-label="Company research sections">
         {tabs.map(([id, label]) => (
@@ -507,17 +606,13 @@ export function Issuer({
             href={issuerLink(company.id, id)}
             aria-current={selected === id ? "page" : undefined}
           >
-            {label}
+            <span>{label}</span>
+            {tabCounts[id] !== undefined && <b>{tabCounts[id]}</b>}
           </Link>
         ))}
       </nav>
       {selected === "overview" && (
         <div className={styles.stack}>
-          {company.profile && <section className={"panel " + styles.card}>
-            <div className="eyebrow">{[company.profile.industry, company.profile.region].filter(Boolean).join(" · ")}</div>
-            <h2>Company profile</h2>
-            <p>{company.profile.description}</p><Source href={company.profile.source}>Nasdaq company profile</Source>
-          </section>}
           <div className={styles.metrics}>
             {[
               ["products", "Referenced products", company.drugs.length],
@@ -535,22 +630,51 @@ export function Issuer({
             ))}
           </div>
           <PriceChart points={prices} ticker={company.ticker} />
-          {company.filings[0] && <section className={"panel " + styles.card}>
-            <div className="eyebrow">Latest indexed disclosure · {company.filings[0].date}</div>
-            <h2><Source href={company.filings[0].source}>{company.filings[0].title}</Source></h2>
-          </section>}
-          {updated && (
+          {company.profile && (
             <section className={"panel " + styles.card}>
               <div className="eyebrow">
-                Latest registry update · {updated.date}
+                {[company.profile.industry, company.profile.region]
+                  .filter(Boolean)
+                  .join(" · ")}
               </div>
-              <h2>{updated.title}</h2>
-              <p>{updated.conditions.join(" · ")}</p>
-              <Source href={updated.source}>
-                {updated.id} · {displayStatus(updated.phase)} ·{" "}
-                {displayStatus(updated.status)}
+              <h2>Company profile</h2>
+              <p>{company.profile.description}</p>
+              <Source href={company.profile.source}>
+                Nasdaq company profile ↗
               </Source>
             </section>
+          )}
+          {(company.filings[0] || updated) && (
+            <div className="grid2">
+              {company.filings[0] && (
+                <section className={"panel " + styles.card}>
+                  <div className="eyebrow">
+                    Latest indexed disclosure · {company.filings[0].date}
+                  </div>
+                  <h2>
+                    <Source href={company.filings[0].source}>
+                      {company.filings[0].title}
+                    </Source>
+                  </h2>
+                  <Link href={issuerLink(company.id, "filings")}>
+                    View all {company.filings.length} filings →
+                  </Link>
+                </section>
+              )}
+              {updated && (
+                <section className={"panel " + styles.card}>
+                  <div className="eyebrow">
+                    Latest registry update · {updated.date}
+                  </div>
+                  <h2>{updated.title}</h2>
+                  <p>{updated.conditions.join(" · ")}</p>
+                  <Source href={updated.source}>
+                    {updated.id} · {displayStatus(updated.phase)} ·{" "}
+                    {displayStatus(updated.status)}
+                  </Source>
+                </section>
+              )}
+            </div>
           )}
         </div>
       )}

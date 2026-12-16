@@ -4,6 +4,18 @@ import type { Coverage } from "../lib/coverage-types";
 import { Table } from "./Records";
 import { stockLink } from "./StockDesk";
 
+function statusClass(status: string) {
+  if (/RECRUITING|ACTIVE/i.test(status) && !/NOT_RECRUITING/i.test(status))
+    return "badge badge-up";
+  return "badge badge-neutral";
+}
+function formatLabel(value: string) {
+  return value
+    .toLowerCase()
+    .replaceAll("_", " ")
+    .replace(/^\w/, (c) => c.toUpperCase());
+}
+
 export function PublicRecords({
   data,
   view,
@@ -15,21 +27,28 @@ export function PublicRecords({
     [page, setPage] = useState(0);
   const text = q.trim().toLowerCase();
   const companyLink = (id: string, tab: string) => {
-    const c = data.companies.find((x) => x.id === id)!;
-    return <a href={stockLink(c, tab)}>{c.ticker}</a>;
+    const c = data.companies.find((x) => x.id === id);
+    if (!c) return <span className="ticker-tag">{id.toUpperCase()}</span>;
+    return (
+      <a className="ticker-tag" href={stockLink(c, tab)}>
+        {c.ticker}
+      </a>
+    );
   };
   const matches = (...s: string[]) => s.join(" ").toLowerCase().includes(text);
   let heads: string[], rows: React.ReactNode[][];
   if (view === "drugs") {
-    heads = ["Product", "Listing", "FDA applicant", "Application"];
+    heads = ["Product", "Listing", "FDA applicant", "Source"];
     rows = data.companies.flatMap((c) =>
       c.drugs
         .filter((p) => matches(p.name, c.ticker, c.name, p.applicant))
         .map((p) => [
-          p.name,
+          <strong>{p.name}</strong>,
           companyLink(c.id, "products"),
           p.applicant,
-          <a href={p.source}>Drugs@FDA record</a>,
+          <a href={p.source} target="_blank" rel="noreferrer">
+            Drugs@FDA ↗
+          </a>,
         ]),
     );
   } else if (view === "diseases") {
@@ -46,11 +65,14 @@ export function PublicRecords({
       .filter(([name, s]) => matches(name, ...s.ids))
       .sort((a, b) => b[1].n - a[1].n)
       .map(([name, s]) => [
-        name,
-        <span>
-          {[...s.ids].map((id) => (
-            <span key={id}>{companyLink(id, "pipeline")} </span>
+        <strong>{name}</strong>,
+        <span className="chips">
+          {[...s.ids].slice(0, 8).map((id) => (
+            <span key={id}>{companyLink(id, "pipeline")}</span>
           ))}
+          {s.ids.size > 8 && (
+            <small className="muted">+{s.ids.size - 8} more</small>
+          )}
         </span>,
         s.n,
       ]);
@@ -60,8 +82,8 @@ export function PublicRecords({
       "Listing",
       "Conditions",
       view === "catalysts"
-        ? "Registered primary completion"
-        : "Latest registry update",
+        ? "Primary completion"
+        : "Registry update",
       "Status",
     ];
     rows = data.trials
@@ -85,11 +107,22 @@ export function PublicRecords({
           : b.date.localeCompare(a.date),
       )
       .map((t) => [
-        <a href={t.source}>{t.title}</a>,
+        <div>
+          <a href={t.source} target="_blank" rel="noreferrer">
+            {t.title}
+          </a>
+          <small className="subline">
+            {t.id} · {formatLabel(t.phase || "NA")}
+          </small>
+        </div>,
         companyLink(t.ticker, "pipeline"),
-        t.conditions.join(", "),
-        view === "catalysts" ? t.completion + " · Estimated" : t.date,
-        t.status.replaceAll("_", " "),
+        t.conditions.slice(0, 3).join(", ") || "Unspecified",
+        view === "catalysts" ? (
+          <span className="badge badge-accent">{t.completion} · Est.</span>
+        ) : (
+          t.date
+        ),
+        <span className={statusClass(t.status)}>{formatLabel(t.status)}</span>,
       ]);
   }
   const last = Math.max(0, Math.ceil(rows.length / 30) - 1),
@@ -98,20 +131,20 @@ export function PublicRecords({
     <>
       <div className="toolbar">
         <input
+          style={{ minWidth: "240px", flex: "1 1 260px", maxWidth: "420px" }}
           aria-label="Search records"
-          placeholder="Search records or ticker"
+          placeholder="Search drug, trial NCT ID, condition, or ticker"
           value={q}
           onChange={(e) => {
             set(e.target.value);
             setPage(0);
           }}
         />
-        <small>{rows.length.toLocaleString()} records</small>
+        <small>{rows.length.toLocaleString("en-US")} records</small>
       </div>
       {view === "catalysts" && (
-        <p className="muted">
-          Expected primary completion dates come from the registry. Results
-          publication dates are tracked separately when available.
+        <p className="muted" style={{ marginBottom: "14px", fontSize: "13px" }}>
+          Estimated primary completion dates come from ClinicalTrials.gov. Results publication dates are tracked separately.
         </p>
       )}
       <Table heads={heads} rows={rows.slice(p * 30, p * 30 + 30)} />
@@ -120,7 +153,7 @@ export function PublicRecords({
           Previous
         </button>
         <small>
-          {p + 1} / {last + 1}
+          Page {p + 1} of {last + 1}
         </small>
         <button disabled={p >= last} onClick={() => setPage(p + 1)}>
           Next

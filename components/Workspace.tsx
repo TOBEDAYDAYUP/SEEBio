@@ -6,18 +6,18 @@ import { useSearchParams } from "next/navigation";
 import Icon from "./Icon";
 import StockDesk, { stockLink } from "./StockDesk";
 import { PublicRecords } from "./PublicRecords";
-import { ThemeSettings } from "./Theme";
+import { ThemeQuickSwitch, ThemeSettings } from "./Theme";
 import type { Coverage } from "../lib/coverage-types";
 
 import { CompanyView } from "./Company";
 import { DiseaseView } from "./Disease";
 import { Asset, EventRecord, url } from "./Records";
 const groups = [
-  ["Research", ["overview", "companies"]],
-  ["Analysis", ["screener", "compare", "ai"]],
-  ["Personal workspace", ["watchlist", "alerts"]],
-  ["Platform", ["methodology", "sources", "settings"]],
+  ["Research", ["overview", "companies", "drugs", "trials", "diseases", "catalysts"]],
+  ["Analysis", ["compare", "ai"]],
+  ["Portfolio", ["watchlist"]],
 ] as const;
+const footViews = ["methodology", "sources", "settings"] as const;
 const labels: Record<string, string> = {
   overview: "Overview",
   companies: "Companies",
@@ -172,50 +172,50 @@ function Information({ view }: { view: string }) {
   const paragraphs: Record<string, [string, string][]> = {
     methodology: [
       [
-        "Fundamental score",
-        "The model takes the arithmetic mean of six illustrative factor scores, each weighted one sixth. Open a company profile to inspect the inputs and coverage.",
+        "Coverage selection",
+        "Covered equities are drawn from public Nasdaq pharmaceutical and biological-products classifications and cross-referenced against Drugs@FDA applications and ClinicalTrials.gov sponsor records.",
       ],
       [
-        "Population forecasts",
-        "The disease model uses a linear trend or compound growth. Low and high scenarios apply half and one-and-a-half times the base growth assumption. The range expresses scenario sensitivity.",
-      ],
-      [
-        "Commercial opportunity",
-        "Annual gross opportunity equals projected population × eligibility × penetration × annual price. Realized sales also depend on access, discounts, treatment duration, and competition.",
+        "Scenario & opportunity modeling",
+        "Annual gross commercial opportunity equals eligible patients × treatment penetration × annual price per patient. Outputs reflect user-supplied assumptions rather than audited revenue forecasts.",
       ],
       [
         "Clinical milestones",
-        "Recruitment status, results publication, regulatory decisions and commercial launch are distinct events. Estimated dates carry an explicit certainty label.",
+        "Estimated primary completion dates and recruitment statuses are imported from ClinicalTrials.gov records with explicit certainty labels.",
+      ],
+      [
+        "Quantitative valuation research lab",
+        "SEEBIO includes an offline Monte Carlo biotech decision-tree research engine evaluating MCTS/PUCT versus static rNPV policies under cost inflation and delay regimes.",
       ],
     ],
     about: [
       [
         "SEEBIO",
-        "A biopharmaceutical research workspace connecting company fundamentals, drug development and disease demand.",
+        "A biopharmaceutical research workspace connecting company disclosures, FDA product applications, registered clinical studies, and equity market history.",
       ],
     ],
     privacy: [
       [
         "Workspace storage",
-        "Followed stocks, share quantities, and display preferences are saved in this browser. Public research is accessible without an account.",
+        "Followed stocks, share quantities, saved screener presets, and display preferences are stored locally in this browser. Public research is accessible without an account.",
       ],
     ],
     terms: [
       [
         "Research use",
-        "This demonstration is provided for educational research. All fictional records and model outputs must be independently verified before use in a real decision.",
+        "SEEBIO aggregates public regulatory, clinical registry, and historical market data for research workflows. Always verify primary SEC filings, FDA labels, and registry entries independently.",
       ],
     ],
     disclaimers: [
       [
         "Interpretation",
-        "SEEBIO provides research tools. Scores, scenario values and fictional study records do not constitute investment or treatment advice.",
+        "SEEBIO provides analytical and data-organization tools. Coverage metrics, clinical milestone schedules, and scenario calculations do not constitute investment or medical advice.",
       ],
     ],
     contact: [
       [
         "Project support",
-        "For issues with this installation, contact the administrator who provided your workspace. Include the affected research page and the snapshot date.",
+        "For issues with this installation, contact the workspace maintainer and include the affected route and snapshot date.",
       ],
     ],
   };
@@ -283,11 +283,14 @@ export default function Workspace() {
     window.addEventListener("keydown", f);
     return () => window.removeEventListener("keydown", f);
   }, []);
+  const navKey = v === "screener" ? "companies" : v === "alerts" ? "watchlist" : v;
+  const hidePageHeader = v === "companies" && Boolean(id) && !rec;
   const title = rec?.n || labels[v] || "Record unavailable";
   let content: React.ReactNode;
   const desk = [
     "overview",
     "watchlist",
+    "alerts",
     "companies",
     "screener",
     "compare",
@@ -327,20 +330,6 @@ export default function Workspace() {
           follow={watch.items}
           toggle={watch.toggle}
         />
-      );
-    else if (v === "alerts")
-      content = (
-        <section className="panel">
-          <h2>Followed study milestones</h2>
-          <p>Estimated primary completion dates for your followed stocks.</p>
-          <PublicRecords
-            view="catalysts"
-            data={{
-              ...data,
-              trials: data.trials.filter((t) => watch.items.includes(t.ticker)),
-            }}
-          />
-        </section>
       );
     else content = <PublicRecords key={v} view={v} data={data} />;
   } else if (v === "settings")
@@ -390,27 +379,50 @@ export default function Workspace() {
             alt="SEEBIO"
           />
         </a>
-        {groups.map(([g, items]) => (
-          <section key={g}>
-            <h4>{g}</h4>
-            {items.map((k) => (
-              <a
-                key={k}
-                title={labels[k]}
-                href={url(k)}
-                className={v === k ? "active" : ""}
-                aria-current={v === k ? "page" : undefined}
-              >
-                <Icon name={k} />
-                <span>{labels[k]}</span>
-              </a>
-            ))}
-          </section>
-        ))}
-        <button className="collapse" onClick={() => setCollapsed(!collapsed)}>
-          <Icon name="panel" />
-          <span>Collapse sidebar</span>
-        </button>
+        <div className="sidenav">
+          {groups.map(([g, items]) => (
+            <section key={g}>
+              <h4>{g}</h4>
+              {items.map((k) => (
+                <a
+                  key={k}
+                  title={labels[k]}
+                  href={url(k)}
+                  className={navKey === k ? "active" : ""}
+                  aria-current={navKey === k ? "page" : undefined}
+                >
+                  <Icon name={k} />
+                  <span>{labels[k]}</span>
+                  {k === "watchlist" && watch.items.length > 0 && (
+                    <b className="nav-badge">{watch.items.length}</b>
+                  )}
+                </a>
+              ))}
+            </section>
+          ))}
+        </div>
+        <div className="sidefoot">
+          {footViews.map((k) => (
+            <a
+              key={k}
+              title={labels[k]}
+              href={url(k)}
+              className={navKey === k ? "active" : ""}
+              aria-current={navKey === k ? "page" : undefined}
+            >
+              <Icon name={k} />
+              <span>{labels[k]}</span>
+            </a>
+          ))}
+          <button
+            className="collapse"
+            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            onClick={() => setCollapsed(!collapsed)}
+          >
+            <Icon name="panel" />
+            <span>{collapsed ? "Expand" : "Collapse sidebar"}</span>
+          </button>
+        </div>
       </aside>
       <div className="maincol">
         <header className="workhead">
@@ -421,45 +433,55 @@ export default function Workspace() {
           >
             <Icon name="menu" />
           </button>
-          <span>
-            Workspace <b>/</b> {labels[v]}
+          <span className="workcrumb">
+            <a href={url("overview")}>Workspace</a> <b>/</b>{" "}
+            {hidePageHeader ? (
+              <>
+                <a href={url("companies")}>Companies</a>
+                <b>/</b>
+                <span>{id.toUpperCase()}</span>
+              </>
+            ) : (
+              labels[v] || "Research"
+            )}
           </span>
           <button className="searchtrigger" onClick={() => setSearch(true)}>
             <Icon name="search" size={16} /> Search research <kbd>⌘ K</kbd>
           </button>
-          <a href={url("ai")} title="AI Research">
-            <Icon name="ai" />
-          </a>
-          <a href={url("alerts")} title="Notifications">
-            <Icon name="alerts" />
-          </a>
-          <a href={url("settings")} title="Profile and settings">
-            <Icon name="user" />
+          <ThemeQuickSwitch />
+          <a href={url("settings")} title="Settings" aria-label="Settings">
+            <Icon name="settings" />
           </a>
         </header>
         <main className="workbody">
-          <div className="worktitle">
-            <div>
-              <span className="kicker">
-                <i />
-                {rec ? labels[v] : "Research workspace"}
-              </span>
-              <h1>
-                {rec && ["companies", "diseases"].includes(v)
-                  ? labels[v] + " research"
-                  : title}
-              </h1>
+          {!hidePageHeader && (
+            <div className="worktitle">
+              <div>
+                <span className="kicker">
+                  <i />
+                  {rec ? labels[v] : "Research workspace"}
+                </span>
+                <h1>
+                  {rec && ["companies", "diseases"].includes(v)
+                    ? labels[v] + " research"
+                    : title}
+                </h1>
+                <div className="dateline">
+                  <i className="dot" />
+                  {rec
+                    ? "Archived demonstration · " + provenance.asOf
+                    : data
+                      ? "Coverage snapshot " +
+                        data.asOf +
+                        " · " +
+                        data.companies.length.toLocaleString("en-US") +
+                        " issuers"
+                      : "Research workspace"}
+                </div>
+              </div>
+              {rec && <span className="pill">Illustrative archive</span>}
             </div>
-            {rec && <span className="pill">Illustrative archive</span>}
-          </div>
-          <div className="dateline">
-            <i className="dot" />
-            {rec
-              ? "Archived demonstration · " + provenance.asOf
-              : data
-                ? "Coverage imported " + data.asOf
-                : "Research workspace"}
-          </div>
+          )}
           {content}
         </main>
       </div>

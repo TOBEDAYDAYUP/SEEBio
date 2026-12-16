@@ -49,7 +49,27 @@ function useHistory(ticker: string, initial: ClosePoint[] = empty) {
 }
 
 const periods = ["1M", "3M", "6M", "YTD", "1Y", "2Y", "Max"] as const;
+const compactPeriods = ["1M", "3M", "6M", "1Y", "Max"] as const;
 type Period = (typeof periods)[number];
+function niceTicks(low: number, high: number, count = 5) {
+  const span = high - low;
+  if (span <= 0) return [low];
+  const raw = span / Math.max(2, count - 1);
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const norm = raw / mag;
+  const step =
+    norm <= 1 ? mag : norm <= 2 ? 2 * mag : norm <= 2.5 ? 2.5 * mag : norm <= 5 ? 5 * mag : 10 * mag;
+  const start = Math.floor(low / step) * step;
+  const end = Math.ceil(high / step) * step;
+  const ticks: number[] = [];
+  for (let v = start; v <= end + step * 1e-6; v += step) {
+    ticks.push(Number(v.toPrecision(12)));
+  }
+  return ticks.length >= 2 ? ticks : [low, high];
+}
+function shortDate(date: string) {
+  return date.slice(0, 7);
+}
 function visibleDates(rows: ClosePoint[], period: Period) {
   if (period === "Max" || !rows.length) return rows;
   const end = rows[rows.length - 1].date;
@@ -113,18 +133,48 @@ function formatAxisTick(value: number, comparing: boolean, span: number) {
   return value.toLocaleString("en-US", {maximumFractionDigits: span < 5 || value < 2 ? 2 : 0});
 }
 
-export function PriceChart({points, ticker}: {points:ClosePoint[]; ticker:string}) {
-  return <InteractiveChart key={ticker} points={points} ticker={ticker.toUpperCase()}/>;
+export function PriceChart({
+  points,
+  ticker,
+  compact = false,
+  defaultPeer = "",
+}: {
+  points: ClosePoint[];
+  ticker: string;
+  compact?: boolean;
+  defaultPeer?: string;
+}) {
+  return (
+    <InteractiveChart
+      key={ticker + ":" + defaultPeer}
+      points={points}
+      ticker={ticker.toUpperCase()}
+      compact={compact}
+      defaultPeer={defaultPeer.toUpperCase()}
+    />
+  );
 }
 
-function InteractiveChart({points, ticker}: {points:ClosePoint[]; ticker:string}) {
+function InteractiveChart({
+  points,
+  ticker,
+  compact = false,
+  defaultPeer = "",
+}: {
+  points: ClosePoint[];
+  ticker: string;
+  compact?: boolean;
+  defaultPeer?: string;
+}) {
   const gradId = useId().replace(/:/g, "");
   const history = useHistory(ticker, points);
-  const [period,setPeriod] = useState<Period>("6M");
-  const [style,setStyle] = useState<"line"|"candles">("line");
-  const [showVolume,setVolume] = useState(true);
-  const [logScale,setLogScale] = useState<boolean|null>(null);
-  const [compareInput,setCompareInput]=useState(""),[peer,setPeer]=useState(""),[error,setError]=useState("");
+  const [period, setPeriod] = useState<Period>("6M");
+  const [style, setStyle] = useState<"line" | "candles">("line");
+  const [showVolume, setVolume] = useState(true);
+  const [logScale, setLogScale] = useState<boolean | null>(null);
+  const [compareInput, setCompareInput] = useState(defaultPeer),
+    [peer, setPeer] = useState(defaultPeer),
+    [error, setError] = useState("");
   const comparison=useHistory(peer);
   const [selection,setSelection]=useState<{date:string; pinned:boolean}|null>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -159,15 +209,30 @@ function InteractiveChart({points, ticker}: {points:ClosePoint[]; ticker:string}
   const useLog=!comparing && low>0 && (logScale ?? (high/low>=20));
   const tr=(val:number)=>useLog ? Math.log10(Math.max(1e-9,val)) : val;
   const inv=(tVal:number)=>useLog ? Math.pow(10,tVal) : tVal;
-  const tLow=tr(low), tHigh=tr(high);
-  const tPad=(tHigh-tLow)*.08 || (useLog ? .02 : Math.max(.01,Math.abs(tHigh)*.008));
-  const tFloor=tLow-tPad, tCeil=tHigh+tPad;
-  const left=width<440?48:62, right=width-9, top=12, bottom=width<440?152:192;
-  const vTop=bottom+13, vBottom=vTop+(width<440?32:45), axisBottom=volume?vBottom:bottom;
-  const height=axisBottom+26;
-  const step=(right-left)/series.length;
-  const x=(i:number)=>left+(i+.5)*step;
-  const y=(val:number)=>top+(tCeil-tr(val))/(tCeil-tFloor)*(bottom-top);
+  const linearTicks = !useLog && !comparing ? niceTicks(low, high, compact ? 4 : 5) : null;
+  const tLow = linearTicks ? linearTicks[0] : tr(low);
+  const tHigh = linearTicks ? linearTicks[linearTicks.length - 1] : tr(high);
+  const tPad = linearTicks
+    ? 0
+    : (tHigh - tLow) * 0.08 || (useLog ? 0.02 : Math.max(0.01, Math.abs(tHigh) * 0.008));
+  const tFloor = tLow - tPad,
+    tCeil = tHigh + tPad;
+  const yTicks = linearTicks ?? [0, 0.25, 0.5, 0.75, 1].map((f) => inv(tCeil - f * (tCeil - tFloor)));
+  const left = width < 440 ? 44 : 56,
+    right = width - 10,
+    top = 12,
+    bottom = compact ? (width < 440 ? 128 : 150) : width < 440 ? 152 : 196;
+  const vTop = bottom + 12,
+    vBottom = vTop + (compact ? 28 : width < 440 ? 32 : 44),
+    axisBottom = volume ? vBottom : bottom;
+  const height = axisBottom + 26;
+  const step = (right - left) / series.length;
+  const x = (i: number) => left + (i + 0.5) * step;
+  const y = (val: number) => top + ((tCeil - tr(val)) / (tCeil - tFloor || 1)) * (bottom - top);
+  const xTickIndices =
+    series.length <= 2
+      ? series.map((_, i) => i)
+      : [...new Set([0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(f * (series.length - 1))))];
   const closeY=(i:number)=>y(norm(series[i].close));
   const peerY=(i:number)=>y(norm(peerMap.get(series[i].date)!.close,peerBase));
   const linePath=(at:(i:number)=>number)=>series.map((_,i)=>(i?"L":"M")+x(i).toFixed(2)+" "+at(i).toFixed(2)).join(" ");
@@ -241,17 +306,34 @@ function InteractiveChart({points, ticker}: {points:ClosePoint[]; ticker:string}
       <span className={styles.asof}>{current.date} <b className={(sessionReturn??0)>=0?styles.up:styles.down}>{percent(sessionReturn)}</b> vs previous {weekly?"week":"close"}</span>
     </div><span className={styles.growth}>{period} change <b className={rangeReturn!==null?(rangeReturn>=0?styles.up:styles.down):undefined}>{percent(rangeReturn)}</b></span></div>
     <div className={styles.controls}>
-      <div className={styles.group} role="group" aria-label="Chart period">{periods.map(p=><button key={p} aria-pressed={period===p} onClick={()=>{setPeriod(p);setSelection(null)}}>{p}</button>)}</div>
-      <div className={styles.group} role="group" aria-label="Chart display">
-        <button aria-pressed={!plotCandles} onClick={()=>{setStyle("line");setSelection(null)}}>Line</button>
-        <button aria-pressed={plotCandles} disabled={!rawSeries.some(candle)} onClick={()=>{setStyle("candles");setSelection(null)}}>Candles</button>
-        <button aria-pressed={volume} disabled={!hasVolume} onClick={()=>setVolume(!showVolume)}>Volume</button>
-        <button aria-pressed={useLog} disabled={comparing||low<=0} onClick={()=>setLogScale(!useLog)}>Log</button>
+      <div className={styles.group} role="group" aria-label="Chart period">
+        {(compact ? compactPeriods : periods).map((p) => (
+          <button
+            key={p}
+            aria-pressed={period === p}
+            onClick={() => {
+              setPeriod(p);
+              setSelection(null);
+            }}
+          >
+            {p}
+          </button>
+        ))}
       </div>
+      {!compact && (
+        <div className={styles.group} role="group" aria-label="Chart display">
+          <button aria-pressed={!plotCandles} onClick={() => { setStyle("line"); setSelection(null); }}>Line</button>
+          <button aria-pressed={plotCandles} disabled={!rawSeries.some(candle)} onClick={() => { setStyle("candles"); setSelection(null); }}>Candles</button>
+          <button aria-pressed={volume} disabled={!hasVolume} onClick={() => setVolume(!showVolume)}>Volume</button>
+          <button aria-pressed={useLog} disabled={comparing || low <= 0} onClick={() => setLogScale(!useLog)}>Log</button>
+        </div>
+      )}
     </div>
-    <dl className={styles.ohlc} aria-label={"Trading session "+current.date}>
-      {([["Open",current.open],["High",current.high],["Low",current.low],["Close",current.close],["Volume",current.volume]] as const).map(([label,n])=><div key={label}><dt>{label}</dt><dd>{n==null?"—":label==="Volume"?n.toLocaleString("en-US"):price(n,current.currency)}</dd></div>)}
-    </dl>
+    {!compact && (
+      <dl className={styles.ohlc} aria-label={"Trading session "+current.date}>
+        {([["Open",current.open],["High",current.high],["Low",current.low],["Close",current.close],["Volume",current.volume]] as const).map(([label,n])=><div key={label}><dt>{label}</dt><dd>{n==null?"—":label==="Volume"?n.toLocaleString("en-US"):price(n,current.currency)}</dd></div>)}
+      </dl>
+    )}
     <div ref={stage} className={styles.stage}>
       <svg viewBox={`0 0 ${width} ${height}`} role="slider" tabIndex={0}
         aria-label={ticker+" historical chart. Arrow keys inspect trading days; Enter pins a day; Escape clears."}
@@ -265,10 +347,14 @@ function InteractiveChart({points, ticker}: {points:ClosePoint[]; ticker:string}
             <stop offset="100%" stopColor={trendColor} stopOpacity="0.01"/>
           </linearGradient>
         </defs>
-        {[0,.25,.5,.75,1].map(f=>{const value=inv(tCeil-f*(tCeil-tFloor));return <g key={f}>
-          <line x1={left} x2={right} y1={y(value)} y2={y(value)} className={styles.grid}/>
-          <text x={left-6} y={y(value)+4} textAnchor="end">{formatAxisTick(value,comparing,high-low)}</text>
-        </g>})}
+        {yTicks.map((value, idx) => (
+          <g key={idx}>
+            <line x1={left} x2={right} y1={y(value)} y2={y(value)} className={styles.grid} />
+            <text x={left - 6} y={y(value) + 4} textAnchor="end">
+              {formatAxisTick(value, comparing, tHigh - tLow)}
+            </text>
+          </g>
+        ))}
         {plotCandles ? series.map((p,i)=>{
           if(!candle(p))return <circle key={p.date} cx={x(i)} cy={closeY(i)} r={2} fill="var(--muted)"/>;
           const op=y(norm(p.open)),cl=closeY(i),color=p.close>=p.open?"var(--accent-mark)":"var(--negative-ink)";
@@ -293,20 +379,30 @@ function InteractiveChart({points, ticker}: {points:ClosePoint[]; ticker:string}
           <line x1={left} x2={right} y1={closeY(selected)} y2={closeY(selected)}/>
           <circle cx={x(selected)} cy={closeY(selected)} r={3.5}/>
         </g>}
-        <text x={left} y={height-5}>{series[0].date}</text>
-        {series.length>1&&<text x={right} y={height-5} textAnchor="end">{series.at(-1)!.date}</text>}
+        {xTickIndices.map((idx, pos) => {
+          const anchor = pos === 0 ? "start" : pos === xTickIndices.length - 1 ? "end" : "middle";
+          const tx = pos === 0 ? left : pos === xTickIndices.length - 1 ? right : x(idx);
+          const label = pos === 0 || pos === xTickIndices.length - 1 ? series[idx].date : shortDate(series[idx].date);
+          return (
+            <text key={series[idx].date} x={tx} y={height - 5} textAnchor={anchor}>
+              {label}
+            </text>
+          );
+        })}
       </svg>
     </div>
     {selected>=0&&<div className={styles.readout}><b>{locked?"Pinned":"Inspecting"} · {current.date}</b><span>{ticker} {price(current.close,current.currency)}</span>{comparing&&<span>{peer} {price(peerMap.get(current.date)!.close)}</span>}{locked&&<button onClick={()=>setSelection(null)}>Unpin</button>}</div>}
-    <div className={styles.compare}>
-      <form onSubmit={e=>{e.preventDefault();const target=compareInput.trim().toUpperCase();
-        if(!/^[A-Z0-9.-]{1,12}$/.test(target)||target===ticker){setError("Enter another listing’s ticker.");return}setError("");setSelection(null);setPeer(target)}}>
-        <label>Compare ticker <input value={compareInput} onChange={e=>setCompareInput(e.target.value)} maxLength={12} placeholder="e.g. AMGN"/></label>
-        <button type="submit">Compare</button>{peer&&<button type="button" onClick={()=>{setPeer("");setCompareInput("");setError("");setSelection(null)}}>Clear</button>}
-      </form>
-      {error&&<span role="alert">{error}</span>}
-      {peer&&<div role="status">{comparison.loading?"Loading "+peer+"…":comparing?<><b className={styles.peerKey}>{peer} {percent((peerMap.get(series.at(-1)!.date)!.close/peerBase!-1)*100)}</b> · Both series start at 0% on {series[0].date}.</>:"No overlapping price history for "+peer+" in this period."}</div>}
-    </div>
+    {!compact && (
+      <div className={styles.compare}>
+        <form onSubmit={e=>{e.preventDefault();const target=compareInput.trim().toUpperCase();
+          if(!/^[A-Z0-9.-]{1,12}$/.test(target)||target===ticker){setError("Enter another listing’s ticker.");return}setError("");setSelection(null);setPeer(target)}}>
+          <label>Compare ticker <input value={compareInput} onChange={e=>setCompareInput(e.target.value)} maxLength={12} placeholder="e.g. AMGN"/></label>
+          <button type="submit">Compare</button>{peer&&<button type="button" onClick={()=>{setPeer("");setCompareInput("");setError("");setSelection(null)}}>Clear</button>}
+        </form>
+        {error&&<span role="alert">{error}</span>}
+        {peer&&<div role="status">{comparison.loading?"Loading "+peer+"…":comparing?<><b className={styles.peerKey}>{peer} {percent((peerMap.get(series.at(-1)!.date)!.close/peerBase!-1)*100)}</b> · Both series start at 0% on {series[0].date}.</>:"No overlapping price history for "+peer+" in this period."}</div>}
+      </div>
+    )}
     <small className={styles.source}>{history.failed?"Showing cached observations · ":""}Daily observations through {latest.date} · <a href={latest.source} target="_blank" rel="noreferrer">{latest.source.includes("kaggle.com")?"Gabriele Raspani / Kaggle":"Nasdaq"}</a>
       {latest.source.includes("kaggle.com")&&<> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></>}
       {comparing&&<> · <a href={comparison.rows.at(-1)!.source} target="_blank" rel="noreferrer">{peer} source</a></>}

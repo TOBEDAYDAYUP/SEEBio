@@ -1,5 +1,6 @@
 import Icon from "../components/Icon";
 import { MarketPreview } from "../components/MarketPreview";
+import { ThemeQuickSwitch } from "../components/Theme";
 const features = [
   [
     "companies",
@@ -7,7 +8,7 @@ const features = [
     "Connect stock prices, product references, registered studies, and company disclosures.",
   ],
   [
-    "trials",
+    "drugs",
     "Drug & pipeline intelligence",
     "Review FDA product applications and study-specific development stages.",
   ],
@@ -52,6 +53,7 @@ export default async function Home() {
           <a href={href("sources")}>Data Sources</a>
         </nav>
         <div>
+          <ThemeQuickSwitch />
           <a className="signin" href="/sign-in">
             Sign In
           </a>
@@ -107,29 +109,29 @@ export default async function Home() {
         <div className="coverage-inner">
           <span className="eyebrow">Research coverage</span>
           {[
-            ["companies", String(snapshot.companies.length), "Companies"],
+            ["companies", snapshot.companies.length.toLocaleString("en-US"), "Companies"],
             [
               "drugs",
-              String(
-                snapshot.companies.reduce((n, c) => n + c.drugs.length, 0),
-              ),
+              snapshot.companies
+                .reduce((n, c) => n + c.drugs.length, 0)
+                .toLocaleString("en-US"),
               "FDA product references",
             ],
             [
               "diseases",
-              String(
-                new Set(snapshot.trials.flatMap((t) => t.conditions)).size,
-              ),
+              new Set(
+                snapshot.trials.flatMap((t) => t.conditions),
+              ).size.toLocaleString("en-US"),
               "Study conditions",
             ],
-            ["trials", String(snapshot.trials.length), "Clinical trials"],
+            ["trials", snapshot.trials.length.toLocaleString("en-US"), "Clinical trials"],
           ].map(([icon, n, label]) => (
             <a href={href(icon)} key={label}>
               <Icon name={icon} />
               <strong>{n}</strong> {label}
             </a>
           ))}
-          <small>
+          <small className="public-pill">
             <i className="dot" /> Public sources
           </small>
         </div>
@@ -169,8 +171,8 @@ export default async function Home() {
               ["Financials", "companies&id=" + featured.id + "&tab=filings"],
             ].map(([n, v], i) => (
               <a href={href(v)} key={n}>
-                {n}
-                {i < 5 && <Icon name="chevron" size={14} />}
+                <small>0{i + 1}</small>
+                <span>{n}</span>
               </a>
             ))}
           </div>
@@ -181,8 +183,13 @@ export default async function Home() {
         </div>
       </section>
       <footer>
-        <img className="logo" src="/brand/logo.svg" alt="SEEBIO" />
-        <div>
+        <div className="footbrand">
+          <img className="logo" src="/brand/logo.svg" alt="SEEBIO" />
+          <small className="muted">
+            Public Nasdaq, Drugs@FDA &amp; ClinicalTrials.gov data · For research use only
+          </small>
+        </div>
+        <div className="footlinks">
           {[
             "About",
             "Platform",

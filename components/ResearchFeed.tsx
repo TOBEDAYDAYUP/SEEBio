@@ -216,14 +216,22 @@ export function ResearchFeed({
       {rows.map((r) => (
         <article key={r.source}>
           <div>
-            <a href={"/workspace?view=companies&id=" + r.ticker}>
+            <a
+              className="ticker-tag"
+              href={"/workspace?view=companies&id=" + r.ticker}
+            >
               {r.ticker.toUpperCase()}
             </a>
-            <small>
-              {r.kind} · {r.date}
-            </small>
+            <span className="badge badge-neutral">{r.kind}</span>
+            <small>{r.date}</small>
           </div>
-          <a href={r.source} target="_blank" rel="noreferrer">
+          <a
+            className="feed-title"
+            title={r.title}
+            href={r.source}
+            target="_blank"
+            rel="noreferrer"
+          >
             {r.title}
           </a>
         </article>
