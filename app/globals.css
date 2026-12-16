@@ -67,6 +67,11 @@ button,
 select {
   cursor: pointer;
 }
+select,
+input {
+  min-width: 0;
+  max-width: 100%;
+}
 button,
 input,
 select,

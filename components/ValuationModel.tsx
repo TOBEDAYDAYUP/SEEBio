@@ -211,7 +211,7 @@ export function CompanyValuationDesk({
   const ci95 = (mcts.pipelineMctsSeUsd ?? 0) * 1.96;
 
   return (
-    <div style={{ display: "grid", gap: "18px" }}>
+    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", minWidth: 0, gap: "18px" }}>
       <div className="kpigrid">
         <div className="kpicard">
           <span>Disclosed SEC anchor</span>
@@ -536,7 +536,7 @@ export function GlobalMctsDesk({ data }: { data: Coverage }) {
   const companyTrials = data.trials.filter((t) => t.ticker === company.id);
 
   return (
-    <div style={{ display: "grid", gap: "18px" }}>
+    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", minWidth: 0, gap: "18px" }}>
       <section className="panel">
         <div className="section-title" style={{ marginTop: 0 }}>
           <div>
