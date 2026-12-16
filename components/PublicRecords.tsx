@@ -93,7 +93,7 @@ export function PublicRecords({
     rows = items.map(({ c, p }) => {
       const rem = remainingYears(p.protectionExpiry, data.asOf);
       return [
-        <div>
+        <div className="col-asset">
           <strong>{p.name}</strong>
           {p.ingredient && <small className="subline">{p.ingredient}</small>}
         </div>,
@@ -204,7 +204,7 @@ export function PublicRecords({
           : b.date.localeCompare(a.date),
       )
       .map((t) => [
-        <div>
+        <div className="col-asset">
           <button
             type="button"
             className="text-link-btn"

@@ -1871,3 +1871,26 @@ dialog.study-dialog a.primary,
 .workbody a.primary {
   color: var(--button-ink) !important;
 }
+.col-asset {
+  min-width: 220px;
+  max-width: 360px;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.mcts-bar {
+  display: inline-block;
+  width: 56px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+  vertical-align: middle;
+  margin-left: 8px;
+}
+.mcts-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--accent-mark);
+  border-radius: 999px;
+}

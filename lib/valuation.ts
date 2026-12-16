@@ -356,11 +356,19 @@ export type PipelineProgramModel = {
   launchPvUsd: number;
   analyticRnpvUsd: number;
   mctsVisits: number;
+  visitSharePct: number;
 };
 
 export type CompanyValuationSummary = {
+  rollouts: number;
+  paths: number;
   commercialDcfUsd: number;
+  cliff5ySalesUsd: number;
   pipelineMctsMeanUsd: number;
+  pipelineMctsSeUsd: number;
+  pipelineP10Usd: number;
+  pipelineP50Usd: number;
+  pipelineP90Usd: number;
   pipelineRnpvPolicyMeanUsd: number;
   pipelineStaticRnpvUsd: number;
   cashBudgetUsd: number;
@@ -370,6 +378,33 @@ export type CompanyValuationSummary = {
 };
 
 const STAGE_NAMES = ["Phase 1", "Phase 2", "Phase 3", "Registration"] as const;
+const ACTIVE_STATUSES = new Set([
+  "RECRUITING",
+  "NOT_YET_RECRUITING",
+  "ACTIVE_NOT_RECRUITING",
+  "ENROLLING_BY_INVITATION",
+]);
+const BACKBONE_COMPARATORS = [
+  "cyclophosphamide",
+  "doxorubicin",
+  "cisplatin",
+  "carboplatin",
+  "paclitaxel",
+  "docetaxel",
+  "gemcitabine",
+  "oxaliplatin",
+  "prednisone",
+  "dexamethasone",
+  "methotrexate",
+  "fluorouracil",
+  "5-fluorouracil",
+  "leucovorin",
+  "etoposide",
+  "vincristine",
+  "rituximab",
+  "standard of care",
+  "methylprednisolone",
+];
 
 function parseStage(phase: string, status: string): number {
   if (/PHASE\s*4|APPROVED/i.test(phase)) return 3;
@@ -404,11 +439,20 @@ export function runCompanyMcts(
 ): CompanyValuationSummary {
   const scenario = opts.scenario ?? "baseline";
   const rate = opts.discountRate ?? 0.1;
-  const simsPerStep = opts.budget ?? 48;
-  const nPaths = opts.paths ?? 60;
+  const simsPerStep = opts.budget ?? 512;
+  const nPaths = opts.paths ?? 200;
   const rng = mulberry32(opts.seed ?? 42);
 
   const commercialDcfUsd = products.reduce((s, p) => s + p.estDcfUsd, 0);
+  const cliff5ySalesUsd = products.reduce(
+    (s, p) =>
+      p.remainingProtectionYears !== null &&
+      p.remainingProtectionYears >= 0 &&
+      p.remainingProtectionYears <= 5
+        ? s + p.estSalesUsd
+        : s,
+    0,
+  );
 
   const costMult = scenario === "cost" ? 1.35 : 1.0;
   const delayAddQ = scenario === "delay" ? 2 : 0;
@@ -423,7 +467,17 @@ export function runCompanyMcts(
     Math.pow(1 + rate, -q / 4),
   );
 
-  // Build up to 8 distinct R&D programs from tracked clinical studies
+  // Prioritize active trials & higher phases first; pick novel lead molecule over backbone chemo
+  const sortedTrials = trials.slice().sort((a, b) => {
+    const actA = ACTIVE_STATUSES.has(a.status) ? 1 : 0;
+    const actB = ACTIVE_STATUSES.has(b.status) ? 1 : 0;
+    if (actB !== actA) return actB - actA;
+    const stB = parseStage(b.phase, b.status);
+    const stA = parseStage(a.phase, a.status);
+    if (stB !== stA) return stB - stA;
+    return b.date.localeCompare(a.date);
+  });
+
   const seenIntervention = new Set<string>();
   const rawPrograms: {
     id: string;
@@ -435,8 +489,13 @@ export function runCompanyMcts(
     peakSales: number;
   }[] = [];
 
-  for (const t of trials) {
-    const iv = t.interventions[0] || t.id;
+  for (const t of sortedTrials) {
+    const iv =
+      t.interventions.find(
+        (x) => !BACKBONE_COMPARATORS.some((b) => x.toLowerCase().includes(b)),
+      ) ||
+      t.interventions[0] ||
+      t.id;
     const key = iv.toLowerCase();
     if (seenIntervention.has(key)) continue;
     seenIntervention.add(key);
@@ -465,13 +524,20 @@ export function runCompanyMcts(
       payout,
       peakSales,
     });
-    if (rawPrograms.length >= 8) break;
+    if (rawPrograms.length >= 16) break;
   }
 
   if (!rawPrograms.length) {
     return {
+      rollouts: simsPerStep,
+      paths: nPaths,
       commercialDcfUsd,
+      cliff5ySalesUsd,
       pipelineMctsMeanUsd: 0,
+      pipelineMctsSeUsd: 0,
+      pipelineP10Usd: 0,
+      pipelineP50Usd: 0,
+      pipelineP90Usd: 0,
       pipelineRnpvPolicyMeanUsd: 0,
       pipelineStaticRnpvUsd: 0,
       cashBudgetUsd,
@@ -671,6 +737,7 @@ export function runCompanyMcts(
           ensure(s);
           break;
         }
+        if (!tree.get(key)!.size) break;
         const a = select(s);
         const entry = tree.get(key)!.get(a)!;
         const [ns, nr] = stepState(s, a, draw);
@@ -721,7 +788,7 @@ export function runCompanyMcts(
   const rootSearch = chooseMcts(initial, scaleRef);
 
   // Run fast CRN comparison paths for MCTS (from root + greedy/rNPV follow-through vs full static rNPV)
-  let mctsSum = 0;
+  const mctsVals: number[] = [];
   let rnpvSum = 0;
   let mctsDepleted = 0;
   for (let p = 0; p < nPaths; p++) {
@@ -738,7 +805,6 @@ export function runCompanyMcts(
     }
     rnpvSum += valR;
 
-    // For path 0-19 run full adaptive MCTS step at quarter 0 -> quarter 3, then rNPV policy
     let sM = initial;
     let valM = 0;
     const [ns0, r0] = stepState(sM, rootSearch.action, dr);
@@ -751,9 +817,15 @@ export function runCompanyMcts(
       sM = ns;
     }
     if (sM.ruined) mctsDepleted++;
-    mctsSum += valM;
+    mctsVals.push(valM);
   }
 
+  const mctsMean = mctsVals.reduce((a, b) => a + b, 0) / nPaths;
+  const mctsVar =
+    mctsVals.reduce((s, x) => s + (x - mctsMean) ** 2, 0) /
+    Math.max(1, nPaths - 1);
+  const mctsSe = Math.sqrt(mctsVar / nPaths);
+  const sortedM = mctsVals.slice().sort((a, b) => a - b);
   const bestAct = rootSearch.action;
   const mctsOptimalAction =
     bestAct >= 0
@@ -761,29 +833,40 @@ export function runCompanyMcts(
       : "Preserve R&D cash (Hold / Defer start)";
 
   return {
+    rollouts: simsPerStep,
+    paths: nPaths,
     commercialDcfUsd,
-    pipelineMctsMeanUsd: mctsSum / nPaths,
+    cliff5ySalesUsd,
+    pipelineMctsMeanUsd: mctsMean,
+    pipelineMctsSeUsd: mctsSe,
+    pipelineP10Usd: sortedM[Math.floor(0.1 * (nPaths - 1))],
+    pipelineP50Usd: sortedM[Math.floor(0.5 * (nPaths - 1))],
+    pipelineP90Usd: sortedM[Math.floor(0.9 * (nPaths - 1))],
     pipelineRnpvPolicyMeanUsd: rnpvSum / nPaths,
     pipelineStaticRnpvUsd: staticAnalyticRnpvUsd,
     cashBudgetUsd,
     cashDepletionRatePct: (mctsDepleted / nPaths) * 100,
     mctsOptimalAction,
-    programs: rawPrograms.map((p, i) => ({
-      id: p.id,
-      label: p.label,
-      trialId: p.trialId,
-      archetype: p.arch,
-      stage: p.stage,
-      stageLabel: STAGE_NAMES[p.stage],
-      cumulativePosPct: staticValues[i][1] * 100,
-      eligiblePatients: p.arch.eligiblePatients,
-      treatedSharePct: p.arch.treatedSharePct,
-      annualPriceUsd: p.arch.annualPriceUsd,
-      marginPct: p.arch.marginPct,
-      peakSalesUsd: p.peakSales,
-      launchPvUsd: p.payout,
-      analyticRnpvUsd: staticValues[i][0],
-      mctsVisits: rootSearch.visits[i] ?? 0,
-    })),
+    programs: rawPrograms.map((p, i) => {
+      const visits = rootSearch.visits[i] ?? 0;
+      return {
+        id: p.id,
+        label: p.label,
+        trialId: p.trialId,
+        archetype: p.arch,
+        stage: p.stage,
+        stageLabel: STAGE_NAMES[p.stage],
+        cumulativePosPct: staticValues[i][1] * 100,
+        eligiblePatients: p.arch.eligiblePatients,
+        treatedSharePct: p.arch.treatedSharePct,
+        annualPriceUsd: p.arch.annualPriceUsd,
+        marginPct: p.arch.marginPct,
+        peakSalesUsd: p.peakSales,
+        launchPvUsd: p.payout,
+        analyticRnpvUsd: staticValues[i][0],
+        mctsVisits: visits,
+        visitSharePct: simsPerStep > 0 ? (visits / simsPerStep) * 100 : 0,
+      };
+    }),
   };
 }

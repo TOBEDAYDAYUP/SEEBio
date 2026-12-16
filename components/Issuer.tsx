@@ -267,7 +267,7 @@ function Products({
                   const rem = item.remainingProtectionYears;
                   return (
                     <tr key={item.key}>
-                      <td>
+                      <td className="col-asset">
                         <div style={{ display: "flex", gap: "6px", alignItems: "center", flexWrap: "wrap" }}>
                           <strong>{d.name}</strong>
                           {d.applType && (
@@ -442,7 +442,7 @@ function Pipeline({ trials }: { trials: RegistryTrial[] }) {
             <tbody>
               {records.map((t) => (
                 <tr key={t.id}>
-                  <td>
+                  <td className="col-asset">
                     <button
                       type="button"
                       className="text-link-btn"

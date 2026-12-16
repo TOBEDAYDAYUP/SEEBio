@@ -6,6 +6,7 @@ import {
   modelCompanyProducts,
   runCompanyMcts,
   tenYearDcf,
+  type CompanyValuationSummary,
   type ScenarioMode,
 } from "../lib/valuation";
 
@@ -19,45 +20,26 @@ function usd(v: number | null | undefined) {
   }).format(v);
 }
 
-type FocusItem =
-  | {
-      kind: "product";
-      key: string;
-      name: string;
-      stage: string;
-      archetype: string;
-      expiry: string;
-      sales: number;
-      margin: number;
-      pos: number;
-      value: number;
-      visits: number | null;
-      eligiblePatients: number;
-      treatedSharePct: number;
-      annualPriceUsd: number;
-      runwayYears: number;
-      decayAfterCliff: number;
-      source: string;
-    }
-  | {
-      kind: "pipeline";
-      key: string;
-      name: string;
-      stage: string;
-      archetype: string;
-      expiry: string;
-      sales: number;
-      margin: number;
-      pos: number;
-      value: number;
-      visits: number | null;
-      eligiblePatients: number;
-      treatedSharePct: number;
-      annualPriceUsd: number;
-      runwayYears: number;
-      decayAfterCliff: number;
-      source: string;
-    };
+type FocusItem = {
+  kind: "product" | "pipeline";
+  key: string;
+  name: string;
+  stage: string;
+  archetype: string;
+  expiry: string;
+  sales: number;
+  margin: number;
+  pos: number;
+  value: number;
+  visits: number | null;
+  visitSharePct: number;
+  eligiblePatients: number;
+  treatedSharePct: number;
+  annualPriceUsd: number;
+  runwayYears: number;
+  decayAfterCliff: number;
+  source: string;
+};
 
 export function CompanyValuationDesk({
   company,
@@ -72,24 +54,50 @@ export function CompanyValuationDesk({
 }) {
   const [scenario, setScenario] = useState<ScenarioMode>("baseline");
   const [ratePct, setRatePct] = useState(10);
-  const [budget, setBudget] = useState(48);
+  const [budget, setBudget] = useState(512);
+  const [forceLive, setForceLive] = useState(false);
+  const [precomputed, setPrecomputed] = useState<
+    Partial<Record<ScenarioMode, CompanyValuationSummary>>
+  >({});
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setPrecomputed({});
+    setForceLive(false);
+    if (process.env.NEXT_PUBLIC_STATIC_COVERAGE === "1") return;
+    fetch(`/api/mcts/${encodeURIComponent(company.id)}`, {
+      signal: controller.signal,
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.scenarios && !controller.signal.aborted) {
+          setPrecomputed(d.scenarios);
+        }
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [company.id]);
 
   const modeledProducts = useMemo(
     () => modelCompanyProducts(company, asOf, ratePct / 100),
     [company, asOf, ratePct],
   );
 
-  const mcts = useMemo(
-    () =>
-      runCompanyMcts(company, trials, modeledProducts, {
-        scenario,
-        discountRate: ratePct / 100,
-        budget,
-        paths: 60,
-        seed: 42,
-      }),
-    [company, trials, modeledProducts, scenario, ratePct, budget],
-  );
+  const stored =
+    !forceLive && ratePct === 10 ? precomputed[scenario] : undefined;
+
+  const liveMcts = useMemo(() => {
+    if (stored) return null;
+    return runCompanyMcts(company, trials, modeledProducts, {
+      scenario,
+      discountRate: ratePct / 100,
+      budget,
+      paths: 200,
+      seed: 42,
+    });
+  }, [stored, company, trials, modeledProducts, scenario, ratePct, budget]);
+
+  const mcts = stored ?? liveMcts!;
 
   const items: FocusItem[] = useMemo(() => {
     const prods: FocusItem[] = modeledProducts
@@ -102,12 +110,13 @@ export function CompanyValuationDesk({
         name: p.drug.name,
         stage: `${p.drug.applType || "FDA"} · ${p.drug.status || "Listed"}`,
         archetype: p.archetype.name,
-        expiry: p.drug.protectionExpiry || "Unprotected / N/A",
+        expiry: p.drug.protectionExpiry || "Unprotected",
         sales: p.estSalesUsd,
         margin: p.estMarginPct,
         pos: 100,
         value: p.estDcfUsd,
         visits: null,
+        visitSharePct: 0,
         eligiblePatients: p.eligiblePatients,
         treatedSharePct: p.treatedSharePct,
         annualPriceUsd: p.annualPriceUsd,
@@ -132,6 +141,7 @@ export function CompanyValuationDesk({
       pos: prog.cumulativePosPct,
       value: prog.analyticRnpvUsd,
       visits: prog.mctsVisits,
+      visitSharePct: prog.visitSharePct ?? 0,
       eligiblePatients: prog.eligiblePatients,
       treatedSharePct: prog.treatedSharePct,
       annualPriceUsd: prog.annualPriceUsd,
@@ -198,6 +208,7 @@ export function CompanyValuationDesk({
   const totalCombinedUsd =
     mcts.commercialDcfUsd + Math.max(0, mcts.pipelineMctsMeanUsd);
   const sec = company.financials;
+  const ci95 = (mcts.pipelineMctsSeUsd ?? 0) * 1.96;
 
   return (
     <div style={{ display: "grid", gap: "18px" }}>
@@ -216,7 +227,10 @@ export function CompanyValuationDesk({
             Commercial product DCF <em className="badge badge-neutral">Model est.</em>
           </span>
           <strong>{usd(mcts.commercialDcfUsd)}</strong>
-          <small>Across {company.drugs.length} FDA product refs</small>
+          <small>
+            {company.drugs.length} FDA refs · 5Y cliff sales:{" "}
+            {usd(mcts.cliff5ySalesUsd)}
+          </small>
         </div>
         <div className="kpicard">
           <span>
@@ -243,9 +257,16 @@ export function CompanyValuationDesk({
             <span className="eyebrow">Monte Carlo decision tree · Quarterly simulation</span>
             <h2>MCTS vs Static rNPV Policy Engine</h2>
           </div>
-          <span className="badge badge-accent">
-            Budget: {usd(mcts.cashBudgetUsd)} R&amp;D reserve
-          </span>
+          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+            <span className={stored ? "badge badge-up" : "badge badge-accent"}>
+              {stored
+                ? `SQLite Pre-Computed · ${mcts.rollouts.toLocaleString("en-US")} rollouts · ${mcts.paths.toLocaleString("en-US")} MC paths`
+                : `Live Browser Engine · ${mcts.rollouts.toLocaleString("en-US")} rollouts · ${mcts.paths.toLocaleString("en-US")} MC paths`}
+            </span>
+            <span className="badge badge-neutral">
+              Budget: {usd(mcts.cashBudgetUsd)} R&amp;D reserve
+            </span>
+          </div>
         </div>
         <div className="toolbar" style={{ marginBottom: "10px" }}>
           <label>
@@ -267,26 +288,44 @@ export function CompanyValuationDesk({
               onChange={(e) => setRatePct(Number(e.target.value))}
             >
               <option value={8}>8%</option>
-              <option value={10}>10% (Base)</option>
+              <option value={10}>10% (Pre-computed Base)</option>
               <option value={12}>12%</option>
               <option value={15}>15%</option>
             </select>
           </label>
           <label>
-            MCTS rollouts / step
+            Live browser rollouts
             <select
               value={budget}
-              onChange={(e) => setBudget(Number(e.target.value))}
+              onChange={(e) => {
+                setBudget(Number(e.target.value));
+                setForceLive(true);
+              }}
             >
-              <option value={24}>24 (Fast)</option>
-              <option value={48}>48 (Standard)</option>
-              <option value={96}>96 (Deep)</option>
+              <option value={512}>512 (Fast)</option>
+              <option value={2048}>2,048 (Deep)</option>
+              <option value={4096}>4,096 (Max)</option>
             </select>
           </label>
+          {forceLive && ratePct === 10 && precomputed[scenario] && (
+            <button
+              type="button"
+              className="secondary small"
+              style={{ alignSelf: "end" }}
+              onClick={() => setForceLive(false)}
+            >
+              Use DB 4,096×1,000 result
+            </button>
+          )}
         </div>
         <p className="muted" style={{ fontSize: "13px", marginBottom: 0 }}>
-          Unlike static rNPV, MCTS sequences Phase 1–3 capital starts under quarterly overhead and cash exhaustion constraints. Uplift vs greedy rNPV under current stress:{" "}
-          <strong>{usd(mcts.pipelineMctsMeanUsd - mcts.pipelineRnpvPolicyMeanUsd)}</strong>.
+          95% CI: <strong>±{usd(ci95)}</strong> · Path distribution (P10 / Median / P90):{" "}
+          <strong>
+            {usd(mcts.pipelineP10Usd)} / {usd(mcts.pipelineP50Usd)} /{" "}
+            {usd(mcts.pipelineP90Usd)}
+          </strong>{" "}
+          · Policy delta vs greedy rNPV:{" "}
+          <strong>{usd(mcts.pipelineMctsMeanUsd - mcts.pipelineRnpvPolicyMeanUsd)}</strong>
         </p>
       </section>
 
@@ -399,7 +438,10 @@ export function CompanyValuationDesk({
         <div className="section-title" style={{ marginTop: 0 }}>
           <div>
             <span className="eyebrow">Asset-level breakdown</span>
-            <h2>Auto-Generated Product &amp; Pipeline Models ({items.length})</h2>
+            <h2>
+              Auto-Generated Product &amp; Pipeline Models ({mcts.programs.length} R&amp;D programs +{" "}
+              {Math.min(40, modeledProducts.length)} commercial assets)
+            </h2>
           </div>
           <small className="muted">Click any row to inspect &amp; edit its formula</small>
         </div>
@@ -408,15 +450,12 @@ export function CompanyValuationDesk({
             <table>
               <thead>
                 <tr>
-                  <th>Asset</th>
-                  <th>Stage / Type</th>
-                  <th>Archetype</th>
+                  <th>Asset &amp; Archetype</th>
                   <th>Exclusivity</th>
-                  <th className="num">Est. Sales</th>
-                  <th className="num">Margin</th>
+                  <th className="num">Est. Sales &amp; Margin</th>
                   <th className="num">PoS</th>
-                  <th className="num">DCF / rNPV</th>
-                  <th className="num">MCTS Visits</th>
+                  <th className="num">10Y DCF / rNPV</th>
+                  <th className="num">MCTS Tree Visits</th>
                 </tr>
               </thead>
               <tbody>
@@ -431,23 +470,39 @@ export function CompanyValuationDesk({
                       }}
                       onClick={() => setSelectedKey(item.key)}
                     >
-                      <td>
+                      <td className="col-asset">
                         <strong>{item.name}</strong>
+                        <small className="subline">
+                          <span className="badge badge-neutral" style={{ marginRight: "6px" }}>
+                            {item.stage}
+                          </span>
+                          {item.archetype}
+                        </small>
                       </td>
-                      <td>
-                        <span className="badge badge-neutral">{item.stage}</span>
+                      <td style={{ whiteSpace: "nowrap" }}>{item.expiry}</td>
+                      <td className="num">
+                        <strong>{usd(item.sales)}</strong>
+                        <small className="subline">{item.margin.toFixed(1)}% margin</small>
                       </td>
-                      <td>{item.archetype}</td>
-                      <td>{item.expiry}</td>
-                      <td className="num">{usd(item.sales)}</td>
-                      <td className="num">{item.margin.toFixed(1)}%</td>
                       <td className="num">{item.pos.toFixed(1)}%</td>
                       <td className="num">
                         <strong>{usd(item.value)}</strong>
                       </td>
                       <td className="num">
                         {item.visits !== null ? (
-                          <span className="badge badge-accent">{item.visits}</span>
+                          <span style={{ whiteSpace: "nowrap" }}>
+                            <span className="badge badge-accent">
+                              {item.visits.toLocaleString("en-US")} (
+                              {item.visitSharePct.toFixed(1)}%)
+                            </span>
+                            <span className="mcts-bar" aria-hidden="true">
+                              <i
+                                style={{
+                                  width: `${Math.min(100, item.visitSharePct * 2)}%`,
+                                }}
+                              />
+                            </span>
+                          </span>
                         ) : (
                           "—"
                         )}
@@ -475,8 +530,8 @@ export function GlobalMctsDesk({ data }: { data: Coverage }) {
   const [companyId, setCompanyId] = useState(defaultId);
   const company =
     data.companies.find((c) => c.id === companyId) || data.companies[0];
-  const presets = ["jnj", "lly", "abbv", "pfe", "vrtx", "mrna"].filter((id) =>
-    data.companies.some((c) => c.id === id),
+  const presets = ["jnj", "lly", "abbv", "pfe", "vrtx", "mrna", "alny", "bmrn"].filter(
+    (id) => data.companies.some((c) => c.id === id),
   );
   const companyTrials = data.trials.filter((t) => t.ticker === company.id);
 
@@ -485,13 +540,13 @@ export function GlobalMctsDesk({ data }: { data: Coverage }) {
       <section className="panel">
         <div className="section-title" style={{ marginTop: 0 }}>
           <div>
-            <span className="eyebrow">Audited P1 Laboratory Benchmark (1,000-path baseline)</span>
+            <span className="eyebrow">Audited P1 Laboratory Benchmark + Pre-Computed Deep MCTS</span>
             <h2>SEEBIO Monte Carlo Tree Search Valuation</h2>
           </div>
           <span className="badge badge-up">MCTS 470.59 vs rNPV 157.13</span>
         </div>
         <p className="muted" style={{ fontSize: "13px", marginBottom: "14px" }}>
-          Under capital constraints and quarterly overhead, static rNPV misallocates early R&amp;D starts (14.3% audited baseline cash depletion across 1,000 paths). Select any company below to run live MCTS pipeline allocation alongside its SEC-anchored commercial product models:
+          Pre-computed in SQLite at 4,096 root tree rollouts × 1,000 paired CRN paths across all covered clinical-stage &amp; large-cap issuers (vs 14.3% audited baseline cash depletion in the offline P1 study). Select any company below to inspect MCTS branch allocation and edit custom WACC scenarios:
         </p>
         <div className="toolbar" style={{ marginBottom: "10px" }}>
           <label style={{ flex: "1 1 260px" }}>
@@ -504,14 +559,17 @@ export function GlobalMctsDesk({ data }: { data: Coverage }) {
                 .slice()
                 .sort(
                   (a, b) =>
+                    data.trials.filter((t) => t.ticker === b.id).length -
+                      data.trials.filter((t) => t.ticker === a.id).length ||
                     (b.financials?.revenueUsd ?? 0) -
                       (a.financials?.revenueUsd ?? 0) ||
                     b.drugs.length - a.drugs.length,
                 )
                 .map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.ticker} · {c.name} ({c.drugs.length} FDA ·{" "}
-                    {data.trials.filter((t) => t.ticker === c.id).length} trials)
+                    {c.ticker} · {c.name} (
+                    {data.trials.filter((t) => t.ticker === c.id).length} trials ·{" "}
+                    {c.drugs.length} FDA)
                   </option>
                 ))}
             </select>
@@ -530,6 +588,7 @@ export function GlobalMctsDesk({ data }: { data: Coverage }) {
               key={id}
               type="button"
               className="chipbtn"
+              aria-pressed={company.id === id}
               onClick={() => setCompanyId(id)}
             >
               {id.toUpperCase()}

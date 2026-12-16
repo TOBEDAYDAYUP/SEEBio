@@ -36,11 +36,21 @@ def main():
                   interventions, completion, certainty
            FROM trials"""
     ).fetchall()
+    mcts_path = ROOT / "database" / "mcts.sqlite"
+    mcts_rows = []
+    if mcts_path.exists():
+        mdb = sqlite3.connect(mcts_path)
+        mcts_rows = mdb.execute(
+            """SELECT ticker, scenario, as_of, rollouts, paths, commercial_dcf_usd, cliff_5y_sales_usd,
+                      cash_budget_usd, mcts_mean_usd, mcts_se_usd, mcts_p10_usd, mcts_p50_usd,
+                      mcts_p90_usd, rnpv_mean_usd, static_rnpv_usd, ruin_pct, optimal_action, programs_json
+               FROM company_mcts"""
+        ).fetchall()
     as_of = pub.execute("SELECT as_of FROM metadata").fetchone()
 
     print(
         f"Prepared SEEBIO mirror payload: companies={len(companies)}, products={len(products)}, "
-        f"financials={len(financials)}, trials={len(trials)}, as_of={as_of[0] if as_of else 'n/a'}"
+        f"financials={len(financials)}, trials={len(trials)}, mcts={len(mcts_rows)}, as_of={as_of[0] if as_of else 'n/a'}"
     )
     if args.dry_run:
         return
@@ -103,6 +113,24 @@ def main():
                       completion=EXCLUDED.completion, certainty=EXCLUDED.certainty""",
                 trials,
             )
+            if mcts_rows:
+                cur.executemany(
+                    """INSERT INTO company_mcts (ticker, scenario, as_of, rollouts, paths, commercial_dcf_usd,
+                          cliff_5y_sales_usd, cash_budget_usd, mcts_mean_usd, mcts_se_usd, mcts_p10_usd,
+                          mcts_p50_usd, mcts_p90_usd, rnpv_mean_usd, static_rnpv_usd, ruin_pct,
+                          optimal_action, programs_json)
+                       VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s::jsonb)
+                       ON CONFLICT (ticker, scenario) DO UPDATE SET
+                          as_of=EXCLUDED.as_of, rollouts=EXCLUDED.rollouts, paths=EXCLUDED.paths,
+                          commercial_dcf_usd=EXCLUDED.commercial_dcf_usd, cliff_5y_sales_usd=EXCLUDED.cliff_5y_sales_usd,
+                          cash_budget_usd=EXCLUDED.cash_budget_usd, mcts_mean_usd=EXCLUDED.mcts_mean_usd,
+                          mcts_se_usd=EXCLUDED.mcts_se_usd, mcts_p10_usd=EXCLUDED.mcts_p10_usd,
+                          mcts_p50_usd=EXCLUDED.mcts_p50_usd, mcts_p90_usd=EXCLUDED.mcts_p90_usd,
+                          rnpv_mean_usd=EXCLUDED.rnpv_mean_usd, static_rnpv_usd=EXCLUDED.static_rnpv_usd,
+                          ruin_pct=EXCLUDED.ruin_pct, optimal_action=EXCLUDED.optimal_action,
+                          programs_json=EXCLUDED.programs_json""",
+                    mcts_rows,
+                )
             if as_of:
                 cur.execute(
                     """INSERT INTO sync_metadata (key, value) VALUES ('as_of', %s)

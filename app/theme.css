@@ -298,7 +298,11 @@
   min-width: 0;
 }
 :root .workbody .panel {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+:root .workbody .panel :is(table, th, td) {
+  overflow-wrap: normal;
+  word-break: normal;
 }
 .workspace button:disabled {
   opacity: 0.62;

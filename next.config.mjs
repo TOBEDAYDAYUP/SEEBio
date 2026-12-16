@@ -6,6 +6,7 @@ export default {
     "/api/history/*": ["./database/*.sqlite"],
     "/api/coverage": ["./database/*.sqlite"],
     "/api/interpret": ["./database/*.sqlite"],
+    "/api/mcts/*": ["./database/mcts.sqlite"],
   },
   outputFileTracingRoot: process.cwd(),
   ...(process.env.SEEBIO_STATIC === "1"

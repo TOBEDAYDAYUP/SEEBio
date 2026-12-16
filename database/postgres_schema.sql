@@ -53,6 +53,28 @@ CREATE TABLE IF NOT EXISTS trials (
   certainty TEXT
 );
 
+CREATE TABLE IF NOT EXISTS company_mcts (
+  ticker TEXT NOT NULL,
+  scenario TEXT NOT NULL,
+  as_of TEXT NOT NULL,
+  rollouts INTEGER NOT NULL,
+  paths INTEGER NOT NULL,
+  commercial_dcf_usd DOUBLE PRECISION NOT NULL,
+  cliff_5y_sales_usd DOUBLE PRECISION NOT NULL,
+  cash_budget_usd DOUBLE PRECISION NOT NULL,
+  mcts_mean_usd DOUBLE PRECISION NOT NULL,
+  mcts_se_usd DOUBLE PRECISION NOT NULL,
+  mcts_p10_usd DOUBLE PRECISION NOT NULL,
+  mcts_p50_usd DOUBLE PRECISION NOT NULL,
+  mcts_p90_usd DOUBLE PRECISION NOT NULL,
+  rnpv_mean_usd DOUBLE PRECISION NOT NULL,
+  static_rnpv_usd DOUBLE PRECISION NOT NULL,
+  ruin_pct DOUBLE PRECISION NOT NULL,
+  optimal_action TEXT NOT NULL,
+  programs_json JSONB NOT NULL,
+  PRIMARY KEY (ticker, scenario)
+);
+
 CREATE TABLE IF NOT EXISTS sync_metadata (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL,

@@ -29,3 +29,4 @@ experiments/runs/
 database/*.sqlite
 !database/schema.sql
 !database/evidence.sqlite
+!database/mcts.sqlite

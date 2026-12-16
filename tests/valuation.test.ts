@@ -113,9 +113,12 @@ test("modelCompanyProducts and runCompanyMcts are finite and deterministic", () 
   const sumSales = products.reduce((s, p) => s + p.estSalesUsd, 0);
   assert.ok(Math.abs(sumSales - 10_000_000_000) < 1);
 
-  const a = runCompanyMcts(company, trials, products, { seed: 77, paths: 30 });
-  const b = runCompanyMcts(company, trials, products, { seed: 77, paths: 30 });
+  const a = runCompanyMcts(company, trials, products, { seed: 77, paths: 30, budget: 128 });
+  const b = runCompanyMcts(company, trials, products, { seed: 77, paths: 30, budget: 128 });
   assert.equal(a.pipelineMctsMeanUsd, b.pipelineMctsMeanUsd);
   assert.equal(a.mctsOptimalAction, b.mctsOptimalAction);
   assert.ok(Number.isFinite(a.commercialDcfUsd) && a.commercialDcfUsd > 0);
+  assert.ok(Number.isFinite(a.cliff5ySalesUsd) && a.cliff5ySalesUsd === 0);
+  assert.equal(a.rollouts, 128);
+  assert.ok(a.programs[0].visitSharePct >= 0 && a.programs[0].visitSharePct <= 100);
 });
