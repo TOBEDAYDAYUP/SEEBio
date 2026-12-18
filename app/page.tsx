@@ -1,5 +1,6 @@
 import Icon from "../components/Icon";
 import { BioParticles } from "../components/BioParticles";
+import { HeaderAuthControls } from "../components/ClerkShell";
 import { MarketPreview } from "../components/MarketPreview";
 import {
   SpotIllustration,
@@ -66,12 +67,7 @@ export default async function Home() {
         </nav>
         <div>
           <ThemeQuickSwitch />
-          <a className="signin" href="/sign-in">
-            Sign In
-          </a>
-          <a className="primary small" href="/workspace">
-            Launch Platform
-          </a>
+          <HeaderAuthControls variant="landing" />
         </div>
       </header>
       <section className="herowrap">

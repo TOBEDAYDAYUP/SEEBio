@@ -303,6 +303,13 @@ function InteractiveChart({
 
   const [period, setPeriod] = useState<Period>("6M");
   const [style, setStyle] = useState<"line" | "candles">("line");
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("seebio-chart-style") === "candles") {
+        setStyle("candles");
+      }
+    } catch {}
+  }, []);
   const [indicators, setIndicators] = useState<IndicatorsState>({
     currentPrice: true,
     volume: true,

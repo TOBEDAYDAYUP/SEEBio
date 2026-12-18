@@ -82,3 +82,8 @@ M0 本机通过，跨机未测。M1 固定计划、M2 微型 DP、M3 五策略�
 
 - 升级 `components/PriceChart.tsx` 与 `components/PriceChart.module.css`：清除点击蓝色聚焦框，实现全图即时二维十字准星（含右侧价格与底部日期标签）、Mac 触控板双指平移与捏合缩放 + 鼠标拖拽 + `− / + / Reset` 缩放、一级按钮 + 平铺二级菜单 `Indicators ▾`（Current Price / 1D Avg / 5D MA / 20D MA / Volume / RSI 14 / MACD / Log）与 `Draw ▾`（Trendline / Horizontal Level / Price Range / Undo / Clear），并删除图表底部 `Compare ticker` 输入框。
 - `npm run check`、`node --test`（6/6）、`npm run build`、`make test`（14/14）全部通过。
+
+## 2026-12-18 Toronto · Clerk 认证外壳、完整 Settings 中心与 Codex 交接文档上线
+
+- 安装 `@clerk/nextjs` 并接入生产安全外壳（`proxy.ts`、`components/ClerkShell.tsx`、`app/sign-in/[[...sign-in]]`、`app/sign-up/[[...sign-up]]`、首页与工作台顶栏 `Log in / Sign up / UserButton`）；`Settings` 页升级为完整 `SettingsHub`（账户与邮箱验证、主题、默认图表样式 `Line/Candles`、表格紧凑度、本地数据 JSON 备份导出与重置）。
+- 新增 [docs/CLERK_AND_NEXT_PHASE_HANDOFF.md](file:///Users/tommy123/Documents/ChatGPT/SEEBio/docs/CLERK_AND_NEXT_PHASE_HANDOFF.md) 供下一位 Agent（Codex / ChatGPT）接力完成 Clerk 密钥激活后的云同步、订阅与定时刷库。

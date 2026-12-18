@@ -30,7 +30,7 @@
 - **P0 已解决**：`PID 5339` 已停止；`lib/factors.ts` 补齐 `reportFor`（无财报源时全 `null` 不造假），`tests/factors.test.ts` 3/3 通过，`npm run check` 与 `npm run build` 均通过。
 - **P1 已解决并完成多种子归档验证**：已更新 `lab/search.py`、`lab/neural.py`、`lab/run.py`、`lab/archive.py` 与 `tests/test_lab.py`（`make test` 14/14 通过）。6 组新归档均通过逐季现金流审计：`base` 多种子（`n=300`）`MCTS=470.59`、`Neural=450.48`（`Neural - MCTS` CI 跨零），`half` 场景 `Neural=471.64` 显著优于 `MCTS=379.64`，`cost`/`delay`/`shock`/`extended` 全部反超 `Milestone`。详见 `logs/antigravity.md`。
 - **当前待办**：按用户计划，下一轮先执行工程文档统一整理（同步 `docs/`、`reports/CURRENT_RESEARCH_REPORT.md`、`CHANGELOG.md`、`ROADMAP.md` 等），并酌情处理 P2 工程加固项（归档锁校验、`cancel` 校验、API 重启状态、DCF 单位）。
-## 2026-12-18 线上发布状态
-- **GitHub `main`**：已同步最新 Wealthsimple 风格高级股价互动图表（全图十字准星、双指平移/缩放、`Indicators ▾` 与 `Draw ▾` 二级菜单、去点击蓝框与 `Compare ticker`）、`Overview` 一体化旗舰 Dashboard、8 套原创编辑风小插画、`ProductModal` 与直白估值改版（`https://github.com/TOBEDAYDAYUP/SEEBio`）。
+## 2026-12-18 线上发布与交接状态（完整续跑指南见 `docs/CLERK_AND_NEXT_PHASE_HANDOFF.md`）
+- **GitHub `main`**：已同步 Clerk 认证外壳（`@clerk/nextjs` + `proxy.ts` + `/sign-in` + `/sign-up` + 完整 `SettingsHub`）、Wealthsimple 风格高级股价互动图表、`Overview` 一体化旗舰 Dashboard、8 套原创编辑风小插画、`ProductModal` 与直白估值改版（`https://github.com/TOBEDAYDAYUP/SEEBio`）。
 - **Vercel 生产环境**：项目 `seebio`（`prj_elmqLHZhKQwOFpd4i3NdJ3eFJXvv`，团队 `SPTL`），线上地址 `https://seebio.vercel.app/`。
-- **说明**：`npm run check`、`node --test`（6/6）、`npm run build` 与 `make test`（14/14）均已通过；写锁在推送收尾后释放并核验 `free`。
+- **下一棒指引**：请优先阅读 [docs/CLERK_AND_NEXT_PHASE_HANDOFF.md](file:///Users/tommy123/Documents/ChatGPT/SEEBio/docs/CLERK_AND_NEXT_PHASE_HANDOFF.md)，内含 3 分钟 Clerk 密钥激活步骤及后续 P1–P4 工程任务（云端状态同步、Stripe 订阅、自动定时刷库与文档整理）。写锁在推送后释放并核验 `free`。

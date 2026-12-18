@@ -1,5 +1,6 @@
 import "./globals.css";
 import "./theme.css";
+import { AuthProvider } from "../components/ClerkShell";
 import { ThemeProvider } from "../components/Theme";
 
 // Apply the preference before first paint, including on statically generated pages.
@@ -24,7 +25,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: initialTheme }} />
       </head>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <AuthProvider>
+          <ThemeProvider>{children}</ThemeProvider>
+        </AuthProvider>
       </body>
     </html>
   );

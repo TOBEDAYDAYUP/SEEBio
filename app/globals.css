@@ -2265,3 +2265,105 @@ dialog.study-dialog a.primary,
     width: 100px;
   }
 }
+
+/* Clerk Auth Shell & Settings Hub */
+.header-auth {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.header-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 6px 3px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--control-stroke);
+  background: var(--secondary-surface);
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--fg);
+}
+.auth-shell {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(52, 211, 153, 0.12) 0,
+      transparent 55%
+    ),
+    var(--canvas);
+}
+.auth-card {
+  width: min(460px, 100%);
+  padding: 28px;
+  border-radius: 16px;
+}
+.auth-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.clerk-widget-wrap {
+  display: flex;
+  justify-content: center;
+}
+.clerk-profile-wrap {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+.auth-preview h1 {
+  font-size: 1.55rem;
+  margin-bottom: 8px;
+  letter-spacing: -0.025em;
+}
+.auth-status-banner {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--accent-stroke);
+  background: var(--active-surface);
+  margin: 14px 0 18px;
+}
+.auth-status-banner code {
+  font-size: 11.5px;
+}
+.auth-form {
+  display: grid;
+  gap: 12px;
+}
+.auth-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.auth-switch {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+.auth-switch a {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.settings-grid {
+  display: grid;
+  gap: 18px;
+}
+.settings-grid > .panel + .panel {
+  margin-top: 0;
+}
+@media (max-width: 640px) {
+  .workhead .header-auth .signin {
+    display: none;
+  }
+}

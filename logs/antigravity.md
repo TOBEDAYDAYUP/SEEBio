@@ -245,3 +245,14 @@
      - 右侧提供 `Candles | Line` 图标切换与缩放按钮；右侧 Y 轴与底部时间周期栏（`5D / 1M / 3M / 6M / YTD / 1Y / 2Y / Max`）对齐 Wealthsimple 布局。
   4. **移除底部 `Compare ticker` 输入框**：删除图表下方 `Compare ticker` 表单（仅保留内部 `defaultPeer` prop 供独立 `Compare` 页使用）。
 - **验证结果**：`npx next typegen`、`npm run check`、`node --test`（6/6）、`npm run build`、`make test`（14/14）全部通过。
+
+
+## 2026-12-18 Toronto · Clerk 认证外壳 + 完整 Settings 中心 + Codex 续跑交接文档
+
+- **执行目标**：在低额度约束下高效完成 Clerk 注册/登录/个人中心外壳、完整 `SettingsHub` 设置中心，并沉淀详尽的下一阶段交接指南供 Codex / ChatGPT 无缝接力。
+- **核心改动**：
+  1. 安装 `@clerk/nextjs`（0 漏洞），新增 Next.js 16 代理 [proxy.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio/proxy.ts)（有密钥自动启用 `clerkMiddleware()`，无密钥平滑放行不影响静态构建）。
+  2. 新增 [components/ClerkShell.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/ClerkShell.tsx)（`AuthProvider`、`HeaderAuthControls`、`ClerkAuthCard`、`SettingsHub`），替换旧版单文件登录页为标准 catch-all 路由 `app/sign-in/[[...sign-in]]/page.tsx` 与 `app/sign-up/[[...sign-up]]/page.tsx`。
+  3. 接入 [app/layout.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/app/layout.tsx)、[app/page.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/app/page.tsx)、[components/Workspace.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/Workspace.tsx)、[components/PriceChart.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/PriceChart.tsx)（读取设置中的默认图表样式 `Line / Candles`）与 [app/globals.css](file:///Users/tommy123/Documents/ChatGPT/SEEBio/app/globals.css)。
+  4. 新增详细续跑与交接手册 [docs/CLERK_AND_NEXT_PHASE_HANDOFF.md](file:///Users/tommy123/Documents/ChatGPT/SEEBio/docs/CLERK_AND_NEXT_PHASE_HANDOFF.md)（含 3 分钟 Clerk 密钥激活步骤、云端用户状态同步架构、Stripe 订阅分级与自动刷库清单）。
+- **验证结果**：待下一步执行全套类型检查、单测、生产构建与 `make test`。

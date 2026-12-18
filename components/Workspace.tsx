@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
 import Icon from "./Icon";
+import { HeaderAuthControls, SettingsHub } from "./ClerkShell";
 import StockDesk, { stockLink } from "./StockDesk";
 import { PublicRecords } from "./PublicRecords";
-import { ThemeQuickSwitch, ThemeSettings } from "./Theme";
+import { ThemeQuickSwitch } from "./Theme";
 import type { Coverage } from "../lib/coverage-types";
 
 import { CompanyView } from "./Company";
@@ -345,26 +346,13 @@ export default function Workspace() {
     else content = <PublicRecords key={v} view={v} data={data} />;
   } else if (v === "settings")
     content = (
-      <div className="panel">
-        <ThemeSettings />
-        <h3 style={{ marginTop: "2rem" }}>Workspace preferences</h3>
-        <label className="listitem">
-          Compact table rows
-          <input
-            type="checkbox"
-            checked={dense}
-            onChange={(e) => {
-              setDense(e.target.checked);
-              localStorage.setItem(
-                "seebio-density",
-                e.target.checked ? "compact" : "standard",
-              );
-            }}
-          />
-        </label>
-        <p>Data mode · Public research database</p>
-        <a href="/sign-in">Account access</a>
-      </div>
+      <SettingsHub
+        dense={dense}
+        onToggleDense={(next) => {
+          setDense(next);
+          localStorage.setItem("seebio-density", next ? "compact" : "standard");
+        }}
+      />
     );
   else content = <Information view={v} />;
   return (
@@ -463,6 +451,7 @@ export default function Workspace() {
           <a href={url("settings")} title="Settings" aria-label="Settings">
             <Icon name="settings" />
           </a>
+          <HeaderAuthControls variant="workspace" />
         </header>
         <main className="workbody">
           {!hidePageHeader && (
