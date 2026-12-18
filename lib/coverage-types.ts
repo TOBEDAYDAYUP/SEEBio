@@ -9,6 +9,11 @@ export type ClosePoint = {
   currency: string;
   source: string;
 };
+export type MomentumStat = {
+  return1m: number | null;
+  return6m: number | null;
+  bars6m: number;
+};
 export type RegistryTrial = {
   id: string;
   ticker: string;
@@ -32,6 +37,7 @@ export type FinancialObservation = {
 export type Coverage = PublicCatalog & {
   trials: RegistryTrial[];
   prices: Record<string, ClosePoint[]>;
+  momentum?: Record<string, MomentumStat>;
   financials?: Record<
     string,
     Partial<

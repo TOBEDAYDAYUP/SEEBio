@@ -19,6 +19,11 @@ test("workspace supports drawings, preferences and overrides", () => {
   assert.ok(
     valid({
       ...local,
+      preferences: {
+        chartStyle: "candles",
+        overviewMode: "custom",
+        overviewTicker: "lly",
+      },
       chart_drawings: {
         LLY: [
           {
@@ -39,6 +44,8 @@ test("reject identity injection and corrupted workspace fields", () => {
     { watchlist: [1] },
     { holdings: { LLY: -1 } },
     { preferences: { plan: "pro" } },
+    { preferences: { overviewMode: "invalid" } },
+    { preferences: { overviewTicker: "bad ticker!" } },
     { chart_drawings: { LLY: [{ kind: "range" }] } },
     { valuation_overrides: { LLY: { price: "oops" } } },
     { screener_presets: { test: "invalid" } },

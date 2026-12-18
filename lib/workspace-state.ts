@@ -9,6 +9,8 @@ export const prefs = {
   theme: "seebio-theme",
   density: "seebio-density",
   chartStyle: "seebio-chart-style",
+  overviewMode: "seebio-overview-mode",
+  overviewTicker: "seebio-overview-ticker",
 };
 type Dict = Record<string, unknown>;
 export type Snapshot = {
@@ -82,7 +84,11 @@ export function valid(x: unknown): x is Snapshot {
       ([k, v]) =>
         (k === "chartStyle" && (v === "line" || v === "candles")) ||
         (k === "theme" && (v === "dark" || v === "light" || v === "system")) ||
-        (k === "density" && (v === "compact" || v === "standard")),
+        (k === "density" && (v === "compact" || v === "standard")) ||
+        (k === "overviewMode" && (v === "auto" || v === "custom")) ||
+        (k === "overviewTicker" &&
+          typeof v === "string" &&
+          /^[a-z0-9.-]{0,16}$/i.test(v)),
     )
   );
 }

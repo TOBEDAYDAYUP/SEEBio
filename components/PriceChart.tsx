@@ -2,7 +2,7 @@
 import { useWorkspaceStorage } from "./WorkspaceSync";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import type { KeyboardEvent, PointerEvent } from "react";
+import type { KeyboardEvent, PointerEvent, ReactNode } from "react";
 import type { ClosePoint } from "../lib/coverage-types";
 import styles from "./PriceChart.module.css";
 
@@ -269,11 +269,13 @@ export function PriceChart({
   ticker,
   compact = false,
   defaultPeer = "",
+  eyebrowExtra,
 }: {
   points: ClosePoint[];
   ticker: string;
   compact?: boolean;
   defaultPeer?: string;
+  eyebrowExtra?: ReactNode;
 }) {
   return (
     <InteractiveChart
@@ -282,6 +284,7 @@ export function PriceChart({
       ticker={ticker.toUpperCase()}
       compact={compact}
       defaultPeer={defaultPeer.toUpperCase()}
+      eyebrowExtra={eyebrowExtra}
     />
   );
 }
@@ -291,11 +294,13 @@ function InteractiveChart({
   ticker,
   compact = false,
   defaultPeer = "",
+  eyebrowExtra,
 }: {
   points: ClosePoint[];
   ticker: string;
   compact?: boolean;
   defaultPeer?: string;
+  eyebrowExtra?: ReactNode;
 }) {
   const storage = useWorkspaceStorage();
   const gradId = useId().replace(/:/g, "");
@@ -951,9 +956,12 @@ function InteractiveChart({
       {/* Header: Live Price + Session Delta + Period Return */}
       <div className={styles.title}>
         <div>
-          <span className="eyebrow">
-            {ticker} · {latest.currency} · Daily{useLog ? " · Log" : ""}
-          </span>
+          <div className={styles.eyebrowRow}>
+            <span className="eyebrow">
+              {ticker} · {latest.currency} · Daily{useLog ? " · Log" : ""}
+            </span>
+            {eyebrowExtra}
+          </div>
           <h2>{price(current.close, current.currency)}</h2>
           <span className={styles.asof}>
             {current.date}{" "}

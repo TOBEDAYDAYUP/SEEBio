@@ -121,7 +121,7 @@ export function DiseaseDirectoryView({ data }: { data: Coverage }) {
   const p = Math.min(page, last);
 
   return (
-    <div style={{ display: "grid", gap: "18px", minWidth: 0 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "18px", minWidth: 0 }}>
       <section className="panel editorial-banner" style={{ margin: 0 }}>
         <div>
           <h2>🩺 Disease &amp; Market Intelligence</h2>
@@ -545,10 +545,10 @@ export function DiseaseDetailView({
   });
 
   return (
-    <div style={{ display: "grid", gap: "18px", minWidth: 0 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "18px", minWidth: 0 }}>
       <div>
         <Link className="muted" style={{ fontSize: "13px" }} href="/workspace?view=diseases">
-          ‹ Back to Diseases
+          ← Back to Diseases
         </Link>
       </div>
 

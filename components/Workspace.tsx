@@ -16,6 +16,7 @@ import {
   DiseaseDetailView,
   DiseaseDirectoryView,
 } from "./DiseaseIntelligence";
+import { findDiseaseGroup } from "../lib/disease-intel";
 import { Asset, EventRecord, url } from "./Records";
 const groups = [
   ["Research", ["overview", "drugs", "trials", "diseases", "catalysts"]],
@@ -362,6 +363,7 @@ export default function Workspace() {
   } else if (v === "settings")
     content = (
       <SettingsHub
+        data={data}
         dense={dense}
         onToggleDense={(next) => {
           setDense(next);
@@ -448,18 +450,22 @@ export default function Workspace() {
             <Icon name="menu" />
           </button>
           <span className="workcrumb">
-            <a href={url("overview")}>Workspace</a> <b>/</b>{" "}
+            <a href={url("overview")}>Workspace</a>{" "}
+            <b aria-hidden="true">→</b>{" "}
             {isCompanyDetail ? (
               <>
                 <a href={url("overview")}>Overview</a>
-                <b>/</b>
+                <b aria-hidden="true">→</b>
                 <span>{id.toUpperCase()}</span>
               </>
             ) : isDiseaseDetail ? (
               <>
                 <a href={url("diseases")}>Diseases</a>
-                <b>/</b>
-                <span>{decodeURIComponent(id).replaceAll("-", " ")}</span>
+                <b aria-hidden="true">→</b>
+                <span>
+                  {(data && findDiseaseGroup(data, id)?.name) ||
+                    decodeURIComponent(id).replaceAll("-", " ")}
+                </span>
               </>
             ) : (
               labels[navKey] || labels[v] || "Overview"

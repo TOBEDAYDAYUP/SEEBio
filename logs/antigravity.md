@@ -272,3 +272,17 @@
      - 点击任意疾病进入深度档案页：临床与竞争战局简介、4 项核心 KPI、10 年患者增长趋势图 + 实时单药峰值销售模拟器、可点击过滤的 7 大治疗方向卡片、已获批药品与估测销量表（点击弹出 `ProductModal` 并支持一键带入单药预测）、竞争药企排行榜、临床试验分期表（点击弹出 `StudyModal`）。
   3. **仓库状态同步**：合流保留 Codex 的工作树改动（`proxy.ts`、`ClerkShell.tsx`、`WorkspaceSync.tsx`、`app/pricing/`、`app/api/{user,billing}/`、`lib/{account,plan,workspace-state}.ts` 等），未触碰 `.env*` 私密文件。
 - **验证结果**：`npx next typegen`、`npm run check`、`node --test tests/workspace-state.test.ts tests/factors.test.ts tests/valuation.test.ts tests/disease-intel.test.ts`（13/13 通过）、`npm run build` 与 `make test`（14/14 通过）全部通过。
+
+
+## 2026-12-18 Toronto · 箭头面包屑与 Overview 智能推荐/自定义焦点股票上线
+
+- **执行目标**：响应用户反馈，将工作台顶部路径面包屑与返回指引由 `/` 和 `‹` 统一升级为箭头（`→` / `←`）；并把 `Overview` 中央主图的默认推荐逻辑从固定 `LLY` 升级为“近 1 个月涨幅最快且近 6 个月呈上涨趋势（`1M > 0` 且 `6M > 0`）”自动选股，同时在图左上角 `TICKER · USD · Daily · Log` 右侧放置小齿轮快速设置并同步至 `Settings`（接入云同步）。
+- **核心改动**：
+  1. **箭头式路径导航与适应症显示规范化（[Workspace.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/Workspace.tsx)、[DiseaseIntelligence.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/DiseaseIntelligence.tsx)、[Issuer.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/Issuer.tsx)、[Company.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/Company.tsx)）**：
+     - 顶栏 `.workcrumb` 分隔符统一改为 `→`，疾病详情页实时映射规范适应症名称（如 `Workspace → Diseases → Obesity & Weight Management`），返回链接统一改为 `← Back to Diseases` / `← Back to Overview`，并为 `DiseaseIntelligence` 外层 Grid 补齐 `minmax(0, 1fr)`。
+  2. **服务端 1M/6M 动量计算与纯函数选股逻辑（[coverage-types.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio/lib/coverage-types.ts)、[market.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio/lib/market.ts)、[coverage.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio/lib/coverage.ts)、[overview-featured.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio/lib/overview-featured.ts)、[workspace-state.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio/lib/workspace-state.ts)）**：
+     - 在 `market.ts` 基于 `market.sqlite`（含 `prices.sqlite` 回退）采用与 `PriceChart` 一致的 UTC 月份回溯口径计算全量覆盖公司 `return1m`、`return6m` 与 `bars6m`。
+     - 新建 `pickAutoFeaturedStock` 与 `resolveOverviewFeaturedStock`：自动挑选同时满足 `1M > 0`、`6M > 0` 且至少 `60` 根半年内交易日线中 `1M` 涨幅最高的股票（无符合条件时回退至 `LLY`），并在 `workspace-state.ts` 注册允许 `overviewMode`（`auto | custom`）与 `overviewTicker` 通过 Clerk/Supabase 同步校验。
+  3. **图表眉行齿轮快捷设置与 Settings 双端联动（[Icon.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/Icon.tsx)、[PriceChart.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/PriceChart.tsx)、[PriceChart.module.css](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/PriceChart.module.css)、[StockDesk.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/StockDesk.tsx)、[ClerkShell.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/ClerkShell.tsx)、[globals.css](file:///Users/tommy123/Documents/ChatGPT/SEEBio/app/globals.css)）**：
+     - `PriceChart` 新增 `eyebrowExtra` 插槽，在 `Overview` 主图 `TICKER · USD · Daily · Log` 右侧放置小齿轮图标及入选说明徽章；点击小齿轮即可在 `Auto-recommend`（自动推荐 1M+6M 领涨股）与 `Custom company`（搜索并锁定任意公司）间秒级切换，`SettingsHub` 同步提供完整设置入口。
+- **验证结果**：新增 [tests/overview-featured.test.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio/tests/overview-featured.test.ts) 与 `workspace-state.test.ts` 扩展校验，`npx next typegen`、`npm run check`、`node --test`（16/16 通过）、`npm run build` 与 `make test`（14/14 通过）全部通过。

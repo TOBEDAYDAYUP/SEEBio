@@ -105,7 +105,8 @@ https://seebio.vercel.app 生产 dpl_GnFvSAdJaLpamA7g7jJPgwz9d1RA 由本地文�
 
 2026-12-18 Toronto · Clerk 生产密码最少 8 位，含大写和数字，特殊符号可选。线上代理已复核。
 
-## 2026-12-18 Toronto · Disease & Market Intelligence Hub (v1) 上线与工作树合流
+## 2026-12-18 Toronto · 箭头面包屑、Overview 动量自动荐股与自定义切换上线
 
-- 新增 [lib/disease-intel.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio/lib/disease-intel.ts)、[components/DiseaseIntelligence.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/DiseaseIntelligence.tsx) 与 [tests/disease-intel.test.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio/tests/disease-intel.test.ts)：`Diseases` 升级为可点击进入的疾病智能研究台，包含非疾病标签过滤与同义合并、美国患者基数/10 年增长趋势图与市场模拟器、7 大治疗方向机制拆解（可点击筛选）、关联 FDA 已获批药品及估测销量（接入 `ProductModal`）、竞争药企排行榜及临床试验详情（接入 `StudyModal`）。
-- 完整保留并一并合流 Codex 此前已验证的 Clerk `/__clerk` 代理、账户缓存与 Stripe 外壳改动；`npm run check`、`node --test`（13/13）、`npm run build` 与 `make test`（14/14）全部通过。
+- 已将工作台顶部路径分隔符与详情页返回键统一改为箭头（`Workspace → Diseases → Obesity & Weight Management`、`← Back to Diseases` / `← Back to Overview`）。
+- 服务端 `lib/market.ts` 与 `lib/overview-featured.ts` 新增全市场 `1M` / `6M` 动量计算与 `Overview` 自动选股（默认展示近 1 个月涨幅最高且近 6 个月呈正趋势的个股），在 `Overview` 主图 `TICKER · USD · Daily · Log` 右侧接入小齿轮快捷弹窗并在 `SettingsHub` 与 `workspace-state.ts` 同步持久化（支持 `Auto-recommend` 与 `Custom company`）。
+- `npm run check`、`node --test`（16/16）、`npm run build` 与 `make test`（14/14）全部通过，待推送部署线上复核。

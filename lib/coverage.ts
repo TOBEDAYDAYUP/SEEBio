@@ -1,5 +1,5 @@
 import { openResearchDatabase } from "./sqlite";
-import { recentPrices } from "./market";
+import { recentPricesAndMomentum } from "./market";
 import { readPublicCatalog } from "./public-data";
 import type { Coverage, RegistryTrial } from "./coverage-types";
 export async function readCoverage(): Promise<Coverage> {
@@ -41,10 +41,14 @@ export async function readCoverage(): Promise<Coverage> {
         cash: obs(f.cashUsd, f.cashDate || f.period),
       };
     }
+    const market = await recentPricesAndMomentum(
+      catalog.companies.map((c) => c.ticker),
+    );
     return {
       ...catalog,
       trials: trials.filter((t) => ids.has(t.ticker)),
-      prices: await recentPrices(catalog.companies.map((c) => c.ticker)),
+      prices: market.prices,
+      momentum: market.momentum,
       financials,
     };
   } finally {

@@ -2,7 +2,7 @@
 import { useWorkspaceStorage } from "./WorkspaceSync";
 
 import { WorkspaceSync, SyncStatus, BillingEnabled } from "./WorkspaceSync";
-import { useContext, useEffect, useState, type ReactNode } from "react";
+import { useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   ClerkProvider,
   SignIn,
@@ -13,6 +13,11 @@ import {
   useUser,
 } from "@clerk/nextjs";
 import { ThemeSettings } from "./Theme";
+import type { Coverage } from "../lib/coverage-types";
+import {
+  pickAutoFeaturedStock,
+  type OverviewFeaturedMode,
+} from "../lib/overview-featured";
 
 const publishableKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || "";
 export const CLERK_ENABLED = Boolean(publishableKey);
@@ -290,14 +295,19 @@ function BillingCard() {
 }
 
 export function SettingsHub({
+  data,
   dense,
   onToggleDense,
 }: {
+  data?: Coverage | null;
   dense: boolean;
   onToggleDense: (next: boolean) => void;
 }) {
   const storage = useWorkspaceStorage();
   const [chartStyle, setChartStyle] = useState<"line" | "candles">("candles");
+  const [overviewMode, setOverviewMode] = useState<OverviewFeaturedMode>("auto");
+  const [overviewTicker, setOverviewTicker] = useState("lly");
+  const [overviewSearch, setOverviewSearch] = useState("");
   const [counts, setCounts] = useState({
     watch: 0,
     holdings: 0,
@@ -310,6 +320,14 @@ export function SettingsHub({
       const savedStyle = storage.getItem("seebio-chart-style");
       if (savedStyle === "candles" || savedStyle === "line") {
         setChartStyle(savedStyle);
+      }
+      const savedMode = storage.getItem("seebio-overview-mode");
+      if (savedMode === "auto" || savedMode === "custom") {
+        setOverviewMode(savedMode);
+      }
+      const savedTicker = storage.getItem("seebio-overview-ticker");
+      if (savedTicker && /^[a-z0-9.-]{1,16}$/i.test(savedTicker)) {
+        setOverviewTicker(savedTicker.toLowerCase());
       }
       const watch = JSON.parse(storage.getItem("seebio-watchlist") || "[]");
       const holdings = JSON.parse(
@@ -325,7 +343,63 @@ export function SettingsHub({
         screens: Object.keys(screens || {}).length,
       });
     } catch {}
-  }, []);
+  }, [storage]);
+
+  const autoWinner = useMemo(
+    () =>
+      data
+        ? pickAutoFeaturedStock(data.companies, data.prices, data.momentum)
+        : null,
+    [data],
+  );
+
+  const customChoices = useMemo(() => {
+    if (!data) return [];
+    const needle = overviewSearch.trim().toLowerCase();
+    return data.companies
+      .filter(
+        (c) =>
+          (data.prices[c.id]?.length ?? 0) > 0 &&
+          (!needle ||
+            (c.ticker + " " + c.name).toLowerCase().includes(needle)),
+      )
+      .sort(
+        (a, b) =>
+          Number(b.id === needle || b.ticker.toLowerCase() === needle) -
+            Number(a.id === needle || a.ticker.toLowerCase() === needle) ||
+          b.drugs.length - a.drugs.length ||
+          a.ticker.localeCompare(b.ticker),
+      )
+      .slice(0, 12);
+  }, [data, overviewSearch]);
+
+  function updateOverviewMode(next: OverviewFeaturedMode) {
+    setOverviewMode(next);
+    try {
+      storage.setItem("seebio-overview-mode", next);
+      if (next === "custom") {
+        storage.setItem("seebio-overview-ticker", overviewTicker);
+      }
+      setFeedback(
+        next === "auto"
+          ? "Overview default set to Auto-recommend (top 1M gainer in a 6M uptrend)."
+          : `Overview default set to custom ticker (${overviewTicker.toUpperCase()}).`,
+      );
+    } catch {}
+  }
+
+  function updateOverviewTicker(companyId: string) {
+    const clean = companyId.trim().toLowerCase();
+    if (!clean) return;
+    setOverviewMode("custom");
+    setOverviewTicker(clean);
+    setOverviewSearch("");
+    try {
+      storage.setItem("seebio-overview-mode", "custom");
+      storage.setItem("seebio-overview-ticker", clean);
+      setFeedback(`Overview custom stock set to ${clean.toUpperCase()}.`);
+    } catch {}
+  }
 
   function updateChartStyle(next: "line" | "candles") {
     setChartStyle(next);
@@ -342,6 +416,8 @@ export function SettingsHub({
         theme: storage.getItem("seebio-theme") || "system",
         density: storage.getItem("seebio-density") || "standard",
         chartStyle: storage.getItem("seebio-chart-style") || "candles",
+        overviewMode: storage.getItem("seebio-overview-mode") || "auto",
+        overviewTicker: storage.getItem("seebio-overview-ticker") || "lly",
         drawings: JSON.parse(storage.getItem("seebio-drawings") || "{}"),
         valuations: JSON.parse(storage.getItem("seebio-valuations") || "{}"),
         watchlist: JSON.parse(storage.getItem("seebio-watchlist") || "[]"),
@@ -442,6 +518,68 @@ export function SettingsHub({
             </button>
           </div>
         </div>
+        <div className="listitem">
+          <div>
+            <strong>Overview featured stock</strong>
+            <small className="subline">
+              Auto-recommend picks the fastest 1-month gainer that is also in a positive 6-month uptrend
+              {autoWinner &&
+              !autoWinner.isFallback &&
+              autoWinner.return1m !== null &&
+              autoWinner.return6m !== null
+                ? ` · Current leader: ${autoWinner.ticker} (+${autoWinner.return1m.toFixed(1)}% 1M · +${autoWinner.return6m.toFixed(1)}% 6M)`
+                : ""}
+            </small>
+          </div>
+          <div className="segbar" style={{ marginBottom: 0 }}>
+            <button
+              type="button"
+              aria-pressed={overviewMode === "auto"}
+              onClick={() => updateOverviewMode("auto")}
+            >
+              Auto-recommend
+            </button>
+            <button
+              type="button"
+              aria-pressed={overviewMode === "custom"}
+              onClick={() => updateOverviewMode("custom")}
+            >
+              Custom company
+            </button>
+          </div>
+        </div>
+        {overviewMode === "custom" && (
+          <div className="overview-settings-picker">
+            <div className="toolbar" style={{ marginBottom: "8px" }}>
+              <input
+                type="search"
+                aria-label="Search custom Overview company"
+                placeholder="Search ticker or company name (e.g. LLY, JNJ)…"
+                value={overviewSearch}
+                onChange={(e) => setOverviewSearch(e.target.value)}
+              />
+              <span className="badge badge-accent">
+                Pinned: {overviewTicker.toUpperCase()}
+              </span>
+            </div>
+            {customChoices.length > 0 && (
+              <div className="chips">
+                {customChoices.map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className="chipbtn"
+                    aria-pressed={overviewTicker === c.id}
+                    title={c.name}
+                    onClick={() => updateOverviewTicker(c.id)}
+                  >
+                    {c.ticker}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
         <label className="listitem" style={{ cursor: "pointer" }}>
           <div>
             <strong>Compact table rows</strong>

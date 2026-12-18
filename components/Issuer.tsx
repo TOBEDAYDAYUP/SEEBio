@@ -679,7 +679,7 @@ export function Issuer({
   return (
     <article className={styles.issuer}>
       <Link className={styles.back} href="/workspace?view=overview">
-        ‹ Back to Overview
+        ← Back to Overview
       </Link>
       <header className={styles.header}>
         <div>

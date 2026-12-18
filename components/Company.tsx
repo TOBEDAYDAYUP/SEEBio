@@ -795,7 +795,7 @@ function CompanyDetail({
   return (
     <article className="co-detail">
       <a className="co-back" href={link("companies")}>
-        ‹ Companies
+        ← Companies
       </a>
       <header className="co-heading">
         <div>

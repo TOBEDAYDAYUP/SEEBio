@@ -14,6 +14,10 @@ import { Issuer } from "./Issuer";
 import { StudyModal } from "./StudyModal";
 import { GlobalMctsDesk } from "./ValuationModel";
 import Interpret from "./Interpret";
+import {
+  resolveOverviewFeaturedStock,
+  type OverviewFeaturedMode,
+} from "../lib/overview-featured";
 
 export const stockLink = (c: PublicCompany, tab = "overview") =>
   "/workspace?" + new URLSearchParams({ view: "companies", id: c.id, tab });
@@ -502,14 +506,49 @@ function UnifiedOverview({
   const [page, setPage] = useState(0);
   const [presetName, setPresetName] = useState("");
   const [saved, setSaved] = useState<Record<string, string>>({});
+  const [overviewMode, setOverviewMode] = useState<OverviewFeaturedMode>("auto");
+  const [overviewTicker, setOverviewTicker] = useState("lly");
+  const [previewId, setPreviewId] = useState<string | null>(null);
+  const [featuredMenuOpen, setFeaturedMenuOpen] = useState(false);
+  const [featuredSearch, setFeaturedSearch] = useState("");
+  const featuredMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     try {
       setSaved(
         JSON.parse(storage.getItem("seebio-public-screens") || "{}"),
       );
+      const savedMode = storage.getItem("seebio-overview-mode");
+      if (savedMode === "auto" || savedMode === "custom") {
+        setOverviewMode(savedMode);
+      }
+      const savedTicker = storage.getItem("seebio-overview-ticker");
+      if (savedTicker && /^[a-z0-9.-]{1,16}$/i.test(savedTicker)) {
+        setOverviewTicker(savedTicker.toLowerCase());
+      }
     } catch {}
-  }, []);
+  }, [storage]);
+
+  useEffect(() => {
+    if (!featuredMenuOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (
+        featuredMenuRef.current &&
+        !featuredMenuRef.current.contains(e.target as Node)
+      ) {
+        setFeaturedMenuOpen(false);
+      }
+    };
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") setFeaturedMenuOpen(false);
+    };
+    window.addEventListener("mousedown", onDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("mousedown", onDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [featuredMenuOpen]);
 
   const followed = data.companies.filter((c) => follow.includes(c.id));
   const totalProducts = data.companies.reduce((n, c) => n + c.drugs.length, 0);
@@ -532,21 +571,105 @@ function UnifiedOverview({
     [data.companies, data.prices],
   );
 
-  const tunerIds = useMemo(
+  const featured = useMemo(
     () =>
-      ["lly", "jnj", "abbv", "pfe", "amgn", "mrna", "vrtx", "gild"].filter(
-        (id) => data.companies.some((c) => c.id === id && data.prices[c.id]?.length),
+      resolveOverviewFeaturedStock(
+        { mode: overviewMode, customTicker: overviewTicker },
+        data.companies,
+        data.prices,
+        data.momentum,
       ),
-    [data.companies, data.prices],
+    [overviewMode, overviewTicker, data.companies, data.prices, data.momentum],
   );
 
-  const [chartId, setChartId] = useState(
-    () => bellwethers[0]?.id || data.companies[0]?.id || "",
-  );
+  const tunerIds = useMemo(() => {
+    const base = [
+      featured.activeId,
+      "lly",
+      "jnj",
+      "abbv",
+      "pfe",
+      "amgn",
+      "mrna",
+      "vrtx",
+      "gild",
+    ];
+    const unique: string[] = [];
+    for (const id of base) {
+      if (
+        id &&
+        !unique.includes(id) &&
+        data.companies.some((c) => c.id === id && data.prices[c.id]?.length)
+      ) {
+        unique.push(id);
+      }
+    }
+    return unique.slice(0, 8);
+  }, [featured.activeId, data.companies, data.prices]);
+
+  const activeChartId = previewId || featured.activeId;
   const chartCompany =
-    data.companies.find((c) => c.id === chartId) ||
+    data.companies.find((c) => c.id === activeChartId) ||
+    featured.company ||
     bellwethers[0] ||
     data.companies[0];
+
+  const featuredCandidates = useMemo(() => {
+    const needle = featuredSearch.trim().toLowerCase();
+    return data.companies
+      .filter(
+        (c) =>
+          (data.prices[c.id]?.length ?? 0) > 0 &&
+          (!needle ||
+            (c.ticker + " " + c.name).toLowerCase().includes(needle)),
+      )
+      .sort(
+        (a, b) =>
+          Number(b.id === needle || b.ticker.toLowerCase() === needle) -
+            Number(a.id === needle || a.ticker.toLowerCase() === needle) ||
+          b.drugs.length - a.drugs.length ||
+          a.ticker.localeCompare(b.ticker),
+      )
+      .slice(0, 8);
+  }, [data.companies, data.prices, featuredSearch]);
+
+  function applyAutoRecommend() {
+    setOverviewMode("auto");
+    setPreviewId(null);
+    setFeaturedMenuOpen(false);
+    try {
+      storage.setItem("seebio-overview-mode", "auto");
+    } catch {}
+  }
+
+  function applyCustomCompany(companyId: string) {
+    const nextId = companyId.trim().toLowerCase();
+    if (!nextId) return;
+    setOverviewMode("custom");
+    setOverviewTicker(nextId);
+    setPreviewId(null);
+    setFeaturedSearch("");
+    setFeaturedMenuOpen(false);
+    try {
+      storage.setItem("seebio-overview-mode", "custom");
+      storage.setItem("seebio-overview-ticker", nextId);
+    } catch {}
+  }
+
+  function enableCustomMode() {
+    const fallbackId =
+      overviewTicker &&
+      data.companies.some((c) => c.id === overviewTicker && data.prices[c.id]?.length)
+        ? overviewTicker
+        : chartCompany?.id || "lly";
+    setOverviewMode("custom");
+    setOverviewTicker(fallbackId);
+    setPreviewId(null);
+    try {
+      storage.setItem("seebio-overview-mode", "custom");
+      storage.setItem("seebio-overview-ticker", fallbackId);
+    } catch {}
+  }
 
   const upcomingCatalysts = useMemo(
     () =>
@@ -642,7 +765,7 @@ function UnifiedOverview({
   }
 
   function focusChart(id: string, scroll = false) {
-    setChartId(id);
+    setPreviewId(id === featured.activeId ? null : id);
     if (scroll) {
       chartSectionRef.current?.scrollIntoView({
         behavior: "smooth",
@@ -925,6 +1048,131 @@ function UnifiedOverview({
             key={chartCompany.id}
             ticker={chartCompany.ticker}
             points={data.prices[chartCompany.id] || []}
+            eyebrowExtra={
+              <div className="eyebrow-gear-wrap" ref={featuredMenuRef}>
+                <button
+                  type="button"
+                  className="eyebrow-gear-btn"
+                  aria-label="Configure featured Overview stock"
+                  aria-expanded={featuredMenuOpen}
+                  title="Configure featured Overview stock (Auto-recommend vs Custom)"
+                  onClick={() => setFeaturedMenuOpen((v) => !v)}
+                >
+                  <Icon name="gear" size={13} />
+                </button>
+                {previewId && previewId !== featured.activeId ? (
+                  <button
+                    type="button"
+                    className="eyebrow-reason-pill eyebrow-reason-btn"
+                    onClick={() => setPreviewId(null)}
+                    title="Return to configured default Overview stock"
+                  >
+                    Preview · Reset to {featured.company?.ticker || "default"} ↺
+                  </button>
+                ) : featured.activeMode === "auto" &&
+                  !featured.autoPick.isFallback &&
+                  featured.autoPick.return1m !== null &&
+                  featured.autoPick.return6m !== null ? (
+                  <span className="eyebrow-reason-pill">
+                    Auto-picked · +{featured.autoPick.return1m.toFixed(1)}% 1M · +
+                    {featured.autoPick.return6m.toFixed(1)}% 6M
+                  </span>
+                ) : featured.activeMode === "custom" ? (
+                  <span className="eyebrow-reason-pill">Custom default</span>
+                ) : null}
+
+                {featuredMenuOpen && (
+                  <div
+                    className="overview-stock-popover"
+                    role="dialog"
+                    aria-label="Overview featured stock preference"
+                  >
+                    <div className="overview-pop-head">
+                      <strong>Featured Overview Stock</strong>
+                      <a href="/workspace?view=settings">All settings →</a>
+                    </div>
+                    <button
+                      type="button"
+                      className={
+                        "overview-mode-opt" +
+                        (overviewMode === "auto" ? " overview-mode-active" : "")
+                      }
+                      onClick={applyAutoRecommend}
+                    >
+                      <div className="overview-mode-top">
+                        <span>Auto-recommend</span>
+                        {overviewMode === "auto" && (
+                          <span className="badge badge-up">Active</span>
+                        )}
+                      </div>
+                      <small className="muted">
+                        Fastest 1M gainer in a positive 6M uptrend
+                        {featured.autoPick.ticker &&
+                        !featured.autoPick.isFallback &&
+                        featured.autoPick.return1m !== null &&
+                        featured.autoPick.return6m !== null
+                          ? ` · Now: ${featured.autoPick.ticker} (+${featured.autoPick.return1m.toFixed(1)}% 1M · +${featured.autoPick.return6m.toFixed(1)}% 6M)`
+                          : ""}
+                      </small>
+                    </button>
+
+                    <div
+                      className={
+                        "overview-mode-opt" +
+                        (overviewMode === "custom" ? " overview-mode-active" : "")
+                      }
+                    >
+                      <button
+                        type="button"
+                        className="overview-mode-trigger"
+                        onClick={enableCustomMode}
+                      >
+                        <div className="overview-mode-top">
+                          <span>Custom company</span>
+                          {overviewMode === "custom" && (
+                            <span className="badge badge-accent">
+                              {overviewTicker.toUpperCase()}
+                            </span>
+                          )}
+                        </div>
+                        <small className="muted">
+                          Always open Overview on a specific ticker you choose
+                        </small>
+                      </button>
+
+                      <div className="overview-custom-picker">
+                        <input
+                          type="search"
+                          aria-label="Search custom Overview ticker"
+                          placeholder="Search ticker or company (e.g. LLY, JNJ)…"
+                          value={featuredSearch}
+                          onChange={(e) => setFeaturedSearch(e.target.value)}
+                        />
+                        <div className="chips" style={{ gap: "6px" }}>
+                          {featuredCandidates.map((c) => (
+                            <button
+                              key={c.id}
+                              type="button"
+                              className="chipbtn"
+                              aria-pressed={
+                                overviewMode === "custom" && overviewTicker === c.id
+                              }
+                              title={c.name}
+                              onClick={() => applyCustomCompany(c.id)}
+                            >
+                              {c.ticker}
+                            </button>
+                          ))}
+                          {!featuredCandidates.length && (
+                            <small className="muted">No priced matches.</small>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            }
           />
         </section>
       )}

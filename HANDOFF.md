@@ -53,6 +53,7 @@ https://seebio.vercel.app 生产 dpl_GnFvSAdJaLpamA7g7jJPgwz9d1RA 由本地文�
 2026-12-18 Toronto · Clerk 生产密码最少 8 位，含大写和数字，特殊符号可选。线上代理已复核。
 
 
-## 2026-12-18 Toronto · Antigravity Disease Hub (v1) 与工作树合流
-- 已合并保留 Codex 上述工作树改动（Clerk `/__clerk` 生产代理、`WorkspaceSync`、`pricing`、`api/user/state`、`api/billing/*`）并上线 **Disease & Market Intelligence Hub (v1)**（`lib/disease-intel.ts`、`components/DiseaseIntelligence.tsx`、`tests/disease-intel.test.ts`）。
-- 全部检查通过（`npm run check`、`node --test` 13/13、`npm run build`、`make test` 14/14），写锁已释放确认 `free`。下一步可按产品思路继续演进 Disease v2（例如引入真实公开药物分产品营收披露、机制管线热力图及更多自适应流行病学细分）。
+## 2026-12-18 Toronto · Antigravity Disease Hub (v1) + Overview 动量荐股 & 箭头指引更新
+- 已合流保留 Codex 的 Clerk `/__clerk` 生产代理、`WorkspaceSync`、`pricing`、`api/user/state`、`api/billing/*` 并上线 **Disease & Market Intelligence Hub (v1)**（`lib/disease-intel.ts`、`components/DiseaseIntelligence.tsx`、`tests/disease-intel.test.ts`）。
+- 本轮新增工作台 `→` / `←` 箭头导航、服务端全市场 `1M`/`6M` 动量计算（`lib/market.ts`）、`Overview` 自动选股引擎（`lib/overview-featured.ts`：`1M` 涨幅最快且 `6M > 0`），以及主图眉行右侧小齿轮弹窗 + `SettingsHub` 云同步联动（`lib/workspace-state.ts` 扩展 `overviewMode` / `overviewTicker`）。
+- 全部检查通过（`npm run check`、`node --test` 16/16、`npm run build`、`make test` 14/14），写锁已释放确认 `free`。下一步可按需要演进 Disease v2。
