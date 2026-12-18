@@ -110,3 +110,20 @@ make test
 ```
 
 > **提示**：由于 `/Users/tommy123/Documents` 位于 iCloud 同步目录，`.next/` 偶发产生带空格冲突副本（如 `routes.d 2.ts`），运行 `npm run check` 前务必先执行 `find .next -name "* *" -delete && npx next typegen`。
+
+## 2026-12-18 Toronto · Codex 本地续接（优先于上文旧状态）
+
+交接已核对，基线 2d44311。当前未发布。Vercel 项目 seebio 查得 envs 为空，当前 Supabase 连接没有 SEE BIO 项目。禁止借用其他项目。实际启用顺序如下。
+
+1. 为 SEE BIO 选择独立的 Clerk 应用。在 Vercel 对应环境同时配置 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY 与 CLERK_SECRET_KEY，设置 SITE_ORIGIN 为站点完整源（无末尾斜线）。在 Clerk 配置对应域名、验证方式、Google / Apple 提供方。只配密钥不能保证第三方登录已启用。重新构建并验证注册、退出、切换账号。
+2. 选用专属 Supabase 项目，执行 database/postgres_schema.sql 末尾从 user_workspace_state 开始的建表、RLS 和授权段。添加 NEXT_PUBLIC_SUPABASE_URL 和仅服务端 SUPABASE_SERVICE_ROLE_KEY。所有密钥放在服务的安全设置中，勿粘贴到聊天或 Git。
+3. 用两台设备、两个测试账号验收。访客数据首次导入前询问，云端同名项优先。账号缓存分区保留在浏览器，公用设备退出后应清理站点数据。GET/PUT /api/user/state 使用 Clerk 身份，800ms 防抖，全量上限 512000 字节。新设备打开时读取，非实时协同。并发旧版本返回 409，暂停写入，先导出备份再人工核对。暂不支持自动冲突解决或多标签实时合并。
+4. Stripe 先使用隔离测试环境与测试 Clerk 应用。配置经确认的循环价格 STRIPE_PRO_PRICE_ID、STRIPE_SECRET_KEY、STRIPE_WEBHOOK_SECRET 和客户门户。回调 /api/billing/webhook 订阅 customer.subscription.created、updated、deleted 三类完整事件。仅在测试环境打开 BILLING_ENABLED=true 并重新构建。测试篡改签名、重复事件、升级、取消及重新订阅。支付回跳不授予权限，回调重新查询订阅并更新 Clerk publicMetadata.plan，必要时刷新会话。
+5. 默认 BILLING_ENABLED=false，不收款。开启时 Free 仅在本机保存自定义估值，服务端保留之前的 Pro 估值，4096 档为前端选项限制。尚未实现邮件提醒、批量导出或付费自选数量策略。定价与权益确认、真实联调通过前保持生产关闭。
+6. P4 与图表默认值已用本地 Chrome 验证。首次默认 Candles、现价线、MA5、成交量、对数轴。手动指定 Line 优先。无成交量或非正价格时沿用数据可用性限制。P3 定时数据刷新另行跟进。
+
+## 2026-12-18 06:48 Toronto · Clerk 本地开发已连接
+已连接用户指定的 My Application 开发实例，密钥仅在 Git 忽略的 .env.local。proxy.ts 修正同址重写循环。Chrome 已验证真实注册登录表单与访客保护，尚待用户身份验证、退出及跨设备测试。未部署。勿重新 init。
+
+## 2026-12-18 07:10 Toronto · 已发布
+https://seebio.vercel.app 生产 dpl_GnFvSAdJaLpamA7g7jJPgwz9d1RA 由本地文件直接部署，GitHub 未同步。Clerk 默认生产实例使用 /__clerk 代理，域名更换时同步修改 ClerkShell。邮箱密码表单、访客工作台、LLY 历史已验证，真实注册、邮件投递、Google OAuth、云同步与支付未验收。

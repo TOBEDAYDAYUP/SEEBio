@@ -1,6 +1,8 @@
 "use client";
+import { useWorkspaceStorage } from "./WorkspaceSync";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { WorkspaceSync, SyncStatus, BillingEnabled } from "./WorkspaceSync";
+import { useContext, useEffect, useState, type ReactNode } from "react";
 import {
   ClerkProvider,
   SignIn,
@@ -15,17 +17,18 @@ import { ThemeSettings } from "./Theme";
 const publishableKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || "";
 export const CLERK_ENABLED = Boolean(publishableKey);
 
-export function AuthProvider({ children }: { children: ReactNode }) {
+export function AuthProvider({ children, billing }: { children: ReactNode; billing: boolean }) {
   if (!CLERK_ENABLED) return <>{children}</>;
   return (
     <ClerkProvider
       publishableKey={publishableKey}
+      proxyUrl={publishableKey.startsWith("pk_live_") ? "https://seebio.vercel.app/__clerk" : undefined}
       signInUrl="/sign-in"
       signUpUrl="/sign-up"
       signInFallbackRedirectUrl="/workspace"
       signUpFallbackRedirectUrl="/workspace"
     >
-      {children}
+      <BillingEnabled.Provider value={billing}><WorkspaceSync>{children}</WorkspaceSync></BillingEnabled.Provider>
     </ClerkProvider>
   );
 }
@@ -276,6 +279,16 @@ function ClerkSettingsAccountPanel() {
   );
 }
 
+function BillingCard() {
+  const {user}=useUser();
+  const status=useContext(SyncStatus);
+  return <section className="panel">
+    <h2>Plan &amp; Billing</h2>
+    <p>{user?.publicMetadata.plan==="pro" ? "Pro" : "Free"} · <span role="status">{status}</span></p>
+    <a className="secondary small" href="/pricing">Manage plan</a>
+  </section>;
+}
+
 export function SettingsHub({
   dense,
   onToggleDense,
@@ -283,7 +296,8 @@ export function SettingsHub({
   dense: boolean;
   onToggleDense: (next: boolean) => void;
 }) {
-  const [chartStyle, setChartStyle] = useState<"line" | "candles">("line");
+  const storage = useWorkspaceStorage();
+  const [chartStyle, setChartStyle] = useState<"line" | "candles">("candles");
   const [counts, setCounts] = useState({
     watch: 0,
     holdings: 0,
@@ -293,16 +307,16 @@ export function SettingsHub({
 
   useEffect(() => {
     try {
-      const savedStyle = localStorage.getItem("seebio-chart-style");
+      const savedStyle = storage.getItem("seebio-chart-style");
       if (savedStyle === "candles" || savedStyle === "line") {
         setChartStyle(savedStyle);
       }
-      const watch = JSON.parse(localStorage.getItem("seebio-watchlist") || "[]");
+      const watch = JSON.parse(storage.getItem("seebio-watchlist") || "[]");
       const holdings = JSON.parse(
-        localStorage.getItem("seebio-holdings") || "{}",
+        storage.getItem("seebio-holdings") || "{}",
       );
       const screens = JSON.parse(
-        localStorage.getItem("seebio-public-screens") || "{}",
+        storage.getItem("seebio-public-screens") || "{}",
       );
       setCounts({
         watch: Array.isArray(watch) ? watch.length : 0,
@@ -316,7 +330,7 @@ export function SettingsHub({
   function updateChartStyle(next: "line" | "candles") {
     setChartStyle(next);
     try {
-      localStorage.setItem("seebio-chart-style", next);
+      storage.setItem("seebio-chart-style", next);
       setFeedback(`Default chart view saved (${next === "candles" ? "Candlesticks" : "Line"}).`);
     } catch {}
   }
@@ -325,13 +339,15 @@ export function SettingsHub({
     try {
       const payload = {
         exportedAt: new Date().toISOString(),
-        theme: localStorage.getItem("seebio-theme") || "system",
-        density: localStorage.getItem("seebio-density") || "standard",
-        chartStyle: localStorage.getItem("seebio-chart-style") || "line",
-        watchlist: JSON.parse(localStorage.getItem("seebio-watchlist") || "[]"),
-        holdings: JSON.parse(localStorage.getItem("seebio-holdings") || "{}"),
+        theme: storage.getItem("seebio-theme") || "system",
+        density: storage.getItem("seebio-density") || "standard",
+        chartStyle: storage.getItem("seebio-chart-style") || "candles",
+        drawings: JSON.parse(storage.getItem("seebio-drawings") || "{}"),
+        valuations: JSON.parse(storage.getItem("seebio-valuations") || "{}"),
+        watchlist: JSON.parse(storage.getItem("seebio-watchlist") || "[]"),
+        holdings: JSON.parse(storage.getItem("seebio-holdings") || "{}"),
         screens: JSON.parse(
-          localStorage.getItem("seebio-public-screens") || "{}",
+          storage.getItem("seebio-public-screens") || "{}",
         ),
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], {
@@ -352,22 +368,26 @@ export function SettingsHub({
   function clearLocalData() {
     if (
       !window.confirm(
-        "Reset your locally saved watchlist, share counts, and screener presets?",
+        "Clear watchlist, share counts and screener presets? Signed-in changes also sync to your account.",
       )
     ) {
       return;
     }
     try {
-      localStorage.removeItem("seebio-watchlist");
-      localStorage.removeItem("seebio-holdings");
-      localStorage.removeItem("seebio-public-screens");
+      storage.removeItem("seebio-watchlist");
+      storage.removeItem("seebio-holdings");
+      storage.removeItem("seebio-public-screens");
       setCounts({ watch: 0, holdings: 0, screens: 0 });
-      setFeedback("Cleared local watchlist, holdings, and presets.");
+      setFeedback("Cleared watchlist, holdings, and presets.");
     } catch {}
   }
 
   return (
     <div className="settings-grid">
+      {CLERK_ENABLED ? <BillingCard /> : <section className="panel">
+        <h2>Plan &amp; Billing</h2><p>Free · Saved on this device</p>
+        <a className="secondary small" href="/pricing">Compare plans</a>
+      </section>}
       {CLERK_ENABLED ? (
         <ClerkSettingsAccountPanel />
       ) : (
@@ -449,8 +469,7 @@ export function SettingsHub({
           <div>
             <h2>💾 Saved Workspace Data</h2>
             <p className="muted" style={{ fontSize: "13.5px", marginBottom: 0 }}>
-              Stored locally in this browser today; structured to sync per Clerk
-              user ID in the next backend phase.
+              Guest data stays on this device. Check Plan & Billing for account sync status.
             </p>
           </div>
         </div>

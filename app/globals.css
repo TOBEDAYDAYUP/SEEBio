@@ -2184,6 +2184,7 @@ dialog.study-dialog a.primary,
 }
 .chart-stage {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 .chart-stage-bar {
@@ -2365,5 +2366,145 @@ dialog.study-dialog a.primary,
 @media (max-width: 640px) {
   .workhead .header-auth .signin {
     display: none;
+  }
+}
+
+/* Disease & Market Intelligence Hub */
+.disease-brief-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.disease-brief-grid strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--fg);
+  margin-bottom: 4px;
+}
+.disease-brief-grid p {
+  font-size: 13.5px;
+  margin-bottom: 0;
+}
+.disease-sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+.disease-chart {
+  margin: 0;
+}
+.disease-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.disease-chart text {
+  fill: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.disease-chart-legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.disease-chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.disease-chart-legend i {
+  display: inline-block;
+  width: 14px;
+  height: 4px;
+  border-radius: 999px;
+}
+.disease-sim-controls {
+  display: grid;
+  gap: 12px;
+}
+.disease-sim-controls label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.disease-sim-controls label strong {
+  color: var(--fg);
+}
+.disease-sim-controls input[type="range"] {
+  padding: 0;
+  border: none;
+  background: transparent;
+  accent-color: var(--accent-mark);
+}
+.disease-dir-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.disease-dir-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--secondary-surface);
+  color: var(--fg);
+  text-align: left;
+  white-space: normal;
+  transition: border-color 0.15s, background 0.15s;
+}
+.disease-dir-card:hover {
+  border-color: var(--accent-stroke);
+  background: var(--hover-surface);
+}
+.disease-dir-active {
+  border-color: var(--accent-mark);
+  background: var(--active-surface);
+}
+.disease-dir-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.disease-dir-top strong {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.disease-dir-card p {
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin-bottom: 0;
+}
+.disease-dir-meta {
+  display: grid;
+  gap: 3px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+@media (max-width: 960px) {
+  .disease-dir-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .disease-sim-grid,
+  .disease-brief-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .disease-dir-grid {
+    grid-template-columns: 1fr;
   }
 }

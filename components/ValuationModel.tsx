@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { DeepSimulation, useWorkspaceStorage } from "./WorkspaceSync";
+import { useContext, useEffect, useMemo, useState } from "react";
 import type { Coverage, RegistryTrial } from "../lib/coverage-types";
 import type { PublicCompany } from "../lib/public-types";
 import {
@@ -53,9 +54,12 @@ export function CompanyValuationDesk({
   asOf: string;
   initialAsset?: string;
 }) {
+  const storage = useWorkspaceStorage();
   const [scenario, setScenario] = useState<ScenarioMode>("baseline");
   const [ratePct, setRatePct] = useState(10);
-  const [budget, setBudget] = useState(512);
+  const canRunDeep = useContext(DeepSimulation);
+  const [requestedBudget, setBudget] = useState(512);
+  const budget = canRunDeep ? requestedBudget : Math.min(requestedBudget, 2048);
   const [forceLive, setForceLive] = useState(false);
   const [precomputed, setPrecomputed] = useState<
     Partial<Record<ScenarioMode, CompanyValuationSummary>>
@@ -173,6 +177,18 @@ export function CompanyValuationDesk({
 
   const active = items.find((x) => x.key === selectedKey) || items[0];
 
+  const assetKey = company.id + ":" + active?.key;
+  const overrideKey = "seebio-valuations";
+  function overrides() {
+    try { return JSON.parse(storage.getItem(overrideKey) || "{}") || {}; }
+    catch { return {}; }
+  }
+  function customize(field: string, value: string, update: (v:string)=>void) {
+    update(value);
+    const saved = overrides();
+    saved[assetKey] = {...saved[assetKey], [field]: value};
+    try { storage.setItem(overrideKey, JSON.stringify(saved)); } catch {}
+  }
   const [patients, setPatients] = useState("");
   const [share, setShare] = useState("");
   const [price, setPrice] = useState("");
@@ -182,13 +198,14 @@ export function CompanyValuationDesk({
 
   useEffect(() => {
     if (!active) return;
-    setPatients(String(Math.round(active.eligiblePatients)));
-    setShare(String(Number(active.treatedSharePct.toFixed(1))));
-    setPrice(String(Math.round(active.annualPriceUsd)));
-    setMargin(String(Number(active.margin.toFixed(1))));
-    setRunway(String(Number(active.runwayYears.toFixed(1))));
-    setPos(String(Number(active.pos.toFixed(1))));
-  }, [active?.key]);
+    const saved = overrides()[assetKey] || {};
+    setPatients(saved.patients ?? String(Math.round(active.eligiblePatients)));
+    setShare(saved.share ?? String(Number(active.treatedSharePct.toFixed(1))));
+    setPrice(saved.price ?? String(Math.round(active.annualPriceUsd)));
+    setMargin(saved.margin ?? String(Number(active.margin.toFixed(1))));
+    setRunway(saved.runway ?? String(Number(active.runwayYears.toFixed(1))));
+    setPos(saved.pos ?? String(Number(active.pos.toFixed(1))));
+  }, [assetKey, storage]);
 
   const ePat = Math.max(0, Number(patients) || 0);
   const eShare = Math.max(0, Math.min(100, Number(share) || 0)) / 100;
@@ -367,7 +384,7 @@ export function CompanyValuationDesk({
               >
                 <option value={512}>512 rollouts (Fast)</option>
                 <option value={2048}>2,048 rollouts (Deep)</option>
-                <option value={4096}>4,096 rollouts (Max)</option>
+                <option value={4096} disabled={!canRunDeep}>4,096 rollouts ({canRunDeep ? "Max" : "Pro"})</option>
               </select>
             </label>
           </div>
@@ -403,7 +420,7 @@ export function CompanyValuationDesk({
                 type="number"
                 min="0"
                 value={patients}
-                onChange={(e) => setPatients(e.target.value)}
+                onChange={(e) => customize("patients", e.target.value, setPatients)}
               />
             </label>
             <label style={{ display: "grid", gap: "5px", fontSize: "12px", color: "var(--muted)" }}>
@@ -414,7 +431,7 @@ export function CompanyValuationDesk({
                 max="100"
                 step="0.5"
                 value={share}
-                onChange={(e) => setShare(e.target.value)}
+                onChange={(e) => customize("share", e.target.value, setShare)}
               />
             </label>
             <label style={{ display: "grid", gap: "5px", fontSize: "12px", color: "var(--muted)" }}>
@@ -423,7 +440,7 @@ export function CompanyValuationDesk({
                 type="number"
                 min="0"
                 value={price}
-                onChange={(e) => setPrice(e.target.value)}
+                onChange={(e) => customize("price", e.target.value, setPrice)}
               />
             </label>
             <label style={{ display: "grid", gap: "5px", fontSize: "12px", color: "var(--muted)" }}>
@@ -434,7 +451,7 @@ export function CompanyValuationDesk({
                 max="100"
                 step="0.5"
                 value={margin}
-                onChange={(e) => setMargin(e.target.value)}
+                onChange={(e) => customize("margin", e.target.value, setMargin)}
               />
             </label>
             <label style={{ display: "grid", gap: "5px", fontSize: "12px", color: "var(--muted)" }}>
@@ -444,7 +461,7 @@ export function CompanyValuationDesk({
                 min="0"
                 step="0.5"
                 value={runway}
-                onChange={(e) => setRunway(e.target.value)}
+                onChange={(e) => customize("runway", e.target.value, setRunway)}
               />
             </label>
             <label style={{ display: "grid", gap: "5px", fontSize: "12px", color: "var(--muted)" }}>
@@ -455,7 +472,7 @@ export function CompanyValuationDesk({
                 max="100"
                 step="1"
                 value={pos}
-                onChange={(e) => setPos(e.target.value)}
+                onChange={(e) => customize("pos", e.target.value, setPos)}
               />
             </label>
           </div>

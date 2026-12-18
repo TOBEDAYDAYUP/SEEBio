@@ -25,7 +25,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: initialTheme }} />
       </head>
       <body>
-        <AuthProvider>
+        <AuthProvider billing={process.env.BILLING_ENABLED === "true"}>
           <ThemeProvider>{children}</ThemeProvider>
         </AuthProvider>
       </body>

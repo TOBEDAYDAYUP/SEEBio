@@ -1,4 +1,5 @@
 "use client";
+import { useWorkspaceStorage } from "./WorkspaceSync";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { PublicCompany } from "../lib/public-types";
@@ -486,6 +487,7 @@ function UnifiedOverview({
   initialScreenOpen?: boolean;
 }) {
   const router = useRouter();
+  const storage = useWorkspaceStorage();
   const chartSectionRef = useRef<HTMLDivElement>(null);
   const [modalTrial, setModalTrial] = useState<RegistryTrial | null>(null);
 
@@ -504,7 +506,7 @@ function UnifiedOverview({
   useEffect(() => {
     try {
       setSaved(
-        JSON.parse(localStorage.getItem("seebio-public-screens") || "{}"),
+        JSON.parse(storage.getItem("seebio-public-screens") || "{}"),
       );
     } catch {}
   }, []);
@@ -650,7 +652,7 @@ function UnifiedOverview({
   }
 
   return (
-    <div style={{ display: "grid", gap: "20px", minWidth: 0 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "20px", minWidth: 0 }}>
       {/* 1. Top Search & Editorial Hero Banner */}
       <section className="panel dash-hero">
         <div className="dash-hero-copy">
@@ -865,7 +867,7 @@ function UnifiedOverview({
                       }),
                     };
                     setSaved(next);
-                    localStorage.setItem(
+                    storage.setItem(
                       "seebio-public-screens",
                       JSON.stringify(next),
                     );
@@ -1278,6 +1280,7 @@ export default function StockDesk({
   follow: string[];
   toggle: (id: string) => void;
 }) {
+  const storage = useWorkspaceStorage();
   const [selected, setSelected] = useState(""),
     [scope, setScope] = useState("all"),
     [watchTab, setWatchTab] = useState<"monitor" | "milestones">(
@@ -1286,7 +1289,7 @@ export default function StockDesk({
     [units, setUnits] = useState<Record<string, number>>({});
   useEffect(() => {
     try {
-      setUnits(JSON.parse(localStorage.getItem("seebio-holdings") || "{}"));
+      setUnits(JSON.parse(storage.getItem("seebio-holdings") || "{}"));
     } catch {}
   }, []);
   const followed = data.companies.filter((c) => follow.includes(c.id));
@@ -1489,7 +1492,7 @@ export default function StockDesk({
                         }
                         const next = { ...units, [c.id]: v };
                         setUnits(next);
-                        localStorage.setItem(
+                        storage.setItem(
                           "seebio-holdings",
                           JSON.stringify(next),
                         );

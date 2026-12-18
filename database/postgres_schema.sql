@@ -84,3 +84,19 @@ CREATE TABLE IF NOT EXISTS sync_metadata (
 CREATE INDEX IF NOT EXISTS idx_products_ticker ON products(ticker);
 CREATE INDEX IF NOT EXISTS idx_products_protection_expiry ON products(protection_expiry);
 CREATE INDEX IF NOT EXISTS idx_trials_ticker ON trials(ticker, updated DESC);
+
+-- Clerk identity is resolved exclusively by the server. No browser policies.
+create table if not exists public.user_workspace_state (
+  clerk_user_id text primary key,
+  watchlist jsonb not null default '[]',
+  holdings jsonb not null default '{}',
+  screener_presets jsonb not null default '{}',
+  chart_drawings jsonb not null default '{}',
+  valuation_overrides jsonb not null default '{}',
+  preferences jsonb not null default '{}',
+  revision integer not null default 1,
+  updated_at timestamptz not null default now()
+);
+alter table public.user_workspace_state enable row level security;
+revoke all on public.user_workspace_state from anon, authenticated;
+grant select, insert, update on public.user_workspace_state to service_role;

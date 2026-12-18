@@ -1,4 +1,5 @@
 "use client";
+import { useWorkspaceStorage } from "./WorkspaceSync";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
@@ -296,33 +297,49 @@ function InteractiveChart({
   compact?: boolean;
   defaultPeer?: string;
 }) {
+  const storage = useWorkspaceStorage();
   const gradId = useId().replace(/:/g, "");
   const clipId = useId().replace(/:/g, "");
   const history = useHistory(ticker, points);
   const comparison = useHistory(defaultPeer);
 
   const [period, setPeriod] = useState<Period>("6M");
-  const [style, setStyle] = useState<"line" | "candles">("line");
+  const [style, setStyle] = useState<"line" | "candles">("candles");
   useEffect(() => {
     try {
-      if (localStorage.getItem("seebio-chart-style") === "candles") {
-        setStyle("candles");
+      if (storage.getItem("seebio-chart-style") === "line") {
+        setStyle("line");
       }
     } catch {}
-  }, []);
+  }, [storage]);
   const [indicators, setIndicators] = useState<IndicatorsState>({
     currentPrice: true,
     volume: true,
     avg1d: false,
-    ma5: false,
+    ma5: true,
     ma20: false,
     rsi: false,
     macd: false,
-    log: false,
+    log: true,
   });
   const [openMenu, setOpenMenu] = useState<"indicators" | "draw" | null>(null);
   const [drawTool, setDrawTool] = useState<DrawTool>("cursor");
-  const [drawings, setDrawings] = useState<Drawing[]>([]);
+  const [drawings, renderDrawings] = useState<Drawing[]>([]);
+  const drawingKey = "seebio-drawings";
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(storage.getItem(drawingKey) || "{}")[ticker];
+      if (Array.isArray(saved)) renderDrawings(saved);
+    } catch {}
+  }, [ticker, storage]);
+  function setDrawings(change: Drawing[] | ((prev: Drawing[]) => Drawing[])) {
+    const next = typeof change === "function" ? change(drawings) : change;
+    renderDrawings(next);
+    try {
+      const saved = JSON.parse(storage.getItem(drawingKey) || "{}");
+      storage.setItem(drawingKey, JSON.stringify({ ...saved, [ticker]: next }));
+    } catch {}
+  }
   const [pendingPt, setPendingPt] = useState<DataPoint | null>(null);
 
   // Viewport bounds over allRows [start, end)
@@ -615,7 +632,7 @@ function InteractiveChart({
   const tCeil = tHigh + tPad;
   const yTicks =
     linearTicks ??
-    [0, 0.25, 0.5, 0.75, 1].map((f) => inv(tCeil - f * (tCeil - tFloor)));
+    (plotWidth < 215 ? [0, 1] : plotWidth < 450 ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1]).map((f) => inv(tCeil - f * (tCeil - tFloor)));
 
   // Vertical layout stack: Main -> Volume -> RSI -> MACD -> X-Axis
   const top = 14;
@@ -730,7 +747,7 @@ function InteractiveChart({
       ? series.map((_, i) => i)
       : [
           ...new Set(
-            [0, 0.25, 0.5, 0.75, 1].map((f) =>
+            (plotWidth < 215 ? [0, 1] : plotWidth < 450 ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1]).map((f) =>
               Math.round(f * (series.length - 1)),
             ),
           ),
@@ -1825,6 +1842,12 @@ function InteractiveChart({
                 : pos === xTickIndices.length - 1
                   ? right
                   : x(idx);
+            if (isInspecting) {
+              const center = Math.max(left + 37, Math.min(right - 37, x(activeIdx)));
+              const start = anchor === "start" ? tx : tx - (anchor === "end" ? 74 : 30);
+              const end = anchor === "end" ? tx : tx + (anchor === "start" ? 74 : 30);
+              if (start < center + 42 && end > center - 42) return null;
+            }
             const label =
               pos === 0 || pos === xTickIndices.length - 1
                 ? series[idx].date

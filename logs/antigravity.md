@@ -256,3 +256,19 @@
   3. 接入 [app/layout.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/app/layout.tsx)、[app/page.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/app/page.tsx)、[components/Workspace.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/Workspace.tsx)、[components/PriceChart.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/PriceChart.tsx)（读取设置中的默认图表样式 `Line / Candles`）与 [app/globals.css](file:///Users/tommy123/Documents/ChatGPT/SEEBio/app/globals.css)。
   4. 新增详细续跑与交接手册 [docs/CLERK_AND_NEXT_PHASE_HANDOFF.md](file:///Users/tommy123/Documents/ChatGPT/SEEBio/docs/CLERK_AND_NEXT_PHASE_HANDOFF.md)（含 3 分钟 Clerk 密钥激活步骤、云端用户状态同步架构、Stripe 订阅分级与自动刷库清单）。
 - **验证结果**：待下一步执行全套类型检查、单测、生产构建与 `make test`。
+
+
+## 2026-12-18 Toronto · Disease & Market Intelligence Hub (v1) 上线与双 Agent 工作树合流
+
+- **执行目标**：响应用户反馈，将 `Diseases` 从不可点击的原始病症计数列表升级为完整的 **Disease & Market Intelligence Hub (v1)**；同时完整保留并合流 Codex 此前落盘的 Clerk 生产代理、Stripe 外壳与云同步底座改动。
+- **核心改动**：
+  1. **疾病智能分析引擎（`lib/disease-intel.ts`、`tests/disease-intel.test.ts`）**：
+     - 过滤 `Healthy Volunteers` 等非疾病标签，并合并同义条件（如 `NSCLC` / `Non-Small Cell Lung Cancer`、`Obesity` / `Overweight`、`Type 2 Diabetes` 等）。
+     - 为 30 项核心高关注适应症配备明确标注来源的美国患病基数、年增速、治疗率、年费与核心机理/未满足需求简介（长尾适应症按 8 大治疗领域自动归类并显式标注 `Therapeutic category estimate`）。
+     - 实现 7 大 **治疗方向分类器**（`GLP-1 / Incretin`、`ADCs & Bispecifics`、`Monoclonal Antibodies & Biologics`、`Targeted Oral Small Molecules`、`Cell / Gene / RNA`、`Vaccines & Immunotherapies`、`Receptor & Specialty Modulators`）。
+     - 将临床试验与全市场获批 FDA 药品（结合 `flagshipIngredients` + 试验干预分子匹配 + `modelCompanyProducts` 基于 SEC 财报的估测年销售额与 10Y 估值）及竞争药企（股价、SEC 总营收/研发、Ph3/2/1 管线与近期催化）打通关联。
+  2. **疾病探索总览与详情工作台（`components/DiseaseIntelligence.tsx`、`components/Workspace.tsx`、`app/globals.css`）**：
+     - `Diseases` 目录升级为带 6 大热门疾病 Bento 卡、8 大治疗领域筛选与排序（试验数/市场规模/增速/获批药数）的可点击目录。
+     - 点击任意疾病进入深度档案页：临床与竞争战局简介、4 项核心 KPI、10 年患者增长趋势图 + 实时单药峰值销售模拟器、可点击过滤的 7 大治疗方向卡片、已获批药品与估测销量表（点击弹出 `ProductModal` 并支持一键带入单药预测）、竞争药企排行榜、临床试验分期表（点击弹出 `StudyModal`）。
+  3. **仓库状态同步**：合流保留 Codex 的工作树改动（`proxy.ts`、`ClerkShell.tsx`、`WorkspaceSync.tsx`、`app/pricing/`、`app/api/{user,billing}/`、`lib/{account,plan,workspace-state}.ts` 等），未触碰 `.env*` 私密文件。
+- **验证结果**：`npx next typegen`、`npm run check`、`node --test tests/workspace-state.test.ts tests/factors.test.ts tests/valuation.test.ts tests/disease-intel.test.ts`（13/13 通过）、`npm run build` 与 `make test`（14/14 通过）全部通过。

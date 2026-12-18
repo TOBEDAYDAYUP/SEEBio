@@ -87,3 +87,25 @@ M0 本机通过，跨机未测。M1 固定计划、M2 微型 DP、M3 五策略�
 
 - 安装 `@clerk/nextjs` 并接入生产安全外壳（`proxy.ts`、`components/ClerkShell.tsx`、`app/sign-in/[[...sign-in]]`、`app/sign-up/[[...sign-up]]`、首页与工作台顶栏 `Log in / Sign up / UserButton`）；`Settings` 页升级为完整 `SettingsHub`（账户与邮箱验证、主题、默认图表样式 `Line/Candles`、表格紧凑度、本地数据 JSON 备份导出与重置）。
 - 新增 [docs/CLERK_AND_NEXT_PHASE_HANDOFF.md](file:///Users/tommy123/Documents/ChatGPT/SEEBio/docs/CLERK_AND_NEXT_PHASE_HANDOFF.md) 供下一位 Agent（Codex / ChatGPT）接力完成 Clerk 密钥激活后的云同步、订阅与定时刷库。
+
+## 2026-12-18 Toronto · Codex 本地更新，尚未部署
+图表默认蜡烛和四项指标、日期避让、窄屏布局、画线与估值本地持久化已验证。P1 同步、P2 订阅外壳已编译，缺外部服务配置，不能视为已上线。类型检查、生产构建、Node 10/10、Python 14/14 通过。详见 docs/CLERK_AND_NEXT_PHASE_HANDOFF.md 末节。
+
+## 2026-12-18 06:42 Toronto · Clerk 授权待完成
+本地注册与登录预览均为 200，访客状态接口 401。CLI whoami 返回 auth_required。未生成密钥，未修改线上环境。
+
+## 2026-12-18 06:48 Toronto · Clerk 本地开发已连接
+已连接用户指定的 My Application 开发实例，密钥仅在 Git 忽略的 .env.local。proxy.ts 修正同址重写循环。Chrome 已验证真实注册登录表单与访客保护，尚待用户身份验证、退出及跨设备测试。未部署。勿重新 init。
+
+## 2026-12-18 06:59 Toronto · 部署暂停
+原 Vercel 生产版保留。自动审批拒绝 market.sqlite 外发，待用户明确授权。Clerk production 未创建，待自有域名。Vercel CLI 提示需账户 2FA。
+
+## 2026-12-18 07:10 Toronto · 已发布
+https://seebio.vercel.app 生产 dpl_GnFvSAdJaLpamA7g7jJPgwz9d1RA 由本地文件直接部署，GitHub 未同步。Clerk 默认生产实例使用 /__clerk 代理，域名更换时同步修改 ClerkShell。邮箱密码表单、访客工作台、LLY 历史已验证，真实注册、邮件投递、Google OAuth、云同步与支付未验收。
+
+2026-12-18 Toronto · Clerk 生产密码最少 8 位，含大写和数字，特殊符号可选。线上代理已复核。
+
+## 2026-12-18 Toronto · Disease & Market Intelligence Hub (v1) 上线与工作树合流
+
+- 新增 [lib/disease-intel.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio/lib/disease-intel.ts)、[components/DiseaseIntelligence.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/DiseaseIntelligence.tsx) 与 [tests/disease-intel.test.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio/tests/disease-intel.test.ts)：`Diseases` 升级为可点击进入的疾病智能研究台，包含非疾病标签过滤与同义合并、美国患者基数/10 年增长趋势图与市场模拟器、7 大治疗方向机制拆解（可点击筛选）、关联 FDA 已获批药品及估测销量（接入 `ProductModal`）、竞争药企排行榜及临床试验详情（接入 `StudyModal`）。
+- 完整保留并一并合流 Codex 此前已验证的 Clerk `/__clerk` 代理、账户缓存与 Stripe 外壳改动；`npm run check`、`node --test`（13/13）、`npm run build` 与 `make test`（14/14）全部通过。

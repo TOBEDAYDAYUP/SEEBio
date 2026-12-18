@@ -1,4 +1,5 @@
 "use client";
+import { useWorkspaceStorage } from "./WorkspaceSync";
 import { useCatalog } from "./Catalog";
 
 import { useEffect, useState, type ReactNode } from "react";
@@ -104,10 +105,10 @@ function StageTrack({ stage }: { stage: string }) {
     </div>
   );
 }
-function readWatchlist(): string[] {
+function readWatchlist(storage: ReturnType<typeof useWorkspaceStorage>): string[] {
   try {
     const stored: unknown = JSON.parse(
-      localStorage.getItem("seebio-watchlist") || "[]",
+      storage.getItem("seebio-watchlist") || "[]",
     );
     return Array.isArray(stored)
       ? stored.filter((value): value is string => typeof value === "string")
@@ -117,21 +118,22 @@ function readWatchlist(): string[] {
   }
 }
 function Watch({ id }: { id: string }) {
+  const storage = useWorkspaceStorage();
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
   useEffect(() => {
-    const refresh = () => setSaved(readWatchlist().includes(id));
+    const refresh = () => setSaved(readWatchlist(storage).includes(id));
     refresh();
     window.addEventListener("storage", refresh);
     return () => window.removeEventListener("storage", refresh);
   }, [id]);
   function toggle() {
-    const list = readWatchlist();
+    const list = readWatchlist(storage);
     const next = list.includes(id)
       ? list.filter((value) => value !== id)
       : [...list, id];
     try {
-      localStorage.setItem("seebio-watchlist", JSON.stringify(next));
+      storage.setItem("seebio-watchlist", JSON.stringify(next));
       setSaved(next.includes(id));
       setError("");
       window.dispatchEvent(new Event("storage"));

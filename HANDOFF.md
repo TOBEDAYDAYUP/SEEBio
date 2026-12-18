@@ -34,3 +34,25 @@
 - **GitHub `main`**：已同步 Clerk 认证外壳（`@clerk/nextjs` + `proxy.ts` + `/sign-in` + `/sign-up` + 完整 `SettingsHub`）、Wealthsimple 风格高级股价互动图表、`Overview` 一体化旗舰 Dashboard、8 套原创编辑风小插画、`ProductModal` 与直白估值改版（`https://github.com/TOBEDAYDAYUP/SEEBio`）。
 - **Vercel 生产环境**：项目 `seebio`（`prj_elmqLHZhKQwOFpd4i3NdJ3eFJXvv`，团队 `SPTL`），线上地址 `https://seebio.vercel.app/`。
 - **下一棒指引**：请优先阅读 [docs/CLERK_AND_NEXT_PHASE_HANDOFF.md](file:///Users/tommy123/Documents/ChatGPT/SEEBio/docs/CLERK_AND_NEXT_PHASE_HANDOFF.md)，内含 3 分钟 Clerk 密钥激活步骤及后续 P1–P4 工程任务（云端状态同步、Stripe 订阅、自动定时刷库与文档整理）。写锁在推送后释放并核验 `free`。
+
+## 2026-12-18 Toronto · Codex 最新交接
+从 2d44311 继续，本轮改动留在工作区，未推送。先读 docs/CLERK_AND_NEXT_PHASE_HANDOFF.md 末节。默认图表与访客路径通过本机测试。下一步需专属 Clerk、Supabase 与隔离 Stripe 测试配置，按末节验收，生产订阅仍关闭。不要在无关 Supabase 项目建表。无本轮后台服务。
+
+## 2026-12-18 06:42 Toronto · Clerk 接续
+已提供插件卡片。待用户在 Mac 终端完成 Clerk CLI 登录后复查 whoami，按用户指定的现有应用执行 link，再仅拉取 dev 到 Git 忽略的 .env.local。勿运行 init。重新构建后验证注册、登录、退出。
+
+## 2026-12-18 06:48 Toronto · Clerk 本地开发已连接
+已连接用户指定的 My Application 开发实例，密钥仅在 Git 忽略的 .env.local。proxy.ts 修正同址重写循环。Chrome 已验证真实注册登录表单与访客保护，尚待用户身份验证、退出及跨设备测试。未部署。勿重新 init。
+
+## 2026-12-18 06:59 Toronto · 部署暂停
+原 Vercel 生产版保留。自动审批拒绝 market.sqlite 外发，待用户明确授权。Clerk production 未创建，待自有域名。Vercel CLI 提示需账户 2FA。
+
+## 2026-12-18 07:10 Toronto · 已发布
+https://seebio.vercel.app 生产 dpl_GnFvSAdJaLpamA7g7jJPgwz9d1RA 由本地文件直接部署，GitHub 未同步。Clerk 默认生产实例使用 /__clerk 代理，域名更换时同步修改 ClerkShell。邮箱密码表单、访客工作台、LLY 历史已验证，真实注册、邮件投递、Google OAuth、云同步与支付未验收。
+
+2026-12-18 Toronto · Clerk 生产密码最少 8 位，含大写和数字，特殊符号可选。线上代理已复核。
+
+
+## 2026-12-18 Toronto · Antigravity Disease Hub (v1) 与工作树合流
+- 已合并保留 Codex 上述工作树改动（Clerk `/__clerk` 生产代理、`WorkspaceSync`、`pricing`、`api/user/state`、`api/billing/*`）并上线 **Disease & Market Intelligence Hub (v1)**（`lib/disease-intel.ts`、`components/DiseaseIntelligence.tsx`、`tests/disease-intel.test.ts`）。
+- 全部检查通过（`npm run check`、`node --test` 13/13、`npm run build`、`make test` 14/14），写锁已释放确认 `free`。下一步可按产品思路继续演进 Disease v2（例如引入真实公开药物分产品营收披露、机制管线热力图及更多自适应流行病学细分）。

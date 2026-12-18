@@ -1,4 +1,5 @@
 "use client";
+import { useWorkspaceStorage } from "./WorkspaceSync";
 import { useCatalog } from "./Catalog";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -11,7 +12,10 @@ import { ThemeQuickSwitch } from "./Theme";
 import type { Coverage } from "../lib/coverage-types";
 
 import { CompanyView } from "./Company";
-import { DiseaseView } from "./Disease";
+import {
+  DiseaseDetailView,
+  DiseaseDirectoryView,
+} from "./DiseaseIntelligence";
 import { Asset, EventRecord, url } from "./Records";
 const groups = [
   ["Research", ["overview", "drugs", "trials", "diseases", "catalysts"]],
@@ -45,10 +49,11 @@ const labels: Record<string, string> = {
 };
 
 function useList(key: string) {
+  const storage = useWorkspaceStorage();
   const [items, set] = useState<string[]>([]);
   useEffect(() => {
     try {
-      const data = JSON.parse(localStorage.getItem(key) || "[]");
+      const data = JSON.parse(storage.getItem(key) || "[]");
       set(Array.isArray(data) ? data.filter((x) => typeof x === "string") : []);
     } catch {
       set([]);
@@ -58,7 +63,7 @@ function useList(key: string) {
     const next = items.includes(id)
       ? items.filter((x) => x !== id)
       : [...items, id];
-    localStorage.setItem(key, JSON.stringify(next));
+    storage.setItem(key, JSON.stringify(next));
     set(next);
   };
   return { items, toggle };
@@ -237,6 +242,7 @@ function Information({ view }: { view: string }) {
   );
 }
 export default function Workspace() {
+  const storage = useWorkspaceStorage();
   const [data, setData] = useState<Coverage | null>(null),
     [failed, setFailed] = useState(false),
     [retry, setRetry] = useState(0);
@@ -266,14 +272,17 @@ export default function Workspace() {
       qs?.get("view") === "saved" ? "watchlist" : qs?.get("view") || "overview",
     id = qs?.get("id") || "",
     catalogView = v === "overview" && id ? "companies" : v,
-    rec = entries.find((x) => x.v === catalogView && x.id === id);
+    rec =
+      v === "diseases"
+        ? undefined
+        : entries.find((x) => x.v === catalogView && x.id === id);
   const [collapsed, setCollapsed] = useState(false),
     [mobile, setMobile] = useState(false),
     [search, setSearch] = useState(false);
   const watch = useList("seebio-watchlist");
   const [dense, setDense] = useState(false);
   useEffect(() => {
-    setDense(localStorage.getItem("seebio-density") === "compact");
+    setDense(storage.getItem("seebio-density") === "compact");
     const f = (e: KeyboardEvent) => {
       if (
         (e.metaKey || e.ctrlKey) &&
@@ -293,9 +302,11 @@ export default function Workspace() {
       : v;
   const isCompanyDetail =
     ["companies", "overview"].includes(v) && Boolean(id) && !rec;
+  const isDiseaseDetail = v === "diseases" && Boolean(id);
   const isOverviewHome =
     ["overview", "companies", "screener"].includes(v) && !id && !rec;
-  const hidePageHeader = isCompanyDetail || isOverviewHome;
+  const hidePageHeader =
+    isCompanyDetail || isDiseaseDetail || isOverviewHome || v === "diseases";
   const title = rec?.n || labels[navKey] || labels[v] || "Record unavailable";
   let content: React.ReactNode;
   const desk = [
@@ -316,8 +327,6 @@ export default function Workspace() {
         <CompanyView id={id} initialTab={qs?.get("tab") || ""} />
       ) : catalogView === "drugs" ? (
         <Asset id={id} />
-      ) : catalogView === "diseases" ? (
-        <DiseaseView id={id} />
       ) : (
         <EventRecord id={id} view={catalogView} />
       );
@@ -343,6 +352,12 @@ export default function Workspace() {
           toggle={watch.toggle}
         />
       );
+    else if (v === "diseases")
+      content = id ? (
+        <DiseaseDetailView key={id} data={data} diseaseId={id} />
+      ) : (
+        <DiseaseDirectoryView data={data} />
+      );
     else content = <PublicRecords key={v} view={v} data={data} />;
   } else if (v === "settings")
     content = (
@@ -350,7 +365,7 @@ export default function Workspace() {
         dense={dense}
         onToggleDense={(next) => {
           setDense(next);
-          localStorage.setItem("seebio-density", next ? "compact" : "standard");
+          storage.setItem("seebio-density", next ? "compact" : "standard");
         }}
       />
     );
@@ -439,6 +454,12 @@ export default function Workspace() {
                 <a href={url("overview")}>Overview</a>
                 <b>/</b>
                 <span>{id.toUpperCase()}</span>
+              </>
+            ) : isDiseaseDetail ? (
+              <>
+                <a href={url("diseases")}>Diseases</a>
+                <b>/</b>
+                <span>{decodeURIComponent(id).replaceAll("-", " ")}</span>
               </>
             ) : (
               labels[navKey] || labels[v] || "Overview"

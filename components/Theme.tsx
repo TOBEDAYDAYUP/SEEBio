@@ -1,4 +1,5 @@
 "use client";
+import { useWorkspaceStorage } from "./WorkspaceSync";
 
 import {
   createContext,
@@ -22,9 +23,9 @@ const ThemeContext = createContext<{
   choose: (mode: Mode) => void;
 } | null>(null);
 
-function storedMode(): Mode {
+function storedMode(storage: ReturnType<typeof useWorkspaceStorage>): Mode {
   try {
-    const mode = localStorage.getItem(key);
+    const mode = storage.getItem(key);
     return mode === "light" || mode === "dark" ? mode : "system";
   } catch {
     return "system";
@@ -37,11 +38,12 @@ function applyMode(mode: Mode, dark: boolean) {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
+  const storage = useWorkspaceStorage();
   const [mode, setMode] = useState<Mode>("system");
   useEffect(() => {
     const query = window.matchMedia("(prefers-color-scheme: dark)");
     function sync() {
-      const next = storedMode();
+      const next = storedMode(storage);
       setMode(next);
       applyMode(next, query.matches);
     }
@@ -64,7 +66,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setMode(next);
     applyMode(next, window.matchMedia("(prefers-color-scheme: dark)").matches);
     try {
-      localStorage.setItem(key, next);
+      storage.setItem(key, next);
     } catch {
       /* The in-memory choice remains active. */
     }
