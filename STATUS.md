@@ -77,3 +77,8 @@ M0 本机通过，跨机未测。M1 固定计划、M2 微型 DP、M3 五策略�
 - 侧边栏取消独立 `Companies` 并整合进 `Overview`（兼容 `/workspace?view=companies` 与 `screener` 路由）：顶部搜索与筛选横幅（配原创耳机/收音机/磁带插画）→ 中央大号可切换股价图 → 6 家龙头药企卡片 → 插画覆盖指标、催化剂与全量 670 家公司目录。
 - 新增 `components/SpotIllustration.tsx`（8 套原创编辑风矢量小插画），接入首页 6 大卡片、Overview、Drugs、Trials、Diseases、Catalysts、Compare、Valuation 与 Watchlist，并优化 `Valuation Breakdown` 在 1280px 下的列宽适配。
 - `npm run check`、`node --test`（6/6）、`npm run build`、`make test`（14/14）全部通过。
+
+## 2026-12-18 Toronto · Wealthsimple 风格高级股价图表升级
+
+- 升级 `components/PriceChart.tsx` 与 `components/PriceChart.module.css`：清除点击蓝色聚焦框，实现全图即时二维十字准星（含右侧价格与底部日期标签）、Mac 触控板双指平移与捏合缩放 + 鼠标拖拽 + `− / + / Reset` 缩放、一级按钮 + 平铺二级菜单 `Indicators ▾`（Current Price / 1D Avg / 5D MA / 20D MA / Volume / RSI 14 / MACD / Log）与 `Draw ▾`（Trendline / Horizontal Level / Price Range / Undo / Clear），并删除图表底部 `Compare ticker` 输入框。
+- `npm run check`、`node --test`（6/6）、`npm run build`、`make test`（14/14）全部通过。

@@ -231,3 +231,17 @@
   3. **一体化 `Overview` 旗舰 Dashboard（`components/StockDesk.tsx`、`app/globals.css`）**：顶部集成全库搜索条、实时匹配快捷胶囊、筛选器抽屉与 `pulse-radio` 耳机收音机插画；中央放置大号可切换互动股价图（支持一键切换 `LLY`/`JNJ`/`ABBV`/`PFE`/`AMGN`/`MRNA` 或搜索结果股票）；下方紧接 6 家龙头药企卡片（支持卡内 `📈` 一键推上中央大图、点击整卡进公司详情）；其下排布 4 张带插画的覆盖指标卡、Watchlist 快捷条、临床催化剂与最新动态双栏，以及完整可筛选分页的 670 家公司目录。
   4. **全站插画与 1280px 表格防裁切优化（`app/page.tsx`、`components/PublicRecords.tsx`、`components/ValuationModel.tsx`、`app/globals.css`）**：首页 6 大功能卡全面换装原创 SVG 小插画；`Drugs`/`Clinical Trials`/`Diseases`/`Catalysts`/`Compare`/`Watchlist`/`Valuation` 均增设插画横幅与适度表情符号点缀（含 `🐻 Bear / ⚖️ Typical / 🐂 Bull` 情景卡片）；`Valuation Breakdown` 明细表补充 `.compact-table` 列宽优化，消除 1280px 宽度下 `R&D Priority` 右侧微裁切。
 - **验证结果**：`npx next typegen`、`npm run check`、`node --test tests/factors.test.ts tests/valuation.test.ts`（6/6 通过）、`npm run build` 与 `make test`（14 passed）全部通过。
+
+
+## 2026-12-18 Toronto · Wealthsimple 风格高级股价互动图表升级（`PriceChart.tsx`）
+
+- **执行目标**：按用户参考 Wealthsimple 高级图表提出的需求重构 `components/PriceChart.tsx` 与 `components/PriceChart.module.css`。
+- **核心改动**：
+  1. **去除点击蓝框 + 全图即时二维十字准星**：在 `.stage svg:focus / :focus-visible` 清除默认聚焦框并禁止文本误选；取消原先 10px 窄半径命中限制，鼠标进入绘图区任意位置即刻追踪最近 K 线/交易日与实时鼠标价格纵线，并在右侧 Y 轴和底部 X 轴同步显示悬浮价格/日期标签。
+  2. **触控板双指平移与捏合缩放 + 鼠标拖拽 + `− / + / Reset` 缩放**：引入连续视口区间 `[start, end]` 与原生 `{ passive: false }` `wheel` + Safari `gesturestart/gesturechange` 监听，支持触控板双指左右拖动平滑平移历史区段、双指捏合（`ctrlKey` / Safari手势）以鼠标为中心缩放、指针拖拽平移及工具栏 `− / + / Reset` 按钮。
+  3. **一级按钮 + 平铺二级菜单（无三级菜单）**：
+     - **`Indicators ▾`**：收纳 `Current Price Line`、`1D Avg (Session HLC/3)`、`5D Moving Average`、`20D Moving Average`、`Volume`、`RSI (14)`（独立副图，含 30/70 区间带）、`MACD (12, 26, 9)`（独立副图，含 MACD/Signal/柱状图）与 `Logarithmic Scale`，全历史预计算避免左边界空值。
+     - **`Draw ▾`**：收纳 `Pointer / Drag Pan`、`Trendline`（2 点连线含实时橡皮筋预览）、`Horizontal Level`（1 点水平支撑/阻力线）、`Price Range Box`（2 点涨跌幅区间框）以及 `Undo` / `Clear all`，画图坐标基于 `(barIndex, price)` 存储，平移缩放时随行情同步移动。
+     - 右侧提供 `Candles | Line` 图标切换与缩放按钮；右侧 Y 轴与底部时间周期栏（`5D / 1M / 3M / 6M / YTD / 1Y / 2Y / Max`）对齐 Wealthsimple 布局。
+  4. **移除底部 `Compare ticker` 输入框**：删除图表下方 `Compare ticker` 表单（仅保留内部 `defaultPeer` prop 供独立 `Compare` 页使用）。
+- **验证结果**：`npx next typegen`、`npm run check`、`node --test`（6/6）、`npm run build`、`make test`（14/14）全部通过。
