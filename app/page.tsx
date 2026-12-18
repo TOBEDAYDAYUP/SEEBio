@@ -1,35 +1,46 @@
 import Icon from "../components/Icon";
 import { BioParticles } from "../components/BioParticles";
 import { MarketPreview } from "../components/MarketPreview";
+import {
+  SpotIllustration,
+  type IllustrationName,
+} from "../components/SpotIllustration";
 import { ThemeQuickSwitch } from "../components/Theme";
-const features = [
+
+const features: [string, IllustrationName, string, string][] = [
   [
-    "companies",
-    "Company intelligence",
-    "Connect stock prices, product references, registered studies, and company disclosures.",
+    "overview",
+    "pulse-radio",
+    "Market & company dashboard",
+    "Track interactive stock charts, leaderboards, FDA product portfolios, and all 670 companies in one desk.",
   ],
   [
     "drugs",
-    "Drug & pipeline intelligence",
-    "Review FDA product applications and study-specific development stages.",
+    "capsule-lab",
+    "Drug & patent intelligence",
+    "Inspect approved FDA therapies, active ingredients, and patent-cliff expiration timelines.",
   ],
   [
     "diseases",
-    "Disease & market intelligence",
-    "Explore registered conditions and model demand in each company’s market opportunity tab.",
+    "bio-atlas",
+    "Disease & market landscape",
+    "Explore registered conditions and model patient demand across therapeutic areas.",
   ],
   [
     "compare",
+    "peer-scales",
     "Competitive landscape",
-    "Compare therapies and companies across shared indications.",
+    "Compare biopharma leaders side by side across stock performance, drugs, and clinical overlap.",
   ],
   [
     "catalysts",
-    "Study milestones",
-    "Track expected primary completion dates for registered clinical studies.",
+    "clinical-cassette",
+    "Clinical trial milestones",
+    "Track upcoming primary completion dates and full protocol details from ClinicalTrials.gov.",
   ],
   [
     "mcts",
+    "treasure-calc",
     "Drug & pipeline valuation",
     "Estimate 10-year drug values, patent-cliff exposure, and 1,000-scenario clinical pipeline outcomes.",
   ],
@@ -106,8 +117,9 @@ export default async function Home() {
         <div className="coverage-inner">
           <span className="eyebrow">Research coverage</span>
           {[
-            ["companies", snapshot.companies.length.toLocaleString("en-US"), "Companies"],
+            ["overview", "companies", snapshot.companies.length.toLocaleString("en-US"), "Companies"],
             [
+              "drugs",
               "drugs",
               snapshot.companies
                 .reduce((n, c) => n + c.drugs.length, 0)
@@ -116,14 +128,15 @@ export default async function Home() {
             ],
             [
               "diseases",
+              "diseases",
               new Set(
                 snapshot.trials.flatMap((t) => t.conditions),
               ).size.toLocaleString("en-US"),
               "Study conditions",
             ],
-            ["trials", snapshot.trials.length.toLocaleString("en-US"), "Clinical trials"],
-          ].map(([icon, n, label]) => (
-            <a href={href(icon)} key={label}>
+            ["trials", "trials", snapshot.trials.length.toLocaleString("en-US"), "Clinical trials"],
+          ].map(([target, icon, n, label]) => (
+            <a href={href(target)} key={label}>
               <Icon name={icon} />
               <strong>{n}</strong> {label}
             </a>
@@ -136,11 +149,9 @@ export default async function Home() {
       <section className="landsection" id="platform">
         <h2>One connected research workspace.</h2>
         <div className="features">
-          {features.map(([v, n, s]) => (
-            <a key={v} href={href(v)}>
-              <span className="tile-icon">
-                <Icon name={v} size={22} />
-              </span>
+          {features.map(([v, art, n, s]) => (
+            <a key={v} href={href(v)} className="feature-tile">
+              <SpotIllustration name={art} className="spot-tile" />
               <h3>{n}</h3>
               <p>{s}</p>
             </a>
@@ -152,7 +163,7 @@ export default async function Home() {
           <h2>From clinical evidence to financial analysis.</h2>
           <div className="flow">
             {[
-              ["Companies", "companies"],
+              ["Companies", "overview"],
               ["Drug assets", "drugs"],
               ["Clinical evidence", "trials"],
               ["Patient population", "diseases"],

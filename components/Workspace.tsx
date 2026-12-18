@@ -13,14 +13,14 @@ import { CompanyView } from "./Company";
 import { DiseaseView } from "./Disease";
 import { Asset, EventRecord, url } from "./Records";
 const groups = [
-  ["Research", ["overview", "companies", "drugs", "trials", "diseases", "catalysts"]],
+  ["Research", ["overview", "drugs", "trials", "diseases", "catalysts"]],
   ["Analysis", ["compare", "mcts"]],
   ["Portfolio", ["watchlist"]],
 ] as const;
 const footViews = ["methodology", "sources", "settings"] as const;
 const labels: Record<string, string> = {
   overview: "Overview",
-  companies: "Companies",
+  companies: "Overview",
   drugs: "Drugs",
   diseases: "Diseases",
   trials: "Clinical Trials",
@@ -259,12 +259,13 @@ export default function Workspace() {
     return () => controller.abort();
   }, [retry]);
 
-  const { entries, provenance } = useCatalog();
+  const { entries } = useCatalog();
   const qs = useSearchParams(),
     v =
       qs?.get("view") === "saved" ? "watchlist" : qs?.get("view") || "overview",
     id = qs?.get("id") || "",
-    rec = entries.find((x) => x.v === v && x.id === id);
+    catalogView = v === "overview" && id ? "companies" : v,
+    rec = entries.find((x) => x.v === catalogView && x.id === id);
   const [collapsed, setCollapsed] = useState(false),
     [mobile, setMobile] = useState(false),
     [search, setSearch] = useState(false);
@@ -284,9 +285,17 @@ export default function Workspace() {
     window.addEventListener("keydown", f);
     return () => window.removeEventListener("keydown", f);
   }, []);
-  const navKey = v === "screener" ? "companies" : v === "alerts" ? "watchlist" : v;
-  const hidePageHeader = v === "companies" && Boolean(id) && !rec;
-  const title = rec?.n || labels[v] || "Record unavailable";
+  const navKey = ["companies", "screener"].includes(v)
+    ? "overview"
+    : v === "alerts"
+      ? "watchlist"
+      : v;
+  const isCompanyDetail =
+    ["companies", "overview"].includes(v) && Boolean(id) && !rec;
+  const isOverviewHome =
+    ["overview", "companies", "screener"].includes(v) && !id && !rec;
+  const hidePageHeader = isCompanyDetail || isOverviewHome;
+  const title = rec?.n || labels[navKey] || labels[v] || "Record unavailable";
   let content: React.ReactNode;
   const desk = [
     "overview",
@@ -302,14 +311,14 @@ export default function Workspace() {
   const directory = ["drugs", "trials", "catalysts", "diseases"];
   if (rec)
     content =
-      v === "companies" ? (
+      catalogView === "companies" ? (
         <CompanyView id={id} initialTab={qs?.get("tab") || ""} />
-      ) : v === "drugs" ? (
+      ) : catalogView === "drugs" ? (
         <Asset id={id} />
-      ) : v === "diseases" ? (
+      ) : catalogView === "diseases" ? (
         <DiseaseView id={id} />
       ) : (
-        <EventRecord id={id} view={v} />
+        <EventRecord id={id} view={catalogView} />
       );
   else if (desk.includes(v) || directory.includes(v) || v === "alerts") {
     if (!data)
@@ -437,14 +446,14 @@ export default function Workspace() {
           </button>
           <span className="workcrumb">
             <a href={url("overview")}>Workspace</a> <b>/</b>{" "}
-            {hidePageHeader ? (
+            {isCompanyDetail ? (
               <>
-                <a href={url("companies")}>Companies</a>
+                <a href={url("overview")}>Overview</a>
                 <b>/</b>
                 <span>{id.toUpperCase()}</span>
               </>
             ) : (
-              labels[v] || "Research"
+              labels[navKey] || labels[v] || "Overview"
             )}
           </span>
           <button className="searchtrigger" onClick={() => setSearch(true)}>

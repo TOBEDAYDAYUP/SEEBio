@@ -220,3 +220,14 @@
   4. **可点击 `Products` 详情弹窗（`components/ProductModal.tsx`、`components/Issuer.tsx`、`components/PublicRecords.tsx`、`components/StudyModal.tsx`）**：新建 `ProductModal`（展示 FDA 获批日期、药品类型与在售状态、专利/独占期倒计时、估测年销售额与 10 年估值、专利悬崖解读、关联临床试验列表、Drugs@FDA 官方链接及一键 `Customize Revenue Forecast →`），接入公司 `Products`（整行 + 药名均可点击）与全局 `Drugs` 目录，并支持 `?asset=` 深链直达该药预测计算器。
   5. **面向前 0.2%–20% 投资者的直白估值重构（`components/ValuationModel.tsx`）**：将 `Market & MCTS` 标签改为 `Valuation & Forecast`；将 `Disclosed SEC anchor` / `Commercial product DCF` / `Pipeline MCTS value` / `MCTS vs Static rNPV Policy Engine` 等晦涩学术术语替换为 `Reported Revenue & Cash`、`Est. Approved Drugs Value`、`Est. Clinical Pipeline Value`、`Pipeline Stress Test & R&D Cash Simulator`、三栏 `Bear Case / Typical Outcome / Bull Case` 区间卡与直白输入标签（`Target patient pool`、`Expected market share`、`Years before generics`、`Approval odds`、`R&D Priority`），同时将完整 4,096 × 1,000 MCTS vs rNPV 统计细节保留在可展开的 `How this simulation works & advanced stats` 抽屉中。
 - **验证结果**：`npx next typegen`、`npm run check`、`node --test tests/factors.test.ts tests/valuation.test.ts`（6/6 通过）、`npm run build` 与 `make test`（14 passed）全部通过。
+
+
+## 2026-12-18 Toronto · 合并 `Companies` 至 `Overview` 旗舰 Dashboard + 原创编辑风小插画与 Vercel 风格打磨
+
+- **执行目标**：将左侧独立的 `Companies` 合并进 `Overview`，打造“顶部搜索栏 → 中央大号股价走势图 → 六家龙头药企卡片 → 覆盖统计、临床催化剂、更新动态与全量 670 家公司目录”一体化 Dashboard；同步引入 Vercel 风格卡片质感、原创编辑风 SVG 小插画（含耳机 + 复古收音机 + 录音带股价波浪等 8 套插画）与克制的表情符号点缀（`PriceChart.tsx` 内部逻辑保持不变）。
+- **核心改动**：
+  1. **原创编辑风插画组件（`components/SpotIllustration.tsx`）**：绘制 8 套双色矢量小插画（`pulse-radio` 耳机+收音机+磁带波浪、`capsule-lab` 胶囊+实验瓶+专利盾、`clinical-cassette` 临床记录板+磁带、`treasure-calc` 计算器+金币+决策树苗、`radar-scope` 雷达望远镜、`peer-scales` 对比天平、`bio-atlas` 疾病地球心电图、`filing-cabinet` SEC 档案册），自动适配日/夜主题。
+  2. **合并 `Companies` 到 `Overview`（`components/Workspace.tsx`、`components/Issuer.tsx`、`components/StockDesk.tsx`）**：移除侧边栏独立 `Companies` 入口（`Research` 精简为 `Overview`、`Drugs`、`Clinical Trials`、`Diseases`、`Catalysts`），保留旧链接 `/workspace?view=companies` 与 `/workspace?view=screener` 兼容路由；公司详情页返回键与面包屑统一指向 `Overview`。
+  3. **一体化 `Overview` 旗舰 Dashboard（`components/StockDesk.tsx`、`app/globals.css`）**：顶部集成全库搜索条、实时匹配快捷胶囊、筛选器抽屉与 `pulse-radio` 耳机收音机插画；中央放置大号可切换互动股价图（支持一键切换 `LLY`/`JNJ`/`ABBV`/`PFE`/`AMGN`/`MRNA` 或搜索结果股票）；下方紧接 6 家龙头药企卡片（支持卡内 `📈` 一键推上中央大图、点击整卡进公司详情）；其下排布 4 张带插画的覆盖指标卡、Watchlist 快捷条、临床催化剂与最新动态双栏，以及完整可筛选分页的 670 家公司目录。
+  4. **全站插画与 1280px 表格防裁切优化（`app/page.tsx`、`components/PublicRecords.tsx`、`components/ValuationModel.tsx`、`app/globals.css`）**：首页 6 大功能卡全面换装原创 SVG 小插画；`Drugs`/`Clinical Trials`/`Diseases`/`Catalysts`/`Compare`/`Watchlist`/`Valuation` 均增设插画横幅与适度表情符号点缀（含 `🐻 Bear / ⚖️ Typical / 🐂 Bull` 情景卡片）；`Valuation Breakdown` 明细表补充 `.compact-table` 列宽优化，消除 1280px 宽度下 `R&D Priority` 右侧微裁切。
+- **验证结果**：`npx next typegen`、`npm run check`、`node --test tests/factors.test.ts tests/valuation.test.ts`（6/6 通过）、`npm run build` 与 `make test`（14 passed）全部通过。

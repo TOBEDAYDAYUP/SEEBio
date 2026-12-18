@@ -9,6 +9,7 @@ import {
   type CompanyValuationSummary,
   type ScenarioMode,
 } from "../lib/valuation";
+import { SpotIllustration } from "./SpotIllustration";
 
 function usd(v: number | null | undefined) {
   if (v === null || v === undefined || !Number.isFinite(v)) return "—";
@@ -212,9 +213,9 @@ export function CompanyValuationDesk({
   const policyDeltaUsd =
     mcts.pipelineMctsMeanUsd - mcts.pipelineRnpvPolicyMeanUsd;
   const plainPriority = mcts.mctsOptimalAction.startsWith("Advance ")
-    ? "Top R&D priority: " + mcts.mctsOptimalAction.slice("Advance ".length)
+    ? "🎯 Top R&D priority: " + mcts.mctsOptimalAction.slice("Advance ".length)
     : mcts.mctsOptimalAction.includes("Preserve R&D cash")
-      ? "Hold R&D cash — wait for stronger economics"
+      ? "🛡️ Hold R&D cash — wait for stronger economics"
       : mcts.mctsOptimalAction;
 
   return (
@@ -320,17 +321,17 @@ export function CompanyValuationDesk({
 
         <div className="outcome-grid">
           <div className="outcome-card">
-            <span>Bear Case (Bottom 10%)</span>
+            <span>🐻 Bear Case (Bottom 10%)</span>
             <strong>{usd(mcts.pipelineP10Usd)}</strong>
             <small>If key clinical trials fail or stall</small>
           </div>
           <div className="outcome-card outcome-mid">
-            <span>Typical Outcome (Median)</span>
+            <span>⚖️ Typical Outcome (Median)</span>
             <strong>{usd(mcts.pipelineP50Usd)}</strong>
             <small>Middle outcome across {mcts.paths.toLocaleString("en-US")} runs</small>
           </div>
           <div className="outcome-card">
-            <span>Bull Case (Top 10%)</span>
+            <span>🐂 Bull Case (Top 10%)</span>
             <strong>{usd(mcts.pipelineP90Usd)}</strong>
             <small>If late-stage trials succeed smoothly</small>
           </div>
@@ -488,7 +489,7 @@ export function CompanyValuationDesk({
           <small className="muted">Click any row to load into the calculator above</small>
         </div>
         {items.length ? (
-          <div className="tablewrap" style={{ marginBottom: 0 }}>
+          <div className="tablewrap compact-table" style={{ marginBottom: 0 }}>
             <table>
               <thead>
                 <tr>
@@ -585,21 +586,18 @@ export function GlobalMctsDesk({ data }: { data: Coverage }) {
   return (
     <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", minWidth: 0, gap: "18px" }}>
       <section className="panel">
-        <div className="section-title" style={{ marginTop: 0 }}>
-          <h2>Company Drug &amp; Pipeline Valuation</h2>
-          <a
-            className="secondary small"
-            href={`/workspace?view=companies&id=${company.id}&tab=markets`}
-          >
-            Open {company.ticker} Company Page →
-          </a>
+        <div className="editorial-inline" style={{ marginBottom: "14px" }}>
+          <div>
+            <h2>🧮 Company Drug &amp; Pipeline Valuation</h2>
+            <p className="muted" style={{ fontSize: "13.5px", marginBottom: 0 }}>
+              Estimate what a biopharma company&apos;s approved drugs and clinical
+              pipeline are worth — combining official SEC revenue &amp; cash, FDA
+              patent expiration dates, and a 1,000-scenario clinical trial
+              simulator.
+            </p>
+          </div>
+          <SpotIllustration name="treasure-calc" className="spot-banner" />
         </div>
-        <p className="muted" style={{ fontSize: "13.5px", marginBottom: "14px" }}>
-          Estimate what a biopharma company&apos;s approved drugs and clinical
-          pipeline are worth — combining official SEC revenue &amp; cash, FDA
-          patent expiration dates, and a 1,000-scenario clinical trial
-          simulator.
-        </p>
         <div className="toolbar" style={{ marginBottom: "10px" }}>
           <label style={{ flex: "1 1 280px" }}>
             Choose company
@@ -626,6 +624,13 @@ export function GlobalMctsDesk({ data }: { data: Coverage }) {
                 ))}
             </select>
           </label>
+          <a
+            className="secondary small"
+            style={{ alignSelf: "end" }}
+            href={`/workspace?view=companies&id=${company.id}&tab=markets`}
+          >
+            Open {company.ticker} Company Page →
+          </a>
         </div>
         <div className="chips">
           {presets.map((id) => (

@@ -13,6 +13,7 @@ import {
 } from "../lib/valuation";
 import { PriceChart, move, percent, price } from "./PriceChart";
 import { ProductModal } from "./ProductModal";
+import { SpotIllustration } from "./SpotIllustration";
 import { StudyModal } from "./StudyModal";
 import { CompanyValuationDesk } from "./ValuationModel";
 import styles from "./Issuer.module.css";
@@ -540,7 +541,15 @@ function Filings({ company }: { company: PublicCompany }) {
   const f = company.financials;
   return (
     <section className={"panel " + styles.card}>
-      <h2>Financial statements &amp; SEC filings</h2>
+      <div className="editorial-inline">
+        <div>
+          <h2>Financial statements &amp; SEC filings</h2>
+          <p className="muted" style={{ fontSize: "13px", marginBottom: 0 }}>
+            Official SEC EDGAR financial summaries and indexed company disclosures.
+          </p>
+        </div>
+        <SpotIllustration name="filing-cabinet" className="spot-mini" />
+      </div>
       {f && (
         <div className="kpigrid" style={{ marginBottom: "18px" }}>
           <div className="kpicard">
@@ -669,8 +678,8 @@ export function Issuer({
   };
   return (
     <article className={styles.issuer}>
-      <Link className={styles.back} href="/workspace?view=companies">
-        ‹ Back to Companies
+      <Link className={styles.back} href="/workspace?view=overview">
+        ‹ Back to Overview
       </Link>
       <header className={styles.header}>
         <div>

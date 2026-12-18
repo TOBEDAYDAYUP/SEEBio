@@ -1,11 +1,13 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { PublicCompany } from "../lib/public-types";
 import type { Coverage, RegistryTrial } from "../lib/coverage-types";
+import Icon from "./Icon";
 import { PriceChart, price, move, percent } from "./PriceChart";
 import { ResearchFeed } from "./ResearchFeed";
 import { PublicRecords } from "./PublicRecords";
+import { SpotIllustration } from "./SpotIllustration";
 import { Table } from "./Records";
 import { Issuer } from "./Issuer";
 import { StudyModal } from "./StudyModal";
@@ -84,325 +86,6 @@ export function CompanyPicker({
         {!matches.length && <small>No matches.</small>}
       </div>
     </div>
-  );
-}
-
-function StockDirectory({
-  data,
-  follow,
-  toggle,
-  screen,
-}: {
-  data: Coverage;
-  follow: string[];
-  toggle: (id: string) => void;
-  screen: boolean;
-}) {
-  const [q, setQ] = useState(""),
-    [ex, setEx] = useState(""),
-    [min, setMin] = useState(0),
-    [clinical, setClinical] = useState(false),
-    [quoted, setQuoted] = useState(false),
-    [order, setOrder] = useState("products"),
-    [filtersOpen, setFiltersOpen] = useState(screen),
-    [page, setPage] = useState(0),
-    [name, setName] = useState(""),
-    [saved, setSaved] = useState<Record<string, string>>({});
-  const counts = new Map<string, number>();
-  for (const t of data.trials)
-    counts.set(t.ticker, (counts.get(t.ticker) || 0) + 1);
-  useEffect(() => {
-    try {
-      setSaved(
-        JSON.parse(localStorage.getItem("seebio-public-screens") || "{}"),
-      );
-    } catch {}
-  }, []);
-  const activeFilterCount =
-    (ex ? 1 : 0) + (min > 0 ? 1 : 0) + (clinical ? 1 : 0) + (quoted ? 1 : 0);
-  const rows = data.companies
-    .filter(
-      (c) =>
-        (c.name + " " + c.ticker + " " + c.drugs.map((d) => d.name).join(" "))
-          .toLowerCase()
-          .includes(q.toLowerCase()) &&
-        (!ex || c.exchange === ex) &&
-        c.drugs.length >= min &&
-        (!clinical || counts.has(c.id)) &&
-        (!quoted || data.prices[c.id]?.length),
-    )
-    .sort(
-      (a, b) =>
-        Number(b.id === q.trim().toLowerCase()) -
-          Number(a.id === q.trim().toLowerCase()) ||
-        (order === "products"
-          ? b.drugs.length - a.drugs.length ||
-            (counts.get(b.id) || 0) - (counts.get(a.id) || 0) ||
-            a.ticker.localeCompare(b.ticker)
-          : order === "trials"
-            ? (counts.get(b.id) || 0) - (counts.get(a.id) || 0) ||
-              b.drugs.length - a.drugs.length ||
-              a.ticker.localeCompare(b.ticker)
-            : order === "price"
-              ? (data.prices[b.id]?.at(-1)?.close ?? -1) -
-                  (data.prices[a.id]?.at(-1)?.close ?? -1) ||
-                a.ticker.localeCompare(b.ticker)
-              : a.ticker.localeCompare(b.ticker)),
-    );
-  const size = 25,
-    last = Math.max(0, Math.ceil(rows.length / size) - 1),
-    shown = Math.min(page, last);
-  function restore(key: string) {
-    if (!saved[key]) return;
-    const f = JSON.parse(saved[key]);
-    setQ(f.q);
-    setEx(f.ex);
-    setMin(f.min);
-    setClinical(f.clinical);
-    setQuoted(f.quoted);
-    setOrder(f.order);
-    setPage(0);
-  }
-  function resetAll() {
-    setQ("");
-    setEx("");
-    setMin(0);
-    setClinical(false);
-    setQuoted(false);
-    setOrder("products");
-    setPage(0);
-  }
-  return (
-    <>
-      <div className="panel directory-controls">
-        <div className="toolbar" style={{ marginBottom: 0 }}>
-          <label style={{ flex: "1 1 240px" }}>
-            Search universe
-            <input
-              value={q}
-              placeholder="Ticker, company, or FDA product"
-              onChange={(e) => {
-                setQ(e.target.value);
-                setPage(0);
-              }}
-            />
-          </label>
-          <label>
-            Exchange
-            <select
-              value={ex}
-              onChange={(e) => {
-                setEx(e.target.value);
-                setPage(0);
-              }}
-            >
-              <option value="">All exchanges</option>
-              {[...new Set(data.companies.map((c) => c.exchange))]
-                .sort()
-                .map((x) => (
-                  <option key={x}>{x}</option>
-                ))}
-            </select>
-          </label>
-          <label>
-            Order by
-            <select value={order} onChange={(e) => setOrder(e.target.value)}>
-              <option value="products">Linked products</option>
-              <option value="trials">Tracked trials</option>
-              <option value="price">Latest close</option>
-              <option value="ticker">Ticker</option>
-            </select>
-          </label>
-          <label style={{ alignSelf: "end" }}>
-            <span style={{ visibility: "hidden" }}>Screener</span>
-            <button
-              type="button"
-              aria-expanded={filtersOpen}
-              className={filtersOpen || activeFilterCount ? "secondary small" : "small"}
-              onClick={() => setFiltersOpen(!filtersOpen)}
-            >
-              Screener filters
-              {activeFilterCount > 0 && (
-                <span className="badge badge-accent">{activeFilterCount}</span>
-              )}
-            </button>
-          </label>
-        </div>
-        {filtersOpen && (
-          <div className="screener-drawer">
-            <div className="chips">
-              <button
-                type="button"
-                className="chipbtn"
-                onClick={() => {
-                  setMin(50);
-                  setPage(0);
-                }}
-              >
-                50+ FDA products
-              </button>
-              <button
-                type="button"
-                className="chipbtn"
-                onClick={() => {
-                  setClinical(true);
-                  setPage(0);
-                }}
-              >
-                Has clinical pipeline
-              </button>
-              <button
-                type="button"
-                className="chipbtn"
-                onClick={() => {
-                  setQuoted(true);
-                  setPage(0);
-                }}
-              >
-                Has price history
-              </button>
-              {activeFilterCount > 0 && (
-                <button type="button" className="chipbtn" onClick={resetAll}>
-                  Reset filters
-                </button>
-              )}
-            </div>
-            <div className="toolbar" style={{ marginBottom: 0 }}>
-              <label>
-                Min linked products
-                <input
-                  type="number"
-                  min={0}
-                  style={{ width: "120px" }}
-                  value={min}
-                  onChange={(e) => {
-                    setMin(Math.max(0, +e.target.value));
-                    setPage(0);
-                  }}
-                />
-              </label>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={clinical}
-                  onChange={(e) => {
-                    setClinical(e.target.checked);
-                    setPage(0);
-                  }}
-                />{" "}
-                Tracked clinical trials
-              </label>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={quoted}
-                  onChange={(e) => {
-                    setQuoted(e.target.checked);
-                    setPage(0);
-                  }}
-                />{" "}
-                Price history available
-              </label>
-            </div>
-            <div className="toolbar" style={{ marginBottom: 0 }}>
-              <input
-                aria-label="Screen name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Save preset name"
-              />
-              <button
-                disabled={!name.trim()}
-                onClick={() => {
-                  const next = {
-                    ...saved,
-                    [name.trim()]: JSON.stringify({
-                      q,
-                      ex,
-                      min,
-                      clinical,
-                      quoted,
-                      order,
-                    }),
-                  };
-                  setSaved(next);
-                  localStorage.setItem(
-                    "seebio-public-screens",
-                    JSON.stringify(next),
-                  );
-                }}
-              >
-                Save preset
-              </button>
-              <select
-                aria-label="Saved screens"
-                value=""
-                onChange={(e) => restore(e.target.value)}
-              >
-                <option value="">Load saved preset…</option>
-                {Object.keys(saved).map((s) => (
-                  <option key={s}>{s}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-        )}
-      </div>
-      <div className="section-title">
-        <h2>{rows.length.toLocaleString("en-US")} companies</h2>
-      </div>
-      <Table
-        heads={[
-          "Company",
-          "Exchange",
-          "Products",
-          "Trials",
-          "Latest close",
-          "Watchlist",
-        ]}
-        rows={rows.slice(shown * size, (shown + 1) * size).map((c) => {
-          const hist = data.prices[c.id] || [];
-          const p = hist.at(-1);
-          const m = move(hist);
-          return [
-            link(c),
-            <span className="badge badge-neutral">{c.exchange}</span>,
-            <span className="num">{c.drugs.length.toLocaleString("en-US")}</span>,
-            <span className="num">{counts.get(c.id) || 0}</span>,
-            p ? (
-              <span style={{ whiteSpace: "nowrap" }}>
-                <strong>{price(p.close, p.currency)}</strong>{" "}
-                {deltaBadge(m)}
-                <small className="subline">{p.date}</small>
-              </span>
-            ) : (
-              "—"
-            ),
-            <button
-              className="small"
-              aria-label={
-                (follow.includes(c.id) ? "Unfollow " : "Follow ") + c.ticker
-              }
-              aria-pressed={follow.includes(c.id)}
-              onClick={() => toggle(c.id)}
-            >
-              {follow.includes(c.id) ? "✓ Following" : "+ Follow"}
-            </button>,
-          ];
-        })}
-      />
-      <div className="toolbar">
-        <button disabled={shown === 0} onClick={() => setPage(shown - 1)}>
-          Previous
-        </button>
-        <small>
-          Page {shown + 1} of {last + 1}
-        </small>
-        <button disabled={shown >= last} onClick={() => setPage(shown + 1)}>
-          Next
-        </button>
-      </div>
-    </>
   );
 }
 
@@ -507,6 +190,15 @@ function Compare({ data }: { data: Coverage }) {
   ];
   return (
     <div style={{ display: "grid", gap: "18px" }}>
+      <section className="panel editorial-banner">
+        <div>
+          <h2>⚖️ Compare Head-to-Head</h2>
+          <p className="muted" style={{ fontSize: "13.5px", marginBottom: 0 }}>
+            Stack any two biopharma stocks side by side across price performance, FDA drug portfolios, shared disease pipelines, and SEC filings.
+          </p>
+        </div>
+        <SpotIllustration name="peer-scales" className="spot-banner" />
+      </section>
       <section className="panel">
         <div className="toolbar" style={{ marginBottom: "12px" }}>
           <label style={{ flex: "1 1 220px" }}>
@@ -782,127 +474,593 @@ const LEADER_IDS = [
   "bmy",
 ];
 
-function ExecutiveOverview({
+function UnifiedOverview({
   data,
   follow,
   toggle,
+  initialScreenOpen = false,
 }: {
   data: Coverage;
   follow: string[];
   toggle: (id: string) => void;
+  initialScreenOpen?: boolean;
 }) {
   const router = useRouter();
+  const chartSectionRef = useRef<HTMLDivElement>(null);
   const [modalTrial, setModalTrial] = useState<RegistryTrial | null>(null);
+
+  // Unified search & screener state (shared between top search bar and All Companies directory)
+  const [q, setQ] = useState("");
+  const [ex, setEx] = useState("");
+  const [min, setMin] = useState(0);
+  const [clinical, setClinical] = useState(false);
+  const [quoted, setQuoted] = useState(false);
+  const [order, setOrder] = useState("products");
+  const [filtersOpen, setFiltersOpen] = useState(initialScreenOpen);
+  const [page, setPage] = useState(0);
+  const [presetName, setPresetName] = useState("");
+  const [saved, setSaved] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    try {
+      setSaved(
+        JSON.parse(localStorage.getItem("seebio-public-screens") || "{}"),
+      );
+    } catch {}
+  }, []);
+
   const followed = data.companies.filter((c) => follow.includes(c.id));
   const totalProducts = data.companies.reduce((n, c) => n + c.drugs.length, 0);
   const conditionCount = new Set(data.trials.flatMap((t) => t.conditions)).size;
-  const trialCounts = new Map<string, number>();
-  for (const t of data.trials)
-    trialCounts.set(t.ticker, (trialCounts.get(t.ticker) || 0) + 1);
-  const bellwethers = LEADER_IDS.map((id) =>
-    data.companies.find((c) => c.id === id),
-  )
-    .filter((c): c is PublicCompany => Boolean(c && data.prices[c.id]?.length))
-    .slice(0, 6);
-  const upcomingCatalysts = data.trials
-    .filter(
-      (t) =>
-        t.certainty === "ESTIMATED" &&
-        t.completion &&
-        t.completion >= data.asOf,
-    )
-    .sort((a, b) => (a.completion || "").localeCompare(b.completion || ""))
-    .slice(0, 6);
+
+  const trialCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const t of data.trials)
+      map.set(t.ticker, (map.get(t.ticker) || 0) + 1);
+    return map;
+  }, [data.trials]);
+
+  const bellwethers = useMemo(
+    () =>
+      LEADER_IDS.map((id) => data.companies.find((c) => c.id === id))
+        .filter((c): c is PublicCompany =>
+          Boolean(c && data.prices[c.id]?.length),
+        )
+        .slice(0, 6),
+    [data.companies, data.prices],
+  );
+
+  const tunerIds = useMemo(
+    () =>
+      ["lly", "jnj", "abbv", "pfe", "amgn", "mrna", "vrtx", "gild"].filter(
+        (id) => data.companies.some((c) => c.id === id && data.prices[c.id]?.length),
+      ),
+    [data.companies, data.prices],
+  );
+
+  const [chartId, setChartId] = useState(
+    () => bellwethers[0]?.id || data.companies[0]?.id || "",
+  );
+  const chartCompany =
+    data.companies.find((c) => c.id === chartId) ||
+    bellwethers[0] ||
+    data.companies[0];
+
+  const upcomingCatalysts = useMemo(
+    () =>
+      data.trials
+        .filter(
+          (t) =>
+            t.certainty === "ESTIMATED" &&
+            t.completion &&
+            t.completion >= data.asOf,
+        )
+        .sort((a, b) => (a.completion || "").localeCompare(b.completion || ""))
+        .slice(0, 6),
+    [data.trials, data.asOf],
+  );
+
+  const activeFilterCount =
+    (ex ? 1 : 0) + (min > 0 ? 1 : 0) + (clinical ? 1 : 0) + (quoted ? 1 : 0);
+
+  const queryLower = q.trim().toLowerCase();
+  const rows = useMemo(
+    () =>
+      data.companies
+        .filter(
+          (c) =>
+            (
+              c.name +
+              " " +
+              c.ticker +
+              " " +
+              c.drugs.map((d) => d.name).join(" ")
+            )
+              .toLowerCase()
+              .includes(queryLower) &&
+            (!ex || c.exchange === ex) &&
+            c.drugs.length >= min &&
+            (!clinical || trialCounts.has(c.id)) &&
+            (!quoted || data.prices[c.id]?.length),
+        )
+        .sort(
+          (a, b) =>
+            Number(b.id === queryLower) - Number(a.id === queryLower) ||
+            (order === "products"
+              ? b.drugs.length - a.drugs.length ||
+                (trialCounts.get(b.id) || 0) - (trialCounts.get(a.id) || 0) ||
+                a.ticker.localeCompare(b.ticker)
+              : order === "trials"
+                ? (trialCounts.get(b.id) || 0) - (trialCounts.get(a.id) || 0) ||
+                  b.drugs.length - a.drugs.length ||
+                  a.ticker.localeCompare(b.ticker)
+                : order === "price"
+                  ? (data.prices[b.id]?.at(-1)?.close ?? -1) -
+                      (data.prices[a.id]?.at(-1)?.close ?? -1) ||
+                    a.ticker.localeCompare(b.ticker)
+                  : a.ticker.localeCompare(b.ticker)),
+        ),
+    [
+      data.companies,
+      data.prices,
+      queryLower,
+      ex,
+      min,
+      clinical,
+      quoted,
+      order,
+      trialCounts,
+    ],
+  );
+
+  const size = 25;
+  const last = Math.max(0, Math.ceil(rows.length / size) - 1);
+  const shown = Math.min(page, last);
+
+  function restorePreset(key: string) {
+    if (!saved[key]) return;
+    const f = JSON.parse(saved[key]);
+    setQ(f.q);
+    setEx(f.ex);
+    setMin(f.min);
+    setClinical(f.clinical);
+    setQuoted(f.quoted);
+    setOrder(f.order);
+    setPage(0);
+  }
+
+  function resetAllFilters() {
+    setQ("");
+    setEx("");
+    setMin(0);
+    setClinical(false);
+    setQuoted(false);
+    setOrder("products");
+    setPage(0);
+  }
+
+  function focusChart(id: string, scroll = false) {
+    setChartId(id);
+    if (scroll) {
+      chartSectionRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  }
 
   return (
-    <>
-      <div className="kpigrid">
-        <a className="kpicard" href="/workspace?view=companies">
-          <span>Covered companies</span>
-          <strong>{data.companies.length.toLocaleString("en-US")}</strong>
-          <small>Explore directory →</small>
-        </a>
-        <a className="kpicard" href="/workspace?view=drugs">
-          <span>FDA product references</span>
-          <strong>{totalProducts.toLocaleString("en-US")}</strong>
-          <small>Browse Drugs@FDA →</small>
-        </a>
-        <a className="kpicard" href="/workspace?view=trials">
-          <span>Registered trials</span>
-          <strong>{data.trials.length.toLocaleString("en-US")}</strong>
-          <small>View clinical studies →</small>
-        </a>
-        <a className="kpicard" href="/workspace?view=diseases">
-          <span>Tracked conditions</span>
-          <strong>{conditionCount.toLocaleString("en-US")}</strong>
-          <small>Browse indications →</small>
-        </a>
-      </div>
+    <div style={{ display: "grid", gap: "20px", minWidth: 0 }}>
+      {/* 1. Top Search & Editorial Hero Banner */}
+      <section className="panel dash-hero">
+        <div className="dash-hero-copy">
+          <div className="dash-hero-title">
+            <h1>Overview</h1>
+            <span className="emoji-pill">✨ Biopharma Market Desk</span>
+          </div>
+          <p className="muted" style={{ fontSize: "14px", marginBottom: "14px" }}>
+            Track stock momentum, FDA-approved drugs, patent cliffs, and
+            clinical pipelines across{" "}
+            <strong>{data.companies.length.toLocaleString("en-US")}</strong>{" "}
+            biopharma companies in one workspace.
+          </p>
 
-      <div className="section-title">
-        <h2>Featured biopharma leaders</h2>
-        <a href="/workspace?view=companies">View all {data.companies.length} →</a>
-      </div>
-      <div className="bellgrid">
-        {bellwethers.map((c) => {
-          const hist = data.prices[c.id] || [];
-          const p = hist.at(-1);
-          const m = move(hist);
-          const isFollowed = follow.includes(c.id);
-          const targetUrl = stockLink(c);
-          return (
-            <article
-              className="bellcard bellcard-link"
-              key={c.id}
-              role="link"
-              tabIndex={0}
-              onClick={() => router.push(targetUrl)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  router.push(targetUrl);
-                }
+          <div className="dash-searchbar">
+            <Icon name="search" size={17} />
+            <input
+              type="search"
+              aria-label="Search companies, tickers, or FDA drugs"
+              placeholder="Search ticker, company, or FDA drug (e.g. LLY, JNJ, Keytruda)…"
+              value={q}
+              onChange={(e) => {
+                setQ(e.target.value);
+                setPage(0);
               }}
+            />
+            {q && (
+              <button
+                type="button"
+                className="dash-clear-btn"
+                aria-label="Clear search"
+                onClick={() => {
+                  setQ("");
+                  setPage(0);
+                }}
+              >
+                <Icon name="close" size={14} />
+              </button>
+            )}
+            <button
+              type="button"
+              aria-expanded={filtersOpen}
+              className={
+                filtersOpen || activeFilterCount ? "secondary small" : "small"
+              }
+              onClick={() => setFiltersOpen(!filtersOpen)}
             >
-              <div className="bellhead">
-                <div style={{ minWidth: 0 }}>
-                  <div style={{ display: "flex", gap: "6px", alignItems: "center" }}>
-                    <span className="ticker-tag">{c.ticker}</span>
-                    <span className="badge badge-neutral">{c.exchange}</span>
-                  </div>
-                  <span className="bellname" title={c.name}>
-                    {c.name}
-                  </span>
-                </div>
+              Screener
+              {activeFilterCount > 0 && (
+                <span className="badge badge-accent">{activeFilterCount}</span>
+              )}
+            </button>
+          </div>
+
+          {queryLower ? (
+            <div className="dash-quickrow">
+              <small className="muted">
+                🔎 {rows.length.toLocaleString("en-US")}{" "}
+                {rows.length === 1 ? "match" : "matches"}:
+              </small>
+              {rows.slice(0, 6).map((c) => (
+                <span key={c.id} className="dash-match-pill">
+                  <a href={stockLink(c)}>
+                    <strong>{c.ticker}</strong> · {c.name.slice(0, 22)}
+                    {c.name.length > 22 ? "…" : ""}
+                  </a>
+                  {data.prices[c.id]?.length ? (
+                    <button
+                      type="button"
+                      title={`Preview ${c.ticker} on chart`}
+                      onClick={() => focusChart(c.id)}
+                    >
+                      📈
+                    </button>
+                  ) : null}
+                </span>
+              ))}
+              {rows.length > 0 && (
+                <a className="dash-jump" href="#all-companies">
+                  See table ↓
+                </a>
+              )}
+            </div>
+          ) : (
+            <div className="dash-quickrow">
+              <small className="muted">📻 Tune chart:</small>
+              {tunerIds.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  className="chipbtn"
+                  aria-pressed={chartCompany?.id === id}
+                  onClick={() => focusChart(id)}
+                >
+                  {id.toUpperCase()}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {filtersOpen && (
+            <div className="screener-drawer">
+              <div className="chips">
+                <button
+                  type="button"
+                  className="chipbtn"
+                  aria-pressed={min >= 50}
+                  onClick={() => {
+                    setMin(min >= 50 ? 0 : 50);
+                    setPage(0);
+                  }}
+                >
+                  💊 50+ FDA products
+                </button>
+                <button
+                  type="button"
+                  className="chipbtn"
+                  aria-pressed={clinical}
+                  onClick={() => {
+                    setClinical(!clinical);
+                    setPage(0);
+                  }}
+                >
+                  🧬 Has clinical pipeline
+                </button>
+                <button
+                  type="button"
+                  className="chipbtn"
+                  aria-pressed={quoted}
+                  onClick={() => {
+                    setQuoted(!quoted);
+                    setPage(0);
+                  }}
+                >
+                  📈 Has price history
+                </button>
+                {activeFilterCount > 0 && (
+                  <button
+                    type="button"
+                    className="chipbtn"
+                    onClick={resetAllFilters}
+                  >
+                    Reset filters
+                  </button>
+                )}
+              </div>
+              <div className="toolbar" style={{ marginBottom: 0 }}>
+                <label>
+                  Exchange
+                  <select
+                    value={ex}
+                    onChange={(e) => {
+                      setEx(e.target.value);
+                      setPage(0);
+                    }}
+                  >
+                    <option value="">All exchanges</option>
+                    {[...new Set(data.companies.map((c) => c.exchange))]
+                      .sort()
+                      .map((x) => (
+                        <option key={x}>{x}</option>
+                      ))}
+                  </select>
+                </label>
+                <label>
+                  Order by
+                  <select
+                    value={order}
+                    onChange={(e) => setOrder(e.target.value)}
+                  >
+                    <option value="products">FDA products</option>
+                    <option value="trials">Clinical trials</option>
+                    <option value="price">Latest close</option>
+                    <option value="ticker">Ticker A–Z</option>
+                  </select>
+                </label>
+                <label>
+                  Min FDA products
+                  <input
+                    type="number"
+                    min={0}
+                    style={{ width: "110px" }}
+                    value={min}
+                    onChange={(e) => {
+                      setMin(Math.max(0, +e.target.value));
+                      setPage(0);
+                    }}
+                  />
+                </label>
+              </div>
+              <div className="toolbar" style={{ marginBottom: 0 }}>
+                <input
+                  aria-label="Preset name"
+                  value={presetName}
+                  onChange={(e) => setPresetName(e.target.value)}
+                  placeholder="Save screener preset name"
+                />
                 <button
                   type="button"
                   className="small"
-                  aria-pressed={isFollowed}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggle(c.id);
+                  disabled={!presetName.trim()}
+                  onClick={() => {
+                    const next = {
+                      ...saved,
+                      [presetName.trim()]: JSON.stringify({
+                        q,
+                        ex,
+                        min,
+                        clinical,
+                        quoted,
+                        order,
+                      }),
+                    };
+                    setSaved(next);
+                    localStorage.setItem(
+                      "seebio-public-screens",
+                      JSON.stringify(next),
+                    );
+                    setPresetName("");
                   }}
                 >
-                  {isFollowed ? "✓" : "+ Follow"}
+                  Save preset
                 </button>
+                <select
+                  aria-label="Saved screener presets"
+                  value=""
+                  onChange={(e) => restorePreset(e.target.value)}
+                >
+                  <option value="">Load saved preset…</option>
+                  {Object.keys(saved).map((s) => (
+                    <option key={s}>{s}</option>
+                  ))}
+                </select>
               </div>
-              <div className="bellprice">
-                <strong>{p ? price(p.close, p.currency) : "—"}</strong>
-                {deltaBadge(m)}
-              </div>
-              <div className="bellfoot">
-                <span>{c.drugs.length.toLocaleString("en-US")} FDA refs</span>
-                <span>{trialCounts.get(c.id) || 0} trials</span>
-                <span>{p?.date || "—"}</span>
-              </div>
-            </article>
-          );
-        })}
+            </div>
+          )}
+        </div>
+        <div className="dash-hero-art">
+          <SpotIllustration name="pulse-radio" className="spot-hero" />
+        </div>
+      </section>
+
+      {/* 2. Centerpiece Stock Price Chart Stage */}
+      {chartCompany && (
+        <section className="chart-stage" ref={chartSectionRef}>
+          <div className="chart-stage-bar">
+            <div className="chart-stage-id">
+              <span className="ticker-tag">{chartCompany.ticker}</span>
+              <strong>{chartCompany.name}</strong>
+              <small className="muted">
+                💊 {chartCompany.drugs.length.toLocaleString("en-US")} FDA drugs ·
+                🧬 {trialCounts.get(chartCompany.id) || 0} trials
+              </small>
+            </div>
+            <div className="chart-stage-actions">
+              <button
+                type="button"
+                className="secondary small"
+                aria-pressed={follow.includes(chartCompany.id)}
+                onClick={() => toggle(chartCompany.id)}
+              >
+                {follow.includes(chartCompany.id) ? "✓ Following" : "+ Follow"}
+              </button>
+              <a className="primary small" href={stockLink(chartCompany)}>
+                Open {chartCompany.ticker} Research →
+              </a>
+            </div>
+          </div>
+          <PriceChart
+            key={chartCompany.id}
+            ticker={chartCompany.ticker}
+            points={data.prices[chartCompany.id] || []}
+          />
+        </section>
+      )}
+
+      {/* 3. Six Featured Biopharma Leaders */}
+      <div>
+        <div className="section-title" style={{ marginTop: "4px" }}>
+          <h2>🏆 Featured biopharma leaders</h2>
+          <a href="#all-companies">
+            Browse all {data.companies.length.toLocaleString("en-US")} companies ↓
+          </a>
+        </div>
+        <div className="bellgrid" style={{ marginBottom: 0 }}>
+          {bellwethers.map((c) => {
+            const hist = data.prices[c.id] || [];
+            const p = hist.at(-1);
+            const m = move(hist);
+            const isFollowed = follow.includes(c.id);
+            const isOnChart = chartCompany?.id === c.id;
+            const targetUrl = stockLink(c);
+            return (
+              <article
+                className={
+                  "bellcard bellcard-link" +
+                  (isOnChart ? " bellcard-active" : "")
+                }
+                key={c.id}
+                role="link"
+                tabIndex={0}
+                onClick={() => router.push(targetUrl)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    router.push(targetUrl);
+                  }
+                }}
+              >
+                <div className="bellhead">
+                  <div style={{ minWidth: 0 }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: "6px",
+                        alignItems: "center",
+                      }}
+                    >
+                      <span className="ticker-tag">{c.ticker}</span>
+                      <span className="badge badge-neutral">{c.exchange}</span>
+                    </div>
+                    <span className="bellname" title={c.name}>
+                      {c.name}
+                    </span>
+                  </div>
+                  <div style={{ display: "flex", gap: "6px", flexShrink: 0 }}>
+                    <button
+                      type="button"
+                      className="small icon-pill"
+                      title={`Show ${c.ticker} on chart above`}
+                      aria-pressed={isOnChart}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        focusChart(c.id, true);
+                      }}
+                    >
+                      📈
+                    </button>
+                    <button
+                      type="button"
+                      className="small"
+                      aria-pressed={isFollowed}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggle(c.id);
+                      }}
+                    >
+                      {isFollowed ? "✓" : "+ Follow"}
+                    </button>
+                  </div>
+                </div>
+                <div className="bellprice">
+                  <strong>{p ? price(p.close, p.currency) : "—"}</strong>
+                  {deltaBadge(m)}
+                </div>
+                <div className="bellfoot">
+                  <span>💊 {c.drugs.length.toLocaleString("en-US")} FDA</span>
+                  <span>🧬 {trialCounts.get(c.id) || 0} trials</span>
+                  <span>{p?.date || "—"}</span>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
 
-      <section className="panel" style={{ marginBottom: "20px" }}>
+      {/* 4. Illustrated Coverage Bento Cards */}
+      <div className="kpigrid" style={{ marginBottom: 0 }}>
+        <a className="kpicard kpicard-illustrated" href="#all-companies">
+          <div>
+            <span>Covered companies</span>
+            <strong>{data.companies.length.toLocaleString("en-US")}</strong>
+            <small>Browse directory ↓</small>
+          </div>
+          <SpotIllustration name="filing-cabinet" className="spot-card" />
+        </a>
+        <a className="kpicard kpicard-illustrated" href="/workspace?view=drugs">
+          <div>
+            <span>FDA drug records</span>
+            <strong>{totalProducts.toLocaleString("en-US")}</strong>
+            <small>Explore Drugs@FDA →</small>
+          </div>
+          <SpotIllustration name="capsule-lab" className="spot-card" />
+        </a>
+        <a className="kpicard kpicard-illustrated" href="/workspace?view=trials">
+          <div>
+            <span>Registered trials</span>
+            <strong>{data.trials.length.toLocaleString("en-US")}</strong>
+            <small>View clinical studies →</small>
+          </div>
+          <SpotIllustration name="clinical-cassette" className="spot-card" />
+        </a>
+        <a
+          className="kpicard kpicard-illustrated"
+          href="/workspace?view=diseases"
+        >
+          <div>
+            <span>Tracked conditions</span>
+            <strong>{conditionCount.toLocaleString("en-US")}</strong>
+            <small>Browse indications →</small>
+          </div>
+          <SpotIllustration name="bio-atlas" className="spot-card" />
+        </a>
+      </div>
+
+      {/* 5. Watchlist Quick-Follow + Catalysts & Research Updates */}
+      <section className="panel" style={{ margin: 0 }}>
         <div className="section-title" style={{ margin: "0 0 12px" }}>
           <h2>
+            ⭐{" "}
             {followed.length
               ? `${followed.length} followed ${followed.length === 1 ? "company" : "companies"}`
               : "Quick-follow a company"}
@@ -929,17 +1087,27 @@ function ExecutiveOverview({
       <div className="splitgrid">
         <section className="panel">
           <div className="section-title" style={{ margin: "0 0 10px" }}>
-            <h2>Upcoming clinical catalysts</h2>
+            <h2>🗓️ Upcoming clinical catalysts</h2>
             <a href="/workspace?view=catalysts">View all →</a>
           </div>
           <div className="catalyst-list">
             {upcomingCatalysts.map((t) => (
               <div className="catalyst-row" key={t.id}>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: "8px",
+                      alignItems: "center",
+                    }}
+                  >
                     <a
                       className="ticker-tag"
-                      href={"/workspace?view=companies&id=" + t.ticker + "&tab=pipeline"}
+                      href={
+                        "/workspace?view=companies&id=" +
+                        t.ticker +
+                        "&tab=pipeline"
+                      }
                     >
                       {t.ticker.toUpperCase()}
                     </a>
@@ -958,16 +1126,140 @@ function ExecutiveOverview({
               </div>
             ))}
             {!upcomingCatalysts.length && (
-              <p className="muted">No upcoming estimated primary completions in coverage.</p>
+              <p className="muted">
+                No upcoming estimated primary completions in coverage.
+              </p>
             )}
           </div>
         </section>
         <ResearchFeed companies={followed} data={data} />
       </div>
+
+      {/* 6. Integrated All-Companies Directory (formerly separate Companies tab) */}
+      <section id="all-companies" className="panel" style={{ margin: 0 }}>
+        <div className="section-title" style={{ marginTop: 0 }}>
+          <h2>
+            🏢 All biopharma companies ({rows.length.toLocaleString("en-US")})
+          </h2>
+          <div className="toolbar" style={{ marginBottom: 0 }}>
+            <input
+              type="search"
+              style={{ minWidth: "200px" }}
+              aria-label="Filter company directory"
+              placeholder="Filter ticker, company, or drug…"
+              value={q}
+              onChange={(e) => {
+                setQ(e.target.value);
+                setPage(0);
+              }}
+            />
+            <select
+              aria-label="Filter by exchange"
+              value={ex}
+              onChange={(e) => {
+                setEx(e.target.value);
+                setPage(0);
+              }}
+            >
+              <option value="">All exchanges</option>
+              {[...new Set(data.companies.map((c) => c.exchange))]
+                .sort()
+                .map((x) => (
+                  <option key={x}>{x}</option>
+                ))}
+            </select>
+            <select
+              aria-label="Sort companies"
+              value={order}
+              onChange={(e) => setOrder(e.target.value)}
+            >
+              <option value="products">Order: FDA products</option>
+              <option value="trials">Order: Clinical trials</option>
+              <option value="price">Order: Latest close</option>
+              <option value="ticker">Order: Ticker</option>
+            </select>
+          </div>
+        </div>
+        <Table
+          heads={[
+            "Company",
+            "Exchange",
+            "FDA Drugs",
+            "Trials",
+            "Latest close",
+            "Actions",
+          ]}
+          rows={rows.slice(shown * size, (shown + 1) * size).map((c) => {
+            const hist = data.prices[c.id] || [];
+            const p = hist.at(-1);
+            const m = move(hist);
+            return [
+              link(c),
+              <span className="badge badge-neutral">{c.exchange}</span>,
+              <span className="num">
+                {c.drugs.length.toLocaleString("en-US")}
+              </span>,
+              <span className="num">{trialCounts.get(c.id) || 0}</span>,
+              p ? (
+                <span style={{ whiteSpace: "nowrap" }}>
+                  <strong>{price(p.close, p.currency)}</strong> {deltaBadge(m)}
+                  <small className="subline">{p.date}</small>
+                </span>
+              ) : (
+                "—"
+              ),
+              <div style={{ display: "flex", gap: "6px", flexWrap: "nowrap" }}>
+                {p && (
+                  <button
+                    type="button"
+                    className="small icon-pill"
+                    title={`Load ${c.ticker} on top chart`}
+                    aria-pressed={chartCompany?.id === c.id}
+                    onClick={() => focusChart(c.id, true)}
+                  >
+                    📈
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="small"
+                  aria-label={
+                    (follow.includes(c.id) ? "Unfollow " : "Follow ") + c.ticker
+                  }
+                  aria-pressed={follow.includes(c.id)}
+                  onClick={() => toggle(c.id)}
+                >
+                  {follow.includes(c.id) ? "✓ Following" : "+ Follow"}
+                </button>
+              </div>,
+            ];
+          })}
+        />
+        <div className="toolbar" style={{ marginBottom: 0 }}>
+          <button
+            type="button"
+            disabled={shown === 0}
+            onClick={() => setPage(shown - 1)}
+          >
+            Previous
+          </button>
+          <small>
+            Page {shown + 1} of {last + 1}
+          </small>
+          <button
+            type="button"
+            disabled={shown >= last}
+            onClick={() => setPage(shown + 1)}
+          >
+            Next
+          </button>
+        </div>
+      </section>
+
       {modalTrial && (
         <StudyModal trial={modalTrial} onClose={() => setModalTrial(null)} />
       )}
-    </>
+    </div>
   );
 }
 
@@ -999,7 +1291,7 @@ export default function StockDesk({
   }, []);
   const followed = data.companies.filter((c) => follow.includes(c.id));
 
-  if (view === "companies" && id) {
+  if ((view === "companies" || view === "overview") && id) {
     const c = data.companies.find((x) => x.id === id);
     return c ? (
       <Issuer
@@ -1016,21 +1308,19 @@ export default function StockDesk({
       <p>Company unavailable.</p>
     );
   }
-  if (view === "companies" || view === "screener")
+  if (view === "overview" || view === "companies" || view === "screener")
     return (
-      <StockDirectory
-        key={view}
+      <UnifiedOverview
+        key={view === "screener" ? "screener" : "overview"}
         data={data}
-        screen={view === "screener"}
         follow={follow}
         toggle={toggle}
+        initialScreenOpen={view === "screener"}
       />
     );
   if (view === "compare") return <Compare data={data} />;
   if (view === "mcts") return <GlobalMctsDesk data={data} />;
   if (view === "ai") return <EvidenceLookup data={data} />;
-  if (view === "overview")
-    return <ExecutiveOverview data={data} follow={follow} toggle={toggle} />;
   if (view === "opportunity")
     return (
       <section className="panel">
@@ -1064,6 +1354,15 @@ export default function StockDesk({
 
   return (
     <>
+      <section className="panel editorial-banner" style={{ marginBottom: "18px" }}>
+        <div>
+          <h2>📡 Personal Watchlist &amp; Catalyst Radar</h2>
+          <p className="muted" style={{ fontSize: "13.5px", marginBottom: 0 }}>
+            Follow your favorite biotech tickers, track share counts, and monitor upcoming clinical readouts &amp; SEC filings in real time.
+          </p>
+        </div>
+        <SpotIllustration name="radar-scope" className="spot-banner" />
+      </section>
       <div className="segbar" role="group" aria-label="Watchlist views">
         <button
           type="button"

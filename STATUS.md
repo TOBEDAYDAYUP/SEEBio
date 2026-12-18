@@ -71,3 +71,9 @@ M0 本机通过，跨机未测。M1 固定计划、M2 微型 DP、M3 五策略�
 - 更新 `SEEBIO` 圆角字标 SVG（暗/亮/登录/社交全覆盖），新增首页 `BioParticles` 动态粒子汇聚背景；左侧导航及核心按钮全面升级为 `border-radius: 999px` 胶囊造型，清除 `RESEARCH WORKSPACE` 及卡片冗余 `.eyebrow` 注释标签；`PriceChart.tsx` 保持不变。
 - 新增 `ProductModal` 药品详情弹窗并接入 `Issuer -> Products` 与全局 `Drugs` 列表（支持点击查看专利期限、估值与关联临床试验并一键跳转单药预测）；`ValuationModel.tsx` 全面改写为面向活跃投资者的直白语言（含熊/中/牛三栏情景区间、直白单药计算器与可展开的深度 MCTS 统计抽屉）。
 - `npm run check`、`node --test`（6/6）、`npm run build`、`make test`（14/14）全部通过。
+
+## 2026-12-18 Toronto · `Companies` 合并入 `Overview` 旗舰 Dashboard + 编辑风插画改版
+
+- 侧边栏取消独立 `Companies` 并整合进 `Overview`（兼容 `/workspace?view=companies` 与 `screener` 路由）：顶部搜索与筛选横幅（配原创耳机/收音机/磁带插画）→ 中央大号可切换股价图 → 6 家龙头药企卡片 → 插画覆盖指标、催化剂与全量 670 家公司目录。
+- 新增 `components/SpotIllustration.tsx`（8 套原创编辑风矢量小插画），接入首页 6 大卡片、Overview、Drugs、Trials、Diseases、Catalysts、Compare、Valuation 与 Watchlist，并优化 `Valuation Breakdown` 在 1280px 下的列宽适配。
+- `npm run check`、`node --test`（6/6）、`npm run build`、`make test`（14/14）全部通过。

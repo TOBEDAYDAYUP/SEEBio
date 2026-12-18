@@ -31,6 +31,6 @@
 - **P1 已解决并完成多种子归档验证**：已更新 `lab/search.py`、`lab/neural.py`、`lab/run.py`、`lab/archive.py` 与 `tests/test_lab.py`（`make test` 14/14 通过）。6 组新归档均通过逐季现金流审计：`base` 多种子（`n=300`）`MCTS=470.59`、`Neural=450.48`（`Neural - MCTS` CI 跨零），`half` 场景 `Neural=471.64` 显著优于 `MCTS=379.64`，`cost`/`delay`/`shock`/`extended` 全部反超 `Milestone`。详见 `logs/antigravity.md`。
 - **当前待办**：按用户计划，下一轮先执行工程文档统一整理（同步 `docs/`、`reports/CURRENT_RESEARCH_REPORT.md`、`CHANGELOG.md`、`ROADMAP.md` 等），并酌情处理 P2 工程加固项（归档锁校验、`cancel` 校验、API 重启状态、DCF 单位）。
 ## 2026-12-18 线上发布状态
-- **GitHub `main`**：已同步最新圆角品牌字标、粒子动效 Hero、胶囊侧栏、`ProductModal` 可点击药品弹窗与直白估值改版（`https://github.com/TOBEDAYDAYUP/SEEBio`）。
+- **GitHub `main`**：已同步最新 `Overview` 一体化旗舰 Dashboard（合并 `Companies`）、8 套原创编辑风小插画 `SpotIllustration.tsx`、圆角品牌字标、粒子动效 Hero、`ProductModal` 可点击药品弹窗与直白估值改版（`https://github.com/TOBEDAYDAYUP/SEEBio`）。
 - **Vercel 生产环境**：项目 `seebio`（`prj_elmqLHZhKQwOFpd4i3NdJ3eFJXvv`，团队 `SPTL`），线上地址 `https://seebio.vercel.app/`。
-- **说明**：`npm run check`、`node --test`（6/6）、`npm run build` 与 `make test`（14/14）均已通过；待本轮 Vercel 生产部署及真实浏览器复核后释放写锁并确认 `free`。
+- **说明**：`npm run check`、`node --test`（6/6）、`npm run build` 与 `make test`（14/14）均已通过；写锁在推送收尾后释放并核验 `free`。

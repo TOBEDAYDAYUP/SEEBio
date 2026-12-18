@@ -10,6 +10,7 @@ import {
 } from "../lib/valuation";
 import { ProductModal } from "./ProductModal";
 import { Table } from "./Records";
+import { SpotIllustration, type IllustrationName } from "./SpotIllustration";
 import { StudyModal } from "./StudyModal";
 import { stockLink } from "./StockDesk";
 
@@ -240,10 +241,47 @@ export function PublicRecords({
         <span className={statusClass(t.status)}>{formatLabel(t.status)}</span>,
       ]);
   }
+  const banners: Record<
+    string,
+    { title: string; copy: string; art: IllustrationName }
+  > = {
+    drugs: {
+      title: "💊 Approved FDA Drugs & Patent Protection",
+      copy: "Click any drug name to inspect active ingredients, Orange Book patent expiry countdowns, estimated 10-year value, and related clinical trials.",
+      art: "capsule-lab",
+    },
+    trials: {
+      title: "🧬 Registered Clinical Trials",
+      copy: "Browse active interventional studies across covered biopharma companies. Click any trial title to view full protocol arms, endpoints, and eligibility.",
+      art: "clinical-cassette",
+    },
+    diseases: {
+      title: "🩺 Disease & Indication Landscape",
+      copy: "Explore conditions actively targeted across clinical pipelines and jump directly into the sponsors competing in each disease area.",
+      art: "bio-atlas",
+    },
+    catalysts: {
+      title: "🗓️ Upcoming Clinical Readouts & Milestones",
+      copy: "Estimated primary completion dates from ClinicalTrials.gov sorted by timeline. Click any study to inspect its design and endpoints.",
+      art: "clinical-cassette",
+    },
+  };
+  const banner = banners[view];
   const last = Math.max(0, Math.ceil(rows.length / 30) - 1),
     p = Math.min(page, last);
   return (
     <>
+      {banner && (
+        <section className="panel editorial-banner" style={{ marginBottom: "18px" }}>
+          <div>
+            <h2>{banner.title}</h2>
+            <p className="muted" style={{ fontSize: "13.5px", marginBottom: 0 }}>
+              {banner.copy}
+            </p>
+          </div>
+          <SpotIllustration name={banner.art} className="spot-banner" />
+        </section>
+      )}
       <div className="toolbar">
         <input
           style={{ minWidth: "240px", flex: "1 1 260px", maxWidth: "420px" }}
@@ -288,11 +326,6 @@ export function PublicRecords({
             </button>
           ))}
         </div>
-      )}
-      {view === "catalysts" && (
-        <p className="muted" style={{ marginBottom: "14px", fontSize: "13px" }}>
-          Estimated primary completion dates come from ClinicalTrials.gov. Click any study to inspect protocol details, endpoints, and eligibility.
-        </p>
       )}
       <Table heads={heads} rows={rows.slice(p * 30, p * 30 + 30)} />
       <div className="toolbar">
