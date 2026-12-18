@@ -350,7 +350,6 @@ function StockDirectory({
       </div>
       <div className="section-title">
         <h2>{rows.length.toLocaleString("en-US")} companies</h2>
-        <small className="muted">Snapshot {data.asOf}</small>
       </div>
       <Table
         heads={[
@@ -572,10 +571,7 @@ function Compare({ data }: { data: Coverage }) {
       />
       {sharedConditions.length > 0 && (
         <section className="panel">
-          <div className="eyebrow">Pipeline overlap</div>
-          <h3 style={{ marginTop: "6px" }}>
-            Shared conditions ({sharedConditions.length})
-          </h3>
+          <h3>Shared conditions ({sharedConditions.length})</h3>
           <div className="chips">
             {sharedConditions.slice(0, 12).map((cond) => (
               <span key={cond} className="badge badge-accent">
@@ -645,8 +641,7 @@ function EvidenceLookup({ data }: { data: Coverage }) {
   return (
     <div style={{ display: "grid", gap: "18px" }}>
       <section className="panel">
-        <span className="eyebrow">Evidence retrieval · Coverage {data.asOf}</span>
-        <h2 style={{ marginTop: "6px" }}>Query biopharmaceutical evidence</h2>
+        <h2>Query biopharmaceutical evidence</h2>
         <p className="muted" style={{ fontSize: "14px", marginBottom: "16px" }}>
           Search across covered equities, FDA product references, SEC filings, and ClinicalTrials.gov records with direct primary source links.
         </p>
@@ -737,10 +732,7 @@ function EvidenceLookup({ data }: { data: Coverage }) {
               )}
               {matchingTrials.length > 0 && (
                 <section className="panel">
-                  <div className="eyebrow">Registry matches</div>
-                  <h3 style={{ marginTop: "6px" }}>
-                    Related clinical studies ({matchingTrials.length})
-                  </h3>
+                  <h3>Related clinical studies ({matchingTrials.length})</h3>
                   <div className="catalyst-list">
                     {matchingTrials.map((t) => (
                       <div className="catalyst-row" key={t.id}>
@@ -848,10 +840,7 @@ function ExecutiveOverview({
       </div>
 
       <div className="section-title">
-        <div>
-          <span className="eyebrow">Market benchmark</span>
-          <h2>Featured biopharma leaders</h2>
-        </div>
+        <h2>Featured biopharma leaders</h2>
         <a href="/workspace?view=companies">View all {data.companies.length} →</a>
       </div>
       <div className="bellgrid">
@@ -913,14 +902,11 @@ function ExecutiveOverview({
 
       <section className="panel" style={{ marginBottom: "20px" }}>
         <div className="section-title" style={{ margin: "0 0 12px" }}>
-          <div>
-            <span className="eyebrow">Personal monitor</span>
-            <h2>
-              {followed.length
-                ? `${followed.length} followed ${followed.length === 1 ? "company" : "companies"}`
-                : "Quick-follow a company"}
-            </h2>
-          </div>
+          <h2>
+            {followed.length
+              ? `${followed.length} followed ${followed.length === 1 ? "company" : "companies"}`
+              : "Quick-follow a company"}
+          </h2>
           <a href="/workspace?view=watchlist">Open Watchlist →</a>
         </div>
         {followed.length > 0 ? (
@@ -943,10 +929,7 @@ function ExecutiveOverview({
       <div className="splitgrid">
         <section className="panel">
           <div className="section-title" style={{ margin: "0 0 10px" }}>
-            <div>
-              <span className="eyebrow">ClinicalTrials.gov</span>
-              <h2>Upcoming clinical catalysts</h2>
-            </div>
+            <h2>Upcoming clinical catalysts</h2>
             <a href="/workspace?view=catalysts">View all →</a>
           </div>
           <div className="catalyst-list">
@@ -1101,10 +1084,7 @@ export default function StockDesk({
       {watchTab === "milestones" ? (
         <section className="panel">
           <div className="section-title" style={{ marginTop: 0 }}>
-            <div>
-              <span className="eyebrow">Portfolio alerts</span>
-              <h2>Followed study milestones</h2>
-            </div>
+            <h2>Followed study milestones</h2>
             <a href="/workspace?view=catalysts">All coverage catalysts →</a>
           </div>
           {followed.length > 0 ? (
@@ -1131,10 +1111,7 @@ export default function StockDesk({
         <>
           <section className="panel">
             <div className="section-title" style={{ marginTop: 0 }}>
-              <div>
-                <span className="eyebrow">Personal coverage</span>
-                <h2>Manage followed companies</h2>
-              </div>
+              <h2>Manage followed companies</h2>
               <small>{followed.length} followed</small>
             </div>
             <CompanyPicker

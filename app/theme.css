@@ -50,15 +50,15 @@
   max-width: 100%;
   background: var(--secondary-surface, #0c171b);
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 999px;
   padding: 4px;
 }
 .appearance-options button {
-  padding: 0.55rem 0.85rem;
+  padding: 0.55rem 0.95rem;
   background: transparent;
   border: 1px solid transparent;
   color: var(--muted);
-  border-radius: 5px;
+  border-radius: 999px;
   font-size: 0.875rem;
   font-weight: 550;
 }
@@ -78,7 +78,7 @@
   flex: 0 0 36px;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
+  border-radius: 999px;
   color: var(--muted);
 }
 .appearance-quick:hover,

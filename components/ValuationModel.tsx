@@ -209,102 +209,101 @@ export function CompanyValuationDesk({
     mcts.commercialDcfUsd + Math.max(0, mcts.pipelineMctsMeanUsd);
   const sec = company.financials;
   const ci95 = (mcts.pipelineMctsSeUsd ?? 0) * 1.96;
+  const policyDeltaUsd =
+    mcts.pipelineMctsMeanUsd - mcts.pipelineRnpvPolicyMeanUsd;
+  const plainPriority = mcts.mctsOptimalAction.startsWith("Advance ")
+    ? "Top R&D priority: " + mcts.mctsOptimalAction.slice("Advance ".length)
+    : mcts.mctsOptimalAction.includes("Preserve R&D cash")
+      ? "Hold R&D cash — wait for stronger economics"
+      : mcts.mctsOptimalAction;
 
   return (
     <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", minWidth: 0, gap: "18px" }}>
       <div className="kpigrid">
         <div className="kpicard">
-          <span>Disclosed SEC anchor</span>
-          <strong>{sec?.revenueUsd ? usd(sec.revenueUsd) : "Unavailable"}</strong>
+          <span>Reported Revenue &amp; Cash</span>
+          <strong>
+            {sec?.revenueUsd ? usd(sec.revenueUsd) : "Pre-revenue / Unreported"}
+          </strong>
           <small>
             {sec
-              ? `${sec.period} rev · Cash ${usd(sec.cashUsd)}`
-              : "Using therapeutic archetype benchmarks"}
+              ? `SEC filing (${sec.period}) · Cash ${usd(sec.cashUsd)}`
+              : "Estimated from industry category averages"}
           </small>
         </div>
         <div className="kpicard">
           <span>
-            Commercial product DCF <em className="badge badge-neutral">Model est.</em>
+            Est. Approved Drugs Value <em className="badge badge-neutral">10Y Est.</em>
           </span>
           <strong>{usd(mcts.commercialDcfUsd)}</strong>
           <small>
-            {company.drugs.length} FDA refs · 5Y cliff sales:{" "}
-            {usd(mcts.cliff5ySalesUsd)}
+            {company.drugs.length} FDA drugs · {usd(mcts.cliff5ySalesUsd)} sales
+            expiring in 5Y
           </small>
         </div>
         <div className="kpicard">
           <span>
-            Pipeline MCTS value <em className="badge badge-accent">MCTS vs rNPV</em>
+            Est. Clinical Pipeline Value <em className="badge badge-accent">1,000 Scenarios</em>
           </span>
           <strong>{usd(mcts.pipelineMctsMeanUsd)}</strong>
           <small>
-            Static rNPV: {usd(mcts.pipelineRnpvPolicyMeanUsd)} · Cash ruin:{" "}
-            {mcts.cashDepletionRatePct.toFixed(1)}%
+            Cash shortfall risk: {mcts.cashDepletionRatePct.toFixed(1)}% ·
+            Standard static est.: {usd(mcts.pipelineRnpvPolicyMeanUsd)}
           </small>
         </div>
         <div className="kpicard">
           <span>
-            Company total model <em className="badge badge-neutral">Model est.</em>
+            Total Estimated Drug Value <em className="badge badge-neutral">Combined Est.</em>
           </span>
           <strong>{usd(totalCombinedUsd)}</strong>
-          <small>{mcts.mctsOptimalAction}</small>
+          <small>{plainPriority}</small>
         </div>
       </div>
 
       <section className="panel">
         <div className="section-title" style={{ marginTop: 0 }}>
           <div>
-            <span className="eyebrow">Monte Carlo decision tree · Quarterly simulation</span>
-            <h2>MCTS vs Static rNPV Policy Engine</h2>
+            <h2>Pipeline Stress Test &amp; R&amp;D Cash Simulator</h2>
+            <p className="muted" style={{ fontSize: "13px", margin: "6px 0 0" }}>
+              Simulates 1,000 clinical trial outcomes to estimate pipeline value
+              and test whether R&amp;D cash holds up if trial costs jump or
+              timelines slip.
+            </p>
           </div>
           <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
             <span className={stored ? "badge badge-up" : "badge badge-accent"}>
               {stored
-                ? `SQLite Pre-Computed · ${mcts.rollouts.toLocaleString("en-US")} rollouts · ${mcts.paths.toLocaleString("en-US")} MC paths`
-                : `Live Browser Engine · ${mcts.rollouts.toLocaleString("en-US")} rollouts · ${mcts.paths.toLocaleString("en-US")} MC paths`}
+                ? `${mcts.paths.toLocaleString("en-US")} Scenarios Ready`
+                : `Live Custom Simulation`}
             </span>
             <span className="badge badge-neutral">
-              Budget: {usd(mcts.cashBudgetUsd)} R&amp;D reserve
+              Est. R&amp;D Cash Pool: {usd(mcts.cashBudgetUsd)}
             </span>
           </div>
         </div>
-        <div className="toolbar" style={{ marginBottom: "10px" }}>
+        <div className="toolbar" style={{ marginBottom: "6px" }}>
           <label>
-            Stress scenario
+            What-if scenario
             <select
               value={scenario}
               onChange={(e) => setScenario(e.target.value as ScenarioMode)}
             >
-              <option value="baseline">Baseline</option>
-              <option value="cost">R&amp;D Cost +35%</option>
-              <option value="delay">Stage Delay +2Q</option>
-              <option value="tight">Tight Cash (-50%)</option>
+              <option value="baseline">Base Case (Normal Conditions)</option>
+              <option value="cost">Trial Costs Jump (+35%)</option>
+              <option value="delay">Clinical Delays (+6 Months)</option>
+              <option value="tight">Tighter R&amp;D Cash (-50%)</option>
             </select>
           </label>
           <label>
-            Discount rate (WACC)
+            Annual discount rate
             <select
               value={ratePct}
               onChange={(e) => setRatePct(Number(e.target.value))}
             >
-              <option value={8}>8%</option>
-              <option value={10}>10% (Pre-computed Base)</option>
-              <option value={12}>12%</option>
-              <option value={15}>15%</option>
-            </select>
-          </label>
-          <label>
-            Live browser rollouts
-            <select
-              value={budget}
-              onChange={(e) => {
-                setBudget(Number(e.target.value));
-                setForceLive(true);
-              }}
-            >
-              <option value={512}>512 (Fast)</option>
-              <option value={2048}>2,048 (Deep)</option>
-              <option value={4096}>4,096 (Max)</option>
+              <option value={8}>8% (Lower Risk / Large Pharma)</option>
+              <option value={10}>10% (Standard Bio-Pharma)</option>
+              <option value={12}>12% (Conservative)</option>
+              <option value={15}>15% (High-Risk Biotech)</option>
             </select>
           </label>
           {forceLive && ratePct === 10 && precomputed[scenario] && (
@@ -314,37 +313,81 @@ export function CompanyValuationDesk({
               style={{ alignSelf: "end" }}
               onClick={() => setForceLive(false)}
             >
-              Use DB 4,096×1,000 result
+              Reset to 1,000-scenario baseline
             </button>
           )}
         </div>
-        <p className="muted" style={{ fontSize: "13px", marginBottom: 0 }}>
-          95% CI: <strong>±{usd(ci95)}</strong> · Path distribution (P10 / Median / P90):{" "}
-          <strong>
-            {usd(mcts.pipelineP10Usd)} / {usd(mcts.pipelineP50Usd)} /{" "}
-            {usd(mcts.pipelineP90Usd)}
-          </strong>{" "}
-          · Policy delta vs greedy rNPV:{" "}
-          <strong>{usd(mcts.pipelineMctsMeanUsd - mcts.pipelineRnpvPolicyMeanUsd)}</strong>
-        </p>
+
+        <div className="outcome-grid">
+          <div className="outcome-card">
+            <span>Bear Case (Bottom 10%)</span>
+            <strong>{usd(mcts.pipelineP10Usd)}</strong>
+            <small>If key clinical trials fail or stall</small>
+          </div>
+          <div className="outcome-card outcome-mid">
+            <span>Typical Outcome (Median)</span>
+            <strong>{usd(mcts.pipelineP50Usd)}</strong>
+            <small>Middle outcome across {mcts.paths.toLocaleString("en-US")} runs</small>
+          </div>
+          <div className="outcome-card">
+            <span>Bull Case (Top 10%)</span>
+            <strong>{usd(mcts.pipelineP90Usd)}</strong>
+            <small>If late-stage trials succeed smoothly</small>
+          </div>
+        </div>
+
+        <details className="sim-details">
+          <summary>How this simulation works &amp; advanced stats</summary>
+          <p className="muted" style={{ fontSize: "13px", marginBottom: "10px" }}>
+            Instead of assuming a company funds every trial blindly, SEEBIO
+            models <strong>Smart Staged Funding</strong> (Monte Carlo Tree
+            Search: <strong>{usd(mcts.pipelineMctsMeanUsd)}</strong>), which
+            prioritizes the highest-upside programs and pauses lower-return
+            trials if cash runs low — compared against{" "}
+            <strong>Fund-Everything Static Valuation</strong> (traditional
+            rNPV: <strong>{usd(mcts.pipelineRnpvPolicyMeanUsd)}</strong>,
+            difference <strong>{usd(policyDeltaUsd)}</strong>). Simulation
+            precision: 95% confidence margin <strong>±{usd(ci95)}</strong>{" "}
+            across{" "}
+            <strong>{mcts.rollouts.toLocaleString("en-US")}</strong> decision
+            rollouts ×{" "}
+            <strong>{mcts.paths.toLocaleString("en-US")}</strong> paired trial
+            paths.
+          </p>
+          <div className="toolbar" style={{ marginBottom: 0 }}>
+            <label>
+              Custom live simulation depth
+              <select
+                value={budget}
+                onChange={(e) => {
+                  setBudget(Number(e.target.value));
+                  setForceLive(true);
+                }}
+              >
+                <option value={512}>512 rollouts (Fast)</option>
+                <option value={2048}>2,048 rollouts (Deep)</option>
+                <option value={4096}>4,096 rollouts (Max)</option>
+              </select>
+            </label>
+          </div>
+        </details>
       </section>
 
       {active && (
         <section className="panel">
           <div className="section-title" style={{ marginTop: 0 }}>
             <div>
-              <span className="eyebrow">
-                {active.kind === "pipeline" ? "Pipeline Asset Model" : "Commercial Product Model"} · {active.archetype}
-              </span>
-              <h2>{active.name} — Auto-Calibrated Formula</h2>
+              <h2>{active.name} — Revenue &amp; Value Calculator</h2>
+              <p className="muted" style={{ fontSize: "13px", margin: "6px 0 0" }}>
+                {active.kind === "pipeline" ? "Clinical Pipeline Program" : "Approved Drug"} ·{" "}
+                {active.archetype}. Adjust patient pool, market share, pricing,
+                or approval odds below to test your own forecast.
+              </p>
             </div>
             <a href={active.source} target="_blank" rel="noreferrer">
-              Primary source ↗
+              Official source ↗
             </a>
           </div>
-          <p className="muted" style={{ fontSize: "13px", marginBottom: "14px" }}>
-            Pre-populated using {sec?.revenueUsd ? "SEC XBRL financial anchors" : "therapeutic archetype benchmarks"}, FDA Orange Book protection dates, and clinical phase transition probabilities. Adjust any driver below:
-          </p>
           <div
             style={{
               display: "grid",
@@ -354,7 +397,7 @@ export function CompanyValuationDesk({
             }}
           >
             <label style={{ display: "grid", gap: "5px", fontSize: "12px", color: "var(--muted)" }}>
-              Eligible patients
+              Target patient pool
               <input
                 type="number"
                 min="0"
@@ -363,7 +406,7 @@ export function CompanyValuationDesk({
               />
             </label>
             <label style={{ display: "grid", gap: "5px", fontSize: "12px", color: "var(--muted)" }}>
-              Treated share (%)
+              Expected market share (%)
               <input
                 type="number"
                 min="0"
@@ -374,7 +417,7 @@ export function CompanyValuationDesk({
               />
             </label>
             <label style={{ display: "grid", gap: "5px", fontSize: "12px", color: "var(--muted)" }}>
-              Annual net price (USD)
+              Net price / patient / yr ($)
               <input
                 type="number"
                 min="0"
@@ -383,7 +426,7 @@ export function CompanyValuationDesk({
               />
             </label>
             <label style={{ display: "grid", gap: "5px", fontSize: "12px", color: "var(--muted)" }}>
-              Operating margin (%)
+              Profit margin (%)
               <input
                 type="number"
                 min="0"
@@ -394,7 +437,7 @@ export function CompanyValuationDesk({
               />
             </label>
             <label style={{ display: "grid", gap: "5px", fontSize: "12px", color: "var(--muted)" }}>
-              Protection runway (Yrs)
+              Years before generics
               <input
                 type="number"
                 min="0"
@@ -404,7 +447,7 @@ export function CompanyValuationDesk({
               />
             </label>
             <label style={{ display: "grid", gap: "5px", fontSize: "12px", color: "var(--muted)" }}>
-              Clinical PoS (%)
+              Approval odds (%)
               <input
                 type="number"
                 min="0"
@@ -417,17 +460,17 @@ export function CompanyValuationDesk({
           </div>
           <div className="pvstats" style={{ marginTop: 0 }}>
             <div>
-              <span>Modeled Annual / Peak Opportunity</span>
+              <span>Estimated Peak Annual Sales</span>
               <strong>{usd(grossSales)}</strong>
               <small className="muted">
-                {ePat.toLocaleString("en-US")} pts × {(eShare * 100).toFixed(1)}% × {usd(ePrice)}
+                {ePat.toLocaleString("en-US")} patients × {(eShare * 100).toFixed(1)}% share × {usd(ePrice)}/yr
               </small>
             </div>
             <div>
-              <span>Risk-Adjusted 10Y Asset DCF (Model est.)</span>
+              <span>Estimated 10-Year Value (Today&apos;s $)</span>
               <strong>{usd(customDcf)}</strong>
               <small className="muted">
-                {eMargin.toFixed(1)}% margin · {(ePos * 100).toFixed(1)}% PoS · {eRunway.toFixed(1)}Y runway · {ratePct}% WACC
+                {eMargin.toFixed(1)}% profit margin · {(ePos * 100).toFixed(0)}% approval odds · {eRunway.toFixed(1)} yrs protected · {ratePct}% discount rate
               </small>
             </div>
           </div>
@@ -437,25 +480,24 @@ export function CompanyValuationDesk({
       <section className="panel">
         <div className="section-title" style={{ marginTop: 0 }}>
           <div>
-            <span className="eyebrow">Asset-level breakdown</span>
             <h2>
-              Auto-Generated Product &amp; Pipeline Models ({mcts.programs.length} R&amp;D programs +{" "}
-              {Math.min(40, modeledProducts.length)} commercial assets)
+              Valuation Breakdown by Drug &amp; Clinical Trial ({mcts.programs.length} pipeline +{" "}
+              {Math.min(40, modeledProducts.length)} approved)
             </h2>
           </div>
-          <small className="muted">Click any row to inspect &amp; edit its formula</small>
+          <small className="muted">Click any row to load into the calculator above</small>
         </div>
         {items.length ? (
           <div className="tablewrap" style={{ marginBottom: 0 }}>
             <table>
               <thead>
                 <tr>
-                  <th>Asset &amp; Archetype</th>
-                  <th>Exclusivity</th>
-                  <th className="num">Est. Sales &amp; Margin</th>
-                  <th className="num">PoS</th>
-                  <th className="num">10Y DCF / rNPV</th>
-                  <th className="num">MCTS Tree Visits</th>
+                  <th>Drug / Trial Program</th>
+                  <th>Patent / Protection</th>
+                  <th className="num">Est. Annual Sales</th>
+                  <th className="num">Approval Odds</th>
+                  <th className="num">Est. 10Y Value</th>
+                  <th className="num">R&amp;D Priority</th>
                 </tr>
               </thead>
               <tbody>
@@ -464,8 +506,8 @@ export function CompanyValuationDesk({
                   return (
                     <tr
                       key={item.key}
+                      className="clickable-row"
                       style={{
-                        cursor: "pointer",
                         background: selected ? "var(--active-surface)" : undefined,
                       }}
                       onClick={() => setSelectedKey(item.key)}
@@ -482,9 +524,15 @@ export function CompanyValuationDesk({
                       <td style={{ whiteSpace: "nowrap" }}>{item.expiry}</td>
                       <td className="num">
                         <strong>{usd(item.sales)}</strong>
-                        <small className="subline">{item.margin.toFixed(1)}% margin</small>
+                        <small className="subline">{item.margin.toFixed(1)}% profit margin</small>
                       </td>
-                      <td className="num">{item.pos.toFixed(1)}%</td>
+                      <td className="num">
+                        {item.kind === "product" ? (
+                          <span className="badge badge-up">Approved</span>
+                        ) : (
+                          `${item.pos.toFixed(0)}%`
+                        )}
+                      </td>
                       <td className="num">
                         <strong>{usd(item.value)}</strong>
                       </td>
@@ -492,8 +540,7 @@ export function CompanyValuationDesk({
                         {item.visits !== null ? (
                           <span style={{ whiteSpace: "nowrap" }}>
                             <span className="badge badge-accent">
-                              {item.visits.toLocaleString("en-US")} (
-                              {item.visitSharePct.toFixed(1)}%)
+                              {item.visitSharePct.toFixed(0)}% focus
                             </span>
                             <span className="mcts-bar" aria-hidden="true">
                               <i
@@ -504,7 +551,7 @@ export function CompanyValuationDesk({
                             </span>
                           </span>
                         ) : (
-                          "—"
+                          <span className="badge badge-neutral">Marketed</span>
                         )}
                       </td>
                     </tr>
@@ -539,18 +586,23 @@ export function GlobalMctsDesk({ data }: { data: Coverage }) {
     <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", minWidth: 0, gap: "18px" }}>
       <section className="panel">
         <div className="section-title" style={{ marginTop: 0 }}>
-          <div>
-            <span className="eyebrow">Audited P1 Laboratory Benchmark + Pre-Computed Deep MCTS</span>
-            <h2>SEEBIO Monte Carlo Tree Search Valuation</h2>
-          </div>
-          <span className="badge badge-up">MCTS 470.59 vs rNPV 157.13</span>
+          <h2>Company Drug &amp; Pipeline Valuation</h2>
+          <a
+            className="secondary small"
+            href={`/workspace?view=companies&id=${company.id}&tab=markets`}
+          >
+            Open {company.ticker} Company Page →
+          </a>
         </div>
-        <p className="muted" style={{ fontSize: "13px", marginBottom: "14px" }}>
-          Pre-computed in SQLite at 4,096 root tree rollouts × 1,000 paired CRN paths across all covered clinical-stage &amp; large-cap issuers (vs 14.3% audited baseline cash depletion in the offline P1 study). Select any company below to inspect MCTS branch allocation and edit custom WACC scenarios:
+        <p className="muted" style={{ fontSize: "13.5px", marginBottom: "14px" }}>
+          Estimate what a biopharma company&apos;s approved drugs and clinical
+          pipeline are worth — combining official SEC revenue &amp; cash, FDA
+          patent expiration dates, and a 1,000-scenario clinical trial
+          simulator.
         </p>
         <div className="toolbar" style={{ marginBottom: "10px" }}>
-          <label style={{ flex: "1 1 260px" }}>
-            Select covered company
+          <label style={{ flex: "1 1 280px" }}>
+            Choose company
             <select
               value={company.id}
               onChange={(e) => setCompanyId(e.target.value)}
@@ -569,18 +621,11 @@ export function GlobalMctsDesk({ data }: { data: Coverage }) {
                   <option key={c.id} value={c.id}>
                     {c.ticker} · {c.name} (
                     {data.trials.filter((t) => t.ticker === c.id).length} trials ·{" "}
-                    {c.drugs.length} FDA)
+                    {c.drugs.length} FDA drugs)
                   </option>
                 ))}
             </select>
           </label>
-          <a
-            className="secondary small"
-            style={{ alignSelf: "end" }}
-            href={`/workspace?view=companies&id=${company.id}&tab=markets`}
-          >
-            Open {company.ticker} profile →
-          </a>
         </div>
         <div className="chips">
           {presets.map((id) => (

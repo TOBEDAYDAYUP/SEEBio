@@ -197,10 +197,7 @@ export function ResearchFeed({
   return (
     <section className="panel research-feed">
       <div className="section-title">
-        <div>
-          <span className="eyebrow">{market ? "All covered companies" : "Followed companies"}</span>
-          <h2>Latest research updates</h2>
-        </div>
+        <h2>Latest research updates</h2>
         <select aria-label="Research feed coverage" value={market ? "coverage" : "following"} onChange={e => setFeedScope(e.target.value)}>
           {companies.length > 0 && <option value="following">Followed stocks</option>}
           <option value="coverage">All coverage</option>

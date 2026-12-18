@@ -135,11 +135,11 @@ small,
   justify-content: center;
   gap: 10px;
   white-space: nowrap;
-  border-radius: 6px;
+  border-radius: 999px;
   font-weight: 650;
   font-size: 14px;
-  padding: 14px 21px;
-  min-height: 46px;
+  padding: 13px 22px;
+  min-height: 44px;
 }
 .primary {
   background: var(--button-surface, #55d7b5);
@@ -156,8 +156,8 @@ small,
   color: var(--text, #e6eeec);
 }
 .small {
-  min-height: 38px;
-  padding: 9px 16px;
+  min-height: 36px;
+  padding: 8px 16px;
 }
 .actions {
   display: flex;
@@ -227,6 +227,7 @@ footer,
   gap: 20px;
 }
 .herowrap {
+  position: relative;
   border-block: 1px solid var(--line);
   overflow: hidden;
   background:
@@ -237,11 +238,20 @@ footer,
     ),
     var(--hero-surface, #0c1519);
 }
+.bio-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
 .hero {
   min-height: 536px;
   display: grid;
   grid-template-columns: 1fr 1.08fr;
   position: relative;
+  z-index: 1;
   align-items: center;
   gap: 6%;
   padding-block: 60px;
@@ -669,18 +679,25 @@ aside {
 }
 .narrow aside a,
 .narrow .collapse {
+  width: 40px;
+  height: 40px;
+  margin-inline: auto;
   justify-content: center;
-  padding-inline: 0;
+  padding: 0;
+  border-radius: 999px;
 }
 aside section {
-  padding-bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 8px;
 }
 aside h4,
 .eyebrow {
   color: var(--quiet-text, #95a8a9);
 }
 aside h4 {
-  margin: 14px 10px 5px;
+  margin: 14px 12px 5px;
   font-size: 10px;
   font-weight: 650;
   letter-spacing: 0.11em;
@@ -693,9 +710,9 @@ aside section a,
   display: flex;
   align-items: center;
   gap: 10px;
-  border-radius: 7px;
+  border-radius: 999px;
   border: 1px solid transparent;
-  padding: 7px 10px;
+  padding: 8px 14px;
   color: var(--secondary-text, #adbcc0);
   font-size: 13px;
   font-weight: 500;
@@ -766,7 +783,7 @@ aside .active {
   justify-content: center;
   width: 34px;
   height: 34px;
-  border-radius: 6px;
+  border-radius: 999px;
   color: var(--muted);
 }
 .workhead > a:hover {
@@ -776,9 +793,9 @@ aside .active {
 .searchtrigger {
   margin-left: auto;
   color: var(--quiet-text, #a2b1b3);
-  padding: 6px 11px;
+  padding: 7px 14px;
   font-size: 13px;
-  border-radius: 7px;
+  border-radius: 999px;
 }
 .searchtrigger kbd {
   color: var(--quiet-text, #819193);
@@ -827,9 +844,9 @@ aside .active {
   color: var(--accent-ink, #a5d5c7);
   border: 1px solid var(--accent-stroke, #305045);
   background: var(--active-surface, #142c26);
-  border-radius: 5px;
+  border-radius: 999px;
   font-size: 12px;
-  padding: 4px 8px;
+  padding: 4px 11px;
   white-space: nowrap;
 }
 .section-title {
@@ -1192,8 +1209,10 @@ dialog::backdrop {
     display: block;
   }
   .narrow aside a {
+    width: 100%;
+    height: auto;
     justify-content: flex-start;
-    padding-inline: 10px;
+    padding: 8px 14px;
   }
   .workhead {
     padding: 0 16px;
@@ -1587,7 +1606,7 @@ dialog::backdrop {
   display: inline-flex;
   gap: 4px;
   padding: 4px;
-  border-radius: 8px;
+  border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--secondary-surface);
   margin-bottom: 16px;
@@ -1595,11 +1614,11 @@ dialog::backdrop {
 .segbar button {
   border: 1px solid transparent;
   background: transparent;
-  padding: 6px 12px;
+  padding: 6px 14px;
   font-size: 13px;
   font-weight: 550;
   color: var(--muted);
-  border-radius: 6px;
+  border-radius: 999px;
 }
 .segbar button[aria-pressed="true"] {
   background: var(--panel);
@@ -1898,4 +1917,95 @@ dialog.study-dialog a.primary,
   height: 100%;
   background: var(--accent-mark);
   border-radius: 999px;
+}
+.clickable-row {
+  cursor: pointer;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.product-stat {
+  background: var(--secondary-surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.product-stat span {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.product-stat strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 650;
+  margin-top: 4px;
+  color: var(--fg);
+}
+.product-stat small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.outcome-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.outcome-card {
+  background: var(--secondary-surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.outcome-card span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.outcome-card strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--fg);
+}
+.outcome-card.outcome-mid strong {
+  color: var(--accent-ink);
+}
+.outcome-card small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.sim-details {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.sim-details summary {
+  cursor: pointer;
+  color: var(--secondary-text);
+  font-weight: 550;
+}
+.sim-details[open] summary {
+  margin-bottom: 10px;
+  color: var(--accent-ink);
+}
+@media (max-width: 640px) {
+  .product-grid,
+  .outcome-grid {
+    grid-template-columns: 1fr;
+  }
 }

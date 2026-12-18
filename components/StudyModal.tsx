@@ -216,7 +216,7 @@ export function StudyModal({
           href={`/workspace?view=companies&id=${trial.ticker}&tab=markets`}
           onClick={onClose}
         >
-          Model in Market &amp; MCTS →
+          Open Valuation &amp; Forecast →
         </a>
       </div>
     </dialog>

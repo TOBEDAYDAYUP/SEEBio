@@ -1,11 +1,14 @@
 "use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import type { Coverage, RegistryTrial } from "../lib/coverage-types";
+import type { PublicCompany, PublicDrug } from "../lib/public-types";
 import {
   matchesHorizon,
   remainingYears,
   type HorizonFilter,
 } from "../lib/valuation";
+import { ProductModal } from "./ProductModal";
 import { Table } from "./Records";
 import { StudyModal } from "./StudyModal";
 import { stockLink } from "./StockDesk";
@@ -38,11 +41,16 @@ export function PublicRecords({
   data: Coverage;
   view: string;
 }) {
+  const router = useRouter();
   const [q, set] = useState(""),
     [horizon, setHorizon] = useState<HorizonFilter>("all"),
     [sort, setSort] = useState("approved_desc"),
     [page, setPage] = useState(0),
-    [selectedTrial, setSelectedTrial] = useState<RegistryTrial | null>(null);
+    [selectedTrial, setSelectedTrial] = useState<RegistryTrial | null>(null),
+    [selectedDrug, setSelectedDrug] = useState<{
+      company: PublicCompany;
+      drug: PublicDrug;
+    } | null>(null);
   const text = q.trim().toLowerCase();
   const companyLink = (id: string, tab: string) => {
     const c = data.companies.find((x) => x.id === id);
@@ -94,7 +102,13 @@ export function PublicRecords({
       const rem = remainingYears(p.protectionExpiry, data.asOf);
       return [
         <div className="col-asset">
-          <strong>{p.name}</strong>
+          <button
+            type="button"
+            className="text-link-btn"
+            onClick={() => setSelectedDrug({ company: c, drug: p })}
+          >
+            <strong>{p.name}</strong>
+          </button>
           {p.ingredient && <small className="subline">{p.ingredient}</small>}
         </div>,
         companyLink(c.id, "products"),
@@ -296,6 +310,22 @@ export function PublicRecords({
         <StudyModal
           trial={selectedTrial}
           onClose={() => setSelectedTrial(null)}
+        />
+      )}
+      {selectedDrug && (
+        <ProductModal
+          company={selectedDrug.company}
+          drug={selectedDrug.drug}
+          trials={data.trials.filter(
+            (t) => t.ticker === selectedDrug.company.id,
+          )}
+          asOf={data.asOf}
+          onClose={() => setSelectedDrug(null)}
+          onCustomizeForecast={(drugName) =>
+            router.push(
+              `/workspace?view=companies&id=${encodeURIComponent(selectedDrug.company.id)}&tab=markets&asset=${encodeURIComponent(drugName)}`,
+            )
+          }
         />
       )}
     </>

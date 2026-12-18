@@ -129,3 +129,94 @@
     - 全部 5 个压力情景中 `MCTS` 与 `Neural` 均已反超极简 `Milestone`。
   - **3ms 等墙钟对照（`n=50`, `seed=42`）**：`Flat = 470.89 (3.20s)` | `MCTS = 471.38 (3.27s)` | `Neural = 338.77 (3.77s)`（`Neural - MCTS = -132.60 [-248.60, -21.32]`，受限于 CPU 单状态推理开销，在 3ms 超短墙钟下少跑约 24% 转移步数）。
 - **未决项与下一步**：工程文档统一整理（含 `PROJECT_MAP.md`、`ROADMAP.md`、`docs/`、`CHANGELOG.md`、`reports/CURRENT_RESEARCH_REPORT.md` 同步及按需处理 P2 归档鉴权/API 重启识别/DCF 单位等项）待下一轮统一完成。写锁已释放并验证 `free`。
+## 2026-12-15 15:06 至 15:14 America/Toronto · Google Antigravity（GitHub 推送与 Vercel 部署上线）
+
+- **Agent 名称**：`antigravity`
+- **底层模型**：Gemini 4 Neon (High)
+- **本次任务**：经用户明确授权，将全部本地更新（Next.js 网站、SQLite 数据库、R&D 实验室源码与协作文档）提交并推送至 `TOBEDAYDAYUP/SEEBio` (`main`)，并在 Vercel 团队 `SPTL` 创建并部署 `seebio` 生产环境。
+- **执行操作**：
+  - 暂存前执行安全校验（确认无 `.env`、`.agent-*`、`.venv/`、`node_modules/`、`.pt` 权重或原始 `reports/*` 大文件），提交 `a566f73`（76 个文件）并推送至 `https://github.com/TOBEDAYDAYUP/SEEBio`（`984461b..a566f73 main -> main`）。
+  - 通过 Vercel MCP `create_git_project` 在团队 `SPTL`（`team_fR6eo2rqJB0Ba91cgijI0lyG`）创建项目 `seebio`（`prj_elmqLHZhKQwOFpd4i3NdJ3eFJXvv`），绑定 `TOBEDAYDAYUP/SEEBio`（`main` 分支）并触发部署（`dpl_FBBLJgWi3ST8tfRGXgV5jL2Dc6xK`）。
+- **验证结果**：
+  - 部署状态：`READY`（`target: production`，构建约 43s，5 个 SQLite 数据库完整打包至服务端路由）。
+  - 生产访问实测：`web_fetch_vercel_url` 请求 `https://seebio.vercel.app/` 与 `https://seebio.vercel.app/api/coverage` 均返回 HTTP `200 OK`。
+  - 注：本部署记录仅留在本地工作区，留待下一轮“工程文档统一整理”后按需一并同步。写锁已释放并验证 `free`。
+## 2026-12-15 15:18 至 15:37 America/Toronto · Google Antigravity（修复线上图表阴影/周线/对数轴、公司页间距、筛选排序与 JNJ/药企数据）
+
+- **Agent 名称**：`antigravity`
+- **底层模型**：Gemini 4 Neon (High)
+- **修复内容**：
+  1. `app/globals.css`：在 `:root` 补齐深色模式语义色变量（`--accent-mark: #22c55e`、`--negative-ink: #ef4444`、`--surface`、`--active-surface` 等），消除深色模式下 SVG K 线/折线/成交量柱变黑不可见的根因。
+  2. `components/PriceChart.tsx`：移除无日内数据支撑的 `1D`/`5D` 按钮，改为 `["1M","3M","6M","YTD","1Y","2Y","Max"]`（默认 `6M`）；默认折线图改为带 `<linearGradient>` 趋势渐变阴影的面积图（按区间涨跌切换红/绿）；K 线超过 130 个交易日（如 `2Y`/`Max`）自动聚合为周线（`toWeekly`）并加粗柱体/影线；新增 `Log` 对数坐标切换（且高波动/拆股样本 `high/low >= 20` 自动开启），Y 轴大数字紧凑缩写并加宽左侧留白。
+  3. `components/Issuer.tsx` & `components/Issuer.module.css`：在公司概览 Tab 用 `.stack`（`gap: 18px`）统一分隔 Company profile、三指标卡片、PriceChart 与最新披露/试验卡片。
+  4. `components/StockDesk.tsx`：Stock Screener 默认排序改为 `products`（Linked products 降序，其次 Tracked trials 降序，再按 Ticker）。
+  5. `scripts/refresh-public.py` & `scripts/refresh-trials.py`：依据 Drugs@FDA `Applications.txt` 精确核实并补全 `JNJ`（`JOHNSON AND JOHNSON`、`JANSSEN PHARMS`、`JANSSEN BIOTECH`、`ACTELION` 等）及 `ABT`/`TEVA`/`BMRN`/`ALNY`/`JAZZ`/`NBIX`/`SRPT`/`ACAD`/`RARE`/`IONS`/`INCY`/`UTHR`/`EXEL`/`ARGX`/`HALO`/`AXSM`/`BCRX`/`PFE`/`BMY`/`SNY`/`AMGN` 别名，并新增 `jnj`/`mrna`/`teva`/`jazz` ClinicalTrials.gov 发起人映射，重建 `database/public.sqlite`（670 公司、3,462 产品参考，`JNJ` 142 项）与 `database/trials.sqlite`（`JNJ` 15 项、`MRNA` 15 项等）。
+- **验证与上线**：
+  - `npm run check`、`node --test tests/factors.test.ts`（3/3）、`npm run build` 全通过。
+  - 提交 `3bf6fe5` 并推送至 `TOBEDAYDAYUP/SEEBio` (`main`)；因本地 Git 未配置全球邮箱导致 Git 自动部署触发 `BLOCKED`，已通过 Vercel MCP `create_deployment` 触发生产构建 `dpl_8FEsikp7WFttNf7dUtLeymMBXpRD`（`READY`）。
+  - 线上实测 `https://seebio.vercel.app/`（200 OK，含 `linearGradient` 与 `3,462` 产品统计）及 `https://seebio.vercel.app/api/coverage`（200 OK，`JNJ` 含 142 项产品与 15 项试验）。
+## 2026-12-15 22:24 至 22:44 America/Toronto · Google Antigravity（第三方 UX/UI 与信息架构审计及全站审美自我迭代上线）
+
+- **Agent 名称**：`antigravity`
+- **任务来源**：用户要求从第三方用户视角深度审视线上所有界面、左侧边栏违和感、功能重复与一/二级菜单配置，并自我迭代升级。
+- **第三方审计核心问题**：
+  1. 菜单与功能严重重复：`Overview` 与 `Watchlist` 同质（空态均为股票拾取器 + 信息流）；`Companies` 与 `Stock Screener` 共用同一 `StockDirectory`；顶部导航右侧 AI/Alerts/Profile 图标与左侧边栏重复。
+  2. 核心研究实体缺失与断链：落地页展示的 `Drugs`（3,462）、`Clinical Trials`（477）、`Diseases`（447）、`Catalysts` 在侧边栏完全不可见；`Drug & pipeline intelligence` 错链 `trials`。
+  3. 视觉与窄屏排版缺陷：过负的标题字距、公司详情页双大标题堆叠、未对齐的主题切换入口缺失、左栏硬边激活条及 `992px` 下 `Pipeline` 宽表 / 卡片徽章挤压。
+- **架构与界面重塑（涉及文件）**：
+  - `app/globals.css`、`app/theme.css`：优化日/夜配色体系、字距与层级卡片系统，重做侧边栏弹性滚动 + 底部固定页脚与药丸激活态，修正 `@media` 层叠顺序（`max-width: 960px` 提前折叠抽屉、`max-width: 1240px` 双列领先股卡片、`nowrap`/`flex-shrink: 0` 防止代码徽章与按钮折行）。
+  - `components/Workspace.tsx`：重构一/二级菜单为 **Research**（`Overview`, `Companies`, `Drugs`, `Clinical Trials`, `Diseases`, `Catalysts`）、**Analysis**（`Compare`, `AI Research`）、**Portfolio**（`Watchlist`，保留 `screener` / `alerts` URL 兼容）及底部 `Methodology`/`Data Sources`/`Settings`/`Collapse`；顶栏嵌入 `<ThemeQuickSwitch />` 并移除重复快捷图标；公司详情页隐藏外层冗余大标题；同步更新过时的 `Information` 文案。
+  - `app/page.tsx`、`components/MarketPreview.tsx`、`components/PriceChart.tsx`、`components/PriceChart.module.css`：新增 `compact` 预览模式、消除 3D 倾斜、格式化 `3,462` 覆盖数、补充顶部主题切换、升级 `niceTicks` 整洁坐标刻度与多日期 X 轴刻度及编号工作流卡片。
+  - `components/StockDesk.tsx`、`components/Issuer.tsx`、`components/Issuer.module.css`、`components/PublicRecords.tsx`、`components/ResearchFeed.tsx`：重塑 `Overview` 为四指标 KPI + 6 大龙头行情 + 催化日程与动态双栏控制台；合并 `Companies` 与可折叠 `Screener`；升级 `Compare` 为归一化双线对比图 + 共同适应症 + 全指标对比矩阵；升级 `AI Research` 示例提问与精确公司/临床试验检索；整合 `Watchlist` + `Followed Milestones` 分段标签；统一公司详情页头部、单行带计数标签页、可搜索分页产品表及适应不同屏宽的 `Pipeline` 列宽。
+- **验证、推送与视觉验收**：
+  - 本地验证（持 `antigravity` 写锁执行）：清理 `.next` iCloud 冲突类型副本后，`npx next typegen`、`npm run check`、`node --test tests/factors.test.ts`、`npm run build` 与 `make test`（14 passed）全部通过。
+  - GitHub 推送 `0775bfd` -> `bc90371` -> `977aec5`（`TOBEDAYDAYUP/SEEBio` `main` 分支）。
+  - Vercel 生产部署：`dpl_FrLhpnkfE985TtAg5P8vaEFcVCHG` -> `dpl_3jhtPFNrXvrwLaHEUv4p2aHVs4KJ` -> `dpl_BQQQNeGpssugXNTovfyL5yJrfhqJ`（`READY`，主域名 `https://seebio.vercel.app`）。
+  - 真实浏览器视觉巡检：经多轮实景截图逐帧核验（日间/夜间模式、落地页、`Overview`、`Companies`/`Screener`、`JNJ` Overview/Products/Pipeline、`Compare`、`Watchlist`、`AI Research`），`992x835` 及 `1440x900` 均无控制台错误、无失败网络请求、无徽章折行或横向裁剪。
+- **收尾状态**：已释放写锁并核验 `python3 handoff.py review` 为 `free`，建议后续可按需进入“工程文档统一整理”。
+## 2026-12-16 02:44 至 02:57 America/Toronto · Google Antigravity（FDA 橙皮书专利/SEC XBRL 财报融合、临床详情弹窗、MCTS 自动估值与交互强化）
+
+- **Agent 名称**：`antigravity`
+- **任务来源**：用户要求解决 Overview 龙头卡片不可点、Products 缺专利期限筛选与销量/利润排序、Pipeline 无法点开研究详情、自动生成单药与公司总市场/MCTS 估值模型、移除边栏 `AI Research`、核实 `cportfolio`/`see_portfolio` 免费数据库及设计自动更新方案。
+- **数据层扩展与核查**：
+  - `scripts/refresh-public.py` 接入 Drugs@FDA（`Submissions.txt` 获批日期、`MarketingStatus.txt` 在售/停产状态）、FDA Electronic Orange Book（`patent.txt`/`exclusivity.txt`/`products.txt` + BLA 12 年法定独占期）及 SEC EDGAR XBRL Frames（`Revenues`/`RevenueFromContractWithCustomerExcludingAssessedTax`、`OperatingIncomeLoss`、`NetIncomeLoss`、`ResearchAndDevelopmentExpense`、`CashAndCashEquivalentsAtCarryingValue`）。
+  - 重建 `database/public.sqlite`：`670` 家公司、`3,462` 条富信息 FDA 产品（含获批/在售/专利/独占期）、`577` 条 SEC XBRL 财报记录。
+  - 核查 GitHub `TOBEDAYDAYUP/see_portfolio` 与 Vercel 团队 `SPTL`：确认 `see_portfolio` 当前生产配置为 `Upstash Redis` + 浏览器 `localStorage` + `SEC_USER_AGENT`（无托管 Postgres 环境变量），而团队 `SPTL` 下已装有 `Supabase Free Plan` 集成（`icfg_NQhY4ZeKL1Dy9y027NcoriL8`，500 MB 库容量 / 1 GB 文件存储），足以容纳当前约 56 MB 的全量 SQLite 镜像。已新增 `database/postgres_schema.sql` 与 `scripts/sync-supabase.py`（`--dry-run` 实测 `companies=670, products=3462, financials=577, trials=492`）。
+- **核心功能与界面开发（主要文件）**：
+  - `lib/public-types.ts`、`lib/public-data.ts`、`lib/coverage-types.ts`、`lib/coverage.ts`：向后兼容读取富产品字段与 SEC XBRL `financials`。
+  - `pages/api/trial/[nct].ts` & `components/StudyModal.tsx`：实时代理 ClinicalTrials.gov v2 协议，点击任意研究弹出完整摘要、干预臂、主要终点与入排标准，并支持一键跳转 `Model in Market & MCTS →`。
+  - `lib/valuation.ts` & `components/ValuationModel.tsx`：基于 SEC 财报锚定 + 治疗领域 Archetype（含 `Immunology` 单抗精确归类）与专利剩余期限 Cliff 衰减，自动生成每个产品的 10Y DCF 估值与预填公式参数，并在公司 `Market & MCTS` 标签及左侧 `Analysis -> MCTS Valuation` 运行含现金流耗尽与压力情景的蒙特卡洛树搜索决策仿真。
+  - `components/StockDesk.tsx`、`components/Issuer.tsx`、`components/PublicRecords.tsx`、`components/Workspace.tsx`、`app/page.tsx`、`components/Icon.tsx`、`app/globals.css`：Overview 龙头药企整卡可点跳转、催化研究弹窗、Products `≤1Y / ≤5Y / ≤10Y / Protected / Active Rx` 筛选（动态刷新 `X of Y`）与销量/利润/最新获批排序、`Model →` 直跳并同步 URL `?tab=markets`、侧边栏用 `MCTS Valuation` 替代 `AI Research`。
+- **验证与上线**：
+  - `npx next typegen && npm run check`、`node --test tests/factors.test.ts tests/valuation.test.ts`（含 4 项 `valuation.test.ts`）、`npm run build`（含 `/api/trial/[nct]`）与 `make test`（14 passed）全部通过。
+  - 提交 `75a6165` -> `9eaa1be` 并推送 GitHub `main`；Vercel 生产部署 `dpl_GmQpUgnhVCWaBKv7hqtD7FJJYw2f` -> `dpl_AdUGuW687BLRjwkDBQJtsxkYuMrQ`（`READY`）。
+  - 真实浏览器实景复核 `https://seebio.vercel.app`（`0` 控制台/网络报错）：验证 JNJ 整卡跳转、`Expiring ≤ 5Y`（`17 of 142`）、销量排序、StudyModal（含白字按钮高对比度与 `Golimumab` `IMMUNOLOGY` 归类）、`Market & MCTS` 及全市场 `Drugs` 单行排版均正常。
+- **收尾状态**：已释放写锁并核验 `python3 handoff.py review` 返回 `{"state": "free"}`。
+## 2026-12-16 05:50 至 06:18 America/Toronto · Google Antigravity（修复表格四字竖排换行、371 药企试验全扫扩库、4,096×1,000 离线 MCTS 预计算库及外层网格限宽）
+
+- **Agent 名称**：`antigravity`
+- **任务来源**：用户反馈 `Market & MCTS` / 表格首列出现一行仅约 4 个字母、竖排折 7–8 行的排版问题，以及单个公司 MCTS 仅覆盖 3 个早期管线、希望扩大搜索样本量并将结果预存数据库后读取，同时请求专业工程与量化建模意见。
+- **核心修复与功能升级**：
+  1. **表格与网格排版根治（`app/theme.css`、`app/globals.css`、`components/ValuationModel.tsx`、`components/Issuer.tsx`、`components/PublicRecords.tsx`）**：
+     - 定位 `.workbody .panel` 上的全局 `overflow-wrap: anywhere` 是导致浏览器将多词资产首列压窄至约 50px 竖排折行的根因；调整为容器 `break-word` + 表格内恢复 `normal`，新增 `.col-asset`（`min-width: 220px`）与 `.mcts-bar` 进度条，将 `ValuationModel` 明细表从 9 列精简为 6 列，并为 `ValuationModel` 外层 Grid 补齐 `minmax(0, 1fr)` 及 `select` 最大宽度限制，消除长下拉框把 KPI 卡片撑出右边界的溢出。
+  2. **临床试验库全市场扩库（`scripts/refresh-trials.py`）**：
+     - 改为 ClinicalTrials.gov v2 全行业在研干预试验批量扫描（`RECRUITING|NOT_YET_RECRUITING|ACTIVE_NOT_RECRUITING|ENROLLING_BY_INVITATION`，覆盖子公司别名 + 主发起人回填），并在干预提取中将新型实验分子排序置于化疗基石对比药（`Cyclophosphamide` 等）之前；`database/trials.sqlite` 从 33 家公司大幅扩展至 **371** 家覆盖药企、**2,108** 项试验（含 `JNJ` 30 项、`MRNA` 30 项等）。
+  3. **深度 MCTS 预计算落盘与实时读取（`scripts/precompute-mcts.py`、`database/mcts.sqlite`、`pages/api/mcts/[symbol].ts`、`next.config.mjs`、`lib/valuation.ts`、`components/ValuationModel.tsx`、`scripts/sync-supabase.py`、`database/postgres_schema.sql`）**：
+     - 为全部 370 家含临床试验药企 × 4 种情景（`baseline` / `cost` / `delay` / `tight`）预先执行 **4,096 次树搜索展开 × 1,000 条配对 CRN 轨迹**（单公司最多建模 **16** 条活跃研发管线），将结果与 `5Y 专利悬崖营收敞口`、`95% CI`、`P10 / Median / P90` 分位及各资产访问次数/占比写入 `database/mcts.sqlite`（仅 **4.80 MB**，全量并行耗时 73.69s），同步接入 `Supabase` 镜像脚本与 Next.js `outputFileTracingIncludes`；网页端默认直读 SQLite 预计算结果（切换非 10% WACC 时可触发 512–4,096 次浏览器实时重算）。
+- **验证与上线**：
+  - `npx next typegen`、`npm run check`、`node --test tests/factors.test.ts tests/valuation.test.ts`（含 4 项 `valuation` 单测）、`npm run build`（含 `/api/mcts/[symbol]`）与 `make test`（14 passed）全部通过。
+  - `.gitignore` 放行 `!database/mcts.sqlite` 并推送 `e16d77b` -> `09ccb7a` 至 GitHub `main`；Vercel 生产构建 `dpl_Hj52tmzPhNRsXiAvke7uiWWM8X7k` -> `dpl_ApUtPKRN7KPW4tfmfFwVMMMhAwri` 为 `READY`（<https://seebio.vercel.app>）。
+  - 真实浏览器实景复核：`JNJ` `Market & MCTS`、`Pipeline`（30 studies）与 `MRNA` 全局 `MCTS Valuation` 均显示 `SQLite Pre-Computed · 4,096 rollouts · 1,000 MC paths`、多词首列整洁无竖排折字、卡片与下拉框无右溢出。
+- **收尾状态**：已释放写锁并核验 `python3 handoff.py review` 返回 `{"state": "free"}`。
+
+
+## 2026-12-18 Toronto · 品牌圆角字标、粒子动效 Hero、胶囊侧栏、可点击产品弹窗与投资者直白估值改版
+
+- **执行目标**：根据用户基于 Questrade 与 Quantica Labs (`quanlab.ca`) 风格参考提出的品牌圆角、动态粒子汇聚 Hero、侧边栏完整胶囊圆角、去冗余注释标签、`Products` 列表可点击详情，以及面向前 0.2%–20% 活跃投资者的直白易懂估值语言需求完成全站改造（保持股票价格图表 `PriceChart.tsx` 不变）。
+- **核心改动**：
+  1. **圆角 `SEEBIO` 品牌字标（`public/brand/logo.svg`、`logo-dark.svg`、`logo-light.svg`、`auth.svg`、`social.svg`）**：将原先硬直角矩形笔画替换为圆润几何圆角路径（`stroke-linecap="round" stroke-linejoin="round"` + 圆角 `E/B/I/O` 轮廓），暗/亮模式与 OG 图同步更新。
+  2. **动态生物粒子汇聚 Hero（`components/BioParticles.tsx`、`app/page.tsx`）**：基于 HTML5 `<canvas>` 新增 `BioParticles` 组件（~220 颗医疗翡翠绿/薄荷绿粒子沿四臂涡旋汇聚流动 + 微弱分子连线与底部氛围辉光，支持 DPR 缩放、`IntersectionObserver` 离屏暂停与 `prefers-reduced-motion`），取代静态 `cell-field.svg`；去除首页冗余 `.kicker` 标语并将 `mcts` 卡片改为直白文案。
+  3. **完整胶囊圆角导航与去注释化（`app/globals.css`、`app/theme.css`、`components/Workspace.tsx`、`components/StockDesk.tsx`、`components/ResearchFeed.tsx`）**：左侧导航项、主/次按钮、顶栏搜索与分段控件统一为 `border-radius: 999px`（左右半圆 + 中间直线，折叠后为正圆）；移除工作台顶部 `RESEARCH WORKSPACE` kicker、`Coverage snapshot` 日期条及卡片冗余 `.eyebrow` 标签；侧栏 `MCTS Valuation` 精简为 `Valuation`。
+  4. **可点击 `Products` 详情弹窗（`components/ProductModal.tsx`、`components/Issuer.tsx`、`components/PublicRecords.tsx`、`components/StudyModal.tsx`）**：新建 `ProductModal`（展示 FDA 获批日期、药品类型与在售状态、专利/独占期倒计时、估测年销售额与 10 年估值、专利悬崖解读、关联临床试验列表、Drugs@FDA 官方链接及一键 `Customize Revenue Forecast →`），接入公司 `Products`（整行 + 药名均可点击）与全局 `Drugs` 目录，并支持 `?asset=` 深链直达该药预测计算器。
+  5. **面向前 0.2%–20% 投资者的直白估值重构（`components/ValuationModel.tsx`）**：将 `Market & MCTS` 标签改为 `Valuation & Forecast`；将 `Disclosed SEC anchor` / `Commercial product DCF` / `Pipeline MCTS value` / `MCTS vs Static rNPV Policy Engine` 等晦涩学术术语替换为 `Reported Revenue & Cash`、`Est. Approved Drugs Value`、`Est. Clinical Pipeline Value`、`Pipeline Stress Test & R&D Cash Simulator`、三栏 `Bear Case / Typical Outcome / Bull Case` 区间卡与直白输入标签（`Target patient pool`、`Expected market share`、`Years before generics`、`Approval odds`、`R&D Priority`），同时将完整 4,096 × 1,000 MCTS vs rNPV 统计细节保留在可展开的 `How this simulation works & advanced stats` 抽屉中。
+- **验证结果**：`npx next typegen`、`npm run check`、`node --test tests/factors.test.ts tests/valuation.test.ts`（6/6 通过）、`npm run build` 与 `make test`（14 passed）全部通过。

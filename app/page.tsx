@@ -1,4 +1,5 @@
 import Icon from "../components/Icon";
+import { BioParticles } from "../components/BioParticles";
 import { MarketPreview } from "../components/MarketPreview";
 import { ThemeQuickSwitch } from "../components/Theme";
 const features = [
@@ -29,8 +30,8 @@ const features = [
   ],
   [
     "mcts",
-    "MCTS & rNPV valuation",
-    "Simulate capital-constrained R&D decision trees alongside automated product market models.",
+    "Drug & pipeline valuation",
+    "Estimate 10-year drug values, patent-cliff exposure, and 1,000-scenario clinical pipeline outcomes.",
   ],
 ];
 const href = (v: string) => "/workspace?view=" + v;
@@ -63,12 +64,9 @@ export default async function Home() {
         </div>
       </header>
       <section className="herowrap">
+        <BioParticles />
         <div className="hero">
           <div className="herocopy">
-            <span className="kicker">
-              <i />
-              Biopharmaceutical intelligence
-            </span>
             <h1>
               See beyond
               <br />
@@ -92,7 +90,6 @@ export default async function Home() {
             </div>
           </div>
           <div className="heroart">
-            <img src="/brand/cell-field.svg" alt="" className="cells" />
             <MarketPreview
               ticker={featured.ticker}
               name={featured.name}
@@ -137,10 +134,6 @@ export default async function Home() {
         </div>
       </div>
       <section className="landsection" id="platform">
-        <span className="kicker">
-          <i />
-          The platform
-        </span>
         <h2>One connected research workspace.</h2>
         <div className="features">
           {features.map(([v, n, s]) => (
@@ -156,10 +149,6 @@ export default async function Home() {
       </section>
       <section className="workflow">
         <div className="landsection">
-          <span className="kicker">
-            <i />
-            Research workflow
-          </span>
           <h2>From clinical evidence to financial analysis.</h2>
           <div className="flow">
             {[

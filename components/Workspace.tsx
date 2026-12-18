@@ -28,7 +28,7 @@ const labels: Record<string, string> = {
   screener: "Stock Screener",
   opportunity: "Market Opportunity",
   compare: "Compare",
-  mcts: "MCTS Valuation",
+  mcts: "Valuation",
   ai: "AI Research",
   watchlist: "Watchlist",
 
@@ -458,29 +458,11 @@ export default function Workspace() {
         <main className="workbody">
           {!hidePageHeader && (
             <div className="worktitle">
-              <div>
-                <span className="kicker">
-                  <i />
-                  {rec ? labels[v] : "Research workspace"}
-                </span>
-                <h1>
-                  {rec && ["companies", "diseases"].includes(v)
-                    ? labels[v] + " research"
-                    : title}
-                </h1>
-                <div className="dateline">
-                  <i className="dot" />
-                  {rec
-                    ? "Archived demonstration · " + provenance.asOf
-                    : data
-                      ? "Coverage snapshot " +
-                        data.asOf +
-                        " · " +
-                        data.companies.length.toLocaleString("en-US") +
-                        " issuers"
-                      : "Research workspace"}
-                </div>
-              </div>
+              <h1>
+                {rec && ["companies", "diseases"].includes(v)
+                  ? labels[v] + " research"
+                  : title}
+              </h1>
               {rec && <span className="pill">Illustrative archive</span>}
             </div>
           )}

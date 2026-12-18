@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import type { PublicCompany } from "../lib/public-types";
 import type { ClosePoint, RegistryTrial } from "../lib/coverage-types";
@@ -9,8 +9,10 @@ import {
   matchesHorizon,
   modelCompanyProducts,
   type HorizonFilter,
+  type ModeledProduct,
 } from "../lib/valuation";
 import { PriceChart, move, percent, price } from "./PriceChart";
+import { ProductModal } from "./ProductModal";
 import { StudyModal } from "./StudyModal";
 import { CompanyValuationDesk } from "./ValuationModel";
 import styles from "./Issuer.module.css";
@@ -20,7 +22,7 @@ const tabs = [
   ["products", "Products"],
   ["pipeline", "Pipeline"],
   ["filings", "Filings"],
-  ["markets", "Market & MCTS"],
+  ["markets", "Valuation & Forecast"],
 ] as const;
 
 type IssuerProps = {
@@ -86,10 +88,12 @@ const PRODUCT_HORIZONS: [HorizonFilter, string][] = [
 
 function Products({
   company,
+  trials,
   asOf,
   onModelProduct,
 }: {
   company: PublicCompany;
+  trials: RegistryTrial[];
   asOf: string;
   onModelProduct: (drugName: string) => void;
 }) {
@@ -97,6 +101,9 @@ function Products({
   const [horizon, setHorizon] = useState<HorizonFilter>("all");
   const [sort, setSort] = useState("approved_desc");
   const [page, setPage] = useState(0);
+  const [activeProduct, setActiveProduct] = useState<ModeledProduct | null>(
+    null,
+  );
 
   const modeled = useMemo(
     () => modelCompanyProducts(company, asOf),
@@ -189,10 +196,7 @@ function Products({
 
   return (
     <section className={"panel " + styles.card}>
-      <div className="eyebrow">
-        Drugs@FDA + FDA Orange Book + SEC XBRL Anchored Model
-      </div>
-      <h2>Product references &amp; protection cliff</h2>
+      <h2>Approved Drugs &amp; Patent Protection</h2>
       {company.drugs.length > 0 && (
         <>
           <div className="toolbar">
@@ -221,7 +225,7 @@ function Products({
               <option value="expiry_desc">Patent Expiry: Latest → Soonest</option>
               <option value="sales_desc">Est. Sales: High → Low</option>
               <option value="margin_desc">Est. Margin: High → Low</option>
-              <option value="dcf_desc">Market DCF: High → Low</option>
+              <option value="dcf_desc">Est. 10Y Value: High → Low</option>
               <option value="name">Name: A → Z</option>
             </select>
             <small>
@@ -258,7 +262,7 @@ function Products({
                   <th>Patent / Exclusivity</th>
                   <th className="num">Est. Sales</th>
                   <th className="num">Est. Margin</th>
-                  <th className="num">Market Model</th>
+                  <th className="num">Est. 10Y Value</th>
                 </tr>
               </thead>
               <tbody>
@@ -266,10 +270,23 @@ function Products({
                   const d = item.drug;
                   const rem = item.remainingProtectionYears;
                   return (
-                    <tr key={item.key}>
+                    <tr
+                      key={item.key}
+                      className="clickable-row"
+                      onClick={() => setActiveProduct(item)}
+                    >
                       <td className="col-asset">
                         <div style={{ display: "flex", gap: "6px", alignItems: "center", flexWrap: "wrap" }}>
-                          <strong>{d.name}</strong>
+                          <button
+                            type="button"
+                            className="text-link-btn"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setActiveProduct(item);
+                            }}
+                          >
+                            <strong>{d.name}</strong>
+                          </button>
                           {d.applType && (
                             <span className="badge badge-neutral">
                               {d.applType}
@@ -289,7 +306,9 @@ function Products({
                         </div>
                         <small className="subline">
                           {d.ingredient ? `${d.ingredient} · ` : ""}
-                          <Source href={d.source}>Appl #{d.application} ↗</Source>
+                          <span onClick={(e) => e.stopPropagation()}>
+                            <Source href={d.source}>FDA #{d.application} ↗</Source>
+                          </span>
                         </small>
                       </td>
                       <td style={{ whiteSpace: "nowrap" }}>
@@ -326,7 +345,7 @@ function Products({
                         {item.estSalesUsd > 0 ? (
                           <div>
                             <strong>{compactUsd(item.estSalesUsd)}</strong>
-                            <small className="subline">Model est.</small>
+                            <small className="subline">Est.</small>
                           </div>
                         ) : (
                           "—"
@@ -343,9 +362,12 @@ function Products({
                           <button
                             type="button"
                             className="small"
-                            onClick={() => onModelProduct(d.name)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onModelProduct(d.name);
+                            }}
                           >
-                            Model →
+                            Forecast →
                           </button>
                         </div>
                       </td>
@@ -377,8 +399,19 @@ function Products({
         </p>
       )}
       <small>
-        Approval dates and marketing status come from Drugs@FDA; patent &amp; exclusivity dates come from the FDA Orange Book (plus 12Y statutory exclusivity for BLA biologics). Product-level sales, margin, and DCF are quantitative estimates ({modeled[0]?.basis || "Model est."}) anchored to disclosed SEC totals where available.
+        Click any drug row to inspect patent protection, active ingredient, and related clinical trials. Approval dates come from Drugs@FDA; patent expiries from the FDA Orange Book (plus 12-year biologic exclusivity).
       </small>
+      {activeProduct && (
+        <ProductModal
+          company={company}
+          drug={activeProduct.drug}
+          modeled={activeProduct}
+          trials={trials}
+          asOf={asOf}
+          onClose={() => setActiveProduct(null)}
+          onCustomizeForecast={(name) => onModelProduct(name)}
+        />
+      )}
     </section>
   );
 }
@@ -398,7 +431,6 @@ function Pipeline({ trials }: { trials: RegistryTrial[] }) {
   );
   return (
     <section className={"panel " + styles.card}>
-      <div className="eyebrow">ClinicalTrials.gov</div>
       <h2>Registered clinical studies</h2>
       {trials.length > 0 && (
         <div className="toolbar">
@@ -508,8 +540,7 @@ function Filings({ company }: { company: PublicCompany }) {
   const f = company.financials;
   return (
     <section className={"panel " + styles.card}>
-      <div className="eyebrow">SEC EDGAR XBRL &amp; Disclosures</div>
-      <h2>Financial statements &amp; filings</h2>
+      <h2>Financial statements &amp; SEC filings</h2>
       {f && (
         <div className="kpigrid" style={{ marginBottom: "18px" }}>
           <div className="kpicard">
@@ -601,10 +632,15 @@ export function Issuer({
   toggle,
 }: IssuerProps) {
   const router = useRouter();
-  const [focusAsset, setFocusAsset] = useState("");
+  const searchParams = useSearchParams();
+  const queryAsset = searchParams?.get("asset") || "";
+  const [focusAsset, setFocusAsset] = useState(queryAsset);
   const [activeTabOverride, setActiveTabOverride] = useState<string | null>(
     null,
   );
+  useEffect(() => {
+    if (queryAsset) setFocusAsset(queryAsset);
+  }, [queryAsset]);
   useEffect(() => {
     setActiveTabOverride(null);
   }, [tab]);
@@ -766,6 +802,7 @@ export function Issuer({
       {selected === "products" && (
         <Products
           company={company}
+          trials={scoped}
           asOf={asOf}
           onModelProduct={(name) => {
             setFocusAsset(name);

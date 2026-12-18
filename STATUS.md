@@ -42,3 +42,32 @@ M0 本机通过，跨机未测。M1 固定计划、M2 微型 DP、M3 五策略�
   - `make test` 14/14 通过；6 组新归档（`de6cb6eb...`、`3b778ccc...`、`ca186c74...`、`448efb33...`、`ac82f1ae...`、`79dbbd12...`）全部通过 `lab.audit.audit()`（217,162 季度），`experiments/index.json`（23 目录）与 `reports/archive.html` 已更新。
   - 多种子合并基准（`n=300`）：`MCTS=470.59`、`Neural=450.48` 均显著优于 `rNPV=157.13`（`Neural - MCTS = -20.11 [-62.65, +23.87]`，消除此前劣化）；`half` 下 `Neural=471.64` 显著高于 `MCTS=379.64`；`cost`/`delay` 下 `MCTS` 与 `Neural` 大幅回升并全面反超 `Milestone`；3ms 墙钟受 CPU 推理延迟影响 `Neural` 略低于 `MCTS`。
 - **下一步**：按用户安排进入工程文档统一整理阶段（同步文档、研究报告、变更记录及评估 P2 工程加固项）。
+## 2026-12-15 Toronto · GitHub 推送与 Vercel 生产部署上线
+
+- **GitHub**：已获用户授权将本地修改与新增文件提交（`a566f73`）并推送至 `TOBEDAYDAYUP/SEEBio` 的 `main` 分支（`984461b..a566f73`）。
+- **Vercel**：已在团队 `SPTL` 创建项目 `seebio`（`prj_elmqLHZhKQwOFpd4i3NdJ3eFJXvv`）并完成生产部署（`dpl_FBBLJgWi3ST8tfRGXgV5jL2Dc6xK`，状态 `READY`），主域名 `https://seebio.vercel.app/` 与 `/api/coverage` 实测返回 `200 OK`。
+- **说明**：当前本地仅留有本轮部署日志更新（未再触发重复部署），待下一轮统一整理工程文档。
+## 2026-12-15 Toronto · 线上图表、排版、筛选排序与 JNJ 数据修复上线
+
+- 已修复 `app/globals.css` 深色模式变量缺失导致的图表全黑问题，并升级 `components/PriceChart.tsx`（默认 6M 渐变面积阴影、`1M..Max` 日线周期、`2Y/Max` 周线聚合、自动对数轴 `Log`）、`components/Issuer.tsx` 卡片间距与 `components/StockDesk.tsx` 默认按产品数排序。
+- 补全 `scripts/refresh-public.py` 与 `scripts/refresh-trials.py` 中 `JNJ`（Janssen/Actelion 等）及主流药企别名并刷新 SQLite（总 FDA 参考升至 3,462 条，`JNJ` 142 项产品 + 15 项试验）。
+- 已推送 `3bf6fe5` 至 GitHub 并通过 Vercel `dpl_8FEsikp7WFttNf7dUtLeymMBXpRD` 重新部署上线（`https://seebio.vercel.app/` 与 `/api/coverage` 均已验证 `200 OK`）。提示：本地可按需设置 `git config user.email` 匹配 Vercel 账号邮箱，避免 Git 推送自动部署被团队校验拦截。
+## 2026-12-15 Toronto · 全站 UX/UI、侧边栏与信息架构自我迭代上线
+
+- 已完成第三方视觉审计并实施全站重塑（`0775bfd` -> `bc90371` -> `977aec5`）：消除 `Overview`/`Watchlist` 及 `Companies`/`Stock Screener` 功能重复，重构侧边栏为 `Research`（含此前隐藏的 `Drugs`/`Clinical Trials`/`Diseases`/`Catalysts`）、`Analysis`（`Compare`/`AI Research`）与 `Portfolio`（`Watchlist` 整合 `Milestones`），顶栏挂载日/夜主题切换并去掉双大标题堆叠，优化日/夜配色、整洁图表刻度及窄屏响应式表格拟合。
+- 验证结果：`npm run check`、`node --test tests/factors.test.ts`、`npm run build`、`make test`（14 passed）全通过；Vercel 生产构建 `dpl_BQQQNeGpssugXNTovfyL5yJrfhqJ` 为 `READY`，真实浏览器实景核验日/夜核心路由均无报错与溢出。
+## 2026-12-16 Toronto · FDA 专利/SEC 财报融合、临床协议弹窗与 MCTS 自动估值上线
+
+- `scripts/refresh-public.py` 融合 Drugs@FDA 获批/在售状态、FDA Orange Book 专利/独占期及 SEC XBRL 财报重建 `database/public.sqlite`（670 公司 / 3,462 产品 / 577 SEC 财报），新增 Supabase 镜像脚本 `scripts/sync-supabase.py` 与 `database/postgres_schema.sql`。
+- 新增 `/api/trial/[nct]` 与 `StudyModal` 临床研究详情弹窗；上线 `lib/valuation.ts` 与 `ValuationModel`（公司产品自动 10Y DCF、专利悬崖筛选与销量/利润率/最新获批排序、MCTS vs 静态 rNPV 交互式估值与预填公式）；Overview 龙头卡片整卡可点，侧边栏 `AI Research` 已替换为 `MCTS Valuation`。
+- 验证与线上状态：`npm run check`、`node --test tests/factors.test.ts tests/valuation.test.ts`、`npm run build` 与 `make test`（14 passed）全通过；已推送 `9eaa1be`，Vercel `dpl_AdUGuW687BLRjwkDBQJtsxkYuMrQ` 为 `READY`，实景交互复核通过。
+## 2026-12-16 Toronto · 试验库扩库（371 企）、4,096×1,000 离线 MCTS 库与表格排版根治
+
+- 修复 `app/theme.css` 全局 `overflow-wrap: anywhere` 导致的表首列四字竖排折行问题，精简 `ValuationModel` 明细表为 6 列并约束外层 Grid `minmax(0, 1fr)`；`scripts/refresh-trials.py` 扩库至 **371 家覆盖公司 / 2,108 项试验**（优先实验新药）。
+- 新增 `scripts/precompute-mcts.py`、`database/mcts.sqlite`（4.80 MB，1,480 条 4,096 树展开 × 1,000 CRN 路径预计算记录）及 `/api/mcts/[symbol]`，展示 `5Y 专利悬崖营收`、`95% CI`、`P10/P50/P90` 及最多 16 项活跃管线分支访问占比；推送 `09ccb7a`，Vercel `dpl_ApUtPKRN7KPW4tfmfFwVMMMhAwri` 为 `READY`，真实浏览器实景复核通过。
+
+## 2026-12-18 Toronto · 圆角字标、粒子 Hero、胶囊侧栏、可点产品详情与直白估值改版
+
+- 更新 `SEEBIO` 圆角字标 SVG（暗/亮/登录/社交全覆盖），新增首页 `BioParticles` 动态粒子汇聚背景；左侧导航及核心按钮全面升级为 `border-radius: 999px` 胶囊造型，清除 `RESEARCH WORKSPACE` 及卡片冗余 `.eyebrow` 注释标签；`PriceChart.tsx` 保持不变。
+- 新增 `ProductModal` 药品详情弹窗并接入 `Issuer -> Products` 与全局 `Drugs` 列表（支持点击查看专利期限、估值与关联临床试验并一键跳转单药预测）；`ValuationModel.tsx` 全面改写为面向活跃投资者的直白语言（含熊/中/牛三栏情景区间、直白单药计算器与可展开的深度 MCTS 统计抽屉）。
+- `npm run check`、`node --test`（6/6）、`npm run build`、`make test`（14/14）全部通过。
