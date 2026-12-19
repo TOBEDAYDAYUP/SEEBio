@@ -1,14 +1,23 @@
 "use client";
-import { useWorkspaceStorage } from "./WorkspaceSync";
 
-import { WorkspaceSync, SyncStatus, BillingEnabled } from "./WorkspaceSync";
-import { useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  useWorkspaceStorage,
+  WorkspaceSync,
+  SyncStatus,
+  BillingEnabled,
+} from "./WorkspaceSync";
+import {
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import {
   ClerkProvider,
   SignIn,
   SignUp,
   UserButton,
-  UserProfile,
   useClerk,
   useUser,
 } from "@clerk/nextjs";
@@ -22,18 +31,30 @@ import {
 const publishableKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || "";
 export const CLERK_ENABLED = Boolean(publishableKey);
 
-export function AuthProvider({ children, billing }: { children: ReactNode; billing: boolean }) {
+export function AuthProvider({
+  children,
+  billing,
+}: {
+  children: ReactNode;
+  billing: boolean;
+}) {
   if (!CLERK_ENABLED) return <>{children}</>;
   return (
     <ClerkProvider
       publishableKey={publishableKey}
-      proxyUrl={publishableKey.startsWith("pk_live_") ? "https://seebio.vercel.app/__clerk" : undefined}
+      proxyUrl={
+        publishableKey.startsWith("pk_live_")
+          ? "https://seebio.vercel.app/__clerk"
+          : undefined
+      }
       signInUrl="/sign-in"
       signUpUrl="/sign-up"
       signInFallbackRedirectUrl="/workspace"
       signUpFallbackRedirectUrl="/workspace"
     >
-      <BillingEnabled.Provider value={billing}><WorkspaceSync>{children}</WorkspaceSync></BillingEnabled.Provider>
+      <BillingEnabled.Provider value={billing}>
+        <WorkspaceSync>{children}</WorkspaceSync>
+      </BillingEnabled.Provider>
     </ClerkProvider>
   );
 }
@@ -65,7 +86,10 @@ function ClerkHeaderActions({ variant }: { variant: "landing" | "workspace" }) {
             Open Workspace
           </a>
         )}
-        <span className="header-user-pill" title={user?.primaryEmailAddress?.emailAddress || ""}>
+        <span
+          className="header-user-pill"
+          title={user?.primaryEmailAddress?.emailAddress || ""}
+        >
           <span>{label}</span>
           <UserButton />
         </span>
@@ -162,10 +186,13 @@ export function ClerkAuthCard({ mode }: { mode: "sign-in" | "sign-up" }) {
 
             <div className="auth-status-banner">
               <span className="badge badge-accent">Clerk Auth Shell Ready</span>
-              <p className="muted" style={{ fontSize: "12.5px", margin: "8px 0 0" }}>
-                Clerk SDK (<code>@clerk/nextjs</code>) and Next.js proxy are wired.
-                Connect <strong>Clerk</strong> in Vercel Marketplace (or add{" "}
-                <code>NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY</code> &amp;{" "}
+              <p
+                className="muted"
+                style={{ fontSize: "12.5px", margin: "8px 0 0" }}
+              >
+                Clerk SDK (<code>@clerk/nextjs</code>) and Next.js proxy are
+                wired. Connect <strong>Clerk</strong> in Vercel Marketplace (or
+                add <code>NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY</code> &amp;{" "}
                 <code>CLERK_SECRET_KEY</code>) to activate live email OTP
                 verification and Google/Apple login.
               </p>
@@ -198,7 +225,11 @@ export function ClerkAuthCard({ mode }: { mode: "sign-in" | "sign-up" }) {
             </form>
 
             {notice && (
-              <p role="status" className="muted" style={{ fontSize: "13px", marginTop: "12px" }}>
+              <p
+                role="status"
+                className="muted"
+                style={{ fontSize: "13px", marginTop: "12px" }}
+              >
                 {notice}
               </p>
             )}
@@ -223,7 +254,7 @@ export function ClerkAuthCard({ mode }: { mode: "sign-in" | "sign-up" }) {
 
 function ClerkSettingsAccountPanel() {
   const { isLoaded, isSignedIn, user } = useUser();
-  const { signOut } = useClerk();
+  const { signOut, openUserProfile } = useClerk();
 
   if (!isLoaded) {
     return (
@@ -234,86 +265,97 @@ function ClerkSettingsAccountPanel() {
     );
   }
 
-  if (isSignedIn) {
+  if (!isSignedIn)
     return (
       <section className="panel">
-        <div className="section-title" style={{ marginTop: 0 }}>
-          <div>
-            <h2>👤 Account &amp; Security</h2>
-            <p className="muted" style={{ fontSize: "13.5px", marginBottom: 0 }}>
-              Signed in as{" "}
-              <strong>{user?.primaryEmailAddress?.emailAddress}</strong>
-            </p>
-          </div>
-          <button
-            type="button"
-            className="secondary small"
-            onClick={() => signOut({ redirectUrl: "/workspace" })}
-          >
-            Sign out
-          </button>
+        <h2>Guest workspace</h2>
+        <p>Your watchlist and preferences are saved in this browser.</p>
+        <div className="pref-actions">
+          <a className="primary small" href="/sign-in">
+            Log in
+          </a>
+          <a className="secondary small" href="/sign-up">
+            Create account
+          </a>
         </div>
-        <div className="clerk-profile-wrap">
-          <UserProfile routing="hash" />
-        </div>
+        <a href="/pricing">Compare plans →</a>
       </section>
     );
-  }
-
   return (
     <section className="panel">
-      <div className="section-title" style={{ marginTop: 0 }}>
+      <h2>Account &amp; security</h2>
+      <div className="pref-row">
         <div>
-          <h2>👤 Account &amp; Email Verification</h2>
-          <p className="muted" style={{ fontSize: "13.5px", marginBottom: 0 }}>
-            Create a free account with Clerk email OTP or Google sign-in to keep
-            your research workspace ready for cloud sync and Pro alerts.
-          </p>
+          <strong>
+            {user.primaryEmailAddress?.emailAddress ||
+              user.fullName ||
+              "Your profile"}
+          </strong>
+          <small>
+            Manage your profile, email, password and active sessions.
+          </small>
         </div>
-        <span className="badge badge-up">Clerk Connected</span>
+        <button className="secondary small" onClick={() => openUserProfile()}>
+          Manage account
+        </button>
       </div>
-      <div className="actions" style={{ marginTop: "14px" }}>
-        <a className="primary small" href="/sign-up">
-          Create free account →
+      <div className="pref-row">
+        <strong>
+          {user.publicMetadata.plan === "pro" ? "Pro" : "Free"} plan
+        </strong>
+        <a className="secondary small" href="/pricing">
+          Plan &amp; billing
         </a>
-        <a className="secondary small" href="/sign-in">
-          Log in
-        </a>
+      </div>
+      <div className="pref-row">
+        <div>
+          <strong>Sign out</strong>
+          <small>Return to the guest workspace on this device.</small>
+        </div>
+        <button
+          className="secondary small"
+          onClick={() => signOut({ redirectUrl: "/workspace" })}
+        >
+          Sign out
+        </button>
       </div>
     </section>
   );
-}
-
-function BillingCard() {
-  const {user}=useUser();
-  const status=useContext(SyncStatus);
-  return <section className="panel">
-    <h2>Plan &amp; Billing</h2>
-    <p>{user?.publicMetadata.plan==="pro" ? "Pro" : "Free"} · <span role="status">{status}</span></p>
-    <a className="secondary small" href="/pricing">Manage plan</a>
-  </section>;
 }
 
 export function SettingsHub({
   data,
   dense,
   onToggleDense,
+  onClearWatch,
 }: {
   data?: Coverage | null;
   dense: boolean;
   onToggleDense: (next: boolean) => void;
+  onClearWatch: () => void;
 }) {
   const storage = useWorkspaceStorage();
+  const sync = useContext(SyncStatus);
+  const [tab, setTab] = useState("Workspace");
+  const [confirmClear, setConfirmClear] = useState(false);
   const [chartStyle, setChartStyle] = useState<"line" | "candles">("candles");
-  const [overviewMode, setOverviewMode] = useState<OverviewFeaturedMode>("auto");
+  const [overviewMode, setOverviewMode] =
+    useState<OverviewFeaturedMode>("auto");
   const [overviewTicker, setOverviewTicker] = useState("lly");
   const [overviewSearch, setOverviewSearch] = useState("");
   const [counts, setCounts] = useState({
     watch: 0,
     holdings: 0,
     screens: 0,
+    drawings: 0,
+    valuations: 0,
   });
   const [feedback, setFeedback] = useState("");
+  useEffect(() => {
+    if (!feedback) return;
+    const timer = setTimeout(() => setFeedback(""), 3500);
+    return () => clearTimeout(timer);
+  }, [feedback]);
 
   useEffect(() => {
     try {
@@ -330,9 +372,7 @@ export function SettingsHub({
         setOverviewTicker(savedTicker.toLowerCase());
       }
       const watch = JSON.parse(storage.getItem("seebio-watchlist") || "[]");
-      const holdings = JSON.parse(
-        storage.getItem("seebio-holdings") || "{}",
-      );
+      const holdings = JSON.parse(storage.getItem("seebio-holdings") || "{}");
       const screens = JSON.parse(
         storage.getItem("seebio-public-screens") || "{}",
       );
@@ -341,8 +381,16 @@ export function SettingsHub({
         holdings: Object.values(holdings || {}).filter((n) => Number(n) > 0)
           .length,
         screens: Object.keys(screens || {}).length,
+        drawings: Object.values(
+          JSON.parse(storage.getItem("seebio-drawings") || "{}"),
+        ).reduce<number>((n, a) => n + (Array.isArray(a) ? a.length : 0), 0),
+        valuations: Object.keys(
+          JSON.parse(storage.getItem("seebio-valuations") || "{}"),
+        ).length,
       });
-    } catch {}
+    } catch {
+      setFeedback("Some saved data could not be read.");
+    }
   }, [storage]);
 
   const autoWinner = useMemo(
@@ -360,8 +408,7 @@ export function SettingsHub({
       .filter(
         (c) =>
           (data.prices[c.id]?.length ?? 0) > 0 &&
-          (!needle ||
-            (c.ticker + " " + c.name).toLowerCase().includes(needle)),
+          (!needle || (c.ticker + " " + c.name).toLowerCase().includes(needle)),
       )
       .sort(
         (a, b) =>
@@ -373,40 +420,38 @@ export function SettingsHub({
       .slice(0, 12);
   }, [data, overviewSearch]);
 
-  function updateOverviewMode(next: OverviewFeaturedMode) {
-    setOverviewMode(next);
+  function persist(save: () => void) {
     try {
-      storage.setItem("seebio-overview-mode", next);
-      if (next === "custom") {
+      save();
+      setFeedback("Saved on this device");
+    } catch {
+      setFeedback("Could not save. Check browser storage and try again.");
+    }
+  }
+
+  function updateOverviewMode(next: OverviewFeaturedMode) {
+    persist(() => {
+      if (next === "custom")
         storage.setItem("seebio-overview-ticker", overviewTicker);
-      }
-      setFeedback(
-        next === "auto"
-          ? "Overview default set to Auto-recommend (top 1M gainer in a 6M uptrend)."
-          : `Overview default set to custom ticker (${overviewTicker.toUpperCase()}).`,
-      );
-    } catch {}
+      storage.setItem("seebio-overview-mode", next);
+      setOverviewMode(next);
+      setOverviewSearch("");
+    });
   }
 
   function updateOverviewTicker(companyId: string) {
-    const clean = companyId.trim().toLowerCase();
-    if (!clean) return;
-    setOverviewMode("custom");
-    setOverviewTicker(clean);
-    setOverviewSearch("");
-    try {
-      storage.setItem("seebio-overview-mode", "custom");
-      storage.setItem("seebio-overview-ticker", clean);
-      setFeedback(`Overview custom stock set to ${clean.toUpperCase()}.`);
-    } catch {}
+    persist(() => {
+      storage.setItem("seebio-overview-ticker", companyId);
+      setOverviewTicker(companyId);
+      setOverviewSearch("");
+    });
   }
 
   function updateChartStyle(next: "line" | "candles") {
-    setChartStyle(next);
-    try {
+    persist(() => {
       storage.setItem("seebio-chart-style", next);
-      setFeedback(`Default chart view saved (${next === "candles" ? "Candlesticks" : "Line"}).`);
-    } catch {}
+      setChartStyle(next);
+    });
   }
 
   function exportBackup() {
@@ -422,9 +467,7 @@ export function SettingsHub({
         valuations: JSON.parse(storage.getItem("seebio-valuations") || "{}"),
         watchlist: JSON.parse(storage.getItem("seebio-watchlist") || "[]"),
         holdings: JSON.parse(storage.getItem("seebio-holdings") || "{}"),
-        screens: JSON.parse(
-          storage.getItem("seebio-public-screens") || "{}",
-        ),
+        screens: JSON.parse(storage.getItem("seebio-public-screens") || "{}"),
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], {
         type: "application/json",
@@ -442,225 +485,273 @@ export function SettingsHub({
   }
 
   function clearLocalData() {
-    if (
-      !window.confirm(
-        "Clear watchlist, share counts and screener presets? Signed-in changes also sync to your account.",
-      )
-    ) {
-      return;
-    }
     try {
       storage.removeItem("seebio-watchlist");
       storage.removeItem("seebio-holdings");
       storage.removeItem("seebio-public-screens");
-      setCounts({ watch: 0, holdings: 0, screens: 0 });
+      onClearWatch();
+      setConfirmClear(false);
+      setCounts({ ...counts, watch: 0, holdings: 0, screens: 0 });
       setFeedback("Cleared watchlist, holdings, and presets.");
-    } catch {}
+    } catch {
+      setFeedback(
+        "Could not finish clearing data. Reload to check your saved items.",
+      );
+    }
   }
 
   return (
-    <div className="settings-grid">
-      {CLERK_ENABLED ? <BillingCard /> : <section className="panel">
-        <h2>Plan &amp; Billing</h2><p>Free · Saved on this device</p>
-        <a className="secondary small" href="/pricing">Compare plans</a>
-      </section>}
-      {CLERK_ENABLED ? (
-        <ClerkSettingsAccountPanel />
-      ) : (
-        <section className="panel">
-          <div className="section-title" style={{ marginTop: 0 }}>
-            <div>
-              <h2>👤 Account &amp; Email Verification</h2>
-              <p className="muted" style={{ fontSize: "13.5px", marginBottom: 0 }}>
-                Clerk authentication shell is installed and ready. Add Clerk API
-                keys via Vercel Marketplace to enable live registration, 6-digit
-                email OTP verification, and Google/Apple login.
-              </p>
-            </div>
-            <span className="badge badge-accent">Ready for Clerk Keys</span>
-          </div>
-          <div className="actions" style={{ marginTop: "14px" }}>
-            <a className="primary small" href="/sign-up">
-              Preview Sign Up →
-            </a>
-            <a className="secondary small" href="/sign-in">
-              Preview Log In
-            </a>
-          </div>
-        </section>
-      )}
+    <div className="preferences">
+      <header>
+        <h1>Settings</h1>
+        <span role="status">{feedback || sync}</span>
+      </header>
+      <nav aria-label="Settings sections">
+        {["Workspace", "Account & plan", "Data & privacy"].map((name) => (
+          <button
+            type="button"
+            key={name}
+            aria-pressed={tab === name}
+            onClick={() => {
+              setTab(name);
+              setFeedback("");
+              setConfirmClear(false);
+            }}
+          >
+            {name}
+          </button>
+        ))}
+      </nav>
 
-      <ThemeSettings />
-
-      <section className="panel">
-        <h2>📊 Chart &amp; Table Preferences</h2>
-        <div className="listitem">
-          <div>
-            <strong>Default stock chart style</strong>
-            <small className="subline">
-              Applied when opening Overview or any company profile chart
-            </small>
-          </div>
-          <div className="segbar" style={{ marginBottom: 0 }}>
-            <button
-              type="button"
-              aria-pressed={chartStyle === "line"}
-              onClick={() => updateChartStyle("line")}
-            >
-              Line
-            </button>
-            <button
-              type="button"
-              aria-pressed={chartStyle === "candles"}
-              onClick={() => updateChartStyle("candles")}
-            >
-              Candles
-            </button>
-          </div>
-        </div>
-        <div className="listitem">
-          <div>
-            <strong>Overview featured stock</strong>
-            <small className="subline">
-              Auto-recommend picks the fastest 1-month gainer that is also in a positive 6-month uptrend
-              {autoWinner &&
-              !autoWinner.isFallback &&
-              autoWinner.return1m !== null &&
-              autoWinner.return6m !== null
-                ? ` · Current leader: ${autoWinner.ticker} (+${autoWinner.return1m.toFixed(1)}% 1M · +${autoWinner.return6m.toFixed(1)}% 6M)`
-                : ""}
-            </small>
-          </div>
-          <div className="segbar" style={{ marginBottom: 0 }}>
-            <button
-              type="button"
-              aria-pressed={overviewMode === "auto"}
-              onClick={() => updateOverviewMode("auto")}
-            >
-              Auto-recommend
-            </button>
-            <button
-              type="button"
-              aria-pressed={overviewMode === "custom"}
-              onClick={() => updateOverviewMode("custom")}
-            >
-              Custom company
-            </button>
-          </div>
-        </div>
-        {overviewMode === "custom" && (
-          <div className="overview-settings-picker">
-            <div className="toolbar" style={{ marginBottom: "8px" }}>
-              <input
-                type="search"
-                aria-label="Search custom Overview company"
-                placeholder="Search ticker or company name (e.g. LLY, JNJ)…"
-                value={overviewSearch}
-                onChange={(e) => setOverviewSearch(e.target.value)}
-              />
-              <span className="badge badge-accent">
-                Pinned: {overviewTicker.toUpperCase()}
-              </span>
+      {tab === "Account & plan" &&
+        (CLERK_ENABLED ? (
+          <ClerkSettingsAccountPanel />
+        ) : (
+          <section className="panel">
+            <h2>Guest workspace</h2>
+            <p>Account access is unavailable. Changes stay in this browser.</p>
+            <a href="/pricing">Compare plans →</a>
+          </section>
+        ))}
+      {tab === "Workspace" && (
+        <>
+          <ThemeSettings
+            onSave={(ok) =>
+              setFeedback(
+                ok
+                  ? "Theme saved on this device"
+                  : "Theme changed for this session only",
+              )
+            }
+          />
+          <section className="panel">
+            <h2>Charts &amp; tables</h2>
+            <div className="pref-row">
+              <div>
+                <strong>Chart style</strong>
+                <small className="subline">
+                  Default for Overview and company charts.
+                </small>
+              </div>
+              <div className="segbar" style={{ marginBottom: 0 }}>
+                <button
+                  type="button"
+                  aria-pressed={chartStyle === "line"}
+                  onClick={() => updateChartStyle("line")}
+                >
+                  Line
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={chartStyle === "candles"}
+                  onClick={() => updateChartStyle("candles")}
+                >
+                  Candles
+                </button>
+              </div>
             </div>
-            {customChoices.length > 0 && (
-              <div className="chips">
-                {customChoices.map((c) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    className="chipbtn"
-                    aria-pressed={overviewTicker === c.id}
-                    title={c.name}
-                    onClick={() => updateOverviewTicker(c.id)}
-                  >
-                    {c.ticker}
-                  </button>
-                ))}
+            <div className="pref-row">
+              <div>
+                <strong>Overview stock</strong>
+                <small className="subline">
+                  {overviewMode === "custom"
+                    ? "Your pinned stock opens first on Overview."
+                    : "Top 1-month gainer with a positive 6-month return."}
+                  {overviewMode === "auto" && autoWinner && (
+                    <span className="pref-ticker">
+                      {autoWinner.isFallback ? "Fallback" : "Current pick"} ·{" "}
+                      {autoWinner.ticker}
+                    </span>
+                  )}
+                </small>
+              </div>
+              <div className="segbar" style={{ marginBottom: 0 }}>
+                <button
+                  type="button"
+                  aria-pressed={overviewMode === "auto"}
+                  onClick={() => updateOverviewMode("auto")}
+                >
+                  Auto
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={overviewMode === "custom"}
+                  onClick={() => updateOverviewMode("custom")}
+                >
+                  Custom
+                </button>
+              </div>
+            </div>
+            {overviewMode === "custom" && (
+              <div className="overview-settings-picker">
+                <div className="toolbar" style={{ marginBottom: "8px" }}>
+                  <input
+                    type="search"
+                    aria-label="Search custom Overview company"
+                    placeholder="Search ticker or company name (e.g. LLY, JNJ)…"
+                    value={overviewSearch}
+                    onChange={(e) => setOverviewSearch(e.target.value)}
+                  />
+                  <span className="badge badge-accent">
+                    Pinned: {overviewTicker.toUpperCase()}
+                  </span>
+                </div>
+                {!data ? (
+                  <small>Company list unavailable.</small>
+                ) : !customChoices.length ? (
+                  <small>No matching stocks with price history.</small>
+                ) : (
+                  <div className="chips">
+                    {customChoices.map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        className="chipbtn"
+                        aria-pressed={overviewTicker === c.id}
+                        title={c.name}
+                        onClick={() => updateOverviewTicker(c.id)}
+                      >
+                        {c.ticker}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
-          </div>
-        )}
-        <label className="listitem" style={{ cursor: "pointer" }}>
-          <div>
-            <strong>Compact table rows</strong>
-            <small className="subline">
-              Fit more companies, FDA products, and trials per screen
-            </small>
-          </div>
-          <input
-            type="checkbox"
-            checked={dense}
-            onChange={(e) => {
-              onToggleDense(e.target.checked);
-              setFeedback(
-                e.target.checked
-                  ? "Enabled compact table density."
-                  : "Restored standard table density.",
-              );
-            }}
-          />
-        </label>
-      </section>
-
-      <section className="panel">
-        <div className="section-title" style={{ marginTop: 0 }}>
-          <div>
-            <h2>💾 Saved Workspace Data</h2>
-            <p className="muted" style={{ fontSize: "13.5px", marginBottom: 0 }}>
-              Guest data stays on this device. Check Plan & Billing for account sync status.
+            <label className="pref-row" style={{ cursor: "pointer" }}>
+              <div>
+                <strong>Compact table rows</strong>
+                <small className="subline">
+                  Fit more companies, FDA products, and trials per screen
+                </small>
+              </div>
+              <input
+                type="checkbox"
+                checked={dense}
+                onChange={(e) => {
+                  persist(() => onToggleDense(e.target.checked));
+                }}
+              />
+            </label>
+          </section>
+        </>
+      )}
+      {tab === "Data & privacy" && (
+        <>
+          <section className="panel">
+            <h2>Workspace data</h2>
+            <div className="pref-counts">
+              {Object.entries({
+                Watchlist: counts.watch,
+                Holdings: counts.holdings,
+                Screeners: counts.screens,
+                Drawings: counts.drawings,
+                Valuations: counts.valuations,
+              }).map(([name, n]) => (
+                <div key={name}>
+                  <small>{name}</small>
+                  <strong>{n}</strong>
+                </div>
+              ))}
+            </div>
+            <div className="pref-row">
+              <div>
+                <strong>Export a backup</strong>
+                <small>
+                  Download all five categories and your display preferences as
+                  JSON.
+                </small>
+              </div>
+              <button className="secondary small" onClick={exportBackup}>
+                Export JSON
+              </button>
+            </div>
+            <div className="pref-row">
+              <div>
+                <strong>Clear portfolio &amp; screeners</strong>
+                <small>
+                  Removes your watchlist, holdings and saved screeners.
+                  Drawings, valuations and settings stay intact.
+                </small>
+              </div>
+              {!confirmClear && (
+                <button
+                  className="secondary small pref-danger"
+                  disabled={!(counts.watch + counts.holdings + counts.screens)}
+                  onClick={() => setConfirmClear(true)}
+                >
+                  Clear data…
+                </button>
+              )}
+            </div>
+            {confirmClear && (
+              <div className="pref-confirm">
+                <strong>Clear these three categories?</strong>
+                <p>
+                  This cannot be undone. If sync is enabled, the deletion also
+                  applies to your account.
+                </p>
+                <div className="pref-actions">
+                  <button
+                    autoFocus
+                    className="secondary small"
+                    onClick={() => setConfirmClear(false)}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    className="secondary small pref-danger"
+                    onClick={clearLocalData}
+                  >
+                    Yes, clear data
+                  </button>
+                </div>
+              </div>
+            )}
+          </section>
+          <section className="panel">
+            <h2>Sources &amp; policies</h2>
+            <p className="muted" style={{ fontSize: "13.5px" }}>
+              Public research data sourced from Nasdaq, Drugs@FDA, FDA Orange
+              Book, ClinicalTrials.gov, and SEC EDGAR XBRL.
             </p>
-          </div>
-        </div>
-        <div className="product-grid" style={{ marginTop: "12px" }}>
-          <div className="product-stat">
-            <span>Followed Stocks</span>
-            <strong>{counts.watch}</strong>
-            <small>Saved in Watchlist</small>
-          </div>
-          <div className="product-stat">
-            <span>Tracked Holdings &amp; Presets</span>
-            <strong>
-              {counts.holdings} · {counts.screens}
-            </strong>
-            <small>Positions · Saved screeners</small>
-          </div>
-        </div>
-        <div className="actions">
-          <button type="button" className="secondary small" onClick={exportBackup}>
-            Export Backup (JSON)
-          </button>
-          <button type="button" className="small" onClick={clearLocalData}>
-            Reset Local Data
-          </button>
-        </div>
-        {feedback && (
-          <p role="status" className="muted" style={{ fontSize: "13px", marginTop: "10px", marginBottom: 0 }}>
-            {feedback}
-          </p>
-        )}
-      </section>
-
-      <section className="panel">
-        <h2>📚 Data Sources &amp; Policies</h2>
-        <p className="muted" style={{ fontSize: "13.5px" }}>
-          Public research data sourced from Nasdaq, Drugs@FDA, FDA Orange Book,
-          ClinicalTrials.gov, and SEC EDGAR XBRL.
-        </p>
-        <div className="actions">
-          <a className="secondary small" href="/workspace?view=methodology">
-            Methodology
-          </a>
-          <a className="secondary small" href="/workspace?view=sources">
-            Data Sources
-          </a>
-          <a className="secondary small" href="/workspace?view=privacy">
-            Privacy Policy
-          </a>
-          <a className="secondary small" href="/workspace?view=disclaimers">
-            Disclaimers
-          </a>
-        </div>
-      </section>
+            <div className="actions">
+              <a className="secondary small" href="/workspace?view=methodology">
+                Methodology
+              </a>
+              <a className="secondary small" href="/workspace?view=sources">
+                Data Sources
+              </a>
+              <a className="secondary small" href="/workspace?view=privacy">
+                Privacy Policy
+              </a>
+              <a className="secondary small" href="/workspace?view=disclaimers">
+                Disclaimers
+              </a>
+            </div>
+          </section>
+        </>
+      )}
     </div>
   );
 }

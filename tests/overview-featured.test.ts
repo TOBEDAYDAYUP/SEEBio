@@ -106,3 +106,14 @@ test("resolveOverviewFeaturedStock honors custom ticker and falls back to auto w
   assert.equal(missingResolved.activeMode, "auto");
   assert.equal(missingResolved.activeId, "lly");
 });
+
+test("stale momentum cannot outrank a current observation", () => {
+  const old = makePrice(20).slice(0,1);
+  const current = makePrice(21);
+  const result = pickAutoFeaturedStock(
+    [makeCompany("old","OLD"),makeCompany("new","NEW")],
+    {old, new: current},
+    {old:{return1m:100,return6m:40,bars6m:110},new:{return1m:5,return6m:3,bars6m:110}},
+  );
+  assert.equal(result.id,"new");
+});

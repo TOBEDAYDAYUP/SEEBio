@@ -67,7 +67,7 @@ function useList(key: string) {
     storage.setItem(key, JSON.stringify(next));
     set(next);
   };
-  return { items, toggle };
+  return { items, toggle, clear: () => set([]) };
 }
 function Search({ close, data }: { close: () => void; data: Coverage | null }) {
   const [q, set] = useState(""),
@@ -149,11 +149,46 @@ function Search({ close, data }: { close: () => void; data: Coverage | null }) {
     </dialog>
   );
 }
-function Information({ view }: { view: string }) {
+function CoverageReport({ data }: { data: Coverage }) {
+  const { companies, trials, prices } = data;
+  const mostRecent = (dates: string[]) => dates.reduce((a,b) => a > b ? a : b, "");
+  const dates = companies.map(c => prices[c.id]?.at(-1)?.date || "");
+  const latest = mostRecent(dates);
+  const sponsors = new Set(trials.map(t => t.ticker));
+  const missing = companies.filter(c => !c.drugs.length && !sponsors.has(c.id));
+  const filings = companies.flatMap(c => c.filings ?? []);
+  const rows = [
+    ["Daily closes", dates.filter(d => d && d === latest).length, "Last session in dataset", latest],
+    ["FDA applicant matches", companies.filter(c => c.drugs.length).length, "Catalog imported", data.asOf],
+    ["Trial sponsor matches", sponsors.size, "Latest registry change", mostRecent(trials.map(t => t.date))],
+    ["Company filings", companies.filter(c => c.filings?.length).length, "Latest filing", mostRecent(filings.map(f => f.date))],
+    ["Reported revenue", companies.filter(c => c.financials?.revenueUsd != null).length, "Reporting period", "Varies by issuer"],
+  ];
+  return (
+    <div className="coverage-report">
+      <p>Companies covered out of {companies.length} · Dates refer to each source independently.</p>
+      {rows.map(([name,count,label,date]) => (
+        <div key={name}><strong>{name}</strong><b>{count} / {companies.length}</b>
+          <small>{label} · {date || "Unavailable"}</small></div>
+      ))}
+      <details>
+        <summary>{missing.length} companies without a matched FDA product or trial</summary>
+        <p>{missing.map(c => c.ticker).join(", ")}</p>
+      </details>
+      <p>“No match” or — means no linked record in this sample. It does not confirm zero activity.
+        Applicant and subsidiary aliases do not prove current commercial ownership.</p>
+      <p>Daily history combines Nasdaq and <a href="https://finance.yahoo.com/">Yahoo Finance</a>.
+        Filings include <a href="https://www.sec.gov/edgar/search/">SEC EDGAR</a>.</p>
+    </div>
+  );
+}
+
+function Information({ view, data }: { view: string; data: Coverage | null }) {
   if (view === "sources")
     return (
       <section className="panel">
         <h2>Research data sources</h2>
+        {data && <CoverageReport data={data} />}
         <p>
           US listings are selected by Nasdaq pharmaceutical and
           biological-products industry classifications. FDA references are
@@ -251,9 +286,7 @@ export default function Workspace() {
     const controller = new AbortController();
     setFailed(false);
     fetch(
-      process.env.NEXT_PUBLIC_STATIC_COVERAGE === "1"
-        ? "/coverage.json"
-        : "/api/coverage",
+      "/coverage.json",
       { signal: controller.signal },
     )
       .then((r) => {
@@ -365,13 +398,14 @@ export default function Workspace() {
       <SettingsHub
         data={data}
         dense={dense}
+        onClearWatch={watch.clear}
         onToggleDense={(next) => {
-          setDense(next);
           storage.setItem("seebio-density", next ? "compact" : "standard");
+          setDense(next);
         }}
       />
     );
-  else content = <Information view={v} />;
+  else content = <Information view={v} data={data} />;
   return (
     <div
       className={

@@ -20,7 +20,7 @@ const options: readonly { value: Mode; label: string }[] = [
 
 const ThemeContext = createContext<{
   mode: Mode;
-  choose: (mode: Mode) => void;
+  choose: (mode: Mode) => boolean;
 } | null>(null);
 
 function storedMode(storage: ReturnType<typeof useWorkspaceStorage>): Mode {
@@ -67,8 +67,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     applyMode(next, window.matchMedia("(prefers-color-scheme: dark)").matches);
     try {
       storage.setItem(key, next);
+      return true;
     } catch {
-      /* The in-memory choice remains active. */
+      return false;
     }
   }
   return (
@@ -102,7 +103,7 @@ function ModeIcon({ mode }: { mode: Mode }) {
   );
 }
 
-export function ThemeSettings() {
+export function ThemeSettings({ onSave }: { onSave: (ok: boolean) => void }) {
   const theme = useContext(ThemeContext);
   const heading = useId();
   const detail = useId();
@@ -124,8 +125,13 @@ export function ThemeSettings() {
             key={value}
             type="button"
             aria-pressed={theme.mode === value}
-            onClick={() => theme.choose(value)}
+            onClick={() => onSave(theme.choose(value))}
           >
+            <span aria-hidden="true" className={"mode-sample sample-" + value}>
+              <i />
+              <i />
+              <i />
+            </span>
             <ModeIcon mode={value} />
             {label}
           </button>

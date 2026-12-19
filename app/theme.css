@@ -118,7 +118,7 @@
 :root[data-theme="light"] .co-card :is(select, input),
 :root[data-theme="light"] :is(.co-fin-period, .co-fin-controls) select,
 :root[data-theme="light"] .workbody .panel :is(input[type="number"], select) {
-  background: var(--input-surface);
+  background-color: var(--input-surface);
   color: var(--text);
   border-color: var(--control-stroke);
 }

@@ -33,3 +33,27 @@
 
 ## 2026-12-18 07:17 Toronto · OpenAI Codex
 起始 free，main 保留既有修改。复查 git 差异、AGENTS.md、README.md、PROJECT_MAP.md、STATUS.md、ROADMAP.md、HANDOFF.md、CHANGELOG.md、docs/DECISIONS.md、docs/KNOWN_ISSUES.md、logs/codex.md、logs/antigravity.md、docs/SEE_BIO_CODEX.md、docs/ORIGINAL_WEB_BRIEF.md、docs/COLLABORATION_BRIEF.md。Clerk config get 不支持，改用 pull，生产原 15 位。按用户括号数字，patch dry-run 通过，正式改 8 位大写数字 10s，线上 /__clerk/v1/environment 复核 3.5s，保留泄露检查，未建用户。更新 STATUS、HANDOFF、CHANGELOG。无代码修改或后台任务。
+
+## 2026-12-19 15:14 Toronto · OpenAI Codex
+- ba55418 main 干净，review free。复查 git 差异、AGENTS.md、README.md、PROJECT_MAP.md、STATUS.md、ROADMAP.md、HANDOFF.md、CHANGELOG.md、docs/DECISIONS.md、docs/KNOWN_ISSUES.md、logs/codex.md、logs/antigravity.md、docs/SEE_BIO_CODEX.md、docs/ORIGINAL_WEB_BRIEF.md、docs/COLLABORATION_BRIEF.md、Next images 指南与上轮 Overview 入口。
+- 原 8 张题材与用途不符，在 components/SpotIllustration.tsx 重画 10 张，app/page.tsx 与 components 下 StockDesk、Issuer、PublicRecords、DiseaseIntelligence、ValuationModel 更新映射，分开临床和日历、公司与披露。Chrome 渲染 docs/illustrations-preview.png 发现高液面超出瓶身并修正。更新 STATUS、HANDOFF、CHANGELOG。node --test tests/*.test.ts 16/16 127.61ms，最终 npm run check 1.323s、build 8.115s。无实验或数据变动，无后台任务。未推送或部署。
+
+## 2026-12-19 15:17 Toronto · OpenAI Codex
+- 初始 free，main 原有插画改动保留。复查差异、AGENTS.md、README.md、PROJECT_MAP.md、STATUS.md、ROADMAP.md、HANDOFF.md、CHANGELOG.md、docs/DECISIONS.md、docs/KNOWN_ISSUES.md、logs/codex.md、logs/antigravity.md、docs/SEE_BIO_CODEX.md、docs/ORIGINAL_WEB_BRIEF.md、docs/COLLABORATION_BRIEF.md。
+- 从 /private/tmp/seebio-art-prod.KkZa5e 仅打包网站和已授权数据库，不含本机环境文件。vercel deploy --prod --archive=tgz 上传 30.1s 构建 47.254s 成功。Chrome 线上验收首页、登录、总览、临床、催化剂、对比、关注、疾病、估值和 LLY 财报均 200，9+1 张新版 SVG 渲染。同步 STATUS、HANDOFF、CHANGELOG。无后台进程。GitHub 仍未同步。
+
+## 2026-12-19 15:29 America/Toronto · OpenAI Codex
+起始 free，main 保留上次插画与日志差异。复查 git 差异、AGENTS.md、README.md、PROJECT_MAP.md、STATUS.md、ROADMAP.md、HANDOFF.md、CHANGELOG.md、docs/DECISIONS.md、docs/KNOWN_ISSUES.md、logs/codex.md、logs/antigravity.md、docs/SEE_BIO_CODEX.md、docs/ORIGINAL_WEB_BRIEF.md、docs/COLLABORATION_BRIEF.md 及 Next CSS 指南。app/globals.css 限制静态 KPI 动效；components/ValuationModel.tsx 行内单项计算与恢复默认；ClerkShell、Workspace、Theme 重排设置、账户弹窗、主题预览、数据清理提示与侧栏计数。首轮快速切换读错场景，改按项目读取并发现异步预计算改变行序，改为结果确定后展示，4s 超时回退本机计算。最终 npm run check 1.528s、npm run build 8.556s、node --test tests/*.test.ts 16/16 127ms。临时 Chrome 390/1440 测试 7.99s 通过，覆盖设置保存、导出、清空确认、静态 KPI、行切换与重置。docs/settings-day.png、docs/settings-mobile.png 及 STATUS、HANDOFF、CHANGELOG 已更新。服务已停，登录态与云端未验收，未推送部署。
+
+## 2026-12-19 15:38 America/Toronto · OpenAI Codex
+- 初始 review free，main 保留上次插画、设置与交互改动。复查差异、AGENTS.md、README.md、PROJECT_MAP.md、STATUS.md、ROADMAP.md、HANDOFF.md、CHANGELOG.md、docs/DECISIONS.md、docs/KNOWN_ISSUES.md、logs/codex.md、logs/antigravity.md、docs/SEE_BIO_CODEX.md、docs/ORIGINAL_WEB_BRIEF.md、docs/COLLABORATION_BRIEF.md。
+- 从 /private/tmp/seebio-settings-prod.IKcfbZ 打包网站和已授权数据库，不含环境文件。vercel deploy --prod --archive=tgz 上传 28.2s，排队 1.6s。dpl_AvV3fck6qEX4aT8DnU3RqzEsnkkE READY。Chrome 访客检查约 12.1s，移动设置及偏好、估值展开收起、疾病卡片、登录页和总览通过，未实测登录后操作。同步 STATUS、HANDOFF、CHANGELOG。无后台任务。未推送 GitHub。
+
+## 2026-12-19 15:48 America/Toronto · OpenAI Codex
+- 初始 review free，main 有上次插画及设置等未提交修改。复查 git diff、暂存及未跟踪项。读取 AGENTS.md README.md PROJECT_MAP.md STATUS.md ROADMAP.md HANDOFF.md CHANGELOG.md docs/DECISIONS.md docs/KNOWN_ISSUES.md logs/codex.md logs/antigravity.md docs/SEE_BIO_CODEX.md docs/ORIGINAL_WEB_BRIEF.md docs/COLLABORATION_BRIEF.md 和 Next CSS 指南。
+- components/StockDesk.tsx 统一开关、分离筛选区，components/PublicRecords.tsx 和 app/globals.css 调整间距及箭头。首次本机监听受限，获准后启动。截图查出浅色背景重置箭头，app/theme.css 改为仅背景色。npm run check、node --test tests/*.test.ts 16/16 (106ms)、npm run build 通过。预览已停止。
+- /private/tmp/seebio-filter.Q8u64p 沿用上次网站包及 database，更新四文件，核对目录。vercel deploy --prod 上传40.2s 构建42.724s dpl_5GnNrb2YtJdYquAQoppAmUgtFfqn READY。Chrome 390/1440 Overview 和 Drugs 正式站访客验证通过，约10.6s，截图 /private/tmp/live-screen*.png。更新 STATUS HANDOFF CHANGELOG，未推送 GitHub，后续可补 Safari。
+
+## 2026-12-19 16:03 America/Toronto · OpenAI Codex · M6
+- 初始 review free，main ba55418，含前三次已部署未同步网站改动。复查 git diff / cached / 未跟踪预览、AGENTS.md README.md PROJECT_MAP.md STATUS.md ROADMAP.md HANDOFF.md CHANGELOG.md docs/DECISIONS.md docs/KNOWN_ISSUES.md logs/codex.md logs/antigravity.md docs/SEE_BIO_CODEX.md docs/ORIGINAL_WEB_BRIEF.md docs/COLLABORATION_BRIEF.md，Next 16 路由文档。
+- Nasdaq 失败，/private/tmp/m6.BQK4mZ 隔离抓取。scripts/daily.py 备用 Yahoo 日线，filings.py SEC，refresh-public.py FDA 独立更新保留财务与公司，refresh-trials.py 注册库。quality.py 核对 database/{public,market,trials}.sqlite 通过后逐文件替换。新增定时工作流、来源报告、缺失与延迟标识、静态快照、行情来源与选股过滤。更新交接三文档。npm run check/build、Node 17/17 (99ms)、数据单测 3/3、Chrome 390/1440 与接口验证通过 4.1s。待发布，云同步无专属项目。

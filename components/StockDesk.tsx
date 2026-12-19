@@ -202,7 +202,7 @@ function Compare({ data }: { data: Coverage }) {
             Stack any two biopharma stocks side by side across price performance, FDA drug portfolios, shared disease pipelines, and SEC filings.
           </p>
         </div>
-        <SpotIllustration name="peer-scales" className="spot-banner" />
+        <SpotIllustration name="compare" className="spot-banner" />
       </section>
       <section className="panel">
         <div className="toolbar" style={{ marginBottom: "12px" }}>
@@ -818,11 +818,11 @@ function UnifiedOverview({
             <button
               type="button"
               aria-expanded={filtersOpen}
-              className={
-                filtersOpen || activeFilterCount ? "secondary small" : "small"
-              }
+              className="secondary small screener-toggle"
+              data-active={activeFilterCount > 0}
               onClick={() => setFiltersOpen(!filtersOpen)}
             >
+              <Icon name="settings" size={16} />
               Screener
               {activeFilterCount > 0 && (
                 <span className="badge badge-accent">{activeFilterCount}</span>
@@ -875,147 +875,145 @@ function UnifiedOverview({
               ))}
             </div>
           )}
-
-          {filtersOpen && (
-            <div className="screener-drawer">
-              <div className="chips">
-                <button
-                  type="button"
-                  className="chipbtn"
-                  aria-pressed={min >= 50}
-                  onClick={() => {
-                    setMin(min >= 50 ? 0 : 50);
-                    setPage(0);
-                  }}
-                >
-                  💊 50+ FDA products
-                </button>
-                <button
-                  type="button"
-                  className="chipbtn"
-                  aria-pressed={clinical}
-                  onClick={() => {
-                    setClinical(!clinical);
-                    setPage(0);
-                  }}
-                >
-                  🧬 Has clinical pipeline
-                </button>
-                <button
-                  type="button"
-                  className="chipbtn"
-                  aria-pressed={quoted}
-                  onClick={() => {
-                    setQuoted(!quoted);
-                    setPage(0);
-                  }}
-                >
-                  📈 Has price history
-                </button>
-                {activeFilterCount > 0 && (
-                  <button
-                    type="button"
-                    className="chipbtn"
-                    onClick={resetAllFilters}
-                  >
-                    Reset filters
-                  </button>
-                )}
-              </div>
-              <div className="toolbar" style={{ marginBottom: 0 }}>
-                <label>
-                  Exchange
-                  <select
-                    value={ex}
-                    onChange={(e) => {
-                      setEx(e.target.value);
-                      setPage(0);
-                    }}
-                  >
-                    <option value="">All exchanges</option>
-                    {[...new Set(data.companies.map((c) => c.exchange))]
-                      .sort()
-                      .map((x) => (
-                        <option key={x}>{x}</option>
-                      ))}
-                  </select>
-                </label>
-                <label>
-                  Order by
-                  <select
-                    value={order}
-                    onChange={(e) => setOrder(e.target.value)}
-                  >
-                    <option value="products">FDA products</option>
-                    <option value="trials">Clinical trials</option>
-                    <option value="price">Latest close</option>
-                    <option value="ticker">Ticker A–Z</option>
-                  </select>
-                </label>
-                <label>
-                  Min FDA products
-                  <input
-                    type="number"
-                    min={0}
-                    style={{ width: "110px" }}
-                    value={min}
-                    onChange={(e) => {
-                      setMin(Math.max(0, +e.target.value));
-                      setPage(0);
-                    }}
-                  />
-                </label>
-              </div>
-              <div className="toolbar" style={{ marginBottom: 0 }}>
-                <input
-                  aria-label="Preset name"
-                  value={presetName}
-                  onChange={(e) => setPresetName(e.target.value)}
-                  placeholder="Save screener preset name"
-                />
-                <button
-                  type="button"
-                  className="small"
-                  disabled={!presetName.trim()}
-                  onClick={() => {
-                    const next = {
-                      ...saved,
-                      [presetName.trim()]: JSON.stringify({
-                        q,
-                        ex,
-                        min,
-                        clinical,
-                        quoted,
-                        order,
-                      }),
-                    };
-                    setSaved(next);
-                    storage.setItem(
-                      "seebio-public-screens",
-                      JSON.stringify(next),
-                    );
-                    setPresetName("");
-                  }}
-                >
-                  Save preset
-                </button>
-                <select
-                  aria-label="Saved screener presets"
-                  value=""
-                  onChange={(e) => restorePreset(e.target.value)}
-                >
-                  <option value="">Load saved preset…</option>
-                  {Object.keys(saved).map((s) => (
-                    <option key={s}>{s}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          )}
         </div>
         <div className="dash-hero-art">
-          <SpotIllustration name="pulse-radio" className="spot-hero" />
+          <SpotIllustration name="market" className="spot-hero" />
         </div>
+        {filtersOpen && (
+          <div className="screener-drawer">
+            <div className="chips">
+              <button
+                type="button"
+                className="chipbtn"
+                aria-pressed={min >= 50}
+                onClick={() => {
+                  setMin(min >= 50 ? 0 : 50);
+                  setPage(0);
+                }}
+              >
+                50+ FDA products
+              </button>
+              <button
+                type="button"
+                className="chipbtn"
+                aria-pressed={clinical}
+                onClick={() => {
+                  setClinical(!clinical);
+                  setPage(0);
+                }}
+              >
+                Has clinical pipeline
+              </button>
+              <button
+                type="button"
+                className="chipbtn"
+                aria-pressed={quoted}
+                onClick={() => {
+                  setQuoted(!quoted);
+                  setPage(0);
+                }}
+              >
+                Has price history
+              </button>
+              {activeFilterCount > 0 && (
+                <button
+                  type="button"
+                  className="chipbtn"
+                  onClick={resetAllFilters}
+                >
+                  Reset filters
+                </button>
+              )}
+            </div>
+            <div className="screen-fields">
+              <label>
+                Exchange
+                <select
+                  value={ex}
+                  onChange={(e) => {
+                    setEx(e.target.value);
+                    setPage(0);
+                  }}
+                >
+                  <option value="">All exchanges</option>
+                  {[...new Set(data.companies.map((c) => c.exchange))]
+                    .sort()
+                    .map((x) => (
+                      <option key={x}>{x}</option>
+                    ))}
+                </select>
+              </label>
+              <label>
+                Order by
+                <select
+                  value={order}
+                  onChange={(e) => setOrder(e.target.value)}
+                >
+                  <option value="products">FDA products</option>
+                  <option value="trials">Clinical trials</option>
+                  <option value="price">Latest close</option>
+                  <option value="ticker">Ticker A–Z</option>
+                </select>
+              </label>
+              <label>
+                Min FDA products
+                <input
+                  type="number"
+                  min={0}
+                  value={min}
+                  onChange={(e) => {
+                    setMin(Math.max(0, +e.target.value));
+                    setPage(0);
+                  }}
+                />
+              </label>
+            </div>
+            <div className="screen-presets">
+              <input
+                aria-label="Preset name"
+                value={presetName}
+                onChange={(e) => setPresetName(e.target.value)}
+                placeholder="Preset name"
+              />
+              <button
+                type="button"
+                className="secondary small"
+                disabled={!presetName.trim()}
+                onClick={() => {
+                  const next = {
+                    ...saved,
+                    [presetName.trim()]: JSON.stringify({
+                      q,
+                      ex,
+                      min,
+                      clinical,
+                      quoted,
+                      order,
+                    }),
+                  };
+                  setSaved(next);
+                  storage.setItem(
+                    "seebio-public-screens",
+                    JSON.stringify(next),
+                  );
+                  setPresetName("");
+                }}
+              >
+                Save preset
+              </button>
+              <select
+                aria-label="Saved screener presets"
+                value=""
+                onChange={(e) => restorePreset(e.target.value)}
+              >
+                <option value="">Load saved preset…</option>
+                {Object.keys(saved).map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* 2. Centerpiece Stock Price Chart Stage */}
@@ -1026,8 +1024,8 @@ function UnifiedOverview({
               <span className="ticker-tag">{chartCompany.ticker}</span>
               <strong>{chartCompany.name}</strong>
               <small className="muted">
-                💊 {chartCompany.drugs.length.toLocaleString("en-US")} FDA drugs ·
-                🧬 {trialCounts.get(chartCompany.id) || 0} trials
+                💊 {chartCompany.drugs.length ? chartCompany.drugs.length.toLocaleString("en-US") + " FDA records" : "No FDA match"} ·
+                🧬 {trialCounts.get(chartCompany.id) ? trialCounts.get(chartCompany.id) + " indexed trials" : "No trial match"}
               </small>
             </div>
             <div className="chart-stage-actions">
@@ -1257,8 +1255,8 @@ function UnifiedOverview({
                   {deltaBadge(m)}
                 </div>
                 <div className="bellfoot">
-                  <span>💊 {c.drugs.length.toLocaleString("en-US")} FDA</span>
-                  <span>🧬 {trialCounts.get(c.id) || 0} trials</span>
+                  <span>💊 {c.drugs.length || "—"} FDA</span>
+                  <span>🧬 {trialCounts.get(c.id) || "—"} trials</span>
                   <span>{p?.date || "—"}</span>
                 </div>
               </article>
@@ -1275,7 +1273,7 @@ function UnifiedOverview({
             <strong>{data.companies.length.toLocaleString("en-US")}</strong>
             <small>Browse directory ↓</small>
           </div>
-          <SpotIllustration name="filing-cabinet" className="spot-card" />
+          <SpotIllustration name="companies" className="spot-card" />
         </a>
         <a className="kpicard kpicard-illustrated" href="/workspace?view=drugs">
           <div>
@@ -1283,7 +1281,7 @@ function UnifiedOverview({
             <strong>{totalProducts.toLocaleString("en-US")}</strong>
             <small>Explore Drugs@FDA →</small>
           </div>
-          <SpotIllustration name="capsule-lab" className="spot-card" />
+          <SpotIllustration name="drug" className="spot-card" />
         </a>
         <a className="kpicard kpicard-illustrated" href="/workspace?view=trials">
           <div>
@@ -1291,7 +1289,7 @@ function UnifiedOverview({
             <strong>{data.trials.length.toLocaleString("en-US")}</strong>
             <small>View clinical studies →</small>
           </div>
-          <SpotIllustration name="clinical-cassette" className="spot-card" />
+          <SpotIllustration name="trials" className="spot-card" />
         </a>
         <a
           className="kpicard kpicard-illustrated"
@@ -1302,7 +1300,7 @@ function UnifiedOverview({
             <strong>{conditionCount.toLocaleString("en-US")}</strong>
             <small>Browse indications →</small>
           </div>
-          <SpotIllustration name="bio-atlas" className="spot-card" />
+          <SpotIllustration name="disease" className="spot-card" />
         </a>
       </div>
 
@@ -1447,9 +1445,9 @@ function UnifiedOverview({
               link(c),
               <span className="badge badge-neutral">{c.exchange}</span>,
               <span className="num">
-                {c.drugs.length.toLocaleString("en-US")}
+                {c.drugs.length || "—"}
               </span>,
-              <span className="num">{trialCounts.get(c.id) || 0}</span>,
+              <span className="num">{trialCounts.get(c.id) || "—"}</span>,
               p ? (
                 <span style={{ whiteSpace: "nowrap" }}>
                   <strong>{price(p.close, p.currency)}</strong> {deltaBadge(m)}
@@ -1612,7 +1610,7 @@ export default function StockDesk({
             Follow your favorite biotech tickers, track share counts, and monitor upcoming clinical readouts &amp; SEC filings in real time.
           </p>
         </div>
-        <SpotIllustration name="radar-scope" className="spot-banner" />
+        <SpotIllustration name="watchlist" className="spot-banner" />
       </section>
       <div className="segbar" role="group" aria-label="Watchlist views">
         <button

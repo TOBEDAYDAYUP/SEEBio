@@ -11,7 +11,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const rows = await loadHistory(ticker);
   res.setHeader("Cache-Control", "public, max-age=300");
   return res.json({
-    source: rows[0]?.source || "",
+    source: rows.at(-1)?.source || "",
     currency: "USD",
     closes: rows.map((p) => [p.date, p.close]),
     bars: rows.map((p) => [p.date, p.open ?? null, p.high ?? null, p.low ?? null, p.close, p.volume ?? null]),

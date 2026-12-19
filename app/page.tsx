@@ -11,37 +11,37 @@ import { ThemeQuickSwitch } from "../components/Theme";
 const features: [string, IllustrationName, string, string][] = [
   [
     "overview",
-    "pulse-radio",
+    "market",
     "Market & company dashboard",
     "Track interactive stock charts, leaderboards, FDA product portfolios, and all 670 companies in one desk.",
   ],
   [
     "drugs",
-    "capsule-lab",
+    "drug",
     "Drug & patent intelligence",
     "Inspect approved FDA therapies, active ingredients, and patent-cliff expiration timelines.",
   ],
   [
     "diseases",
-    "bio-atlas",
+    "disease",
     "Disease & market landscape",
     "Explore registered conditions and model patient demand across therapeutic areas.",
   ],
   [
     "compare",
-    "peer-scales",
+    "compare",
     "Competitive landscape",
     "Compare biopharma leaders side by side across stock performance, drugs, and clinical overlap.",
   ],
   [
     "catalysts",
-    "clinical-cassette",
+    "milestones",
     "Clinical trial milestones",
     "Track upcoming primary completion dates and full protocol details from ClinicalTrials.gov.",
   ],
   [
     "mcts",
-    "treasure-calc",
+    "valuation",
     "Drug & pipeline valuation",
     "Estimate 10-year drug values, patent-cliff exposure, and 1,000-scenario clinical pipeline outcomes.",
   ],

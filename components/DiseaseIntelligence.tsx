@@ -131,7 +131,7 @@ export function DiseaseDirectoryView({ data }: { data: Coverage }) {
             <strong>approved products &amp; estimated sales</strong>, and active clinical sponsors.
           </p>
         </div>
-        <SpotIllustration name="bio-atlas" className="spot-banner" />
+        <SpotIllustration name="disease" className="spot-banner" />
       </section>
 
       <div>
@@ -578,7 +578,7 @@ export function DiseaseDetailView({
             </div>
           </div>
         </div>
-        <SpotIllustration name="bio-atlas" className="spot-banner" />
+        <SpotIllustration name="disease" className="spot-banner" />
       </section>
 
       {/* 2. Top 4 Epidemiology & Market KPIs */}

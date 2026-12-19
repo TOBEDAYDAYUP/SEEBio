@@ -1902,10 +1902,13 @@ function InteractiveChart({
       <small className={styles.source}>
         {history.failed ? "Showing cached observations · " : ""}Daily
         observations through {latest.date} ·{" "}
+        {Date.now() - Date.parse(latest.date + "T21:00:00Z") > 4 * 86400000 &&
+          <strong>Delayed data · </strong>}
+        Latest source ·{" "}
         <a href={latest.source} target="_blank" rel="noreferrer">
           {latest.source.includes("kaggle.com")
             ? "Gabriele Raspani / Kaggle"
-            : "Nasdaq"}
+            : latest.source.includes("finance.yahoo.com") ? "Yahoo Finance" : "Nasdaq"}
         </a>
         {latest.source.includes("kaggle.com") && (
           <>

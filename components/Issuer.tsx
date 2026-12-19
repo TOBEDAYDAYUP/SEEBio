@@ -548,7 +548,7 @@ function Filings({ company }: { company: PublicCompany }) {
             Official SEC EDGAR financial summaries and indexed company disclosures.
           </p>
         </div>
-        <SpotIllustration name="filing-cabinet" className="spot-mini" />
+        <SpotIllustration name="filings" className="spot-mini" />
       </div>
       {f && (
         <div className="kpigrid" style={{ marginBottom: "18px" }}>
@@ -752,7 +752,7 @@ export function Issuer({
                 onClick={() => setActiveTabOverride(String(id))}
               >
                 <span>{label}</span>
-                <strong>{value}</strong>
+                <strong>{value || "No match"}</strong>
               </Link>
             ))}
           </div>

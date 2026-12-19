@@ -116,7 +116,9 @@ def norm(text: str) -> str:
         "CO",
     }:
         words.pop()
-    return " ".join(words)
+    # Only expand complete tokens. Ambiguous normalized names are skipped below.
+    forms = {"PHARMS": "PHARMACEUTICALS", "THERAPS": "THERAPEUTICS"}
+    return " ".join(forms.get(w, w) for w in words)
 
 
 def parse_date(raw: str | None) -> str | None:
@@ -248,23 +250,29 @@ def build_sec_financials(tickers: set[str], sec_tickers_path: Path) -> dict[str,
     return out
 
 
-def load(folder: Path, skip_sec: bool = False):
+def load(folder: Path, skip_sec: bool = False, fda_only: bool = False):
     listings: dict[str, str] = {}
-    for file, field in [("nasdaqlisted.txt", "Symbol"), ("otherlisted.txt", "ACT Symbol")]:
-        with (folder / file).open() as f:
-            for r in csv.DictReader(f, delimiter="|"):
-                if r.get("Test Issue") == "N":
-                    listings[r[field]] = (
-                        "NASDAQ"
-                        if field == "Symbol"
-                        else {
-                            "N": "NYSE",
-                            "A": "NYSE American",
-                            "P": "NYSE Arca",
-                            "Z": "Cboe",
-                            "V": "IEX",
-                        }.get(r["Exchange"], "Other US exchange")
-                    )
+    if fda_only:
+        with sqlite3.connect(ROOT / "database/public.sqlite") as previous:
+            universe = previous.execute("select ticker,name,exchange,source from companies").fetchall()
+            financials = previous.execute("select * from company_financials").fetchall()
+        listings = {t: ex for t, _, ex, _ in universe}
+    else:
+        for file, field in [("nasdaqlisted.txt", "Symbol"), ("otherlisted.txt", "ACT Symbol")]:
+            with (folder / file).open() as f:
+                for r in csv.DictReader(f, delimiter="|"):
+                    if r.get("Test Issue") == "N":
+                        listings[r[field]] = (
+                            "NASDAQ"
+                            if field == "Symbol"
+                            else {
+                                "N": "NYSE",
+                                "A": "NYSE American",
+                                "P": "NYSE Arca",
+                                "Z": "Cboe",
+                                "V": "IEX",
+                            }.get(r["Exchange"], "Other US exchange")
+                        )
     if not listings:
         raise ValueError("Invalid exchange directory")
 
@@ -352,24 +360,25 @@ def load(folder: Path, skip_sec: bool = False):
             db.execute("PRAGMA foreign_keys=ON")
             owners: dict[str, set[str]] = {}
             covered_tickers: set[str] = set()
-            for r in json.loads((folder / "nasdaq.json").read_text())["data"]["rows"]:
-                t = r["symbol"]
-                name = r["name"]
-                if (
-                    r["industry"].strip() not in INDUSTRIES
-                    or t not in listings
-                    or re.search(r"warrants?|preferred stock|rights to|units consisting", name, re.I)
-                ):
-                    continue
-                name = re.split(
-                    r" (?:Common (?:Stock|Shares)|Ordinary Shares|American Depositary|ADS representing|Class [AB] Common)",
-                    name,
-                    flags=re.I,
-                )[0]
-                db.execute(
-                    "insert into companies values(?,?,?,?)",
-                    (t, name, listings[t], "https://www.nasdaq.com" + r["url"]),
-                )
+            if not fda_only:
+                universe = []
+                for r in json.loads((folder / "nasdaq.json").read_text())["data"]["rows"]:
+                    t = r["symbol"]
+                    name = r["name"]
+                    if (
+                        r["industry"].strip() not in INDUSTRIES
+                        or t not in listings
+                        or re.search(r"warrants?|preferred stock|rights to|units consisting", name, re.I)
+                    ):
+                        continue
+                    name = re.split(
+                        r" (?:Common (?:Stock|Shares)|Ordinary Shares|American Depositary|ADS representing|Class [AB] Common)",
+                        name,
+                        flags=re.I,
+                    )[0]
+                    universe.append((t, name, listings[t], "https://www.nasdaq.com" + r["url"]))
+            for t, name, exchange, source in universe:
+                db.execute("insert into companies values(?,?,?,?)", (t, name, exchange, source))
                 covered_tickers.add(t)
                 for alias in [name, *ALIASES.get(t, [])]:
                     owners.setdefault(norm(alias), set()).add(t)
@@ -486,7 +495,9 @@ def load(folder: Path, skip_sec: bool = False):
                         ),
                     )
 
-            if not skip_sec:
+            if fda_only:
+                db.executemany("insert into company_financials values(?,?,?,?,?,?,?,?,?,?)", financials)
+            elif not skip_sec:
                 sec_data = build_sec_financials(covered_tickers, folder / "sec_tickers.json")
                 for ticker, fin in sec_data.items():
                     db.execute(
@@ -522,11 +533,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inputs", type=Path)
     parser.add_argument("--skip-sec", action="store_true")
+    parser.add_argument("--fda-only", action="store_true")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         folder = args.inputs or Path(tmp)
         if not args.inputs:
             for name, url in INPUTS.items():
+                if args.fda_only and not name.endswith(".zip"):
+                    continue
                 if args.skip_sec and name == "sec_tickers.json":
                     continue
                 cmd = ["curl", "-fsSL", "--retry", "2", "--max-time", "90"]
@@ -536,4 +550,4 @@ if __name__ == "__main__":
                     cmd += ["-A", "Mozilla/5.0"]
                 cmd += [url, "-o", str(folder / name)]
                 subprocess.run(cmd, check=True)
-        load(folder, skip_sec=args.skip_sec)
+        load(folder, skip_sec=args.skip_sec, fda_only=args.fda_only)

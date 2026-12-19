@@ -1,6 +1,14 @@
 "use client";
 import { DeepSimulation, useWorkspaceStorage } from "./WorkspaceSync";
-import { useContext, useEffect, useMemo, useState } from "react";
+import {
+  Fragment,
+  useRef,
+  useId,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import type { Coverage, RegistryTrial } from "../lib/coverage-types";
 import type { PublicCompany } from "../lib/public-types";
 import {
@@ -54,6 +62,65 @@ export function CompanyValuationDesk({
   asOf: string;
   initialAsset?: string;
 }) {
+  // Don't replace a live ranking with a different precomputed list mid-click.
+  const [precomputed, setPrecomputed] = useState<Partial<
+    Record<ScenarioMode, CompanyValuationSummary>
+  > | null>(process.env.NEXT_PUBLIC_STATIC_COVERAGE === "1" ? {} : null);
+
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_STATIC_COVERAGE === "1") return;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => {
+      controller.abort();
+      setPrecomputed({});
+    }, 4000);
+    fetch(`/api/mcts/${encodeURIComponent(company.id)}`, {
+      signal: controller.signal,
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!controller.signal.aborted) setPrecomputed(d?.scenarios ?? {});
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setPrecomputed({});
+      })
+      .finally(() => clearTimeout(timeout));
+    return () => {
+      clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [company.id]);
+
+  if (!precomputed)
+    return (
+      <section className="panel" role="status">
+        Loading drug and trial estimates…
+      </section>
+    );
+  return (
+    <ValuationResults
+      company={company}
+      trials={trials}
+      asOf={asOf}
+      initialAsset={initialAsset}
+      precomputed={precomputed}
+    />
+  );
+}
+
+function ValuationResults({
+  company,
+  trials,
+  asOf,
+  initialAsset,
+  precomputed,
+}: {
+  company: PublicCompany;
+  trials: RegistryTrial[];
+  asOf: string;
+  initialAsset: string;
+  precomputed: Partial<Record<ScenarioMode, CompanyValuationSummary>>;
+}) {
   const storage = useWorkspaceStorage();
   const [scenario, setScenario] = useState<ScenarioMode>("baseline");
   const [ratePct, setRatePct] = useState(10);
@@ -61,28 +128,6 @@ export function CompanyValuationDesk({
   const [requestedBudget, setBudget] = useState(512);
   const budget = canRunDeep ? requestedBudget : Math.min(requestedBudget, 2048);
   const [forceLive, setForceLive] = useState(false);
-  const [precomputed, setPrecomputed] = useState<
-    Partial<Record<ScenarioMode, CompanyValuationSummary>>
-  >({});
-
-  useEffect(() => {
-    const controller = new AbortController();
-    setPrecomputed({});
-    setForceLive(false);
-    if (process.env.NEXT_PUBLIC_STATIC_COVERAGE === "1") return;
-    fetch(`/api/mcts/${encodeURIComponent(company.id)}`, {
-      signal: controller.signal,
-    })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (d?.scenarios && !controller.signal.aborted) {
-          setPrecomputed(d.scenarios);
-        }
-      })
-      .catch(() => {});
-    return () => controller.abort();
-  }, [company.id]);
-
   const modeledProducts = useMemo(
     () => modelCompanyProducts(company, asOf, ratePct / 100),
     [company, asOf, ratePct],
@@ -157,55 +202,64 @@ export function CompanyValuationDesk({
     return [...pipes, ...prods];
   }, [modeledProducts, mcts.programs]);
 
-  const [selectedKey, setSelectedKey] = useState("");
-  useEffect(() => {
-    if (initialAsset) {
-      const hit = items.find(
-        (x) =>
-          x.name.toLowerCase() === initialAsset.toLowerCase() ||
-          x.key.toLowerCase().includes(initialAsset.toLowerCase()),
-      );
-      if (hit) {
-        setSelectedKey(hit.key);
-        return;
-      }
-    }
-    if (!items.some((x) => x.key === selectedKey) && items.length) {
-      setSelectedKey(items[0].key);
-    }
-  }, [initialAsset, items, selectedKey]);
+  const calculatorId = useId();
+  const selectedRow = useRef<HTMLTableRowElement>(null);
+  const [selection, select] = useState<{ context: string; key: string }>();
+  const context = JSON.stringify([company.id, initialAsset]);
+  const target = initialAsset.toLowerCase();
+  const active =
+    selection?.context === context
+      ? items.find((item) => item.key === selection.key)
+      : target
+        ? items.find(
+            (item) =>
+              item.name.toLowerCase() === target ||
+              item.key.toLowerCase().includes(target),
+          )
+        : undefined;
 
-  const active = items.find((x) => x.key === selectedKey) || items[0];
+  useEffect(() => {
+    const row = selectedRow.current;
+    if (!row) return;
+    const box = row.getBoundingClientRect();
+    if (box.top < 76 || box.bottom + 280 > window.innerHeight) {
+      row.scrollIntoView({ block: "start" });
+    }
+  }, [active?.key, context]);
 
   const assetKey = company.id + ":" + active?.key;
   const overrideKey = "seebio-valuations";
   function overrides() {
-    try { return JSON.parse(storage.getItem(overrideKey) || "{}") || {}; }
-    catch { return {}; }
+    try {
+      return JSON.parse(storage.getItem(overrideKey) || "{}") || {};
+    } catch {
+      return {};
+    }
   }
-  function customize(field: string, value: string, update: (v:string)=>void) {
-    update(value);
-    const saved = overrides();
-    saved[assetKey] = {...saved[assetKey], [field]: value};
-    try { storage.setItem(overrideKey, JSON.stringify(saved)); } catch {}
+  const [scenarios, setScenarios] = useState<
+    Record<string, Record<string, string>>
+  >({});
+  const [saveIssue, setSaveIssue] = useState(false);
+  useEffect(() => setScenarios(overrides()), [storage]);
+  const saved = scenarios[assetKey] || {};
+  function customize(field?: string, value = "") {
+    const next = { ...overrides() };
+    if (field) next[assetKey] = { ...saved, [field]: value };
+    else delete next[assetKey];
+    setScenarios(next);
+    try {
+      storage.setItem(overrideKey, JSON.stringify(next));
+      setSaveIssue(false);
+    } catch {
+      setSaveIssue(true);
+    }
   }
-  const [patients, setPatients] = useState("");
-  const [share, setShare] = useState("");
-  const [price, setPrice] = useState("");
-  const [margin, setMargin] = useState("");
-  const [runway, setRunway] = useState("");
-  const [pos, setPos] = useState("");
-
-  useEffect(() => {
-    if (!active) return;
-    const saved = overrides()[assetKey] || {};
-    setPatients(saved.patients ?? String(Math.round(active.eligiblePatients)));
-    setShare(saved.share ?? String(Number(active.treatedSharePct.toFixed(1))));
-    setPrice(saved.price ?? String(Math.round(active.annualPriceUsd)));
-    setMargin(saved.margin ?? String(Number(active.margin.toFixed(1))));
-    setRunway(saved.runway ?? String(Number(active.runwayYears.toFixed(1))));
-    setPos(saved.pos ?? String(Number(active.pos.toFixed(1))));
-  }, [assetKey, storage]);
+  const patients = saved.patients ?? Math.round(active?.eligiblePatients ?? 0);
+  const share = saved.share ?? Number(active?.treatedSharePct.toFixed(1) ?? 0);
+  const price = saved.price ?? Math.round(active?.annualPriceUsd ?? 0);
+  const margin = saved.margin ?? Number(active?.margin.toFixed(1) ?? 0);
+  const runway = saved.runway ?? Number(active?.runwayYears.toFixed(1) ?? 0);
+  const pos = saved.pos ?? Number(active?.pos.toFixed(1) ?? 0);
 
   const ePat = Math.max(0, Number(patients) || 0);
   const eShare = Math.max(0, Math.min(100, Number(share) || 0)) / 100;
@@ -236,7 +290,14 @@ export function CompanyValuationDesk({
       : mcts.mctsOptimalAction;
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", minWidth: 0, gap: "18px" }}>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr)",
+        minWidth: 0,
+        gap: "18px",
+      }}
+    >
       <div className="kpigrid">
         <div className="kpicard">
           <span>Reported Revenue &amp; Cash</span>
@@ -251,7 +312,8 @@ export function CompanyValuationDesk({
         </div>
         <div className="kpicard">
           <span>
-            Est. Approved Drugs Value <em className="badge badge-neutral">10Y Est.</em>
+            Est. Approved Drugs Value{" "}
+            <em className="badge badge-neutral">10Y Est.</em>
           </span>
           <strong>{usd(mcts.commercialDcfUsd)}</strong>
           <small>
@@ -261,7 +323,8 @@ export function CompanyValuationDesk({
         </div>
         <div className="kpicard">
           <span>
-            Est. Clinical Pipeline Value <em className="badge badge-accent">1,000 Scenarios</em>
+            Est. Clinical Pipeline Value{" "}
+            <em className="badge badge-accent">1,000 Scenarios</em>
           </span>
           <strong>{usd(mcts.pipelineMctsMeanUsd)}</strong>
           <small>
@@ -271,7 +334,8 @@ export function CompanyValuationDesk({
         </div>
         <div className="kpicard">
           <span>
-            Total Estimated Drug Value <em className="badge badge-neutral">Combined Est.</em>
+            Total Estimated Drug Value{" "}
+            <em className="badge badge-neutral">Combined Est.</em>
           </span>
           <strong>{usd(totalCombinedUsd)}</strong>
           <small>{plainPriority}</small>
@@ -282,7 +346,10 @@ export function CompanyValuationDesk({
         <div className="section-title" style={{ marginTop: 0 }}>
           <div>
             <h2>Pipeline Stress Test &amp; R&amp;D Cash Simulator</h2>
-            <p className="muted" style={{ fontSize: "13px", margin: "6px 0 0" }}>
+            <p
+              className="muted"
+              style={{ fontSize: "13px", margin: "6px 0 0" }}
+            >
               Simulates 1,000 clinical trial outcomes to estimate pipeline value
               and test whether R&amp;D cash holds up if trial costs jump or
               timelines slip.
@@ -345,7 +412,9 @@ export function CompanyValuationDesk({
           <div className="outcome-card outcome-mid">
             <span>⚖️ Typical Outcome (Median)</span>
             <strong>{usd(mcts.pipelineP50Usd)}</strong>
-            <small>Middle outcome across {mcts.paths.toLocaleString("en-US")} runs</small>
+            <small>
+              Middle outcome across {mcts.paths.toLocaleString("en-US")} runs
+            </small>
           </div>
           <div className="outcome-card">
             <span>🐂 Bull Case (Top 10%)</span>
@@ -356,21 +425,22 @@ export function CompanyValuationDesk({
 
         <details className="sim-details">
           <summary>How this simulation works &amp; advanced stats</summary>
-          <p className="muted" style={{ fontSize: "13px", marginBottom: "10px" }}>
+          <p
+            className="muted"
+            style={{ fontSize: "13px", marginBottom: "10px" }}
+          >
             Instead of assuming a company funds every trial blindly, SEEBIO
             models <strong>Smart Staged Funding</strong> (Monte Carlo Tree
             Search: <strong>{usd(mcts.pipelineMctsMeanUsd)}</strong>), which
             prioritizes the highest-upside programs and pauses lower-return
             trials if cash runs low — compared against{" "}
-            <strong>Fund-Everything Static Valuation</strong> (traditional
-            rNPV: <strong>{usd(mcts.pipelineRnpvPolicyMeanUsd)}</strong>,
-            difference <strong>{usd(policyDeltaUsd)}</strong>). Simulation
-            precision: 95% confidence margin <strong>±{usd(ci95)}</strong>{" "}
-            across{" "}
+            <strong>Fund-Everything Static Valuation</strong> (traditional rNPV:{" "}
+            <strong>{usd(mcts.pipelineRnpvPolicyMeanUsd)}</strong>, difference{" "}
+            <strong>{usd(policyDeltaUsd)}</strong>). Simulation precision: 95%
+            confidence margin <strong>±{usd(ci95)}</strong> across{" "}
             <strong>{mcts.rollouts.toLocaleString("en-US")}</strong> decision
-            rollouts ×{" "}
-            <strong>{mcts.paths.toLocaleString("en-US")}</strong> paired trial
-            paths.
+            rollouts × <strong>{mcts.paths.toLocaleString("en-US")}</strong>{" "}
+            paired trial paths.
           </p>
           <div className="toolbar" style={{ marginBottom: 0 }}>
             <label>
@@ -384,129 +454,33 @@ export function CompanyValuationDesk({
               >
                 <option value={512}>512 rollouts (Fast)</option>
                 <option value={2048}>2,048 rollouts (Deep)</option>
-                <option value={4096} disabled={!canRunDeep}>4,096 rollouts ({canRunDeep ? "Max" : "Pro"})</option>
+                <option value={4096} disabled={!canRunDeep}>
+                  4,096 rollouts ({canRunDeep ? "Max" : "Pro"})
+                </option>
               </select>
             </label>
           </div>
         </details>
       </section>
 
-      {active && (
-        <section className="panel">
-          <div className="section-title" style={{ marginTop: 0 }}>
-            <div>
-              <h2>{active.name} — Revenue &amp; Value Calculator</h2>
-              <p className="muted" style={{ fontSize: "13px", margin: "6px 0 0" }}>
-                {active.kind === "pipeline" ? "Clinical Pipeline Program" : "Approved Drug"} ·{" "}
-                {active.archetype}. Adjust patient pool, market share, pricing,
-                or approval odds below to test your own forecast.
-              </p>
-            </div>
-            <a href={active.source} target="_blank" rel="noreferrer">
-              Official source ↗
-            </a>
-          </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-              gap: "12px",
-              marginBottom: "16px",
-            }}
-          >
-            <label style={{ display: "grid", gap: "5px", fontSize: "12px", color: "var(--muted)" }}>
-              Target patient pool
-              <input
-                type="number"
-                min="0"
-                value={patients}
-                onChange={(e) => customize("patients", e.target.value, setPatients)}
-              />
-            </label>
-            <label style={{ display: "grid", gap: "5px", fontSize: "12px", color: "var(--muted)" }}>
-              Expected market share (%)
-              <input
-                type="number"
-                min="0"
-                max="100"
-                step="0.5"
-                value={share}
-                onChange={(e) => customize("share", e.target.value, setShare)}
-              />
-            </label>
-            <label style={{ display: "grid", gap: "5px", fontSize: "12px", color: "var(--muted)" }}>
-              Net price / patient / yr ($)
-              <input
-                type="number"
-                min="0"
-                value={price}
-                onChange={(e) => customize("price", e.target.value, setPrice)}
-              />
-            </label>
-            <label style={{ display: "grid", gap: "5px", fontSize: "12px", color: "var(--muted)" }}>
-              Profit margin (%)
-              <input
-                type="number"
-                min="0"
-                max="100"
-                step="0.5"
-                value={margin}
-                onChange={(e) => customize("margin", e.target.value, setMargin)}
-              />
-            </label>
-            <label style={{ display: "grid", gap: "5px", fontSize: "12px", color: "var(--muted)" }}>
-              Years before generics
-              <input
-                type="number"
-                min="0"
-                step="0.5"
-                value={runway}
-                onChange={(e) => customize("runway", e.target.value, setRunway)}
-              />
-            </label>
-            <label style={{ display: "grid", gap: "5px", fontSize: "12px", color: "var(--muted)" }}>
-              Approval odds (%)
-              <input
-                type="number"
-                min="0"
-                max="100"
-                step="1"
-                value={pos}
-                onChange={(e) => customize("pos", e.target.value, setPos)}
-              />
-            </label>
-          </div>
-          <div className="pvstats" style={{ marginTop: 0 }}>
-            <div>
-              <span>Estimated Peak Annual Sales</span>
-              <strong>{usd(grossSales)}</strong>
-              <small className="muted">
-                {ePat.toLocaleString("en-US")} patients × {(eShare * 100).toFixed(1)}% share × {usd(ePrice)}/yr
-              </small>
-            </div>
-            <div>
-              <span>Estimated 10-Year Value (Today&apos;s $)</span>
-              <strong>{usd(customDcf)}</strong>
-              <small className="muted">
-                {eMargin.toFixed(1)}% profit margin · {(ePos * 100).toFixed(0)}% approval odds · {eRunway.toFixed(1)} yrs protected · {ratePct}% discount rate
-              </small>
-            </div>
-          </div>
-        </section>
-      )}
-
       <section className="panel">
         <div className="section-title" style={{ marginTop: 0 }}>
           <div>
             <h2>
-              Valuation Breakdown by Drug &amp; Clinical Trial ({mcts.programs.length} pipeline +{" "}
+              Valuation Breakdown by Drug &amp; Clinical Trial (
+              {mcts.programs.length} pipeline +{" "}
               {Math.min(40, modeledProducts.length)} approved)
             </h2>
           </div>
-          <small className="muted">Click any row to load into the calculator above</small>
+          <small className="muted">
+            Select a row to adjust assumptions and estimate 10-year value.
+          </small>
         </div>
         {items.length ? (
-          <div className="tablewrap compact-table" style={{ marginBottom: 0 }}>
+          <div
+            className="tablewrap compact-table valuation-rows"
+            style={{ marginBottom: 0 }}
+          >
             <table>
               <thead>
                 <tr>
@@ -522,64 +496,285 @@ export function CompanyValuationDesk({
                 {items.map((item) => {
                   const selected = active?.key === item.key;
                   return (
-                    <tr
-                      key={item.key}
-                      className="clickable-row"
-                      style={{
-                        background: selected ? "var(--active-surface)" : undefined,
-                      }}
-                      onClick={() => setSelectedKey(item.key)}
-                    >
-                      <td className="col-asset">
-                        <strong>{item.name}</strong>
-                        <small className="subline">
-                          <span className="badge badge-neutral" style={{ marginRight: "6px" }}>
-                            {item.stage}
-                          </span>
-                          {item.archetype}
-                        </small>
-                      </td>
-                      <td style={{ whiteSpace: "nowrap" }}>{item.expiry}</td>
-                      <td className="num">
-                        <strong>{usd(item.sales)}</strong>
-                        <small className="subline">{item.margin.toFixed(1)}% profit margin</small>
-                      </td>
-                      <td className="num">
-                        {item.kind === "product" ? (
-                          <span className="badge badge-up">Approved</span>
-                        ) : (
-                          `${item.pos.toFixed(0)}%`
-                        )}
-                      </td>
-                      <td className="num">
-                        <strong>{usd(item.value)}</strong>
-                      </td>
-                      <td className="num">
-                        {item.visits !== null ? (
-                          <span style={{ whiteSpace: "nowrap" }}>
-                            <span className="badge badge-accent">
-                              {item.visitSharePct.toFixed(0)}% focus
+                    <Fragment key={item.key}>
+                      <tr
+                        ref={selected ? selectedRow : undefined}
+                        className="clickable-row"
+                        style={{
+                          background: selected
+                            ? "var(--active-surface)"
+                            : undefined,
+                        }}
+                        onClick={() =>
+                          select({ context, key: selected ? "" : item.key })
+                        }
+                      >
+                        <td className="col-asset">
+                          <button
+                            type="button"
+                            className="calc-open"
+                            aria-expanded={selected}
+                            aria-controls={selected ? calculatorId : undefined}
+                          >
+                            <span aria-hidden="true">›</span>
+                            {item.name}
+                          </button>
+                          <small className="subline">
+                            <span
+                              className="badge badge-neutral"
+                              style={{ marginRight: "6px" }}
+                            >
+                              {item.stage}
                             </span>
-                            <span className="mcts-bar" aria-hidden="true">
-                              <i
+                            {item.archetype}
+                          </small>
+                        </td>
+                        <td style={{ whiteSpace: "nowrap" }}>{item.expiry}</td>
+                        <td className="num">
+                          <strong>{usd(item.sales)}</strong>
+                          <small className="subline">
+                            {item.margin.toFixed(1)}% profit margin
+                          </small>
+                        </td>
+                        <td className="num">
+                          {item.kind === "product" ? (
+                            <span className="badge badge-up">Approved</span>
+                          ) : (
+                            `${item.pos.toFixed(0)}%`
+                          )}
+                        </td>
+                        <td className="num">
+                          <strong>{usd(item.value)}</strong>
+                        </td>
+                        <td className="num">
+                          {item.visits !== null ? (
+                            <span style={{ whiteSpace: "nowrap" }}>
+                              <span className="badge badge-accent">
+                                {item.visitSharePct.toFixed(0)}% focus
+                              </span>
+                              <span className="mcts-bar" aria-hidden="true">
+                                <i
+                                  style={{
+                                    width: `${Math.min(100, item.visitSharePct * 2)}%`,
+                                  }}
+                                />
+                              </span>
+                            </span>
+                          ) : (
+                            <span className="badge badge-neutral">
+                              Marketed
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                      {selected && active && (
+                        <tr className="calc-detail">
+                          <td colSpan={6}>
+                            <section id={calculatorId} className="calc-inline">
+                              <div
+                                className="section-title"
+                                style={{ marginTop: 0 }}
+                              >
+                                <div>
+                                  <h2>{active.name} — Scenario calculator</h2>
+                                  <p
+                                    className="muted"
+                                    style={{
+                                      fontSize: "13px",
+                                      margin: "6px 0 0",
+                                    }}
+                                  >
+                                    {active.kind === "pipeline"
+                                      ? "Clinical Pipeline Program"
+                                      : "Approved Drug"}{" "}
+                                    · {active.archetype}. Changes update this
+                                    scenario only. The table keeps its original
+                                    estimates.
+                                  </p>
+                                </div>
+                                <button
+                                  className="secondary small"
+                                  type="button"
+                                  disabled={!Object.keys(saved).length}
+                                  onClick={() => customize()}
+                                >
+                                  Restore model defaults
+                                </button>
+                                {saveIssue && (
+                                  <span role="alert">
+                                    Could not save this scenario.
+                                  </span>
+                                )}
+                                <a
+                                  href={active.source}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                >
+                                  Official source ↗
+                                </a>
+                              </div>
+                              <div
                                 style={{
-                                  width: `${Math.min(100, item.visitSharePct * 2)}%`,
+                                  display: "grid",
+                                  gridTemplateColumns:
+                                    "repeat(auto-fit, minmax(180px, 1fr))",
+                                  gap: "12px",
+                                  marginBottom: "16px",
                                 }}
-                              />
-                            </span>
-                          </span>
-                        ) : (
-                          <span className="badge badge-neutral">Marketed</span>
-                        )}
-                      </td>
-                    </tr>
+                              >
+                                <label
+                                  style={{
+                                    display: "grid",
+                                    gap: "5px",
+                                    fontSize: "12px",
+                                    color: "var(--muted)",
+                                  }}
+                                >
+                                  Target patient pool
+                                  <input
+                                    type="number"
+                                    min="0"
+                                    value={patients}
+                                    onChange={(e) =>
+                                      customize("patients", e.target.value)
+                                    }
+                                  />
+                                </label>
+                                <label
+                                  style={{
+                                    display: "grid",
+                                    gap: "5px",
+                                    fontSize: "12px",
+                                    color: "var(--muted)",
+                                  }}
+                                >
+                                  Expected market share (%)
+                                  <input
+                                    type="number"
+                                    min="0"
+                                    max="100"
+                                    step="0.5"
+                                    value={share}
+                                    onChange={(e) =>
+                                      customize("share", e.target.value)
+                                    }
+                                  />
+                                </label>
+                                <label
+                                  style={{
+                                    display: "grid",
+                                    gap: "5px",
+                                    fontSize: "12px",
+                                    color: "var(--muted)",
+                                  }}
+                                >
+                                  Net price / patient / yr ($)
+                                  <input
+                                    type="number"
+                                    min="0"
+                                    value={price}
+                                    onChange={(e) =>
+                                      customize("price", e.target.value)
+                                    }
+                                  />
+                                </label>
+                                <label
+                                  style={{
+                                    display: "grid",
+                                    gap: "5px",
+                                    fontSize: "12px",
+                                    color: "var(--muted)",
+                                  }}
+                                >
+                                  Profit margin (%)
+                                  <input
+                                    type="number"
+                                    min="0"
+                                    max="100"
+                                    step="0.5"
+                                    value={margin}
+                                    onChange={(e) =>
+                                      customize("margin", e.target.value)
+                                    }
+                                  />
+                                </label>
+                                <label
+                                  style={{
+                                    display: "grid",
+                                    gap: "5px",
+                                    fontSize: "12px",
+                                    color: "var(--muted)",
+                                  }}
+                                >
+                                  Years before generics
+                                  <input
+                                    type="number"
+                                    min="0"
+                                    step="0.5"
+                                    value={runway}
+                                    onChange={(e) =>
+                                      customize("runway", e.target.value)
+                                    }
+                                  />
+                                </label>
+                                <label
+                                  style={{
+                                    display: "grid",
+                                    gap: "5px",
+                                    fontSize: "12px",
+                                    color: "var(--muted)",
+                                  }}
+                                >
+                                  Approval odds (%)
+                                  <input
+                                    type="number"
+                                    min="0"
+                                    max="100"
+                                    step="1"
+                                    value={pos}
+                                    onChange={(e) =>
+                                      customize("pos", e.target.value)
+                                    }
+                                  />
+                                </label>
+                              </div>
+                              <div className="pvstats" style={{ marginTop: 0 }}>
+                                <div>
+                                  <span>Estimated Peak Annual Sales</span>
+                                  <strong>{usd(grossSales)}</strong>
+                                  <small className="muted">
+                                    {ePat.toLocaleString("en-US")} patients ×{" "}
+                                    {(eShare * 100).toFixed(1)}% share ×{" "}
+                                    {usd(ePrice)}/yr
+                                  </small>
+                                </div>
+                                <div>
+                                  <span>
+                                    Estimated 10-Year Value (Today&apos;s $)
+                                  </span>
+                                  <strong>{usd(customDcf)}</strong>
+                                  <small className="muted">
+                                    {eMargin.toFixed(1)}% profit margin ·{" "}
+                                    {(ePos * 100).toFixed(0)}% approval odds ·{" "}
+                                    {eRunway.toFixed(1)} yrs protected ·{" "}
+                                    {ratePct}% discount rate
+                                  </small>
+                                </div>
+                              </div>
+                            </section>
+                          </td>
+                        </tr>
+                      )}
+                    </Fragment>
                   );
                 })}
               </tbody>
             </table>
           </div>
         ) : (
-          <p className="muted">No products or clinical trials indexed for this company.</p>
+          <p className="muted">
+            No products or clinical trials indexed for this company.
+          </p>
         )}
       </section>
     </div>
@@ -595,25 +790,42 @@ export function GlobalMctsDesk({ data }: { data: Coverage }) {
   const [companyId, setCompanyId] = useState(defaultId);
   const company =
     data.companies.find((c) => c.id === companyId) || data.companies[0];
-  const presets = ["jnj", "lly", "abbv", "pfe", "vrtx", "mrna", "alny", "bmrn"].filter(
-    (id) => data.companies.some((c) => c.id === id),
-  );
+  const presets = [
+    "jnj",
+    "lly",
+    "abbv",
+    "pfe",
+    "vrtx",
+    "mrna",
+    "alny",
+    "bmrn",
+  ].filter((id) => data.companies.some((c) => c.id === id));
   const companyTrials = data.trials.filter((t) => t.ticker === company.id);
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", minWidth: 0, gap: "18px" }}>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr)",
+        minWidth: 0,
+        gap: "18px",
+      }}
+    >
       <section className="panel">
         <div className="editorial-inline" style={{ marginBottom: "14px" }}>
           <div>
             <h2>🧮 Company Drug &amp; Pipeline Valuation</h2>
-            <p className="muted" style={{ fontSize: "13.5px", marginBottom: 0 }}>
-              Estimate what a biopharma company&apos;s approved drugs and clinical
-              pipeline are worth — combining official SEC revenue &amp; cash, FDA
-              patent expiration dates, and a 1,000-scenario clinical trial
-              simulator.
+            <p
+              className="muted"
+              style={{ fontSize: "13.5px", marginBottom: 0 }}
+            >
+              Estimate what a biopharma company&apos;s approved drugs and
+              clinical pipeline are worth — combining official SEC revenue &amp;
+              cash, FDA patent expiration dates, and a 1,000-scenario clinical
+              trial simulator.
             </p>
           </div>
-          <SpotIllustration name="treasure-calc" className="spot-banner" />
+          <SpotIllustration name="valuation" className="spot-banner" />
         </div>
         <div className="toolbar" style={{ marginBottom: "10px" }}>
           <label style={{ flex: "1 1 280px" }}>
@@ -635,8 +847,8 @@ export function GlobalMctsDesk({ data }: { data: Coverage }) {
                 .map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.ticker} · {c.name} (
-                    {data.trials.filter((t) => t.ticker === c.id).length} trials ·{" "}
-                    {c.drugs.length} FDA drugs)
+                    {data.trials.filter((t) => t.ticker === c.id).length} trials
+                    · {c.drugs.length} FDA drugs)
                   </option>
                 ))}
             </select>

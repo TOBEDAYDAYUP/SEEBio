@@ -110,3 +110,15 @@ https://seebio.vercel.app 生产 dpl_GnFvSAdJaLpamA7g7jJPgwz9d1RA 由本地文�
 - 已将工作台顶部路径分隔符与详情页返回键统一改为箭头（`Workspace → Diseases → Obesity & Weight Management`、`← Back to Diseases` / `← Back to Overview`）。
 - 服务端 `lib/market.ts` 与 `lib/overview-featured.ts` 新增全市场 `1M` / `6M` 动量计算与 `Overview` 自动选股（默认展示近 1 个月涨幅最高且近 6 个月呈正趋势的个股），在 `Overview` 主图 `TICKER · USD · Daily · Log` 右侧接入小齿轮快捷弹窗并在 `SettingsHub` 与 `workspace-state.ts` 同步持久化（支持 `Auto-recommend` 与 `Custom company`）。
 - `npm run check`、`node --test`（16/16）、`npm run build` 与 `make test`（14/14）全部通过，待推送部署线上复核。
+
+2026-12-19 Toronto · 本地完成 10 张医药投资 SVG 插画，入口见 components/SpotIllustration.tsx，明暗预览 docs/illustrations-preview.png。尚未发布。
+
+2026-12-19 15:17 Toronto · 10 张插画已部署至 https://seebio.vercel.app ，生产版本 dpl_5TqZ8rb6KxWY1cHSDLc3XgUZ77GG。直接从本地发布，未推送 GitHub。
+
+2026-12-19 15:29 Toronto · 本地完成 Settings 三分区、估值表行内情景计算和静态指标卡悬停修复。预览 docs/settings-day.png 与 docs/settings-mobile.png。访客路径通过，登录态管理面板未实测。本轮未发布。
+
+2026-12-19 15:38 Toronto · Settings 三分区、估值行内计算和静态卡片修复已部署 https://seebio.vercel.app 生产 dpl_AvV3fck6qEX4aT8DnU3RqzEsnkkE。正式站五页访客检查通过。直接从本地发布，GitHub 尚未同步。
+
+2026-12-19 15:48 Toronto · Overview 筛选布局与 Drugs 箭头已发布至 seebio.vercel.app，dpl_5GnNrb2YtJdYquAQoppAmUgtFfqn READY，390/1440 访客复测通过，未推送 GitHub。
+
+2026-12-19 16:03 Toronto · M6 本地数据验收通过。12/18 日线 669/670（SCNI 保留 12/04），FDA 3931 条关联 74 家，试验 2050 条关联 368 家，SEC 新增 5735。GitHub Actions 分源更新，待生产验证。财务字段未刷新，跨设备缺专属 Supabase。

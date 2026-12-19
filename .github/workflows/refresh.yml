@@ -1,0 +1,50 @@
+name: Research data
+on:
+  schedule:
+    - cron: '37 22 * * 1-5'
+    - cron: '17 1 * * 2-6'
+    - cron: '37 4 * * 2-6'
+    - cron: '17 7 * * 6'
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Dataset
+        type: choice
+        options: [audit, prices, filings, trials, fda]
+        default: audit
+permissions:
+  contents: write
+concurrency:
+  group: seebio-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage one source and check against main
+        env:
+          JOB: ${{ inputs.source || github.event.schedule }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/before"
+          cp database/{public,market,trials}.sqlite "$RUNNER_TEMP/before/"
+          case "$JOB" in
+            prices|'37 22 * * 1-5') python3 scripts/daily.py ;;
+            filings|'17 1 * * 2-6') python3 scripts/filings.py ;;
+            trials|'37 4 * * 2-6') python3 scripts/refresh-trials.py ;;
+            fda|'17 7 * * 6') python3 scripts/refresh-public.py --fda-only ;;
+            audit) ;;
+            *) exit 1 ;;
+          esac
+          python3 scripts/quality.py "$RUNNER_TEMP/before" database | tee -a "$GITHUB_STEP_SUMMARY"
+          git add -u -- database/{market,public,trials}.sqlite
+          git diff --cached --quiet && exit 0
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git commit -m "Refresh verified research snapshot"
+          git push origin HEAD:main
+      - if: failure()
+        run: echo "::error::Refresh failed. Check source availability, coverage and deployment before retrying."

@@ -248,22 +248,22 @@ export function PublicRecords({
     drugs: {
       title: "💊 Approved FDA Drugs & Patent Protection",
       copy: "Click any drug name to inspect active ingredients, Orange Book patent expiry countdowns, estimated 10-year value, and related clinical trials.",
-      art: "capsule-lab",
+      art: "drug",
     },
     trials: {
       title: "🧬 Registered Clinical Trials",
       copy: "Browse active interventional studies across covered biopharma companies. Click any trial title to view full protocol arms, endpoints, and eligibility.",
-      art: "clinical-cassette",
+      art: "trials",
     },
     diseases: {
       title: "🩺 Disease & Indication Landscape",
       copy: "Explore conditions actively targeted across clinical pipelines and jump directly into the sponsors competing in each disease area.",
-      art: "bio-atlas",
+      art: "disease",
     },
     catalysts: {
       title: "🗓️ Upcoming Clinical Readouts & Milestones",
       copy: "Estimated primary completion dates from ClinicalTrials.gov sorted by timeline. Click any study to inspect its design and endpoints.",
-      art: "clinical-cassette",
+      art: "milestones",
     },
   };
   const banner = banners[view];
@@ -282,11 +282,10 @@ export function PublicRecords({
           <SpotIllustration name={banner.art} className="spot-banner" />
         </section>
       )}
-      <div className="toolbar">
+      <div className="toolbar record-filters">
         <input
-          style={{ minWidth: "240px", flex: "1 1 260px", maxWidth: "420px" }}
           aria-label="Search records"
-          placeholder="Search drug, ingredient, trial NCT ID, condition, or ticker"
+          placeholder="Search drug, ingredient, NCT ID, condition or ticker"
           value={q}
           onChange={(e) => {
             set(e.target.value);

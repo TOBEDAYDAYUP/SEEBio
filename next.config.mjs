@@ -11,6 +11,11 @@ export default {
   outputFileTracingRoot: process.cwd(),
   ...(process.env.SEEBIO_STATIC === "1"
     ? { output: "export", trailingSlash: true }
-    : {}),
+    : {
+        // Serve the same build snapshot without a large serverless JSON response.
+        async rewrites() {
+          return { beforeFiles: [{ source: "/api/coverage", destination: "/coverage.json" }] };
+        },
+      }),
   devIndicators: false,
 };

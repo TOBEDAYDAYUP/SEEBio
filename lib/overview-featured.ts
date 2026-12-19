@@ -40,9 +40,13 @@ export function pickAutoFeaturedStock(
     return6m: number;
   }[] = [];
 
+  const session = companies.reduce((last, c) => {
+    const date = prices[c.id]?.at(-1)?.date;
+    return date && date > last ? date : last;
+  }, "");
   for (const company of companies) {
     const latest = prices[company.id]?.at(-1);
-    if (!latest || !Number.isFinite(latest.close) || latest.close <= 0) {
+    if (!latest || latest.date !== session || !Number.isFinite(latest.close) || latest.close <= 0) {
       continue;
     }
     const stat = momentum?.[company.id];
@@ -85,7 +89,7 @@ export function pickAutoFeaturedStock(
 
   // Graceful fallback when no stock meets both 1M > 0 and 6M > 0
   const priced = companies
-    .filter((c) => (prices[c.id]?.length ?? 0) > 0)
+    .filter((c) => prices[c.id]?.at(-1)?.date === session)
     .sort((a, b) => b.drugs.length - a.drugs.length || a.ticker.localeCompare(b.ticker));
   const fallback =
     priced.find((c) => c.id === "lly") || priced[0] || companies[0];
