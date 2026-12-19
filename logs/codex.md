@@ -60,3 +60,7 @@
 
 ## 2026-12-19 16:06 America/Toronto · OpenAI Codex · M6 发布
 - GitHub main 853811c 同步成功（market.sqlite 51.78 MB 警告）。云审计 50539447820 成功。Vercel 未识别本地默认作者，自动部署 BLOCKED。/private/tmp/seebio-m6.QzVG5z 仅生产文件，直接发布 dpl_DwRpu47pakzyQJHj5jjChq82sgzY READY，上传 53s，构建 52.443s。Chrome 正式站 8.26s 检查 LLY JNJ SLGL 12/18 和 SCNI 12/04、总览、来源报告 390/1440 均通过。补 .github/workflows/refresh.yml 核实 Vercel GitHub status。下一步核实定时发布，避免旧 checkout 直接发布。Supabase 仅见其他项目，未使用。
+
+## 2026-12-19 18:23 America/Toronto · OpenAI Codex · M6 续验
+- 重读 AGENTS.md README.md PROJECT_MAP.md STATUS.md ROADMAP.md HANDOFF.md CHANGELOG.md docs/DECISIONS.md docs/KNOWN_ISSUES.md logs/codex.md logs/antigravity.md docs/SEE_BIO_CODEX.md docs/ORIGINAL_WEB_BRIEF.md docs/COLLABORATION_BRIEF.md 和 Next 路由指南，核对 git diff/cached、main 7d7a7e0 与 3 张既有预览。本人前会话 97540 已终止（Unknown process，进程复查无数据任务，预览退出、GitHub 与部署已结束），核对 codex 15:55:00 lease 79b3aab318096d0a087f9616 后 recover 再加锁。
+- 50539796833 FDA 404；scripts/refresh-public.py 使用官网附件链接，.github/workflows/refresh.yml 更新 checkout v6。/private/tmp/m6fda.1BYJNh 验证 1.62s、与 database/public.sqlite 一致。f0b7c03 生产 dpl_2bYAdRWfQcx6Mzd37DWYz6RkJm1o READY，复查 API 200。云端 50552978994 仍 404，保留告警。本机 scripts/refresh-local.py fda 独立临时快照实跑通过，无修改原库。GitHub 50553053469 价格实跑 154s 无新增。Node 17、质量 3 通过。同步 STATUS HANDOFF CHANGELOG。未启动后台任务。
