@@ -16,8 +16,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 INPUTS = {
     "nasdaq.json": "https://api.nasdaq.com/api/screener/stocks?tableonly=true&download=true&limit=25000",
-    "fda.zip": "https://www.fda.gov/media/89850/download",
-    "orange_book.zip": "https://www.fda.gov/media/76860/download",
+    "fda.zip": "https://www.fda.gov/media/89850/download?attachment",
+    "orange_book.zip": "https://www.fda.gov/media/76860/download?attachment",
     "nasdaqlisted.txt": "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt",
     "otherlisted.txt": "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt",
     "sec_tickers.json": "https://www.sec.gov/files/company_tickers.json",
