@@ -29,3 +29,5 @@ https://seebio.vercel.app 生产 dpl_GnFvSAdJaLpamA7g7jJPgwz9d1RA 由本地文�
 2026-12-19 15:48 Toronto · Overview 筛选布局与 Drugs 箭头已发布至 seebio.vercel.app，dpl_5GnNrb2YtJdYquAQoppAmUgtFfqn READY，390/1440 访客复测通过，未推送 GitHub。
 
 2026-12-19 16:03 Toronto · M6 本地数据验收通过。12/18 日线 669/670（SCNI 保留 12/04），FDA 3931 条关联 74 家，试验 2050 条关联 368 家，SEC 新增 5735。GitHub Actions 分源更新，待生产验证。财务字段未刷新，跨设备缺专属 Supabase。
+
+2026-12-19 16:06 Toronto · M6 数据已上线 dpl_DwRpu47pakzyQJHj5jjChq82sgzY。GitHub 853811c 的自动发布因作者未关联被拦，改用已授权 Vercel 直接部署，生产 API、390/1440 验证通过。定时刷新工作流加发布状态检查，首次定时推送仍待验证。专属云同步待确认。

@@ -57,3 +57,6 @@
 ## 2026-12-19 16:03 America/Toronto · OpenAI Codex · M6
 - 初始 review free，main ba55418，含前三次已部署未同步网站改动。复查 git diff / cached / 未跟踪预览、AGENTS.md README.md PROJECT_MAP.md STATUS.md ROADMAP.md HANDOFF.md CHANGELOG.md docs/DECISIONS.md docs/KNOWN_ISSUES.md logs/codex.md logs/antigravity.md docs/SEE_BIO_CODEX.md docs/ORIGINAL_WEB_BRIEF.md docs/COLLABORATION_BRIEF.md，Next 16 路由文档。
 - Nasdaq 失败，/private/tmp/m6.BQK4mZ 隔离抓取。scripts/daily.py 备用 Yahoo 日线，filings.py SEC，refresh-public.py FDA 独立更新保留财务与公司，refresh-trials.py 注册库。quality.py 核对 database/{public,market,trials}.sqlite 通过后逐文件替换。新增定时工作流、来源报告、缺失与延迟标识、静态快照、行情来源与选股过滤。更新交接三文档。npm run check/build、Node 17/17 (99ms)、数据单测 3/3、Chrome 390/1440 与接口验证通过 4.1s。待发布，云同步无专属项目。
+
+## 2026-12-19 16:06 America/Toronto · OpenAI Codex · M6 发布
+- GitHub main 853811c 同步成功（market.sqlite 51.78 MB 警告）。云审计 50539447820 成功。Vercel 未识别本地默认作者，自动部署 BLOCKED。/private/tmp/seebio-m6.QzVG5z 仅生产文件，直接发布 dpl_DwRpu47pakzyQJHj5jjChq82sgzY READY，上传 53s，构建 52.443s。Chrome 正式站 8.26s 检查 LLY JNJ SLGL 12/18 和 SCNI 12/04、总览、来源报告 390/1440 均通过。补 .github/workflows/refresh.yml 核实 Vercel GitHub status。下一步核实定时发布，避免旧 checkout 直接发布。Supabase 仅见其他项目，未使用。

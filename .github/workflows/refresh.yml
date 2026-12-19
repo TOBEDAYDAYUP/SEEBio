@@ -14,6 +14,7 @@ on:
         default: audit
 permissions:
   contents: write
+  statuses: read
 concurrency:
   group: seebio-data
   cancel-in-progress: false
@@ -26,6 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Stage one source and check against main
         env:
+          GH_TOKEN: ${{ github.token }}
           JOB: ${{ inputs.source || github.event.schedule }}
         run: |
           set -euo pipefail
@@ -46,5 +48,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git commit -m "Refresh verified research snapshot"
           git push origin HEAD:main
+          # A successful push is not proof that the hosting provider accepted it.
+          for i in {1..18}; do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$(git rev-parse HEAD)/status" \
+              --jq '[.statuses[] | select(.context == "Vercel")][0].state // "pending"')
+            case "$state" in
+              success) exit 0 ;;
+              failure|error) echo "::error::Vercel rejected snapshot deployment"; exit 1 ;;
+            esac
+            sleep 15
+          done
+          echo "::error::No successful Vercel status within deployment window"
+          exit 1
       - if: failure()
         run: echo "::error::Refresh failed. Check source availability, coverage and deployment before retrying."
