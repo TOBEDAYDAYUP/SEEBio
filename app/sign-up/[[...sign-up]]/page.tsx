@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { ClerkAuthCard } from "../../../components/ClerkShell";
 
 export default function SignUpPage() {
-  redirect("/sign-in");
+  return <ClerkAuthCard mode="sign-up" />;
 }

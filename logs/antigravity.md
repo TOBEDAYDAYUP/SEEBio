@@ -286,3 +286,16 @@
   3. **图表眉行齿轮快捷设置与 Settings 双端联动（[Icon.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/Icon.tsx)、[PriceChart.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/PriceChart.tsx)、[PriceChart.module.css](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/PriceChart.module.css)、[StockDesk.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/StockDesk.tsx)、[ClerkShell.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/ClerkShell.tsx)、[globals.css](file:///Users/tommy123/Documents/ChatGPT/SEEBio/app/globals.css)）**：
      - `PriceChart` 新增 `eyebrowExtra` 插槽，在 `Overview` 主图 `TICKER · USD · Daily · Log` 右侧放置小齿轮图标及入选说明徽章；点击小齿轮即可在 `Auto-recommend`（自动推荐 1M+6M 领涨股）与 `Custom company`（搜索并锁定任意公司）间秒级切换，`SettingsHub` 同步提供完整设置入口。
 - **验证结果**：新增 [tests/overview-featured.test.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio/tests/overview-featured.test.ts) 与 `workspace-state.test.ts` 扩展校验，`npx next typegen`、`npm run check`、`node --test`（16/16 通过）、`npm run build` 与 `make test`（14/14 通过）全部通过。
+
+## 2026-12-20 Toronto · 全面开放注册、公开访问与 Alpaca IEX 实时行情接口
+
+- **执行目标**：按用户要求将 SEEBIO 注册入口开放给所有人（恢复访客公开浏览与自由注册），并将 `/api/iex` Alpaca 实时行情接口完全开放给所有用户。
+- **核心改动**：
+  1. **开放注册与公开访问（[proxy.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio/proxy.ts)、[page.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/app/sign-up/%5B%5B...sign-up%5D%5D/page.tsx)、[ClerkShell.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/ClerkShell.tsx)）**：
+     - 移除 `c42cb08` 引入的成员注册时间截断 `cutoff`、`/sign-up` 跳转及 `/__clerk/sign_ups` 403 拦截，恢复标准 `clerkMiddleware()` 放行（保留同址重写兼容处理）。
+     - 恢复 `/sign-up` 页面渲染 `<ClerkAuthCard mode="sign-up" />`，恢复顶栏、登录页底部与 `Settings` 面板的 `Sign up` / `Create account` 入口。
+  2. **全面开放 Alpaca IEX 实时行情（[iex.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio/pages/api/iex.ts)、[iex.test.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio/tests/iex.test.ts)、[.env.example](file:///Users/tommy123/Documents/ChatGPT/SEEBio/.env.example)）**：
+     - 移除 `IEX_OWNER_EMAIL` 与本地开发环境限制，允许所有访客与已登录用户请求 `/api/iex?symbol=TICKER`。
+     - 保留安全与限流保护：`GET` 限制、严格 ticker 校验、同源 `Origin` 校验、`PK` 纸交易密钥前缀校验、5 秒内存请求合并与 `Cache-Control: public, max-age=5, s-maxage=5, stale-while-revalidate=5`；缺少密钥时返回 `204` 静默隐藏。
+- **环境说明**：核查 Vercel 生产项目 `seebio` 当前仅配置 `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` 与 `CLERK_SECRET_KEY`，尚缺 `APCA_API_KEY_ID` 与 `APCA_API_SECRET_KEY`（本机 `.env.local` 已有 `PK` 纸交易密钥）。未把明文密钥写入聊天或代码库；待用户在 Vercel 后台补配该两项变量（并在 Clerk 后台确认未开启 `Invite-only`）后线上实时成交价将自动生效。
+- **验证结果**：`npx next typegen`、`npm run check`、`node --test tests/*.test.ts`（18/18 通过）、`git diff --check` 与 `npm run build` 全部通过。未触碰 Codex 工作区未提交的日志与预览截图。

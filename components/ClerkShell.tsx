@@ -102,7 +102,9 @@ function ClerkHeaderActions({ variant }: { variant: "landing" | "workspace" }) {
       <a className="signin" href="/sign-in">
         Log in
       </a>
-
+      <a className="primary small" href="/sign-up">
+        Sign up
+      </a>
     </div>
   );
 }
@@ -120,7 +122,12 @@ export function HeaderAuthControls({
       <a className="signin" href="/sign-in">
         Log in
       </a>
-
+      <a
+        className={variant === "landing" ? "secondary small" : "primary small"}
+        href="/sign-up"
+      >
+        Sign up
+      </a>
       {variant === "landing" && (
         <a className="primary small" href="/workspace">
           Launch Platform
@@ -148,7 +155,6 @@ export function ClerkAuthCard({ mode }: { mode: "sign-in" | "sign-up" }) {
 
         {CLERK_ENABLED ? (
           <div className="clerk-widget-wrap">
-            <p>Existing members only. Registration is closed.</p>
             {mode === "sign-up" ? (
               <SignUp
                 routing="path"
@@ -160,7 +166,7 @@ export function ClerkAuthCard({ mode }: { mode: "sign-in" | "sign-up" }) {
               <SignIn
                 routing="path"
                 path="/sign-in"
-                appearance={{ elements: { footerAction: { display: "none" } } }}
+                signUpUrl="/sign-up"
                 fallbackRedirectUrl="/workspace"
               />
             )}
@@ -235,7 +241,7 @@ export function ClerkAuthCard({ mode }: { mode: "sign-in" | "sign-up" }) {
                 </span>
               ) : (
                 <span>
-                  Registration is closed.
+                  New to SEEBIO? <a href="/sign-up">Create free account</a>
                 </span>
               )}
             </div>
@@ -268,7 +274,9 @@ function ClerkSettingsAccountPanel() {
           <a className="primary small" href="/sign-in">
             Log in
           </a>
-
+          <a className="secondary small" href="/sign-up">
+            Create account
+          </a>
         </div>
         <a href="/pricing">Compare plans →</a>
       </section>
