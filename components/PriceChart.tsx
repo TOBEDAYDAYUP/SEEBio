@@ -4,6 +4,7 @@ import { useWorkspaceStorage } from "./WorkspaceSync";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent, ReactNode } from "react";
 import type { ClosePoint } from "../lib/coverage-types";
+import { IexQuote } from "./IexQuote";
 import styles from "./PriceChart.module.css";
 
 export function price(value: number, currency = "USD") {
@@ -962,6 +963,7 @@ function InteractiveChart({
             </span>
             {eyebrowExtra}
           </div>
+          {process.env.NEXT_PUBLIC_STATIC_COVERAGE !== "1" && !compact && <IexQuote ticker={ticker} />}
           <h2>{price(current.close, current.currency)}</h2>
           <span className={styles.asof}>
             {current.date}{" "}
