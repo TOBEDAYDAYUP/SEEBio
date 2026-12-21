@@ -1,8 +1,13 @@
 "use client";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Coverage, RegistryTrial } from "../lib/coverage-types";
 import type { PublicCompany, PublicDrug } from "../lib/public-types";
+import {
+  buildCatalystTimeline,
+  CATALYST_KIND_META,
+  type CatalystDateKind,
+} from "../lib/catalysts";
 import {
   matchesHorizon,
   remainingYears,
@@ -45,6 +50,7 @@ export function PublicRecords({
   const router = useRouter();
   const [q, set] = useState(""),
     [horizon, setHorizon] = useState<HorizonFilter>("all"),
+    [catFilter, setCatFilter] = useState<CatalystDateKind | "all">("all"),
     [sort, setSort] = useState("approved_desc"),
     [page, setPage] = useState(0),
     [selectedTrial, setSelectedTrial] = useState<RegistryTrial | null>(null),
@@ -52,6 +58,22 @@ export function PublicRecords({
       company: PublicCompany;
       drug: PublicDrug;
     } | null>(null);
+  const catalysts = useMemo(
+    () => (view === "catalysts" ? buildCatalystTimeline(data) : []),
+    [data, view],
+  );
+  const catCounts = useMemo(() => {
+    const counts: Record<CatalystDateKind | "all", number> = {
+      all: catalysts.length,
+      primary_completion: 0,
+      expected_readout: 0,
+      company_guided: 0,
+      regulatory_decision: 0,
+      actual_results: 0,
+    };
+    for (const c of catalysts) counts[c.kind]++;
+    return counts;
+  }, [catalysts]);
   const text = q.trim().toLowerCase();
   const companyLink = (id: string, tab: string) => {
     const c = data.companies.find((x) => x.id === id);
@@ -114,8 +136,13 @@ export function PublicRecords({
         </div>,
         companyLink(c.id, "products"),
         <div style={{ display: "flex", gap: "4px", flexWrap: "wrap" }}>
-          {p.applType && (
-            <span className="badge badge-neutral">{p.applType}</span>
+          {(p.regulatoryPathway || p.applType) && (
+            <span className="badge badge-neutral">
+              {p.regulatoryPathway || p.applType}
+            </span>
+          )}
+          {p.referenceProduct && (
+            <span className="badge badge-accent">Ref: {p.referenceProduct}</span>
           )}
           {p.status && (
             <span
@@ -151,9 +178,19 @@ export function PublicRecords({
                 : ""}{" "}
               {p.protectionKind ? `· ${p.protectionKind}` : ""}
             </small>
+            {p.orphanExclusivityExpiry && (
+              <small className="subline" style={{ color: "var(--accent-ink)" }}>
+                Orphan: {p.orphanExclusivityExpiry}
+              </small>
+            )}
           </div>
         ) : (
-          "—"
+          <div>
+            <span className="badge badge-neutral">Unverified</span>
+            {p.protectionKind && (
+              <small className="subline">{p.protectionKind}</small>
+            )}
+          </div>
         ),
         <a
           style={{ whiteSpace: "nowrap" }}
@@ -190,34 +227,84 @@ export function PublicRecords({
         </span>,
         s.n,
       ]);
+  } else if (view === "catalysts") {
+    heads = [
+      "Milestone / Event",
+      "Listing",
+      "Date Type",
+      "Date / Est. Window",
+      "Provenance",
+    ];
+    const filteredCats = catalysts
+      .filter(
+        (ev) =>
+          (catFilter === "all" || ev.kind === catFilter) &&
+          matches(ev.title, ev.subtitle, ev.ticker, ev.provenance),
+      )
+      .sort((a, b) => {
+        if (
+          (a.kind === "regulatory_decision" || a.kind === "actual_results" || a.kind === "company_guided") &&
+          (b.kind === "regulatory_decision" || b.kind === "actual_results" || b.kind === "company_guided")
+        ) {
+          return b.sortDate.localeCompare(a.sortDate);
+        }
+        return a.sortDate.localeCompare(b.sortDate);
+      });
+    rows = filteredCats.map((ev) => {
+      const meta = CATALYST_KIND_META[ev.kind];
+      return [
+        <div className="col-asset">
+          {ev.trial ? (
+            <button
+              type="button"
+              className="text-link-btn"
+              onClick={() => setSelectedTrial(ev.trial!)}
+            >
+              {ev.title}
+            </button>
+          ) : (
+            <a href={ev.sourceUrl} target="_blank" rel="noreferrer">
+              <strong>{ev.title}</strong> ↗
+            </a>
+          )}
+          <small className="subline">{ev.subtitle}</small>
+        </div>,
+        companyLink(ev.companyId, ev.trial ? "pipeline" : "products"),
+        <div>
+          <span className={meta.badgeClass}>{meta.shortLabel}</span>
+        </div>,
+        <div style={{ whiteSpace: "nowrap" }}>
+          <strong>{ev.date}</strong>
+          {ev.kind === "primary_completion" && ev.readoutWindowLabel && (
+            <small className="subline muted">
+              Readout: {ev.readoutWindowLabel}
+            </small>
+          )}
+        </div>,
+        <small className="muted" style={{ whiteSpace: "nowrap" }}>
+          {ev.provenance}
+        </small>,
+      ];
+    });
   } else {
     heads = [
       "Study",
       "Listing",
       "Conditions",
-      view === "catalysts" ? "Primary completion" : "Registry update",
+      "Registry update",
       "Status",
     ];
     rows = data.trials
-      .filter(
-        (t) =>
-          matches(
-            t.id,
-            t.title,
-            t.ticker,
-            ...t.conditions,
-            ...t.interventions,
-          ) &&
-          (view !== "catalysts" ||
-            (t.certainty === "ESTIMATED" &&
-              t.completion &&
-              t.completion >= data.asOf)),
+      .filter((t) =>
+        matches(
+          t.id,
+          t.title,
+          t.ticker,
+          ...t.conditions,
+          ...t.interventions,
+        ),
       )
-      .sort((a, b) =>
-        view === "catalysts"
-          ? (a.completion || "").localeCompare(b.completion || "")
-          : b.date.localeCompare(a.date),
-      )
+      .sort((a, b) => b.date.localeCompare(a.date))
       .map((t) => [
         <div className="col-asset">
           <button
@@ -233,11 +320,7 @@ export function PublicRecords({
         </div>,
         companyLink(t.ticker, "pipeline"),
         t.conditions.slice(0, 3).join(", ") || "Unspecified",
-        view === "catalysts" ? (
-          <span className="badge badge-accent">{t.completion} · Est.</span>
-        ) : (
-          t.date
-        ),
+        t.date,
         <span className={statusClass(t.status)}>{formatLabel(t.status)}</span>,
       ]);
   }
@@ -261,8 +344,8 @@ export function PublicRecords({
       art: "disease",
     },
     catalysts: {
-      title: "🗓️ Upcoming Clinical Readouts & Milestones",
-      copy: "Estimated primary completion dates from ClinicalTrials.gov sorted by timeline. Click any study to inspect its design and endpoints.",
+      title: "🗓️ Clinical Milestones & Catalyst Timeline",
+      copy: "Strictly separates ClinicalTrials.gov Primary Completion Dates (last endpoint data collection) from model-inferred Expected Data Readout windows, SEC-disclosed Company-Guided events, FDA Regulatory Decisions, and Actual Completed studies.",
       art: "milestones",
     },
   };
@@ -322,6 +405,33 @@ export function PublicRecords({
               }}
             >
               {label}
+            </button>
+          ))}
+        </div>
+      )}
+      {view === "catalysts" && (
+        <div className="chips" style={{ marginBottom: "14px" }}>
+          {(
+            [
+              ["all", "All Milestones"],
+              ["primary_completion", "Primary Completion (CT.gov)"],
+              ["expected_readout", "Est. Readout (Inferred)"],
+              ["company_guided", "Company-Guided (SEC)"],
+              ["regulatory_decision", "FDA Approvals"],
+              ["actual_results", "Actual Completed"],
+            ] as [CatalystDateKind | "all", string][]
+          ).map(([k, label]) => (
+            <button
+              key={k}
+              type="button"
+              className="chipbtn"
+              aria-pressed={catFilter === k}
+              onClick={() => {
+                setCatFilter(k);
+                setPage(0);
+              }}
+            >
+              {label} ({catCounts[k].toLocaleString("en-US")})
             </button>
           ))}
         </div>

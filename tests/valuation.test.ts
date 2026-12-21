@@ -7,9 +7,11 @@ import type { RegistryTrial } from "../lib/coverage-types";
 const require = createRequire(import.meta.url);
 const {
   classifyArchetype,
+  formatQualityUsd,
   matchesHorizon,
   modelCompanyProducts,
   runCompanyMcts,
+  wilsonCi95,
 } = require("../lib/valuation.ts") as typeof import("../lib/valuation");
 
 test("classifyArchetype distinguishes oncology, immunology, rare, and ANDA generics", () => {
@@ -121,4 +123,150 @@ test("modelCompanyProducts and runCompanyMcts are finite and deterministic", () 
   assert.ok(Number.isFinite(a.cliff5ySalesUsd) && a.cliff5ySalesUsd === 0);
   assert.equal(a.rollouts, 128);
   assert.ok(a.programs[0].visitSharePct >= 0 && a.programs[0].visitSharePct <= 100);
+});
+
+test("biosimilar DEGEVMA-style drugs get Grade E when newly approved and never get false precision", () => {
+  const company: PublicCompany = {
+    id: "teva",
+    ticker: "TEVA",
+    name: "Teva",
+    exchange: "NYSE",
+    source: "https://example.com",
+    filings: [],
+    financials: {
+      cik: 1,
+      period: "CY2025",
+      revenueUsd: 10_000_000_000,
+      operatingIncomeUsd: 1_250_000_000,
+      netIncomeUsd: 500_000_000,
+      rdUsd: 900_000_000,
+      cashUsd: 2_000_000_000,
+      cashDate: "2025-09-30",
+      source: "https://example.com",
+    },
+    drugs: [
+      {
+        name: "DEGEVMA",
+        applicant: "TEVA",
+        application: "761481",
+        applType: "BLA",
+        regulatoryPathway: "BLA 351(k) Interchangeable",
+        referenceProduct: "Xgeva",
+        status: "Rx",
+        approvalDate: "2026-09-25",
+        protectionExpiry: null,
+        source: "https://example.com",
+      },
+      {
+        name: "AJOVY",
+        applicant: "TEVA",
+        application: "761089",
+        applType: "BLA",
+        regulatoryPathway: "BLA 351(a)",
+        status: "Rx",
+        approvalDate: "2018-09-14",
+        protectionExpiry: null,
+        source: "https://example.com",
+      },
+    ],
+  };
+
+  const modeled = modelCompanyProducts(company, "2026-12-21");
+  const degevma = modeled.find((m) => m.drug.name === "DEGEVMA")!;
+  const ajovy = modeled.find((m) => m.drug.name === "AJOVY")!;
+
+  assert.equal(degevma.isBiosimilar, true);
+  assert.equal(degevma.qualityGrade, "E");
+  assert.equal(degevma.estSalesUsd, 0);
+  assert.equal(formatQualityUsd(degevma.estSalesUsd, degevma.qualityGrade), "N/A");
+
+  assert.equal(ajovy.qualityGrade, "D");
+  const formatted = formatQualityUsd(
+    ajovy.estSalesUsd,
+    ajovy.qualityGrade,
+    ajovy.salesRangeLowUsd,
+    ajovy.salesRangeHighUsd,
+  );
+  assert.match(formatted, /–/); // rounded range, never single 2-decimal point estimate
+});
+
+test("wilsonCi95 computes exact confidence bounds and standard error", () => {
+  const ci = wilsonCi95(162, 1000);
+  assert.ok(Math.abs(ci.ratePct - 16.2) < 0.01);
+  assert.ok(Math.abs(ci.sePct - 1.165) < 0.02);
+  assert.ok(ci.lowPct > 13.9 && ci.lowPct < 14.2);
+  assert.ok(ci.highPct > 18.4 && ci.highPct < 18.7);
+});
+
+test("runCompanyMcts filters to active trials only and deduplicates sponsor compound codes", () => {
+  const company: PublicCompany = {
+    id: "teva",
+    ticker: "TEVA",
+    name: "Teva",
+    exchange: "NYSE",
+    source: "https://example.com",
+    filings: [],
+    drugs: [],
+  };
+  const trials: RegistryTrial[] = [
+    {
+      id: "NCT1",
+      ticker: "teva",
+      sponsor: "Teva",
+      title: "Active Vitiligo Study of TEV-53408",
+      date: "2026-12-01",
+      status: "RECRUITING",
+      phase: "PHASE2",
+      source: "https://example.com",
+      conditions: ["Vitiligo"],
+      interventions: ["TEV-53408 Dose A"],
+      completion: "2028-01-01",
+      certainty: "ESTIMATED",
+    },
+    {
+      id: "NCT2",
+      ticker: "teva",
+      sponsor: "Teva",
+      title: "Another TEV-53408 Dose B Study",
+      date: "2026-11-01",
+      status: "ACTIVE_NOT_RECRUITING",
+      phase: "PHASE2",
+      source: "https://example.com",
+      conditions: ["Celiac Disease"],
+      interventions: ["TEV-53408"],
+      completion: "2027-06-01",
+      certainty: "ESTIMATED",
+    },
+    {
+      id: "NCT3",
+      ticker: "teva",
+      sponsor: "Teva",
+      title: "Legacy Completed Study",
+      date: "2020-01-01",
+      status: "COMPLETED",
+      phase: "PHASE3",
+      source: "https://example.com",
+      conditions: ["Asthma"],
+      interventions: ["OLDDRUG"],
+      completion: "2019-01-01",
+      certainty: "ACTUAL",
+    },
+    {
+      id: "NCT4",
+      ticker: "teva",
+      sponsor: "Teva",
+      title: "Healthy Volunteer PK Study",
+      date: "2026-12-01",
+      status: "RECRUITING",
+      phase: "PHASE1",
+      source: "https://example.com",
+      conditions: ["Healthy"],
+      interventions: ["TEV-99999"],
+      completion: "2027-03-01",
+      certainty: "ESTIMATED",
+    },
+  ];
+  const res = runCompanyMcts(company, trials, [], { budget: 128, paths: 30, seed: 11 });
+  assert.equal(res.programs.length, 1);
+  assert.match(res.programs[0].label, /TEV-53408/);
 });

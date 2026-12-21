@@ -169,9 +169,9 @@ export function classifyArchetype(
 
 export function remainingYears(
   expiryIso: string | null | undefined,
-  asOfIso: string,
+  asOfIso: string | null | undefined,
 ): number | null {
-  if (!expiryIso) return null;
+  if (!expiryIso || !asOfIso) return null;
   const exp = Date.parse(expiryIso + "T00:00:00Z");
   const ref = Date.parse(asOfIso + "T00:00:00Z");
   if (!Number.isFinite(exp) || !Number.isFinite(ref)) return null;
@@ -203,6 +203,114 @@ export function matchesHorizon(
   return true;
 }
 
+export type DataQualityGrade = "A" | "B" | "C" | "D" | "E";
+
+export const DATA_QUALITY_GRADES: Record<
+  DataQualityGrade,
+  { grade: DataQualityGrade; label: string; shortLabel: string; description: string }
+> = {
+  A: {
+    grade: "A",
+    label: "Disclosed (Company SEC)",
+    shortLabel: "Grade A · Disclosed",
+    description: "Directly reported product-level revenue from company SEC filings.",
+  },
+  B: {
+    grade: "B",
+    label: "Traceable External Estimate",
+    shortLabel: "Grade B · External Est.",
+    description: "Rounded estimate anchored to traceable external industry disclosures.",
+  },
+  C: {
+    grade: "C",
+    label: "Scenario / Archetype Model",
+    shortLabel: "Grade C · Modeled",
+    description: "Bottom-up model built from therapeutic category assumptions or user inputs.",
+  },
+  D: {
+    grade: "D",
+    label: "Company Revenue Allocation",
+    shortLabel: "Grade D · SEC Allocation",
+    description:
+      "Illustrative top-down allocation of company-wide SEC revenue across active mature products — NOT product-level SEC disclosure.",
+  },
+  E: {
+    grade: "E",
+    label: "Insufficient Data",
+    shortLabel: "Grade E · N/A",
+    description:
+      "Discontinued, newly approved (<6 months, no mature sales history), or missing company SEC revenue anchor.",
+  },
+};
+
+export function roundToSigFigs(value: number, sigFigs = 2): number {
+  if (!Number.isFinite(value) || value === 0) return 0;
+  const sign = value < 0 ? -1 : 1;
+  const abs = Math.abs(value);
+  const mag = Math.pow(10, Math.floor(Math.log10(abs)) - (sigFigs - 1));
+  return sign * Math.round(abs / mag) * mag;
+}
+
+function fmtCompactUsd(v: number, maxDecimals = 2): string {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    notation: Math.abs(v) >= 1e6 ? "compact" : "standard",
+    maximumFractionDigits: Math.abs(v) >= 1e6 ? maxDecimals : 0,
+  }).format(v);
+}
+
+/**
+ * Format monetary values strictly according to Data Quality Grade (A-E)
+ * so lower-grade allocations never imply false two-decimal precision.
+ */
+export function formatQualityUsd(
+  amountUsd: number | null | undefined,
+  grade: DataQualityGrade,
+  lowUsd?: number | null,
+  highUsd?: number | null,
+): string {
+  if (grade === "E" || amountUsd === null || amountUsd === undefined || !Number.isFinite(amountUsd) || amountUsd <= 0) {
+    return "N/A";
+  }
+  if (grade === "A") return fmtCompactUsd(amountUsd, 2);
+  if (grade === "B") return `~${fmtCompactUsd(roundToSigFigs(amountUsd, 2), 1)}`;
+  const lo = roundToSigFigs(lowUsd && lowUsd > 0 ? lowUsd : amountUsd * 0.65, 2);
+  const hi = roundToSigFigs(highUsd && highUsd > 0 ? highUsd : amountUsd * 1.35, 2);
+  if (lo <= 0 || hi <= 0) return "N/A";
+  return `${fmtCompactUsd(lo, 1)}–${fmtCompactUsd(hi, 1)}`;
+}
+
+/**
+ * Exact Wilson score 95% confidence interval and binomial standard error
+ * for Monte Carlo event rates (captures sampling error only).
+ */
+export function wilsonCi95(count: number, total: number): {
+  ratePct: number;
+  lowPct: number;
+  highPct: number;
+  sePct: number;
+} {
+  if (!Number.isFinite(total) || total <= 0) {
+    return { ratePct: 0, lowPct: 0, highPct: 0, sePct: 0 };
+  }
+  const n = total;
+  const k = Math.max(0, Math.min(n, count));
+  const p = k / n;
+  const z = 1.959963984540054;
+  const z2 = z * z;
+  const denom = 1 + z2 / n;
+  const center = (p + z2 / (2 * n)) / denom;
+  const margin = (z * Math.sqrt((p * (1 - p) + z2 / (4 * n)) / n)) / denom;
+  const se = Math.sqrt((p * (1 - p)) / n);
+  return {
+    ratePct: p * 100,
+    lowPct: Math.max(0, center - margin) * 100,
+    highPct: Math.min(1, center + margin) * 100,
+    sePct: se * 100,
+  };
+}
+
 export type ModeledProduct = {
   key: string;
   drug: PublicDrug;
@@ -211,11 +319,20 @@ export type ModeledProduct = {
   estSalesUsd: number;
   estMarginPct: number;
   estDcfUsd: number;
+  salesRangeLowUsd: number | null;
+  salesRangeHighUsd: number | null;
+  dcfRangeLowUsd: number | null;
+  dcfRangeHighUsd: number | null;
+  qualityGrade: DataQualityGrade;
+  qualityLabel: string;
+  qualityReason: string;
+  isBiosimilar: boolean;
+  launchAgeYears: number | null;
   eligiblePatients: number;
   treatedSharePct: number;
   annualPriceUsd: number;
   decayAfterCliff: number;
-  basis: "SEC revenue-anchored" | "Archetype benchmark" | "Discontinued";
+  basis: "SEC revenue-anchored" | "Archetype benchmark" | "Insufficient data" | "Discontinued";
 };
 
 export function tenYearDcf(
@@ -255,62 +372,155 @@ export function modelCompanyProducts(
     );
     const rem = remainingYears(drug.protectionExpiry, asOf);
     const discontinued = drug.status === "Discontinued";
+    const pathway = drug.regulatoryPathway || drug.applType || "Unknown";
+    const isBiosimilar = pathway.includes("351(k)");
+    const isRefBiologic = pathway === "BLA 351(a)";
+    const isGeneric = drug.applType === "ANDA";
+    const launchAgeYears = drug.approvalDate
+      ? remainingYears(asOf, drug.approvalDate)
+      : null;
+    const tooNew = launchAgeYears !== null && launchAgeYears < 0.5;
+    const rampFactor =
+      launchAgeYears === null
+        ? 1.0
+        : launchAgeYears < 0.5
+          ? 0
+          : launchAgeYears < 1.5
+            ? 0.35
+            : launchAgeYears < 2.5
+              ? 0.7
+              : 1.0;
+
     let weight = 0;
-    if (!discontinued) {
-      if (drug.applType === "ANDA") weight = 0.35;
-      else if (rem !== null && rem > 0) {
+    if (!discontinued && !tooNew) {
+      if (isGeneric) {
+        weight = 0.35 * rampFactor;
+      } else if (isBiosimilar) {
+        weight = 0.55 * rampFactor;
+      } else if (rem !== null && rem > 0) {
         weight =
-          3.4 +
-          Math.min(2.5, (drug.patentCount ?? 0) * 0.25) +
-          (drug.applType === "BLA" ? 1.2 : 0);
+          (3.4 +
+            Math.min(2.5, (drug.patentCount ?? 0) * 0.25) +
+            (isRefBiologic ? 1.2 : 0)) *
+          rampFactor;
+      } else if (isRefBiologic) {
+        // 351(a) without verified Purple Book expiry: conservative weight
+        weight = 2.4 * rampFactor;
       } else {
-        weight = 1.15;
+        weight = 1.15 * rampFactor;
       }
     }
-    return { drug, archetype, rem, discontinued, weight };
+    return {
+      drug,
+      archetype,
+      rem,
+      discontinued,
+      pathway,
+      isBiosimilar,
+      isRefBiologic,
+      isGeneric,
+      launchAgeYears,
+      tooNew,
+      weight,
+    };
   });
 
   const totalWeight = meta.reduce((s, m) => s + m.weight, 0);
   const useSec = secRev !== null && secRev > 0 && totalWeight > 0;
 
   return meta.map((m) => {
-    const { drug, archetype, rem, discontinued, weight } = m;
-    const isGeneric = drug.applType === "ANDA";
+    const {
+      drug,
+      archetype,
+      rem,
+      discontinued,
+      pathway,
+      isBiosimilar,
+      isRefBiologic,
+      isGeneric,
+      launchAgeYears,
+      tooNew,
+      weight,
+    } = m;
+
     const margin =
       secMargin !== null
         ? isGeneric
           ? Math.min(secMargin, 22)
-          : secMargin
-        : archetype.marginPct;
-    const decay =
-      drug.applType === "BLA"
+          : isBiosimilar
+            ? Math.min(secMargin, 24)
+            : secMargin
+        : isBiosimilar
+          ? Math.min(archetype.marginPct, 24)
+          : archetype.marginPct;
+
+    const decay = isBiosimilar
+      ? 0.3
+      : isRefBiologic
         ? Math.min(archetype.decayAfterCliff, 0.28)
         : archetype.decayAfterCliff;
 
     let sales = 0;
-    let basis: ModeledProduct["basis"] = "Discontinued";
-    if (!discontinued) {
-      if (useSec) {
-        sales = secRev! * (weight / totalWeight);
-        basis = "SEC revenue-anchored";
-      } else {
-        const protBoost = rem !== null && rem > 0 ? 1.35 : 0.65;
-        const genericScale = isGeneric ? 0.4 : 1;
-        sales =
-          archetype.eligiblePatients *
-          (archetype.treatedSharePct / 100) *
-          archetype.annualPriceUsd *
-          0.18 *
-          protBoost *
-          genericScale;
-        basis = "Archetype benchmark";
+    let dcf = 0;
+    let qualityGrade: DataQualityGrade = "E";
+    let qualityReason = "";
+    let basis: ModeledProduct["basis"] = "Insufficient data";
+
+    if (discontinued) {
+      basis = "Discontinued";
+      qualityGrade = "E";
+      qualityReason = "Product marked Discontinued in Drugs@FDA.";
+    } else if (tooNew) {
+      basis = "Insufficient data";
+      qualityGrade = "E";
+      qualityReason = `Newly approved (${drug.approvalDate}; <6 months since FDA approval). Insufficient commercial history to estimate sales.`;
+    } else if (!useSec) {
+      basis = "Insufficient data";
+      qualityGrade = "E";
+      qualityReason =
+        "No company-level SEC revenue available to anchor an allocation. Use the Scenario Calculator (Grade C) to model custom assumptions.";
+    } else {
+      sales = secRev! * (weight / totalWeight);
+      basis = "SEC revenue-anchored";
+      qualityGrade = "D";
+
+      const runway =
+        rem !== null
+          ? Math.max(0, rem)
+          : isGeneric || isBiosimilar
+            ? 0
+            : isRefBiologic
+              ? launchAgeYears !== null && launchAgeYears < 7
+                ? 5
+                : 2
+              : 0;
+      dcf = tenYearDcf(sales, margin, runway, decay, discountRate);
+
+      const notes: string[] = [
+        "Illustrative top-down allocation of company SEC revenue (not product-level reported sales).",
+      ];
+      if (isBiosimilar) {
+        notes.push(
+          `Classified as ${pathway}${drug.referenceProduct ? ` referencing ${drug.referenceProduct}` : ""}; no 12Y reference exclusivity applied.`,
+        );
+      } else if (isRefBiologic && rem === null) {
+        notes.push(
+          `Purple Book exclusivity date unverified; conservative ${runway}Y commercial runway assumed.`,
+        );
+      } else if (rem === null && !isGeneric) {
+        notes.push("No active Orange Book / Purple Book expiry date verified.");
       }
+      if (launchAgeYears !== null && launchAgeYears < 2.5) {
+        notes.push(`Early launch ramp factor applied (${launchAgeYears.toFixed(1)}y post-approval).`);
+      }
+      qualityReason = notes.join(" ");
     }
 
-    const runway = rem !== null ? Math.max(0, rem) : isGeneric ? 10 : 0;
-    const dcf = tenYearDcf(sales, margin, runway, decay, discountRate);
+    const salesRangeLowUsd = qualityGrade === "D" && sales > 0 ? sales * 0.65 : null;
+    const salesRangeHighUsd = qualityGrade === "D" && sales > 0 ? sales * 1.35 : null;
+    const dcfRangeLowUsd = qualityGrade === "D" && dcf > 0 ? dcf * 0.65 : null;
+    const dcfRangeHighUsd = qualityGrade === "D" && dcf > 0 ? dcf * 1.35 : null;
 
-    // Express implied patient funnel consistent with sales when active
     const annualPriceUsd = archetype.annualPriceUsd;
     const treatedSharePct = archetype.treatedSharePct;
     const impliedEligible =
@@ -329,6 +539,15 @@ export function modelCompanyProducts(
       estSalesUsd: sales,
       estMarginPct: margin,
       estDcfUsd: dcf,
+      salesRangeLowUsd,
+      salesRangeHighUsd,
+      dcfRangeLowUsd,
+      dcfRangeHighUsd,
+      qualityGrade,
+      qualityLabel: DATA_QUALITY_GRADES[qualityGrade].shortLabel,
+      qualityReason,
+      isBiosimilar,
+      launchAgeYears,
       eligiblePatients: impliedEligible,
       treatedSharePct,
       annualPriceUsd,
@@ -370,9 +589,13 @@ export type CompanyValuationSummary = {
   pipelineP50Usd: number;
   pipelineP90Usd: number;
   pipelineRnpvPolicyMeanUsd: number;
+  pipelineRnpvPolicySeUsd?: number;
   pipelineStaticRnpvUsd: number;
   cashBudgetUsd: number;
   cashDepletionRatePct: number;
+  rnpvDepletionRatePct?: number;
+  policyDiffMeanUsd?: number;
+  policyDiffSeUsd?: number;
   mctsOptimalAction: string;
   programs: PipelineProgramModel[];
 };
@@ -402,9 +625,59 @@ const BACKBONE_COMPARATORS = [
   "etoposide",
   "vincristine",
   "rituximab",
+  "pembrolizumab",
+  "nivolumab",
+  "atezolizumab",
+  "durvalumab",
+  "ipilimumab",
+  "bevacizumab",
+  "trastuzumab",
+  "lenalidomide",
+  "chemotherapy",
+  "placebo",
+  "saline",
   "standard of care",
   "methylprednisolone",
+  "albuterol",
+  "fluticasone",
+  "budesonide",
+  "formoterol",
 ];
+
+function isHealthyVolunteerTrial(t: RegistryTrial): boolean {
+  return (
+    t.conditions.length > 0 &&
+    t.conditions.every((c) => /healthy/i.test(c))
+  );
+}
+
+function normalizeProgramStem(name: string): string {
+  return name
+    .toLowerCase()
+    .replaceAll("®", "")
+    .replace(/\b(dose\s*regimen\s*[a-z0-9]+|dose\s*[a-z0-9]+|low\s*dose|high\s*dose|regimen\s*[a-z0-9]+|cohort\s*[a-z0-9]+|monotherapy|combination|oral|iv|subcutaneous|injection|tablet|capsule|powder|solution|suspension)\b/gi, " ")
+    .replace(/\b\d+(\.\d+)?\s*(mg|mcg|g|ml|iu|units?)\b/gi, " ")
+    .replace(/[^a-z0-9-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function selectLeadIntervention(t: RegistryTrial): string {
+  const ivs = t.interventions || [];
+  // Prefer sponsor investigational asset code (e.g. TEV-48574, ABBV-399) in interventions or title
+  const codeRe = /\b[A-Z]{2,6}-\d{3,6}\b/;
+  const codeIv = ivs.find((x) => codeRe.test(x));
+  if (codeIv) {
+    const m = codeIv.match(codeRe);
+    if (m) return m[0].toUpperCase();
+  }
+  const titleMatch = t.title.match(codeRe);
+  if (titleMatch) return titleMatch[0].toUpperCase();
+  const nonBackbone = ivs.find(
+    (x) => !BACKBONE_COMPARATORS.some((b) => x.toLowerCase().includes(b)),
+  );
+  return nonBackbone || ivs[0] || t.id;
+}
 
 function parseStage(phase: string, status: string): number {
   if (/PHASE\s*4|APPROVED/i.test(phase)) return 3;
@@ -467,16 +740,16 @@ export function runCompanyMcts(
     Math.pow(1 + rate, -q / 4),
   );
 
-  // Prioritize active trials & higher phases first; pick novel lead molecule over backbone chemo
-  const sortedTrials = trials.slice().sort((a, b) => {
-    const actA = ACTIVE_STATUSES.has(a.status) ? 1 : 0;
-    const actB = ACTIVE_STATUSES.has(b.status) ? 1 : 0;
-    if (actB !== actA) return actB - actA;
-    const stB = parseStage(b.phase, b.status);
-    const stA = parseStage(a.phase, a.status);
-    if (stB !== stA) return stB - stA;
-    return b.date.localeCompare(a.date);
-  });
+  // Strictly filter to ACTIVE interventional trials (no COMPLETED / TERMINATED / WITHDRAWN / healthy PK)
+  const sortedTrials = trials
+    .filter((t) => ACTIVE_STATUSES.has(t.status) && !isHealthyVolunteerTrial(t))
+    .slice()
+    .sort((a, b) => {
+      const stB = parseStage(b.phase, b.status);
+      const stA = parseStage(a.phase, a.status);
+      if (stB !== stA) return stB - stA;
+      return b.date.localeCompare(a.date);
+    });
 
   const seenIntervention = new Set<string>();
   const rawPrograms: {
@@ -490,13 +763,8 @@ export function runCompanyMcts(
   }[] = [];
 
   for (const t of sortedTrials) {
-    const iv =
-      t.interventions.find(
-        (x) => !BACKBONE_COMPARATORS.some((b) => x.toLowerCase().includes(b)),
-      ) ||
-      t.interventions[0] ||
-      t.id;
-    const key = iv.toLowerCase();
+    const iv = selectLeadIntervention(t);
+    const key = normalizeProgramStem(iv) || iv.toLowerCase();
     if (seenIntervention.has(key)) continue;
     seenIntervention.add(key);
     const arch = classifyArchetype(
@@ -539,9 +807,13 @@ export function runCompanyMcts(
       pipelineP50Usd: 0,
       pipelineP90Usd: 0,
       pipelineRnpvPolicyMeanUsd: 0,
+      pipelineRnpvPolicySeUsd: 0,
       pipelineStaticRnpvUsd: 0,
       cashBudgetUsd,
       cashDepletionRatePct: 0,
+      rnpvDepletionRatePct: 0,
+      policyDiffMeanUsd: 0,
+      policyDiffSeUsd: 0,
       mctsOptimalAction:
         products.length > 0
           ? "Harvest active commercial franchise cash flows"
@@ -643,7 +915,13 @@ export function runCompanyMcts(
     let bestV = 0;
     for (const a of acts) {
       if (a < 0) continue;
-      const [v] = analyticProgram(a, s.jobs[a][0], s.q, horizon);
+      const k = s.jobs[a][0];
+      const cost = rawPrograms[a].arch.stageCostUsd[k] * costMult;
+      const durQ = rawPrograms[a].arch.stageDurationQ[k] + delayAddQ;
+      // Overhead survival reserve ensures fair benchmark without suicidal 1-quarter insolvency
+      const reserve = quarterlyOverhead * Math.min(durQ, horizon - s.q);
+      if (cost + reserve > s.cash) continue;
+      const [v] = analyticProgram(a, k, s.q, horizon);
       if (v > bestV) {
         bestV = v;
         bestA = a;
@@ -787,10 +1065,12 @@ export function runCompanyMcts(
   );
   const rootSearch = chooseMcts(initial, scaleRef);
 
-  // Run fast CRN comparison paths for MCTS (from root + greedy/rNPV follow-through vs full static rNPV)
+  // Run paired CRN comparison paths for MCTS vs fair cash-constrained Static rNPV policy
   const mctsVals: number[] = [];
-  let rnpvSum = 0;
+  const rnpvVals: number[] = [];
+  const diffVals: number[] = [];
   let mctsDepleted = 0;
+  let rnpvDepleted = 0;
   for (let p = 0; p < nPaths; p++) {
     const tbl = rawPrograms.map(() => [rng(), rng(), rng(), rng()]);
     const dr = (i: number, st: number, pr: number) => tbl[i][st] < pr;
@@ -803,7 +1083,8 @@ export function runCompanyMcts(
       valR += r;
       sR = ns;
     }
-    rnpvSum += valR;
+    if (sR.ruined) rnpvDepleted++;
+    rnpvVals.push(valR);
 
     let sM = initial;
     let valM = 0;
@@ -818,13 +1099,23 @@ export function runCompanyMcts(
     }
     if (sM.ruined) mctsDepleted++;
     mctsVals.push(valM);
+    diffVals.push(valM - valR);
   }
 
-  const mctsMean = mctsVals.reduce((a, b) => a + b, 0) / nPaths;
-  const mctsVar =
-    mctsVals.reduce((s, x) => s + (x - mctsMean) ** 2, 0) /
-    Math.max(1, nPaths - 1);
-  const mctsSe = Math.sqrt(mctsVar / nPaths);
+  const meanOf = (arr: number[]) => arr.reduce((a, b) => a + b, 0) / arr.length;
+  const seOf = (arr: number[], mu: number) =>
+    Math.sqrt(
+      arr.reduce((s, x) => s + (x - mu) ** 2, 0) /
+        Math.max(1, arr.length - 1) /
+        arr.length,
+    );
+
+  const mctsMean = meanOf(mctsVals);
+  const mctsSe = seOf(mctsVals, mctsMean);
+  const rnpvMean = meanOf(rnpvVals);
+  const rnpvSe = seOf(rnpvVals, rnpvMean);
+  const diffMean = meanOf(diffVals);
+  const diffSe = seOf(diffVals, diffMean);
   const sortedM = mctsVals.slice().sort((a, b) => a - b);
   const bestAct = rootSearch.action;
   const mctsOptimalAction =
@@ -842,10 +1133,14 @@ export function runCompanyMcts(
     pipelineP10Usd: sortedM[Math.floor(0.1 * (nPaths - 1))],
     pipelineP50Usd: sortedM[Math.floor(0.5 * (nPaths - 1))],
     pipelineP90Usd: sortedM[Math.floor(0.9 * (nPaths - 1))],
-    pipelineRnpvPolicyMeanUsd: rnpvSum / nPaths,
+    pipelineRnpvPolicyMeanUsd: rnpvMean,
+    pipelineRnpvPolicySeUsd: rnpvSe,
     pipelineStaticRnpvUsd: staticAnalyticRnpvUsd,
     cashBudgetUsd,
     cashDepletionRatePct: (mctsDepleted / nPaths) * 100,
+    rnpvDepletionRatePct: (rnpvDepleted / nPaths) * 100,
+    policyDiffMeanUsd: diffMean,
+    policyDiffSeUsd: diffSe,
     mctsOptimalAction,
     programs: rawPrograms.map((p, i) => {
       const visits = rootSearch.visits[i] ?? 0;

@@ -19,7 +19,7 @@ import { Table } from "./Records";
 import { SpotIllustration } from "./SpotIllustration";
 import { StudyModal } from "./StudyModal";
 import { stockLink } from "./StockDesk";
-import { modelCompanyProducts } from "../lib/valuation";
+import { formatQualityUsd, modelCompanyProducts } from "../lib/valuation";
 
 function compactNum(v: number | null | undefined) {
   if (v == null || !Number.isFinite(v)) return "—";
@@ -846,15 +846,31 @@ export function DiseaseDetailView({
                         )}
                       </td>
                       <td className="num">
-                        <strong>{usd(item.modeled.estSalesUsd)}</strong>
+                        <strong>
+                          {formatQualityUsd(
+                            item.modeled.estSalesUsd,
+                            item.modeled.qualityGrade,
+                            item.modeled.salesRangeLowUsd,
+                            item.modeled.salesRangeHighUsd,
+                          )}
+                        </strong>
                         <small className="subline muted">
-                          {item.modeled.basis}
+                          {item.modeled.qualityLabel}
                         </small>
                       </td>
                       <td className="num">
-                        <strong>{usd(item.modeled.estDcfUsd)}</strong>
+                        <strong>
+                          {formatQualityUsd(
+                            item.modeled.estDcfUsd,
+                            item.modeled.qualityGrade,
+                            item.modeled.dcfRangeLowUsd,
+                            item.modeled.dcfRangeHighUsd,
+                          )}
+                        </strong>
                         <small className="subline muted">
-                          {item.modeled.estMarginPct.toFixed(0)}% margin
+                          {item.modeled.qualityGrade !== "E" && item.modeled.estSalesUsd > 0
+                            ? `${item.modeled.estMarginPct.toFixed(0)}% margin`
+                            : "No active est."}
                         </small>
                       </td>
                     </tr>

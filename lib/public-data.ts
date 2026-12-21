@@ -31,6 +31,7 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
         .map((c) => String(c.name)),
     );
     const enriched = prodCols.has("protection_expiry");
+    const hasPathway = prodCols.has("regulatory_pathway");
     for (const p of db
       .prepare("SELECT * FROM products ORDER BY name,application")
       .all()) {
@@ -54,6 +55,13 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
               protectionKind: strOrNull(p.protection_kind),
               patentCount:
                 typeof p.patent_count === "number" ? p.patent_count : 0,
+            }
+          : {}),
+        ...(hasPathway
+          ? {
+              regulatoryPathway: strOrNull(p.regulatory_pathway),
+              orphanExclusivityExpiry: strOrNull(p.orphan_exclusivity_expiry),
+              referenceProduct: strOrNull(p.reference_product),
             }
           : {}),
       });

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { PublicCompany } from "../lib/public-types";
 import type { ClosePoint, RegistryTrial } from "../lib/coverage-types";
 import {
+  formatQualityUsd,
   matchesHorizon,
   modelCompanyProducts,
   type HorizonFilter,
@@ -288,9 +289,14 @@ function Products({
                           >
                             <strong>{d.name}</strong>
                           </button>
-                          {d.applType && (
+                          {(d.regulatoryPathway || d.applType) && (
                             <span className="badge badge-neutral">
-                              {d.applType}
+                              {d.regulatoryPathway || d.applType}
+                            </span>
+                          )}
+                          {d.referenceProduct && (
+                            <span className="badge badge-accent">
+                              Ref: {d.referenceProduct}
                             </span>
                           )}
                           {d.status && (
@@ -337,29 +343,56 @@ function Products({
                                 : ""}{" "}
                               {d.protectionKind ? `· ${d.protectionKind}` : ""}
                             </small>
+                            {d.orphanExclusivityExpiry && (
+                              <small className="subline" style={{ color: "var(--accent-ink)" }}>
+                                Orphan: {d.orphanExclusivityExpiry}
+                              </small>
+                            )}
                           </div>
                         ) : (
-                          "—"
-                        )}
-                      </td>
-                      <td className="num">
-                        {item.estSalesUsd > 0 ? (
                           <div>
-                            <strong>{compactUsd(item.estSalesUsd)}</strong>
-                            <small className="subline">Est.</small>
+                            <span className="badge badge-neutral">Unverified</span>
+                            {d.protectionKind && (
+                              <small className="subline">{d.protectionKind}</small>
+                            )}
                           </div>
-                        ) : (
-                          "—"
                         )}
                       </td>
                       <td className="num">
-                        {item.estSalesUsd > 0
+                        {item.qualityGrade !== "E" && item.estSalesUsd > 0 ? (
+                          <div>
+                            <strong>
+                              {formatQualityUsd(
+                                item.estSalesUsd,
+                                item.qualityGrade,
+                                item.salesRangeLowUsd,
+                                item.salesRangeHighUsd,
+                              )}
+                            </strong>
+                            <small className="subline">{item.qualityLabel}</small>
+                          </div>
+                        ) : (
+                          <div>
+                            <span className="muted">N/A</span>
+                            <small className="subline">Grade E</small>
+                          </div>
+                        )}
+                      </td>
+                      <td className="num">
+                        {item.qualityGrade !== "E" && item.estSalesUsd > 0
                           ? `${item.estMarginPct.toFixed(1)}%`
                           : "—"}
                       </td>
                       <td className="num">
                         <div style={{ display: "inline-grid", gap: "4px", justifyItems: "end" }}>
-                          <strong>{compactUsd(item.estDcfUsd)}</strong>
+                          <strong>
+                            {formatQualityUsd(
+                              item.estDcfUsd,
+                              item.qualityGrade,
+                              item.dcfRangeLowUsd,
+                              item.dcfRangeHighUsd,
+                            )}
+                          </strong>
                           <button
                             type="button"
                             className="small"

@@ -11,11 +11,15 @@ import {
 } from "react";
 import type { Coverage, RegistryTrial } from "../lib/coverage-types";
 import type { PublicCompany } from "../lib/public-types";
+import Link from "next/link";
 import {
+  formatQualityUsd,
   modelCompanyProducts,
   runCompanyMcts,
   tenYearDcf,
+  wilsonCi95,
   type CompanyValuationSummary,
+  type DataQualityGrade,
   type ScenarioMode,
 } from "../lib/valuation";
 import { SpotIllustration } from "./SpotIllustration";
@@ -38,9 +42,15 @@ type FocusItem = {
   archetype: string;
   expiry: string;
   sales: number;
+  salesLow?: number | null;
+  salesHigh?: number | null;
   margin: number;
   pos: number;
   value: number;
+  valueLow?: number | null;
+  valueHigh?: number | null;
+  qualityGrade: DataQualityGrade;
+  qualityLabel: string;
   visits: number | null;
   visitSharePct: number;
   eligiblePatients: number;
@@ -158,13 +168,19 @@ function ValuationResults({
         kind: "product",
         key: "p:" + p.key,
         name: p.drug.name,
-        stage: `${p.drug.applType || "FDA"} · ${p.drug.status || "Listed"}`,
+        stage: `${p.drug.regulatoryPathway || p.drug.applType || "FDA"} · ${p.drug.status || "Listed"}`,
         archetype: p.archetype.name,
-        expiry: p.drug.protectionExpiry || "Unprotected",
+        expiry: p.drug.protectionExpiry || (p.drug.regulatoryPathway?.includes("351(k)") ? "Biosimilar (No 12Y)" : "Unverified"),
         sales: p.estSalesUsd,
+        salesLow: p.salesRangeLowUsd,
+        salesHigh: p.salesRangeHighUsd,
         margin: p.estMarginPct,
         pos: 100,
         value: p.estDcfUsd,
+        valueLow: p.dcfRangeLowUsd,
+        valueHigh: p.dcfRangeHighUsd,
+        qualityGrade: p.qualityGrade,
+        qualityLabel: p.qualityLabel,
         visits: null,
         visitSharePct: 0,
         eligiblePatients: p.eligiblePatients,
@@ -173,9 +189,7 @@ function ValuationResults({
         runwayYears:
           p.remainingProtectionYears !== null
             ? Math.max(0, Number(p.remainingProtectionYears.toFixed(1)))
-            : p.drug.applType === "ANDA"
-              ? 10
-              : 0,
+            : 0,
         decayAfterCliff: p.decayAfterCliff,
         source: p.drug.source,
       }));
@@ -187,9 +201,15 @@ function ValuationResults({
       archetype: prog.archetype.name,
       expiry: "~9Y post-launch",
       sales: prog.peakSalesUsd,
+      salesLow: prog.peakSalesUsd * 0.65,
+      salesHigh: prog.peakSalesUsd * 1.35,
       margin: prog.marginPct,
       pos: prog.cumulativePosPct,
       value: prog.analyticRnpvUsd,
+      valueLow: prog.analyticRnpvUsd > 0 ? prog.analyticRnpvUsd * 0.65 : null,
+      valueHigh: prog.analyticRnpvUsd > 0 ? prog.analyticRnpvUsd * 1.35 : null,
+      qualityGrade: "C",
+      qualityLabel: "Grade C · Modeled",
       visits: prog.mctsVisits,
       visitSharePct: prog.visitSharePct ?? 0,
       eligiblePatients: prog.eligiblePatients,
@@ -281,8 +301,20 @@ function ValuationResults({
     mcts.commercialDcfUsd + Math.max(0, mcts.pipelineMctsMeanUsd);
   const sec = company.financials;
   const ci95 = (mcts.pipelineMctsSeUsd ?? 0) * 1.96;
+  const rnpvCi95 = (mcts.pipelineRnpvPolicySeUsd ?? 0) * 1.96;
   const policyDeltaUsd =
-    mcts.pipelineMctsMeanUsd - mcts.pipelineRnpvPolicyMeanUsd;
+    mcts.policyDiffMeanUsd !== undefined && mcts.policyDiffMeanUsd !== 0
+      ? mcts.policyDiffMeanUsd
+      : mcts.pipelineMctsMeanUsd - mcts.pipelineRnpvPolicyMeanUsd;
+  const policyDeltaCi95 = (mcts.policyDiffSeUsd ?? 0) * 1.96;
+  const mctsRuinCi = wilsonCi95(
+    Math.round((mcts.cashDepletionRatePct / 100) * mcts.paths),
+    mcts.paths,
+  );
+  const rnpvRuinCi = wilsonCi95(
+    Math.round(((mcts.rnpvDepletionRatePct ?? 0) / 100) * mcts.paths),
+    mcts.paths,
+  );
   const plainPriority = mcts.mctsOptimalAction.startsWith("Advance ")
     ? "🎯 Top R&D priority: " + mcts.mctsOptimalAction.slice("Advance ".length)
     : mcts.mctsOptimalAction.includes("Preserve R&D cash")
@@ -328,8 +360,8 @@ function ValuationResults({
           </span>
           <strong>{usd(mcts.pipelineMctsMeanUsd)}</strong>
           <small>
-            Cash shortfall risk: {mcts.cashDepletionRatePct.toFixed(1)}% ·
-            Standard static est.: {usd(mcts.pipelineRnpvPolicyMeanUsd)}
+            Cash shortfall: {mctsRuinCi.ratePct.toFixed(1)}% (95% CI {mctsRuinCi.lowPct.toFixed(1)}%–{mctsRuinCi.highPct.toFixed(1)}%) ·
+            Static rNPV policy: {usd(mcts.pipelineRnpvPolicyMeanUsd)}
           </small>
         </div>
         <div className="kpicard">
@@ -423,24 +455,60 @@ function ValuationResults({
           </div>
         </div>
 
-        <details className="sim-details">
-          <summary>How this simulation works &amp; advanced stats</summary>
+        <details className="sim-details" open>
+          <summary>Model Comparison, Statistical Confidence &amp; Fairness Audit</summary>
+          <div className="tablewrap" style={{ margin: "10px 0" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Model / Policy</th>
+                  <th className="num">Mean Value</th>
+                  <th className="num">95% MC CI</th>
+                  <th className="num">Cash Depletion (Wilson 95% CI)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Unconstrained Analytic rNPV (Sum)</td>
+                  <td className="num"><strong>{usd(mcts.pipelineStaticRnpvUsd)}</strong></td>
+                  <td className="num muted">Deterministic</td>
+                  <td className="num muted">Ignores cash limit</td>
+                </tr>
+                <tr>
+                  <td>Static rNPV Policy (Cash-Constrained)</td>
+                  <td className="num"><strong>{usd(mcts.pipelineRnpvPolicyMeanUsd)}</strong></td>
+                  <td className="num">±{usd(rnpvCi95)}</td>
+                  <td className="num">
+                    {rnpvRuinCi.ratePct.toFixed(1)}% [{rnpvRuinCi.lowPct.toFixed(1)}%, {rnpvRuinCi.highPct.toFixed(1)}%]
+                  </td>
+                </tr>
+                <tr>
+                  <td>Dynamic MCTS Policy ({mcts.rollouts.toLocaleString("en-US")} rollouts)</td>
+                  <td className="num"><strong>{usd(mcts.pipelineMctsMeanUsd)}</strong></td>
+                  <td className="num">±{usd(ci95)}</td>
+                  <td className="num">
+                    {mctsRuinCi.ratePct.toFixed(1)}% [{mctsRuinCi.lowPct.toFixed(1)}%, {mctsRuinCi.highPct.toFixed(1)}%]
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Paired Lift (MCTS − Static rNPV)</strong></td>
+                  <td className="num"><strong>{usd(policyDeltaUsd)}</strong></td>
+                  <td className="num">±{usd(policyDeltaCi95)}</td>
+                  <td className="num muted">SE ±{mctsRuinCi.sePct.toFixed(2)}% (n={mcts.paths})</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <p
             className="muted"
-            style={{ fontSize: "13px", marginBottom: "10px" }}
+            style={{ fontSize: "12.5px", marginBottom: "10px" }}
           >
-            Instead of assuming a company funds every trial blindly, SEEBIO
-            models <strong>Smart Staged Funding</strong> (Monte Carlo Tree
-            Search: <strong>{usd(mcts.pipelineMctsMeanUsd)}</strong>), which
-            prioritizes the highest-upside programs and pauses lower-return
-            trials if cash runs low — compared against{" "}
-            <strong>Fund-Everything Static Valuation</strong> (traditional rNPV:{" "}
-            <strong>{usd(mcts.pipelineRnpvPolicyMeanUsd)}</strong>, difference{" "}
-            <strong>{usd(policyDeltaUsd)}</strong>). Simulation precision: 95%
-            confidence margin <strong>±{usd(ci95)}</strong> across{" "}
-            <strong>{mcts.rollouts.toLocaleString("en-US")}</strong> decision
-            rollouts × <strong>{mcts.paths.toLocaleString("en-US")}</strong>{" "}
-            paired trial paths.
+            <strong>Engine Provenance:</strong>{" "}
+            {stored
+              ? "Offline Python precomputed database (scripts/precompute-mcts.py → database/mcts.sqlite)."
+              : "Live TypeScript mirror (lib/valuation.ts) matching the offline Python equations."}{" "}
+            <strong>Fairness Checks:</strong> Active deduplicated trials only (excludes Completed/Terminated/Withdrawn &amp; Healthy PK studies); identical quarterly cash flows &amp; discounting; paired Common Random Numbers (zero lookahead); overhead survival reserve on Static rNPV policy. Reported confidence intervals reflect <em>Monte Carlo sampling error only</em> (parameter uncertainty not included).{" "}
+            <Link href="/workspace?view=methodology">Read full Methodology →</Link>
           </p>
           <div className="toolbar" style={{ marginBottom: 0 }}>
             <label>
@@ -531,9 +599,26 @@ function ValuationResults({
                         </td>
                         <td style={{ whiteSpace: "nowrap" }}>{item.expiry}</td>
                         <td className="num">
-                          <strong>{usd(item.sales)}</strong>
+                          <strong>
+                            {item.kind === "product"
+                              ? formatQualityUsd(
+                                  item.sales,
+                                  item.qualityGrade,
+                                  item.salesLow,
+                                  item.salesHigh,
+                                )
+                              : formatQualityUsd(
+                                  item.sales,
+                                  "C",
+                                  item.salesLow,
+                                  item.salesHigh,
+                                )}
+                          </strong>
                           <small className="subline">
-                            {item.margin.toFixed(1)}% profit margin
+                            {item.qualityLabel}
+                            {item.qualityGrade !== "E" && item.sales > 0
+                              ? ` · ${item.margin.toFixed(0)}% margin`
+                              : ""}
                           </small>
                         </td>
                         <td className="num">
@@ -544,7 +629,16 @@ function ValuationResults({
                           )}
                         </td>
                         <td className="num">
-                          <strong>{usd(item.value)}</strong>
+                          <strong>
+                            {item.kind === "pipeline" && item.value < 0
+                              ? usd(item.value)
+                              : formatQualityUsd(
+                                  item.value,
+                                  item.qualityGrade,
+                                  item.valueLow,
+                                  item.valueHigh,
+                                )}
+                          </strong>
                         </td>
                         <td className="num">
                           {item.visits !== null ? (

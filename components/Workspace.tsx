@@ -16,6 +16,7 @@ import {
   DiseaseDetailView,
   DiseaseDirectoryView,
 } from "./DiseaseIntelligence";
+import { MethodologyView } from "./MethodologyView";
 import { findDiseaseGroup } from "../lib/disease-intel";
 import { Asset, EventRecord, url } from "./Records";
 const groups = [
@@ -405,6 +406,7 @@ export default function Workspace() {
         }}
       />
     );
+  else if (v === "methodology") content = <MethodologyView />;
   else content = <Information view={v} data={data} />;
   return (
     <div

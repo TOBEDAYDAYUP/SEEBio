@@ -1335,8 +1335,13 @@ function UnifiedOverview({
       <div className="splitgrid">
         <section className="panel">
           <div className="section-title" style={{ margin: "0 0 10px" }}>
-            <h2>🗓️ Upcoming clinical catalysts</h2>
-            <a href="/workspace?view=catalysts">View all →</a>
+            <div>
+              <h2>🗓️ Upcoming primary completions</h2>
+              <small className="muted" style={{ fontSize: "12px" }}>
+                ClinicalTrials.gov final endpoint collection dates (distinct from topline readouts)
+              </small>
+            </div>
+            <a href="/workspace?view=catalysts">Full timeline →</a>
           </div>
           <div className="catalyst-list">
             {upcomingCatalysts.map((t) => (
@@ -1370,7 +1375,7 @@ function UnifiedOverview({
                     {t.title}
                   </button>
                 </div>
-                <span className="badge badge-accent">{t.completion}</span>
+                <span className="badge badge-accent">PCD {t.completion}</span>
               </div>
             ))}
             {!upcomingCatalysts.length && (

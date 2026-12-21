@@ -66,8 +66,41 @@ BACKBONE_COMPARATORS = (
     "cyclophosphamide", "doxorubicin", "cisplatin", "carboplatin", "paclitaxel",
     "docetaxel", "gemcitabine", "oxaliplatin", "prednisone", "dexamethasone",
     "methotrexate", "fluorouracil", "5-fluorouracil", "leucovorin", "etoposide",
-    "vincristine", "rituximab", "standard of care", "methylprednisolone",
+    "vincristine", "rituximab", "pembrolizumab", "nivolumab", "atezolizumab",
+    "durvalumab", "ipilimumab", "bevacizumab", "trastuzumab", "lenalidomide",
+    "chemotherapy", "placebo", "saline", "standard of care", "methylprednisolone",
+    "albuterol", "fluticasone", "budesonide", "formoterol",
 )
+SPONSOR_CODE_RE = re.compile(r"\b[A-Z]{2,6}-\d{3,6}\b")
+
+
+def is_healthy_volunteer(t: dict) -> bool:
+    conds = t.get("conditions") or []
+    return bool(conds) and all("healthy" in c.lower() for c in conds)
+
+
+def normalize_program_stem(name: str) -> str:
+    s = name.lower().replace("®", " ")
+    s = re.sub(
+        r"\b(dose\s*regimen\s*[a-z0-9]+|dose\s*[a-z0-9]+|low\s*dose|high\s*dose|regimen\s*[a-z0-9]+|cohort\s*[a-z0-9]+|monotherapy|combination|oral|iv|subcutaneous|injection|tablet|capsule|powder|solution|suspension)\b",
+        " ",
+        s,
+    )
+    s = re.sub(r"\b\d+(\.\d+)?\s*(mg|mcg|g|ml|iu|units?)\b", " ", s)
+    s = re.sub(r"[^a-z0-9-]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def select_lead_intervention(t: dict) -> str:
+    ivs = t.get("interventions") or []
+    for x in ivs:
+        m = SPONSOR_CODE_RE.search(x)
+        if m:
+            return m.group(0).upper()
+    tm = SPONSOR_CODE_RE.search(t.get("title") or "")
+    if tm:
+        return tm.group(0).upper()
+    return next((x for x in ivs if not any(b in x.lower() for b in BACKBONE_COMPARATORS)), ivs[0] if ivs else t["nct"])
 
 
 def classify_archetype(text: str, appl_type: str | None = None) -> dict:
@@ -89,8 +122,8 @@ def classify_archetype(text: str, appl_type: str | None = None) -> dict:
     return ARCHETYPES["Specialty Pharma"]
 
 
-def remaining_years(expiry_iso: str | None, as_of_iso: str) -> float | None:
-    if not expiry_iso:
+def remaining_years(expiry_iso: str | None, as_of_iso: str | None) -> float | None:
+    if not expiry_iso or not as_of_iso:
         return None
     try:
         exp = datetime.date.fromisoformat(expiry_iso)
@@ -120,33 +153,51 @@ def model_commercial(drugs: list[dict], fin: dict | None, as_of: str, rate: floa
         arch = classify_archetype(f"{d['name']} {d.get('ingredient') or ''} {d.get('form') or ''}", d.get("appl_type"))
         rem = remaining_years(d.get("protection_expiry"), as_of)
         disc = d.get("marketing_status") == "Discontinued"
-        w = 0.0
-        if not disc:
-            if d.get("appl_type") == "ANDA":
-                w = 0.35
-            elif rem is not None and rem > 0:
-                w = 3.4 + min(2.5, (d.get("patent_count") or 0) * 0.25) + (1.2 if d.get("appl_type") == "BLA" else 0.0)
-            else:
-                w = 1.15
-        meta.append((d, arch, rem, disc, w))
+        pathway = d.get("regulatory_pathway") or d.get("appl_type") or "Unknown"
+        is_biosim = "351(k)" in pathway
+        is_ref_bio = pathway == "BLA 351(a)"
+        is_gen = d.get("appl_type") == "ANDA"
+        age_y = remaining_years(as_of, d.get("approval_date"))
+        too_new = age_y is not None and age_y < 0.5
+        ramp = 1.0 if age_y is None else (0.0 if too_new else (0.35 if age_y < 1.5 else (0.7 if age_y < 2.5 else 1.0)))
 
-    total_w = sum(x[4] for x in meta)
+        w = 0.0
+        if not disc and not too_new:
+            if is_gen:
+                w = 0.35 * ramp
+            elif is_biosim:
+                w = 0.55 * ramp
+            elif rem is not None and rem > 0:
+                w = (3.4 + min(2.5, (d.get("patent_count") or 0) * 0.25) + (1.2 if is_ref_bio else 0.0)) * ramp
+            elif is_ref_bio:
+                w = 2.4 * ramp
+            else:
+                w = 1.15 * ramp
+        meta.append((d, arch, rem, disc, too_new, is_biosim, is_ref_bio, is_gen, age_y, w))
+
+    total_w = sum(x[9] for x in meta)
     use_sec = bool(sec_rev and sec_rev > 0 and total_w > 0)
     total_dcf = 0.0
     cliff_5y_sales = 0.0
-    for d, arch, rem, disc, w in meta:
-        if disc:
+    if not use_sec:
+        return 0.0, 0.0
+    for d, arch, rem, disc, too_new, is_biosim, is_ref_bio, is_gen, age_y, w in meta:
+        if disc or too_new:
             continue
-        is_gen = d.get("appl_type") == "ANDA"
-        margin = (min(sec_margin, 22.0) if is_gen else sec_margin) if sec_margin is not None else arch["marginPct"]
-        decay = min(arch["decayAfterCliff"], 0.28) if d.get("appl_type") == "BLA" else arch["decayAfterCliff"]
-        if use_sec:
-            sales = sec_rev * (w / total_w)
+        if sec_margin is not None:
+            margin = min(sec_margin, 22.0) if is_gen else (min(sec_margin, 24.0) if is_biosim else sec_margin)
         else:
-            prot_boost = 1.35 if (rem is not None and rem > 0) else 0.65
-            gen_scale = 0.4 if is_gen else 1.0
-            sales = arch["eligiblePatients"] * (arch["treatedSharePct"] / 100.0) * arch["annualPriceUsd"] * 0.18 * prot_boost * gen_scale
-        runway = max(0.0, rem) if rem is not None else (10.0 if is_gen else 0.0)
+            margin = min(arch["marginPct"], 24.0) if is_biosim else arch["marginPct"]
+        decay = 0.30 if is_biosim else (min(arch["decayAfterCliff"], 0.28) if is_ref_bio else arch["decayAfterCliff"])
+        sales = sec_rev * (w / total_w)
+        if rem is not None:
+            runway = max(0.0, rem)
+        elif is_gen or is_biosim:
+            runway = 0.0
+        elif is_ref_bio:
+            runway = 5.0 if (age_y is not None and age_y < 7.0) else 2.0
+        else:
+            runway = 0.0
         total_dcf += ten_year_dcf(sales, margin, runway, decay, rate)
         if rem is not None and 0.0 <= rem <= 5.0:
             cliff_5y_sales += sales
@@ -178,11 +229,10 @@ def solve_company_scenario(task):
     base_cash = max(180e6, min(cash_raw * 0.45, 4_500e6)) if (cash_raw and cash_raw > 0) else 650e6
     cash_budget = base_cash * 0.5 if scenario == "tight" else base_cash
 
-    # Prioritize active studies first, then Phase 3/2/1
+    # Strictly include ACTIVE interventional trials only (no COMPLETED / TERMINATED / WITHDRAWN / healthy PK)
     sorted_trials = sorted(
-        trials,
+        [t for t in trials if t["status"] in ACTIVE_STATUSES and not is_healthy_volunteer(t)],
         key=lambda t: (
-            1 if t["status"] in ACTIVE_STATUSES else 0,
             parse_stage(t["phase"], t["status"]),
             t["updated"],
         ),
@@ -192,9 +242,8 @@ def solve_company_scenario(task):
     seen_iv = set()
     programs = []
     for t in sorted_trials:
-        ivs = t["interventions"] or []
-        lead = next((x for x in ivs if not any(b in x.lower() for b in BACKBONE_COMPARATORS)), ivs[0] if ivs else t["nct"])
-        key = lead.lower()
+        lead = select_lead_intervention(t)
+        key = normalize_program_stem(lead) or lead.lower()
         if key in seen_iv:
             continue
         seen_iv.add(key)
@@ -288,11 +337,17 @@ def solve_company_scenario(task):
             return -1
         avail = cash - overhead
         for i, (k, rem) in enumerate(jobs):
-            if 0 <= k < 4 and rem == 0 and programs[i]["arch"]["stageCostUsd"][k] * cost_mult <= avail:
-                v = analytic_tbl[i][k][q][0]
-                if v > best_v:
-                    best_v = v
-                    best_a = i
+            if 0 <= k < 4 and rem == 0:
+                a_spec = programs[i]["arch"]
+                cost = a_spec["stageCostUsd"][k] * cost_mult
+                dur_q = a_spec["stageDurationQ"][k] + delay_add
+                # Overhead survival reserve ensures fair benchmark without suicidal 1-quarter insolvency
+                reserve = overhead * min(dur_q, horizon - q)
+                if cost <= avail and cost + reserve <= cash:
+                    v = analytic_tbl[i][k][q][0]
+                    if v > best_v:
+                        best_v = v
+                        best_a = i
         return best_a
 
     scale_ref = max(100e6, max(p["payout"] * 0.25 for p in programs))
@@ -384,7 +439,9 @@ def solve_company_scenario(task):
 
     mcts_vals = []
     rnpv_vals = []
+    diff_vals = []
     ruined_cnt = 0
+    rnpv_ruined_cnt = 0
     for pi in range(paths):
         tbl = [[rng.random(), rng.random(), rng.random(), rng.random()] for _ in range(n_prog)]
         q, c, j, ru = 0, cash_budget, init_jobs, False
@@ -393,6 +450,8 @@ def solve_company_scenario(task):
             a = rnpv_act(q, c, j)
             q, c, j, ru, rw = step(q, c, j, a, tbl)
             vr += rw
+        if ru:
+            rnpv_ruined_cnt += 1
         rnpv_vals.append(vr)
 
         q, c, j, ru = 0, cash_budget, init_jobs, False
@@ -406,15 +465,20 @@ def solve_company_scenario(task):
         if ru:
             ruined_cnt += 1
         mcts_vals.append(vm)
+        diff_vals.append(vm - vr)
 
-    mcts_mean = sum(mcts_vals) / paths
-    mcts_var = sum((x - mcts_mean) ** 2 for x in mcts_vals) / max(1, paths - 1)
-    mcts_se = math.sqrt(mcts_var / paths)
+    def mean_se(xs):
+        mu = sum(xs) / len(xs)
+        var = sum((x - mu) ** 2 for x in xs) / max(1, len(xs) - 1)
+        return mu, math.sqrt(var / len(xs))
+
+    mcts_mean, mcts_se = mean_se(mcts_vals)
+    rnpv_mean, rnpv_se = mean_se(rnpv_vals)
+    diff_mean, diff_se = mean_se(diff_vals)
     s_m = sorted(mcts_vals)
     p10 = s_m[int(0.10 * (paths - 1))]
     p50 = s_m[int(0.50 * (paths - 1))]
     p90 = s_m[int(0.90 * (paths - 1))]
-    rnpv_mean = sum(rnpv_vals) / paths
     optimal_action = (
         f"Advance {programs[root_a]['label']} ({STAGE_NAMES[programs[root_a]['stage']]})"
         if root_a >= 0
@@ -461,8 +525,12 @@ def solve_company_scenario(task):
         p50,
         p90,
         rnpv_mean,
+        rnpv_se,
         static_rnpv_sum,
         (ruined_cnt / paths) * 100.0,
+        (rnpv_ruined_cnt / paths) * 100.0,
+        diff_mean,
+        diff_se,
         optimal_action,
         json.dumps(out_programs),
     )
@@ -483,14 +551,15 @@ def main():
     drugs_by_t: dict[str, list[dict]] = {}
     for r in pub.execute(
         """SELECT ticker, name, appl_type, ingredient, form, marketing_status,
-                  protection_expiry, patent_count
+                  approval_date, protection_expiry, patent_count, regulatory_pathway
            FROM products"""
     ):
         tid = str(r[0]).lower()
         drugs_by_t.setdefault(tid, []).append(
             dict(
                 name=r[1], appl_type=r[2], ingredient=r[3], form=r[4],
-                marketing_status=r[5], protection_expiry=r[6], patent_count=r[7] or 0,
+                marketing_status=r[5], approval_date=r[6], protection_expiry=r[7],
+                patent_count=r[8] or 0, regulatory_pathway=r[9],
             )
         )
 
@@ -547,8 +616,12 @@ def main():
                     mcts_p50_usd REAL NOT NULL,
                     mcts_p90_usd REAL NOT NULL,
                     rnpv_mean_usd REAL NOT NULL,
+                    rnpv_se_usd REAL NOT NULL,
                     static_rnpv_usd REAL NOT NULL,
                     ruin_pct REAL NOT NULL,
+                    rnpv_ruin_pct REAL NOT NULL,
+                    diff_mean_usd REAL NOT NULL,
+                    diff_se_usd REAL NOT NULL,
                     optimal_action TEXT NOT NULL,
                     programs_json TEXT NOT NULL,
                     PRIMARY KEY (ticker, scenario)
@@ -556,7 +629,7 @@ def main():
                 """
             )
             db.executemany(
-                "INSERT INTO company_mcts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "INSERT INTO company_mcts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 results,
             )
         os.replace(path, OUT_DB)

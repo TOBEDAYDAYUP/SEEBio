@@ -13,6 +13,9 @@ export type PublicDrug = {
   protectionExpiry?: string | null;
   protectionKind?: string | null;
   patentCount?: number;
+  regulatoryPathway?: string | null;
+  orphanExclusivityExpiry?: string | null;
+  referenceProduct?: string | null;
 };
 
 export type CompanyFinancials = {

@@ -3,23 +3,17 @@
 import { useEffect, useMemo, useRef } from "react";
 import type { RegistryTrial } from "../lib/coverage-types";
 import type { PublicCompany, PublicDrug } from "../lib/public-types";
-import { modelCompanyProducts, type ModeledProduct } from "../lib/valuation";
+import {
+  formatQualityUsd,
+  modelCompanyProducts,
+  type ModeledProduct,
+} from "../lib/valuation";
 import Icon from "./Icon";
 
-function compactUsd(v: number | null | undefined) {
-  if (v === null || v === undefined || !Number.isFinite(v) || v <= 0)
-    return "—";
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    notation: Math.abs(v) >= 1e6 ? "compact" : "standard",
-    maximumFractionDigits: Math.abs(v) >= 1e6 ? 2 : 0,
-  }).format(v);
-}
-
-function drugTypeLabel(applType?: string | null) {
-  const t = (applType || "").toUpperCase();
-  if (t === "BLA") return "BLA · Biologic Therapy";
+function drugTypeLabel(drug: PublicDrug) {
+  if (drug.regulatoryPathway) return drug.regulatoryPathway;
+  const t = (drug.applType || "").toUpperCase();
+  if (t === "BLA") return "BLA · Biologic";
   if (t === "NDA") return "NDA · Branded Drug";
   if (t === "ANDA") return "ANDA · Generic Drug";
   return t || "FDA Application";
@@ -89,16 +83,21 @@ export function ProductModal({
   }, [trials, drug.name, drug.ingredient]);
 
   const rem = modeled?.remainingProtectionYears ?? null;
+  const isBiosim = Boolean(drug.regulatoryPathway?.includes("351(k)"));
   const cliffSummary =
     rem === null
-      ? drug.applType === "ANDA"
-        ? "Generic product — already competing on price without patent exclusivity."
-        : "No active FDA patent or exclusivity date listed in the current snapshot."
+      ? isBiosim
+        ? `Biosimilar / interchangeable product${drug.referenceProduct ? ` referencing ${drug.referenceProduct}` : ""} — does NOT carry a 12-year reference product exclusivity period.`
+        : drug.applType === "ANDA"
+          ? "Generic product — competes on price without brand patent exclusivity."
+          : drug.regulatoryPathway === "BLA 351(a)"
+            ? "Exclusivity expiration is not published/verified in the current FDA Purple Book release; no deterministic expiry date is assumed."
+            : "No active FDA patent or exclusivity date listed in the current Orange Book / Purple Book snapshot."
       : rem < 0
-        ? "Patent and regulatory exclusivity have expired — open to generic or biosimilar competition."
+        ? "Verified patent or regulatory exclusivity has expired — open to generic or biosimilar competition."
         : rem <= 5
-          ? `Patent cliff watch: about ${rem.toFixed(1)} years of protected pricing remain before generic or biosimilar entry.`
-          : `Protected runway: about ${rem.toFixed(1)} years remaining before exclusivity ends.`;
+          ? `Patent cliff watch: about ${rem.toFixed(1)} years of verified protection remain before expiration.`
+          : `Protected runway: about ${rem.toFixed(1)} years remaining before verified exclusivity ends.`;
 
   const retentionPct = modeled
     ? Math.round((1 - modeled.decayAfterCliff) * 100)
@@ -125,8 +124,13 @@ export function ProductModal({
         >
           <span className="ticker-tag">{company.ticker}</span>
           <span className="badge badge-neutral">
-            {drugTypeLabel(drug.applType)}
+            {drugTypeLabel(drug)}
           </span>
+          {drug.referenceProduct && (
+            <span className="badge badge-accent">
+              Ref: {drug.referenceProduct}
+            </span>
+          )}
           <span
             className={
               drug.status === "Discontinued"
@@ -167,37 +171,80 @@ export function ProductModal({
           </div>
           <div className="product-stat">
             <span>Patent / Exclusivity Ends</span>
-            <strong>{drug.protectionExpiry || "None listed"}</strong>
+            <strong>{drug.protectionExpiry || "Unverified / None listed"}</strong>
             <small>
               {rem !== null
                 ? rem >= 0
                   ? `${rem.toFixed(1)} years remaining`
                   : "Protection expired"
-                : "No active expiry listed"}
+                : "No deterministic expiry published"}
               {drug.protectionKind ? ` · ${drug.protectionKind}` : ""}
             </small>
+            {drug.orphanExclusivityExpiry && (
+              <small style={{ display: "block", marginTop: "4px", color: "var(--accent-ink)" }}>
+                Orphan exclusivity (indication-specific): {drug.orphanExclusivityExpiry}
+              </small>
+            )}
           </div>
           <div className="product-stat">
             <span>Est. Annual Sales</span>
-            <strong>{compactUsd(modeled?.estSalesUsd)}</strong>
+            <strong>
+              {modeled
+                ? formatQualityUsd(
+                    modeled.estSalesUsd,
+                    modeled.qualityGrade,
+                    modeled.salesRangeLowUsd,
+                    modeled.salesRangeHighUsd,
+                  )
+                : "N/A"}
+            </strong>
             <small>
+              {modeled?.qualityLabel || "Grade E · N/A"}
               {modeled?.basis === "SEC revenue-anchored"
-                ? "Anchored to company SEC revenue"
-                : modeled?.basis === "Discontinued"
-                  ? "Discontinued product"
-                  : "Industry category estimate"}
+                ? " · Top-down SEC range (±35%)"
+                : ""}
             </small>
           </div>
           <div className="product-stat">
             <span>Est. 10-Year Value</span>
-            <strong>{compactUsd(modeled?.estDcfUsd)}</strong>
+            <strong>
+              {modeled
+                ? formatQualityUsd(
+                    modeled.estDcfUsd,
+                    modeled.qualityGrade,
+                    modeled.dcfRangeLowUsd,
+                    modeled.dcfRangeHighUsd,
+                  )
+                : "N/A"}
+            </strong>
             <small>
-              {modeled && modeled.estSalesUsd > 0
-                ? `${modeled.estMarginPct.toFixed(1)}% est. profit margin · 10% discount rate`
+              {modeled && modeled.qualityGrade !== "E" && modeled.estSalesUsd > 0
+                ? `${modeled.estMarginPct.toFixed(1)}% est. margin · 10% discount rate`
                 : "No active commercial forecast"}
             </small>
           </div>
         </div>
+
+        {modeled && (
+          <section className="study-section">
+            <h3>
+              Data Quality &amp; Caveats{" "}
+              <span
+                className={
+                  modeled.qualityGrade === "E"
+                    ? "badge badge-neutral"
+                    : "badge badge-accent"
+                }
+                style={{ marginLeft: "6px" }}
+              >
+                {modeled.qualityLabel}
+              </span>
+            </h3>
+            <p className="muted" style={{ fontSize: "13px", marginBottom: 0 }}>
+              {modeled.qualityReason} Want to test bottom-up market share, net price, or launch timing? Click <strong>Customize Revenue Forecast</strong> below to build your own Grade C scenario.
+            </p>
+          </section>
+        )}
 
         <section className="study-section">
           <h3>Commercial Outlook &amp; Patent Protection</h3>

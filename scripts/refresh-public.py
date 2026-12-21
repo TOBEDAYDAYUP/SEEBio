@@ -151,6 +151,83 @@ def add_years(iso_date: str, years: int) -> str | None:
         return d.replace(year=d.year + years, day=28).isoformat()
 
 
+def fetch_purple_book_csv(dest: Path) -> str | None:
+    """Probe the latest monthly FDA Purple Book CSV download (up to 14 months back)."""
+    now = datetime.date.today()
+    y, m = now.year, now.month
+    for _ in range(14):
+        month_name = datetime.date(y, m, 1).strftime("%B")
+        url = f"https://www.accessdata.fda.gov/drugsatfda_docs/PurpleBook/{y}/purplebook-search-{month_name}-data-download.csv"
+        res = subprocess.run(
+            ["curl", "-fsSL", "--retry", "1", "--max-time", "30", "-A", "Mozilla/5.0", url, "-o", str(dest)],
+            stderr=subprocess.DEVNULL,
+        )
+        if res.returncode == 0 and dest.exists() and dest.stat().st_size > 10_000:
+            return url
+        dest.unlink(missing_ok=True)
+        m -= 1
+        if m == 0:
+            m = 12
+            y -= 1
+    return None
+
+
+def parse_purple_book(pb_path: Path) -> dict[str, dict]:
+    """Parse all CSV sections containing BLA Number from FDA Purple Book monthly download."""
+    if not pb_path.exists():
+        return {}
+    lines = pb_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    header_indices = [i for i, ln in enumerate(lines) if "BLA Number" in ln]
+    grouped: dict[str, list[dict[str, str]]] = {}
+    for idx in header_indices:
+        cols = next(csv.reader([lines[idx]]))
+        for ln in lines[idx + 1 :]:
+            if not ln.strip():
+                continue
+            if "BLA Number" in ln or ln.startswith("Purple Book"):
+                break
+            vals = next(csv.reader([ln]))
+            row = {cols[i]: (vals[i].strip() if i < len(vals) else "") for i in range(len(cols))}
+            bla = row.get("BLA Number", "").strip().zfill(6)
+            if bla.isdigit():
+                grouped.setdefault(bla, []).append(row)
+
+    out: dict[str, dict] = {}
+    for bla, rows in grouped.items():
+        ltypes = {r.get("License Type", "").strip() for r in rows if r.get("License Type", "").strip()}
+        if any("interchangeable" in lt.lower() for lt in ltypes):
+            pathway = "BLA 351(k) Interchangeable"
+        elif any("biosimilar" in lt.lower() or "351(k)" in lt.lower() for lt in ltypes):
+            pathway = "BLA 351(k) Biosimilar"
+        elif any("351(a)" in lt.lower() for lt in ltypes):
+            pathway = "BLA 351(a)"
+        else:
+            pathway = "Unknown"
+
+        def max_date(field: str) -> str | None:
+            ds = [parse_date(r.get(field)) for r in rows]
+            ds = [d for d in ds if d]
+            return max(ds) if ds else None
+
+        def min_date(field: str) -> str | None:
+            ds = [parse_date(r.get(field)) for r in rows]
+            ds = [d for d in ds if d]
+            return min(ds) if ds else None
+
+        ref_prop = next((r.get("Ref. Product Proprietary Name", "").strip() for r in rows if r.get("Ref. Product Proprietary Name", "").strip()), "")
+        ref_proper = next((r.get("Ref. Product Proper Name", "").strip() for r in rows if r.get("Ref. Product Proper Name", "").strip()), "")
+        out[bla] = {
+            "pathway": pathway,
+            "reference_product": ref_prop or ref_proper or None,
+            "first_licensure": min_date("Date of First Licensure"),
+            "exclusivity_expiry": max_date("Exclusivity Expiration Date"),
+            "ref_exclusivity_expiry": max_date("Ref. Product Exclusivity Exp. Date"),
+            "first_inter_expiry": max_date("First Interchangeable Exclusivity Exp. Date"),
+            "orphan_expiry": max_date("Orphan Exclusivity Exp. Date"),
+        }
+    return out
+
+
 def fetch_sec_frame(concept: str, unit: str, period: str) -> dict[int, tuple[float, str]]:
     url = f"https://data.sec.gov/api/xbrl/frames/us-gaap/{concept}/{unit}/{period}.json"
     try:
@@ -276,12 +353,13 @@ def load(folder: Path, skip_sec: bool = False, fda_only: bool = False):
     if not listings:
         raise ValueError("Invalid exchange directory")
 
-    # Parse Orange Book (patents, exclusivities, fallback approval dates)
+    # Parse Orange Book (patents, exclusivities, orphan codes, fallback approval dates)
     ob_approval: dict[str, str] = {}
     ob_type: dict[str, str] = {}
     ob_patents: dict[str, str] = {}
     ob_patent_nums: dict[str, set[str]] = {}
     ob_exclusivity: dict[str, str] = {}
+    ob_orphan_exclusivity: dict[str, str] = {}
     ob_path = folder / "orange_book.zip"
     if ob_path.exists():
         with zipfile.ZipFile(ob_path) as oz:
@@ -314,8 +392,15 @@ def load(folder: Path, skip_sec: bool = False, fda_only: bool = False):
             for r in ob_rows("exclusivity.txt"):
                 app = r.get("Appl_No", "").strip().zfill(6)
                 dt = parse_date(r.get("Exclusivity_Date"))
+                code = r.get("Exclusivity_Code", "").strip().upper()
                 if dt and (app not in ob_exclusivity or dt > ob_exclusivity[app]):
                     ob_exclusivity[app] = dt
+                if dt and code.startswith("ODE"):
+                    if app not in ob_orphan_exclusivity or dt > ob_orphan_exclusivity[app]:
+                        ob_orphan_exclusivity[app] = dt
+
+    # Parse FDA Purple Book (351(a) reference biologics vs 351(k) biosimilars/interchangeables + orphan dates)
+    purple_book = parse_purple_book(folder / "purple_book.csv")
 
     dbfile = ROOT / "database/public.sqlite"
     with tempfile.NamedTemporaryFile(dir=dbfile.parent, delete=False) as temp:
@@ -340,6 +425,9 @@ def load(folder: Path, skip_sec: bool = False, fda_only: bool = False):
                     protection_expiry TEXT,
                     protection_kind TEXT,
                     patent_count INTEGER,
+                    regulatory_pathway TEXT,
+                    orphan_exclusivity_expiry TEXT,
+                    reference_product TEXT,
                     PRIMARY KEY(ticker, name, application)
                 );
                 CREATE TABLE company_financials(
@@ -468,15 +556,74 @@ def load(folder: Path, skip_sec: bool = False, fda_only: bool = False):
                     )
                     pat_exp = ob_patents.get(app_norm)
                     exc_exp = ob_exclusivity.get(app_norm)
-                    ob_max = max([d for d in (pat_exp, exc_exp) if d], default=None)
-                    if ob_max:
-                        prot_exp, prot_kind = ob_max, "Orange Book"
-                    elif appl_type == "BLA" and approval_date:
-                        prot_exp, prot_kind = add_years(approval_date, 12), "BLA 12Y statutory"
+                    ob_orphan = ob_orphan_exclusivity.get(app_norm)
+                    ob_max = max([d for d in (pat_exp, exc_exp, ob_orphan) if d], default=None)
+                    orphan_exp = ob_orphan
+                    ref_product = None
+
+                    if appl_type == "BLA":
+                        pb = purple_book.get(app_norm)
+                        if pb:
+                            pathway = pb["pathway"]
+                            ref_product = pb["reference_product"]
+                            orphan_exp = pb["orphan_expiry"] or ob_orphan
+                            if pathway == "BLA 351(a)":
+                                verified: list[tuple[str, str]] = []
+                                if pb["ref_exclusivity_expiry"]:
+                                    verified.append((pb["ref_exclusivity_expiry"], "Purple Book · Ref. Exclusivity"))
+                                if pb["exclusivity_expiry"]:
+                                    verified.append((pb["exclusivity_expiry"], "Purple Book · Exclusivity"))
+                                if pb["first_licensure"]:
+                                    d12 = add_years(pb["first_licensure"], 12)
+                                    if d12:
+                                        verified.append((d12, "Purple Book · 351(a) First Licensure"))
+                                if orphan_exp:
+                                    verified.append((orphan_exp, "Purple Book · Orphan"))
+                                if verified:
+                                    prot_exp, prot_kind = max(verified, key=lambda x: x[0])
+                                else:
+                                    prot_exp, prot_kind = None, "BLA 351(a) · Exclusivity unverified in Purple Book"
+                            elif pathway in ("BLA 351(k) Biosimilar", "BLA 351(k) Interchangeable"):
+                                verified = []
+                                if pb["first_inter_expiry"]:
+                                    verified.append((pb["first_inter_expiry"], "Purple Book · First Interchangeable"))
+                                if orphan_exp:
+                                    verified.append((orphan_exp, "Purple Book · Orphan"))
+                                if verified:
+                                    prot_exp, prot_kind = max(verified, key=lambda x: x[0])
+                                else:
+                                    sub = "Interchangeable" if "Interchangeable" in pathway else "Biosimilar"
+                                    prot_exp = None
+                                    prot_kind = f"BLA 351(k) · {sub} (No 12Y Ref. Exclusivity)"
+                            else:
+                                prot_exp, prot_kind = None, "Unknown · Unverified in Purple Book"
+                        else:
+                            pathway = "Unknown"
+                            prot_exp, prot_kind = None, "Unknown · Unverified in Purple Book"
+                    elif appl_type == "ANDA":
+                        pathway = "ANDA"
+                        if ob_max:
+                            prot_exp, prot_kind = ob_max, "Orange Book · Generic"
+                        else:
+                            prot_exp, prot_kind = None, "ANDA · Generic"
+                    elif appl_type == "NDA":
+                        pathway = "NDA"
+                        if ob_max:
+                            if ob_orphan and ob_orphan == ob_max and not pat_exp and exc_exp == ob_orphan:
+                                prot_exp, prot_kind = ob_max, "Orange Book · Orphan"
+                            else:
+                                prot_exp, prot_kind = ob_max, "Orange Book"
+                        else:
+                            prot_exp, prot_kind = None, "NDA · No Orange Book expiry listed"
                     else:
-                        prot_exp, prot_kind = None, None
+                        pathway = "Unknown"
+                        if ob_max:
+                            prot_exp, prot_kind = ob_max, "Orange Book"
+                        else:
+                            prot_exp, prot_kind = None, "Unknown"
+
                     db.execute(
-                        "insert or ignore into products values(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        "insert or ignore into products values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                         (
                             ticker,
                             drug_name,
@@ -492,6 +639,9 @@ def load(folder: Path, skip_sec: bool = False, fda_only: bool = False):
                             prot_exp,
                             prot_kind,
                             len(ob_patent_nums.get(app_norm, ())),
+                            pathway,
+                            orphan_exp,
+                            ref_product,
                         ),
                     )
 
@@ -550,4 +700,9 @@ if __name__ == "__main__":
                     cmd += ["-A", "Mozilla/5.0"]
                 cmd += [url, "-o", str(folder / name)]
                 subprocess.run(cmd, check=True)
+            pb_url = fetch_purple_book_csv(folder / "purple_book.csv")
+            if pb_url:
+                print("Fetched FDA Purple Book:", pb_url)
+            else:
+                print("Warning: FDA Purple Book CSV unavailable; BLAs marked Unknown")
         load(folder, skip_sec=args.skip_sec, fda_only=args.fda_only)

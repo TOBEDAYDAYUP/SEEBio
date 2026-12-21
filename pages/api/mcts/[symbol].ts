@@ -32,8 +32,15 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
           pipelineP50Usd: Number(r.mcts_p50_usd),
           pipelineP90Usd: Number(r.mcts_p90_usd),
           pipelineRnpvPolicyMeanUsd: Number(r.rnpv_mean_usd),
+          pipelineRnpvPolicySeUsd:
+            r.rnpv_se_usd != null ? Number(r.rnpv_se_usd) : 0,
           pipelineStaticRnpvUsd: Number(r.static_rnpv_usd),
           cashDepletionRatePct: Number(r.ruin_pct),
+          rnpvDepletionRatePct:
+            r.rnpv_ruin_pct != null ? Number(r.rnpv_ruin_pct) : 0,
+          policyDiffMeanUsd:
+            r.diff_mean_usd != null ? Number(r.diff_mean_usd) : 0,
+          policyDiffSeUsd: r.diff_se_usd != null ? Number(r.diff_se_usd) : 0,
           mctsOptimalAction: String(r.optimal_action),
           programs: JSON.parse(String(r.programs_json)),
         };
