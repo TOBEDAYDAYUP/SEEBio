@@ -138,13 +138,16 @@ function ValuationResults({
   const [requestedBudget, setBudget] = useState(512);
   const budget = canRunDeep ? requestedBudget : Math.min(requestedBudget, 2048);
   const [forceLive, setForceLive] = useState(false);
+  const [allowStaleCash, setAllowStaleCash] = useState(false);
   const modeledProducts = useMemo(
     () => modelCompanyProducts(company, asOf, ratePct / 100),
     [company, asOf, ratePct],
   );
 
   const stored =
-    !forceLive && ratePct === 10 ? precomputed[scenario] : undefined;
+    !forceLive && !allowStaleCash && ratePct === 10
+      ? precomputed[scenario]
+      : undefined;
 
   const liveMcts = useMemo(() => {
     if (stored) return null;
@@ -154,10 +157,23 @@ function ValuationResults({
       budget,
       paths: 200,
       seed: 42,
+      asOf,
+      allowStaleCash,
     });
-  }, [stored, company, trials, modeledProducts, scenario, ratePct, budget]);
+  }, [
+    stored,
+    company,
+    trials,
+    modeledProducts,
+    scenario,
+    ratePct,
+    budget,
+    asOf,
+    allowStaleCash,
+  ]);
 
   const mcts = stored ?? liveMcts!;
+  const isCompleted = mcts.modelStatus === "completed" && mcts.paths > 0;
 
   const items: FocusItem[] = useMemo(() => {
     const prods: FocusItem[] = modeledProducts
@@ -297,29 +313,64 @@ function ValuationResults({
       ratePct / 100,
     ) * ePos;
 
-  const totalCombinedUsd =
-    mcts.commercialDcfUsd + Math.max(0, mcts.pipelineMctsMeanUsd);
+  const totalCombinedUsd = isCompleted && mcts.pipelineMctsMeanUsd !== null
+    ? mcts.commercialDcfUsd + Math.max(0, mcts.pipelineMctsMeanUsd)
+    : null;
   const sec = company.financials;
-  const ci95 = (mcts.pipelineMctsSeUsd ?? 0) * 1.96;
-  const rnpvCi95 = (mcts.pipelineRnpvPolicySeUsd ?? 0) * 1.96;
+  const ci95 =
+    isCompleted && mcts.pipelineMctsSeUsd !== null
+      ? mcts.pipelineMctsSeUsd * 1.96
+      : null;
+  const rnpvCi95 =
+    isCompleted && mcts.pipelineRnpvPolicySeUsd !== null
+      ? mcts.pipelineRnpvPolicySeUsd * 1.96
+      : null;
   const policyDeltaUsd =
-    mcts.policyDiffMeanUsd !== undefined && mcts.policyDiffMeanUsd !== 0
-      ? mcts.policyDiffMeanUsd
-      : mcts.pipelineMctsMeanUsd - mcts.pipelineRnpvPolicyMeanUsd;
-  const policyDeltaCi95 = (mcts.policyDiffSeUsd ?? 0) * 1.96;
-  const mctsRuinCi = wilsonCi95(
-    Math.round((mcts.cashDepletionRatePct / 100) * mcts.paths),
-    mcts.paths,
-  );
-  const rnpvRuinCi = wilsonCi95(
-    Math.round(((mcts.rnpvDepletionRatePct ?? 0) / 100) * mcts.paths),
-    mcts.paths,
-  );
-  const plainPriority = mcts.mctsOptimalAction.startsWith("Advance ")
-    ? "🎯 Top R&D priority: " + mcts.mctsOptimalAction.slice("Advance ".length)
-    : mcts.mctsOptimalAction.includes("Preserve R&D cash")
-      ? "🛡️ Hold R&D cash — wait for stronger economics"
-      : mcts.mctsOptimalAction;
+    isCompleted &&
+    mcts.pipelineMctsMeanUsd !== null &&
+    mcts.pipelineRnpvPolicyMeanUsd !== null
+      ? mcts.policyDiffMeanUsd !== null
+        ? mcts.policyDiffMeanUsd
+        : mcts.pipelineMctsMeanUsd - mcts.pipelineRnpvPolicyMeanUsd
+      : null;
+  const policyDeltaCi95 =
+    isCompleted && mcts.policyDiffSeUsd !== null
+      ? mcts.policyDiffSeUsd * 1.96
+      : null;
+  const mctsRuinCi =
+    isCompleted && mcts.cashDepletionRatePct !== null
+      ? wilsonCi95(
+          Math.round((mcts.cashDepletionRatePct / 100) * mcts.paths),
+          mcts.paths,
+        )
+      : null;
+  const rnpvRuinCi =
+    isCompleted && mcts.rnpvDepletionRatePct !== null
+      ? wilsonCi95(
+          Math.round((mcts.rnpvDepletionRatePct / 100) * mcts.paths),
+          mcts.paths,
+        )
+      : null;
+  const statusBadgeLabel: Record<string, string> = {
+    completed: `${mcts.paths.toLocaleString("en-US")} Scenarios`,
+    unavailable_cash: "Unavailable Cash",
+    stale_cash: "Stale Cash (>180d)",
+    data_anomaly: "Data Anomaly",
+    no_active_programs: "No Active Programs",
+    not_covered: "Not Covered",
+  };
+  const plainPriority = !isCompleted
+    ? mcts.statusReason || mcts.mctsOptimalAction
+    : mcts.mctsOptimalAction.startsWith("Advance ")
+      ? "Top R&D priority: " + mcts.mctsOptimalAction.slice("Advance ".length)
+      : mcts.mctsOptimalAction.includes("Preserve R&D cash")
+        ? "Hold R&D cash — wait for stronger economics"
+        : mcts.mctsOptimalAction;
+  const bb = mcts.budgetBreakdown;
+  const excl = mcts.excludedPrograms;
+  const scenarioCountLabel = isCompleted
+    ? `${mcts.paths.toLocaleString("en-US")} Scenarios`
+    : statusBadgeLabel[mcts.modelStatus] || mcts.modelStatus;
 
   return (
     <div
@@ -338,8 +389,8 @@ function ValuationResults({
           </strong>
           <small>
             {sec
-              ? `SEC filing (${sec.period}) · Cash ${usd(sec.cashUsd)}`
-              : "Estimated from industry category averages"}
+              ? `SEC (${sec.cashPeriod || sec.period}${sec.cashDate ? ` · ${sec.cashDate}` : ""}) · Cash ${sec.cashUsd !== null ? usd(sec.cashUsd) : "N/A"}${bb?.cashStale ? " (Stale)" : ""}`
+              : "No SEC filing indexed"}
           </small>
         </div>
         <div className="kpicard">
@@ -356,12 +407,21 @@ function ValuationResults({
         <div className="kpicard">
           <span>
             Est. Clinical Pipeline Value{" "}
-            <em className="badge badge-accent">1,000 Scenarios</em>
+            <em
+              className={
+                isCompleted ? "badge badge-accent" : "badge badge-neutral"
+              }
+            >
+              {scenarioCountLabel}
+            </em>
           </span>
-          <strong>{usd(mcts.pipelineMctsMeanUsd)}</strong>
+          <strong>
+            {isCompleted ? usd(mcts.pipelineMctsMeanUsd) : "N/A"}
+          </strong>
           <small>
-            Cash shortfall: {mctsRuinCi.ratePct.toFixed(1)}% (95% CI {mctsRuinCi.lowPct.toFixed(1)}%–{mctsRuinCi.highPct.toFixed(1)}%) ·
-            Static rNPV policy: {usd(mcts.pipelineRnpvPolicyMeanUsd)}
+            {isCompleted && mctsRuinCi
+              ? `Cash shortfall: ${mctsRuinCi.ratePct.toFixed(1)}% (95% CI ${mctsRuinCi.lowPct.toFixed(1)}%–${mctsRuinCi.highPct.toFixed(1)}%) · Static rNPV policy: ${usd(mcts.pipelineRnpvPolicyMeanUsd)}`
+              : statusBadgeLabel[mcts.modelStatus] || mcts.modelStatus}
           </small>
         </div>
         <div className="kpicard">
@@ -369,7 +429,11 @@ function ValuationResults({
             Total Estimated Drug Value{" "}
             <em className="badge badge-neutral">Combined Est.</em>
           </span>
-          <strong>{usd(totalCombinedUsd)}</strong>
+          <strong>
+            {totalCombinedUsd !== null
+              ? usd(totalCombinedUsd)
+              : `${usd(mcts.commercialDcfUsd)} (comm. only)`}
+          </strong>
           <small>{plainPriority}</small>
         </div>
       </div>
@@ -382,19 +446,33 @@ function ValuationResults({
               className="muted"
               style={{ fontSize: "13px", margin: "6px 0 0" }}
             >
-              Simulates 1,000 clinical trial outcomes to estimate pipeline value
-              and test whether R&amp;D cash holds up if trial costs jump or
-              timelines slip.
+              {isCompleted
+                ? `Simulates ${mcts.paths.toLocaleString("en-US")} clinical trial paths (${mcts.rollouts.toLocaleString("en-US")} rollouts/decision, ${mcts.programs.length} active programs) using separate spendable-cash and valuation-reward ledgers.`
+                : `Status: ${statusBadgeLabel[mcts.modelStatus] || mcts.modelStatus} — ${mcts.statusReason || "Simulation paused rather than reporting zero risk."}`}
             </p>
           </div>
           <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-            <span className={stored ? "badge badge-up" : "badge badge-accent"}>
-              {stored
-                ? `${mcts.paths.toLocaleString("en-US")} Scenarios Ready`
-                : `Live Custom Simulation`}
+            <span
+              className={
+                isCompleted
+                  ? stored
+                    ? "badge badge-up"
+                    : "badge badge-accent"
+                  : "badge badge-down"
+              }
+            >
+              {isCompleted
+                ? stored
+                  ? `${mcts.paths.toLocaleString("en-US")} Precomputed`
+                  : `${mcts.paths.toLocaleString("en-US")} Live`
+                : statusBadgeLabel[mcts.modelStatus] || mcts.modelStatus}
             </span>
             <span className="badge badge-neutral">
-              Est. R&amp;D Cash Pool: {usd(mcts.cashBudgetUsd)}
+              R&amp;D Budget:{" "}
+              {mcts.cashBudgetUsd !== null ? usd(mcts.cashBudgetUsd) : "N/A"}
+            </span>
+            <span className="badge badge-neutral">
+              {mcts.modelVersion || "p0-v2"}
             </span>
           </div>
         </div>
@@ -423,82 +501,164 @@ function ValuationResults({
               <option value={15}>15% (High-Risk Biotech)</option>
             </select>
           </label>
-          {forceLive && ratePct === 10 && precomputed[scenario] && (
-            <button
-              type="button"
-              className="secondary small"
-              style={{ alignSelf: "end" }}
-              onClick={() => setForceLive(false)}
+          {bb?.cashStale && !bb.futureDisclosure && bb.cashAvailableUsd !== null && (
+            <label
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "6px",
+                alignSelf: "end",
+                fontSize: "12.5px",
+              }}
             >
-              Reset to 1,000-scenario baseline
-            </button>
+              <input
+                type="checkbox"
+                checked={allowStaleCash}
+                onChange={(e) => setAllowStaleCash(e.target.checked)}
+              />
+              Override stale cash warning
+            </label>
           )}
+          {(forceLive || allowStaleCash) &&
+            ratePct === 10 &&
+            precomputed[scenario] && (
+              <button
+                type="button"
+                className="secondary small"
+                style={{ alignSelf: "end" }}
+                onClick={() => {
+                  setForceLive(false);
+                  setAllowStaleCash(false);
+                }}
+              >
+                Reset to{" "}
+                {precomputed[scenario]!.paths.toLocaleString("en-US")}-path
+                baseline
+              </button>
+            )}
         </div>
 
-        <div className="outcome-grid">
-          <div className="outcome-card">
-            <span>🐻 Bear Case (Bottom 10%)</span>
-            <strong>{usd(mcts.pipelineP10Usd)}</strong>
-            <small>If key clinical trials fail or stall</small>
+        {bb && (
+          <div
+            className="muted"
+            style={{ fontSize: "12.5px", margin: "6px 0 12px" }}
+          >
+            <strong>Budget Formula:</strong> Available Cash{" "}
+            {bb.cashAvailableUsd !== null ? usd(bb.cashAvailableUsd) : "N/A"} ×{" "}
+            {(bb.allocationRatio * 100).toFixed(0)}% allocation +{" "}
+            {usd(bb.externalFinancingUsd)} external financing ×{" "}
+            {bb.tightMultiplier}× stress ={" "}
+            <strong>
+              {bb.budgetUsd !== null ? usd(bb.budgetUsd) : "Unavailable"}
+            </strong>{" "}
+            · Asset sale inflow: {(bb.assetSalePct * 100).toFixed(0)}% (10Y DCF
+            excluded from spendable cash)
+            {bb.cashDate
+              ? ` · Cash date: ${bb.cashDate}${bb.cashAgeDays !== null ? ` (${bb.cashAgeDays}d old)` : ""}`
+              : ""}
+            {allowStaleCash && bb.cashStale ? " · STALE OVERRIDE ACTIVE" : ""}
           </div>
-          <div className="outcome-card outcome-mid">
-            <span>⚖️ Typical Outcome (Median)</span>
-            <strong>{usd(mcts.pipelineP50Usd)}</strong>
-            <small>
-              Middle outcome across {mcts.paths.toLocaleString("en-US")} runs
-            </small>
-          </div>
-          <div className="outcome-card">
-            <span>🐂 Bull Case (Top 10%)</span>
-            <strong>{usd(mcts.pipelineP90Usd)}</strong>
-            <small>If late-stage trials succeed smoothly</small>
-          </div>
-        </div>
+        )}
 
-        <details className="sim-details" open>
-          <summary>Model Comparison, Statistical Confidence &amp; Fairness Audit</summary>
-          <div className="tablewrap" style={{ margin: "10px 0" }}>
-            <table>
-              <thead>
-                <tr>
-                  <th>Model / Policy</th>
-                  <th className="num">Mean Value</th>
-                  <th className="num">95% MC CI</th>
-                  <th className="num">Cash Depletion (Wilson 95% CI)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Unconstrained Analytic rNPV (Sum)</td>
-                  <td className="num"><strong>{usd(mcts.pipelineStaticRnpvUsd)}</strong></td>
-                  <td className="num muted">Deterministic</td>
-                  <td className="num muted">Ignores cash limit</td>
-                </tr>
-                <tr>
-                  <td>Static rNPV Policy (Cash-Constrained)</td>
-                  <td className="num"><strong>{usd(mcts.pipelineRnpvPolicyMeanUsd)}</strong></td>
-                  <td className="num">±{usd(rnpvCi95)}</td>
-                  <td className="num">
-                    {rnpvRuinCi.ratePct.toFixed(1)}% [{rnpvRuinCi.lowPct.toFixed(1)}%, {rnpvRuinCi.highPct.toFixed(1)}%]
-                  </td>
-                </tr>
-                <tr>
-                  <td>Dynamic MCTS Policy ({mcts.rollouts.toLocaleString("en-US")} rollouts)</td>
-                  <td className="num"><strong>{usd(mcts.pipelineMctsMeanUsd)}</strong></td>
-                  <td className="num">±{usd(ci95)}</td>
-                  <td className="num">
-                    {mctsRuinCi.ratePct.toFixed(1)}% [{mctsRuinCi.lowPct.toFixed(1)}%, {mctsRuinCi.highPct.toFixed(1)}%]
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>Paired Lift (MCTS − Static rNPV)</strong></td>
-                  <td className="num"><strong>{usd(policyDeltaUsd)}</strong></td>
-                  <td className="num">±{usd(policyDeltaCi95)}</td>
-                  <td className="num muted">SE ±{mctsRuinCi.sePct.toFixed(2)}% (n={mcts.paths})</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        {isCompleted && mctsRuinCi && rnpvRuinCi ? (
+          <>
+            <div className="outcome-grid">
+              <div className="outcome-card">
+                <span>Bear Case (Bottom 10%)</span>
+                <strong>{usd(mcts.pipelineP10Usd)}</strong>
+                <small>If key clinical trials fail or stall</small>
+              </div>
+              <div className="outcome-card outcome-mid">
+                <span>Typical Outcome (Median)</span>
+                <strong>{usd(mcts.pipelineP50Usd)}</strong>
+                <small>
+                  Middle outcome across {mcts.paths.toLocaleString("en-US")}{" "}
+                  runs
+                </small>
+              </div>
+              <div className="outcome-card">
+                <span>Bull Case (Top 10%)</span>
+                <strong>{usd(mcts.pipelineP90Usd)}</strong>
+                <small>If late-stage trials succeed smoothly</small>
+              </div>
+            </div>
+
+            <details className="sim-details" open>
+              <summary>
+                Model Comparison, Statistical Confidence &amp; Fairness Audit
+              </summary>
+              <div className="tablewrap" style={{ margin: "10px 0" }}>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Model / Policy</th>
+                      <th className="num">Mean Value</th>
+                      <th className="num">95% MC CI</th>
+                      <th className="num">
+                        Cash Depletion (Wilson 95% CI)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Unconstrained Analytic rNPV (Sum)</td>
+                      <td className="num">
+                        <strong>{usd(mcts.pipelineStaticRnpvUsd)}</strong>
+                      </td>
+                      <td className="num muted">Deterministic</td>
+                      <td className="num muted">Ignores cash limit</td>
+                    </tr>
+                    <tr>
+                      <td>Static rNPV Policy (Cash-Constrained)</td>
+                      <td className="num">
+                        <strong>{usd(mcts.pipelineRnpvPolicyMeanUsd)}</strong>
+                      </td>
+                      <td className="num">
+                        {rnpvCi95 !== null ? `±${usd(rnpvCi95)}` : "—"}
+                      </td>
+                      <td className="num">
+                        {rnpvRuinCi.ratePct.toFixed(1)}% [
+                        {rnpvRuinCi.lowPct.toFixed(1)}%,{" "}
+                        {rnpvRuinCi.highPct.toFixed(1)}%]
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        Dynamic MCTS Policy (
+                        {mcts.rollouts.toLocaleString("en-US")} rollouts)
+                      </td>
+                      <td className="num">
+                        <strong>{usd(mcts.pipelineMctsMeanUsd)}</strong>
+                      </td>
+                      <td className="num">
+                        {ci95 !== null ? `±${usd(ci95)}` : "—"}
+                      </td>
+                      <td className="num">
+                        {mctsRuinCi.ratePct.toFixed(1)}% [
+                        {mctsRuinCi.lowPct.toFixed(1)}%,{" "}
+                        {mctsRuinCi.highPct.toFixed(1)}%]
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <strong>Paired Lift (MCTS − Static rNPV)</strong>
+                      </td>
+                      <td className="num">
+                        <strong>{usd(policyDeltaUsd)}</strong>
+                      </td>
+                      <td className="num">
+                        {policyDeltaCi95 !== null
+                          ? `±${usd(policyDeltaCi95)}`
+                          : "—"}
+                      </td>
+                      <td className="num muted">
+                        SE ±{mctsRuinCi.sePct.toFixed(2)}% (n=
+                        {mcts.paths.toLocaleString("en-US")})
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
           <p
             className="muted"
             style={{ fontSize: "12.5px", marginBottom: "10px" }}
@@ -529,6 +689,51 @@ function ValuationResults({
             </label>
           </div>
         </details>
+          </>
+        ) : (
+          <div
+            className="muted"
+            style={{
+              padding: "14px",
+              borderRadius: "10px",
+              border: "1px dashed var(--line)",
+              marginBottom: "10px",
+              fontSize: "13px",
+            }}
+          >
+            <strong>
+              No model result ({statusBadgeLabel[mcts.modelStatus] || mcts.modelStatus}):
+            </strong>{" "}
+            {mcts.statusReason || "Required inputs are unavailable or stale."}{" "}
+            Risk is intentionally shown as <strong>N/A</strong> rather than 0%.
+          </div>
+        )}
+
+        {excl && excl.totalTrials > 0 && (
+          <details className="sim-details" style={{ marginTop: "10px" }}>
+            <summary>
+              Trial Filtering Audit ({excl.includedPrograms} included ·{" "}
+              {excl.totalTrials - excl.includedPrograms} excluded of{" "}
+              {excl.totalTrials})
+            </summary>
+            <p className="muted" style={{ fontSize: "12.5px", margin: "8px 0" }}>
+              Inactive/terminated/withdrawn/suspended:{" "}
+              <strong>{excl.excludedInactive}</strong> · Healthy volunteer PK:{" "}
+              <strong>{excl.excludedHealthyPk}</strong> · Duplicate drug stems:{" "}
+              <strong>{excl.excludedDuplicateStem}</strong> · Truncated above
+              16-program cap: <strong>{excl.excludedTruncatedOverCap}</strong>
+            </p>
+            {excl.samples.length > 0 && (
+              <div style={{ fontSize: "12px", maxHeight: "140px", overflow: "auto" }}>
+                {excl.samples.slice(0, 20).map((s, idx) => (
+                  <div key={`${s.id}-${idx}`} className="muted">
+                    <code>{s.id}</code> — {s.reason}
+                  </div>
+                ))}
+              </div>
+            )}
+          </details>
+        )}
       </section>
 
       <section className="panel">
@@ -915,8 +1120,8 @@ export function GlobalMctsDesk({ data }: { data: Coverage }) {
             >
               Estimate what a biopharma company&apos;s approved drugs and
               clinical pipeline are worth — combining official SEC revenue &amp;
-              cash, FDA patent expiration dates, and a 1,000-scenario clinical
-              trial simulator.
+              cash, FDA patent expiration dates, and a dynamic clinical trial
+              simulator (actual path count shown per company).
             </p>
           </div>
           <SpotIllustration name="valuation" className="spot-banner" />

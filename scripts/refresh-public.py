@@ -228,7 +228,7 @@ def parse_purple_book(pb_path: Path) -> dict[str, dict]:
     return out
 
 
-def fetch_sec_frame(concept: str, unit: str, period: str) -> dict[int, tuple[float, str]]:
+def fetch_sec_frame(concept: str, unit: str, period: str, as_of: str | None = None) -> dict[int, tuple[float, str]]:
     url = f"https://data.sec.gov/api/xbrl/frames/us-gaap/{concept}/{unit}/{period}.json"
     try:
         raw = subprocess.check_output(
@@ -242,13 +242,43 @@ def fetch_sec_frame(concept: str, unit: str, period: str) -> dict[int, tuple[flo
     for item in data.get("data", []):
         cik = item.get("cik")
         val = item.get("val")
-        end = item.get("end") or period
+        end = str(item.get("end") or "")
+        # Strict point-in-time filter: reject future-dated observations beyond as_of
+        if as_of and end and re.match(r"^\d{4}-\d{2}-\d{2}$", end) and end > as_of:
+            continue
         if isinstance(cik, int) and isinstance(val, (int, float)):
-            out[cik] = (float(val), str(end))
+            out[cik] = (float(val), end or period)
     return out
 
 
-def build_sec_financials(tickers: set[str], sec_tickers_path: Path) -> dict[str, dict]:
+def candidate_instant_quarters(as_of: str, count: int = 8) -> list[str]:
+    """Generate calendar instant frame keys (e.g. CY2026Q4I .. CY2025Q1I) backward from as_of."""
+    d = datetime.date.fromisoformat(as_of)
+    y, q = d.year, (d.month - 1) // 3 + 1
+    out: list[str] = []
+    for _ in range(count):
+        out.append(f"CY{y}Q{q}I")
+        q -= 1
+        if q == 0:
+            q = 4
+            y -= 1
+    return out
+
+
+def candidate_duration_periods(as_of: str) -> tuple[list[str], list[str]]:
+    """Return (annual_periods, quarter_periods) dynamically anchored to as_of."""
+    y = datetime.date.fromisoformat(as_of).year
+    annuals = [f"CY{y}", f"CY{y - 1}", f"CY{y - 2}"]
+    q_list = [p[:-1] for p in candidate_instant_quarters(as_of, 8)]
+    return annuals, q_list
+
+
+def build_sec_financials(
+    tickers: set[str],
+    sec_tickers_path: Path,
+    as_of: str | None = None,
+    previous_rows: dict[str, tuple] | None = None,
+) -> dict[str, dict]:
     if not sec_tickers_path.exists():
         return {}
     try:
@@ -264,6 +294,11 @@ def build_sec_financials(tickers: set[str], sec_tickers_path: Path) -> dict[str,
     if not ticker_to_cik:
         return {}
 
+    ref_as_of = as_of or datetime.date.today().isoformat()
+    fetched_at = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    annual_periods, q_periods = candidate_duration_periods(ref_as_of)
+    cash_periods = candidate_instant_quarters(ref_as_of, 8)
+
     frames: dict[tuple[str, str], dict[int, tuple[float, str]]] = {}
     annual_concepts = [
         "RevenueFromContractWithCustomerExcludingAssessedTax",
@@ -273,17 +308,50 @@ def build_sec_financials(tickers: set[str], sec_tickers_path: Path) -> dict[str,
         "NetIncomeLoss",
         "ResearchAndDevelopmentExpense",
     ]
-    for period in ("CY2025", "CY2024"):
+    for period in annual_periods[:2]:
         for concept in annual_concepts:
-            frames[(concept, period)] = fetch_sec_frame(concept, "USD", period)
-            time.sleep(0.12)
+            frames[(concept, period)] = fetch_sec_frame(concept, "USD", period, ref_as_of)
+            time.sleep(0.11)
 
-    cash_periods = ("CY2025Q3I", "CY2025Q2I", "CY2024Q4I")
+    # Also probe one more historical annual period for revenue/expenses fallback
+    for concept in annual_concepts[:3]:
+        frames[(concept, annual_periods[2])] = fetch_sec_frame(concept, "USD", annual_periods[2], ref_as_of)
+        time.sleep(0.11)
+
     for cp in cash_periods:
         frames[("CashAndCashEquivalentsAtCarryingValue", cp)] = fetch_sec_frame(
-            "CashAndCashEquivalentsAtCarryingValue", "USD", cp
+            "CashAndCashEquivalentsAtCarryingValue", "USD", cp, ref_as_of
         )
-        time.sleep(0.12)
+        time.sleep(0.11)
+
+    # Short-term investments / marketable securities (strictly separate from cash balance)
+    for cp in cash_periods[:4]:
+        for c_inv in ("ShortTermInvestments", "MarketableSecuritiesCurrent"):
+            frames[(c_inv, cp)] = fetch_sec_frame(c_inv, "USD", cp, ref_as_of)
+            time.sleep(0.11)
+
+    # Operating cash flow & share counts (standalone quarters + annual fallback)
+    for qp in q_periods[:4]:
+        frames[("NetCashProvidedByUsedInOperatingActivities", qp)] = fetch_sec_frame(
+            "NetCashProvidedByUsedInOperatingActivities", "USD", qp, ref_as_of
+        )
+        time.sleep(0.11)
+    for ap in annual_periods[:2]:
+        frames[("NetCashProvidedByUsedInOperatingActivities", ap)] = fetch_sec_frame(
+            "NetCashProvidedByUsedInOperatingActivities", "USD", ap, ref_as_of
+        )
+        time.sleep(0.11)
+
+    for cp in cash_periods[:4]:
+        frames[("CommonStockSharesOutstanding", cp)] = fetch_sec_frame(
+            "CommonStockSharesOutstanding", "shares", cp, ref_as_of
+        )
+        time.sleep(0.11)
+    for qp in q_periods[:4]:
+        frames[("WeightedAverageNumberOfDilutedSharesOutstanding", qp)] = fetch_sec_frame(
+            "WeightedAverageNumberOfDilutedSharesOutstanding", "shares", qp, ref_as_of
+        )
+        time.sleep(0.11)
 
     def rev_for(cik: int, period: str) -> float | None:
         for c in ("RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"):
@@ -295,7 +363,7 @@ def build_sec_financials(tickers: set[str], sec_tickers_path: Path) -> dict[str,
     out: dict[str, dict] = {}
     for t, cik in ticker_to_cik.items():
         chosen_period = None
-        for p in ("CY2025", "CY2024"):
+        for p in annual_periods:
             if (
                 rev_for(cik, p) is not None
                 or frames.get(("OperatingIncomeLoss", p), {}).get(cik) is not None
@@ -306,13 +374,62 @@ def build_sec_financials(tickers: set[str], sec_tickers_path: Path) -> dict[str,
                 break
         cash_val = None
         cash_date = None
+        cash_period = None
         for cp in cash_periods:
             hit = frames.get(("CashAndCashEquivalentsAtCarryingValue", cp), {}).get(cik)
             if hit is not None:
                 cash_val, cash_date = hit[0], hit[1]
+                cash_period = cp[:-1]
                 break
+
+        sti_val = None
+        sti_date = None
+        for cp in cash_periods[:4]:
+            for c_inv in ("ShortTermInvestments", "MarketableSecuritiesCurrent"):
+                hit = frames.get((c_inv, cp), {}).get(cik)
+                if hit is not None:
+                    sti_val, sti_date = hit[0], hit[1]
+                    break
+            if sti_val is not None:
+                break
+
+        ocf_hits: list[tuple[str, float, str]] = []
+        for qp in q_periods[:4]:
+            hit = frames.get(("NetCashProvidedByUsedInOperatingActivities", qp), {}).get(cik)
+            if hit is not None:
+                ocf_hits.append((qp, hit[0], hit[1]))
+        ocf_q_usd = ocf_hits[0][1] if ocf_hits else None
+        ocf_q_period = ocf_hits[0][0] if ocf_hits else None
+        ocf_4q_avg = (
+            sum(x[1] for x in ocf_hits[:4]) / len(ocf_hits[:4])
+            if len(ocf_hits) >= 2
+            else None
+        )
+        if ocf_q_usd is None:
+            for ap in annual_periods[:2]:
+                hit = frames.get(("NetCashProvidedByUsedInOperatingActivities", ap), {}).get(cik)
+                if hit is not None:
+                    ocf_4q_avg = hit[0] / 4.0
+                    ocf_q_period = f"{ap}/4"
+                    break
+
+        shares_val = None
+        shares_date = None
+        shares_kind = None
+        for cp in cash_periods[:4]:
+            hit = frames.get(("CommonStockSharesOutstanding", cp), {}).get(cik)
+            if hit is not None:
+                shares_val, shares_date, shares_kind = hit[0], hit[1], "CommonOutstanding"
+                break
+        if shares_val is None:
+            for qp in q_periods[:4]:
+                hit = frames.get(("WeightedAverageNumberOfDilutedSharesOutstanding", qp), {}).get(cik)
+                if hit is not None:
+                    shares_val, shares_date, shares_kind = hit[0], hit[1], "DilutedWeightedAvg"
+                    break
+
         if chosen_period or cash_val is not None:
-            p = chosen_period or "CY2024"
+            p = chosen_period or annual_periods[-1]
             out[t] = {
                 "cik": cik,
                 "period": p,
@@ -322,8 +439,23 @@ def build_sec_financials(tickers: set[str], sec_tickers_path: Path) -> dict[str,
                 "rd_usd": (frames.get(("ResearchAndDevelopmentExpense", p), {}).get(cik) or (None,))[0],
                 "cash_usd": cash_val,
                 "cash_date": cash_date,
+                "cash_period": cash_period,
+                "cash_filed_date": None,
+                "currency": "USD",
+                "fetched_at": fetched_at,
+                "short_term_inv_usd": sti_val,
+                "short_term_inv_date": sti_date,
+                "ocf_q_usd": ocf_q_usd,
+                "ocf_q_period": ocf_q_period,
+                "ocf_4q_avg_usd": ocf_4q_avg,
+                "shares_outstanding": shares_val,
+                "shares_date": shares_date,
+                "shares_kind": shares_kind,
                 "source": f"https://www.sec.gov/edgar/browse/?CIK={str(cik).zfill(10)}",
             }
+        elif previous_rows and t in previous_rows:
+            # Preserve prior row if upstream fetch missed (never silently drop historical observation)
+            out[t] = {"_raw_tuple": previous_rows[t]}
     return out
 
 
@@ -440,7 +572,19 @@ def load(folder: Path, skip_sec: bool = False, fda_only: bool = False):
                     rd_usd REAL,
                     cash_usd REAL,
                     cash_date TEXT,
-                    source TEXT
+                    source TEXT,
+                    cash_period TEXT,
+                    cash_filed_date TEXT,
+                    currency TEXT,
+                    fetched_at TEXT,
+                    short_term_inv_usd REAL,
+                    short_term_inv_date TEXT,
+                    ocf_q_usd REAL,
+                    ocf_q_period TEXT,
+                    ocf_4q_avg_usd REAL,
+                    shares_outstanding REAL,
+                    shares_date TEXT,
+                    shares_kind TEXT
                 );
                 CREATE TABLE metadata(as_of TEXT);
                 """
@@ -646,12 +790,29 @@ def load(folder: Path, skip_sec: bool = False, fda_only: bool = False):
                     )
 
             if fda_only:
-                db.executemany("insert into company_financials values(?,?,?,?,?,?,?,?,?,?)", financials)
+                for row in financials:
+                    padded = tuple(row) + (None,) * max(0, 22 - len(row))
+                    db.execute("insert into company_financials values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", padded[:22])
             elif not skip_sec:
-                sec_data = build_sec_financials(covered_tickers, folder / "sec_tickers.json")
+                prev_map: dict[str, tuple] = {}
+                if dbfile.exists():
+                    try:
+                        with sqlite3.connect(dbfile) as prev_db:
+                            for row in prev_db.execute("select * from company_financials").fetchall():
+                                prev_map[str(row[0]).upper()] = tuple(row) + (None,) * max(0, 22 - len(row))
+                    except sqlite3.Error:
+                        pass
+                as_of_iso = datetime.date.today().isoformat()
+                sec_data = build_sec_financials(covered_tickers, folder / "sec_tickers.json", as_of_iso, prev_map)
                 for ticker, fin in sec_data.items():
+                    if "_raw_tuple" in fin:
+                        db.execute(
+                            "insert or replace into company_financials values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                            fin["_raw_tuple"][:22],
+                        )
+                        continue
                     db.execute(
-                        "insert or replace into company_financials values(?,?,?,?,?,?,?,?,?,?)",
+                        "insert or replace into company_financials values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                         (
                             ticker,
                             fin["cik"],
@@ -663,6 +824,18 @@ def load(folder: Path, skip_sec: bool = False, fda_only: bool = False):
                             fin["cash_usd"],
                             fin["cash_date"],
                             fin["source"],
+                            fin["cash_period"],
+                            fin["cash_filed_date"],
+                            fin["currency"],
+                            fin["fetched_at"],
+                            fin["short_term_inv_usd"],
+                            fin["short_term_inv_date"],
+                            fin["ocf_q_usd"],
+                            fin["ocf_q_period"],
+                            fin["ocf_4q_avg_usd"],
+                            fin["shares_outstanding"],
+                            fin["shares_date"],
+                            fin["shares_kind"],
                         ),
                     )
 
@@ -679,21 +852,125 @@ def load(folder: Path, skip_sec: bool = False, fda_only: bool = False):
         tmp.unlink(missing_ok=True)
 
 
+def refresh_sec_only(dbfile: Path, sec_tickers_path: Path, as_of_iso: str):
+    """Refresh only company_financials atomically using dynamic as-of SEC XBRL frames, retaining existing companies/products."""
+    with sqlite3.connect(dbfile) as src:
+        covered_tickers = {str(r[0]).upper() for r in src.execute("select ticker from companies").fetchall()}
+        prev_map: dict[str, tuple] = {}
+        for row in src.execute("select * from company_financials").fetchall():
+            prev_map[str(row[0]).upper()] = tuple(row) + (None,) * max(0, 22 - len(row))
+
+    sec_data = build_sec_financials(covered_tickers, sec_tickers_path, as_of_iso, prev_map)
+    if len(sec_data) < 100:
+        raise ValueError(f"Unexpectedly small SEC financial refresh ({len(sec_data)}); previous database retained")
+
+    with tempfile.NamedTemporaryFile(dir=dbfile.parent, delete=False) as temp:
+        tmp = Path(temp.name)
+    try:
+        import shutil
+        shutil.copy2(dbfile, tmp)
+        with sqlite3.connect(tmp) as db:
+            db.execute("DROP TABLE IF EXISTS company_financials")
+            db.execute(
+                """
+                CREATE TABLE company_financials(
+                    ticker TEXT PRIMARY KEY REFERENCES companies,
+                    cik INTEGER,
+                    period TEXT,
+                    revenue_usd REAL,
+                    operating_income_usd REAL,
+                    net_income_usd REAL,
+                    rd_usd REAL,
+                    cash_usd REAL,
+                    cash_date TEXT,
+                    source TEXT,
+                    cash_period TEXT,
+                    cash_filed_date TEXT,
+                    currency TEXT,
+                    fetched_at TEXT,
+                    short_term_inv_usd REAL,
+                    short_term_inv_date TEXT,
+                    ocf_q_usd REAL,
+                    ocf_q_period TEXT,
+                    ocf_4q_avg_usd REAL,
+                    shares_outstanding REAL,
+                    shares_date TEXT,
+                    shares_kind TEXT
+                )
+                """
+            )
+            for ticker, fin in sec_data.items():
+                if "_raw_tuple" in fin:
+                    db.execute(
+                        "insert or replace into company_financials values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        fin["_raw_tuple"][:22],
+                    )
+                    continue
+                db.execute(
+                    "insert or replace into company_financials values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (
+                        ticker,
+                        fin["cik"],
+                        fin["period"],
+                        fin["revenue_usd"],
+                        fin["operating_income_usd"],
+                        fin["net_income_usd"],
+                        fin["rd_usd"],
+                        fin["cash_usd"],
+                        fin["cash_date"],
+                        fin["source"],
+                        fin["cash_period"],
+                        fin["cash_filed_date"],
+                        fin["currency"],
+                        fin["fetched_at"],
+                        fin["short_term_inv_usd"],
+                        fin["short_term_inv_date"],
+                        fin["ocf_q_usd"],
+                        fin["ocf_q_period"],
+                        fin["ocf_4q_avg_usd"],
+                        fin["shares_outstanding"],
+                        fin["shares_date"],
+                        fin["shares_kind"],
+                    ),
+                )
+            cnt = db.execute("select count(*) from company_financials").fetchone()[0]
+            cash_cnt = db.execute("select count(*) from company_financials where cash_usd is not null").fetchone()[0]
+            max_cd = db.execute("select max(cash_date) from company_financials").fetchone()[0]
+            db.execute("delete from metadata")
+            db.execute("insert into metadata values(?)", (as_of_iso,))
+        os.replace(tmp, dbfile)
+        print(f"SEC-only refresh complete: {cnt} financials, {cash_cnt} with cash_usd, max cash_date={max_cd}")
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inputs", type=Path)
     parser.add_argument("--skip-sec", action="store_true")
     parser.add_argument("--fda-only", action="store_true")
+    parser.add_argument("--sec-only", action="store_true")
+    parser.add_argument("--as-of", type=str, default=None)
     args = parser.parse_args()
+    as_of_iso = args.as_of or datetime.date.today().isoformat()
     with tempfile.TemporaryDirectory() as tmp:
         folder = args.inputs or Path(tmp)
+        if args.sec_only:
+            sec_path = folder / "sec_tickers.json"
+            if not args.inputs:
+                subprocess.run(
+                    ["curl", "-fsSL", "--retry", "2", "--max-time", "60", "-H", f"User-Agent: {SEC_UA}", INPUTS["sec_tickers.json"], "-o", str(sec_path)],
+                    check=True,
+                )
+            refresh_sec_only(ROOT / "database/public.sqlite", sec_path, as_of_iso)
+            raise SystemExit(0)
         if not args.inputs:
             for name, url in INPUTS.items():
                 if args.fda_only and not name.endswith(".zip"):
                     continue
                 if args.skip_sec and name == "sec_tickers.json":
                     continue
-                cmd = ["curl", "-fsSL", "--retry", "2", "--max-time", "90"]
+                cmd = ["curl", "-fsSL", "--http1.1", "--retry", "2", "--max-time", "90"]
                 if "sec.gov" in url:
                     cmd += ["-H", f"User-Agent: {SEC_UA}"]
                 else:

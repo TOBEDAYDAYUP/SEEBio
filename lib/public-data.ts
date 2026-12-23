@@ -74,6 +74,13 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
         .get(),
     );
     if (hasFinTable) {
+      const finCols = new Set(
+        db
+          .prepare("PRAGMA table_info(company_financials)")
+          .all()
+          .map((c) => String(c.name)),
+      );
+      const hasExtFin = finCols.has("cash_period");
       for (const f of db.prepare("SELECT * FROM company_financials").all()) {
         const company = byId.get(String(f.ticker));
         if (!company) continue;
@@ -86,6 +93,22 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
           rdUsd: numOrNull(f.rd_usd),
           cashUsd: numOrNull(f.cash_usd),
           cashDate: strOrNull(f.cash_date),
+          ...(hasExtFin
+            ? {
+                cashPeriod: strOrNull(f.cash_period),
+                cashFiledDate: strOrNull(f.cash_filed_date),
+                currency: strOrNull(f.currency),
+                fetchedAt: strOrNull(f.fetched_at),
+                shortTermInvUsd: numOrNull(f.short_term_inv_usd),
+                shortTermInvDate: strOrNull(f.short_term_inv_date),
+                ocfQUsd: numOrNull(f.ocf_q_usd),
+                ocfQPeriod: strOrNull(f.ocf_q_period),
+                ocf4qAvgUsd: numOrNull(f.ocf_4q_avg_usd),
+                sharesOutstanding: numOrNull(f.shares_outstanding),
+                sharesDate: strOrNull(f.shares_date),
+                sharesKind: strOrNull(f.shares_kind),
+              }
+            : {}),
           source: String(f.source),
         };
       }

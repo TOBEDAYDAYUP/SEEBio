@@ -205,6 +205,17 @@ test("runCompanyMcts filters to active trials only and deduplicates sponsor comp
     name: "Teva",
     exchange: "NYSE",
     source: "https://example.com",
+    financials: {
+      cik: 1,
+      period: "CY2026",
+      revenueUsd: 10e9,
+      operatingIncomeUsd: 1e9,
+      netIncomeUsd: 500e6,
+      rdUsd: 900e6,
+      cashUsd: 2_000_000_000,
+      cashDate: "2026-09-30",
+      source: "https://example.com",
+    },
     filings: [],
     drugs: [],
   };
@@ -266,7 +277,16 @@ test("runCompanyMcts filters to active trials only and deduplicates sponsor comp
       certainty: "ESTIMATED",
     },
   ];
-  const res = runCompanyMcts(company, trials, [], { budget: 128, paths: 30, seed: 11 });
+  const res = runCompanyMcts(company, trials, [], {
+    budget: 128,
+    paths: 30,
+    seed: 11,
+    asOf: "2026-12-22",
+  });
+  assert.equal(res.modelStatus, "completed");
   assert.equal(res.programs.length, 1);
   assert.match(res.programs[0].label, /TEV-53408/);
+  assert.equal(res.excludedPrograms.excludedInactive, 1);
+  assert.equal(res.excludedPrograms.excludedHealthyPk, 1);
+  assert.equal(res.excludedPrograms.excludedDuplicateStem, 1);
 });

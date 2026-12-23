@@ -298,6 +298,20 @@
      - 移除 `IEX_OWNER_EMAIL` 与本地开发环境限制，允许所有访客与已登录用户请求 `/api/iex?symbol=TICKER`。
      - 保留安全与限流保护：`GET` 限制、严格 ticker 校验、同源 `Origin` 校验、`PK` 纸交易密钥前缀校验、5 秒内存请求合并与 `Cache-Control: public, max-age=5, s-maxage=5, stale-while-revalidate=5`；缺少密钥时返回 `204` 静默隐藏。
 - **环境说明**：核查 Vercel 生产项目 `seebio` 当前仅配置 `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` 与 `CLERK_SECRET_KEY`，尚缺 `APCA_API_KEY_ID` 与 `APCA_API_SECRET_KEY`（本机 `.env.local` 已有 `PK` 纸交易密钥）。未把明文密钥写入聊天或代码库；待用户在 Vercel 后台补配该两项变量（并在 Clerk 后台确认未开启 `Invite-only`）后线上实时成交价将自动生效。
+
+## 2026-12-22 Toronto · ChatGPT 独立审计整改 Phase P0（Tasks 01–06，模型版本 `p0-v2`）
+
+- **执行目标**：按上传审计报告 `SEEBIO_Gemini_Audit_6f49427.pdf` 顺序执行 P0 全部 6 项可信度阻断修复（保留 `6f49427` 已验证的 Purple Book BLA 拆分、A–E 数据分级、去重活跃管线、生存储备、5 类催化溯源与 Alpaca 实时行情），未触碰 Codex 脏文档与 `logs/codex.md`。
+- **核心修复**：
+  1. **P0-01 取消虚构研发预算底线/封顶/兜底**：`lib/valuation.ts` 与 `scripts/precompute-mcts.py` 新增 `computeRdBudget` / `compute_rd_budget`（移除 `$180M` / `$4.5B` / `$650M`），先校验现金状态再乘压力系数；全库 SQL `budget > cash` 由 `261` 降至 **`0`**。
+  2. **P0-02 动态 `as_of` SEC 现金与财报扩列**：`scripts/refresh-public.py` 移除硬编码 `CY2025Q3I/Q2I/2024Q4I`，强制 `end <= as_of`（拒绝 `CY2026Q4I` 11 条未来记录），扩展 `company_financials` 至 22 列（含 `cash_period`、`currency`、`fetched_at`、短期投资、`ocf_q_usd`、股本），运行 `--sec-only --as-of 2026-12-22` 刷新至 `594` 家财报、`571` 家现金（`max cash_date = 2026-10-31`）。
+  3. **P0-03 严格分离现金账本与 DCF 估值奖励**：双端抽离 `stepLedgerOnce` / `step_ledger_once`（默认 `assetSalePct = 0.0`），10Y DCF 不再灌入可支配现金。`scripts/verify_ledger_parity.py` 12/12 季度逐格完全一致（估值入账 `$1.25B`、DCF 现金入账 `$0.00`）。
+  4. **P0-04 移除全部硬编码 `1,000`**：重构 `components/ValuationModel.tsx`，全部文案/徽章/重置按钮绑定真实 `mcts.paths`、`mcts.rollouts`、`mcts.programs.length`，并展示预算公式拆解、模型版本与 `Trial Filtering Audit` 抽屉。
+  5. **P0-05 统一 6 类模型状态与剔除记录**：重算 `database/mcts.sqlite`（`p0-v2`，`672 × 4 = 2,688` 行，4,096 rollouts × 1,000 CRN paths）：`completed=328`、`no_active_programs=212`、`unavailable_cash=99`、`stale_cash=31`、`not_covered=2`（`INCY`/`ROCHE`）；非 completed 状态 `ruin_pct` 全部为 `NULL`。
+  6. **P0-06 强化催化筛选**：`lib/catalysts.ts` 与 `components/PublicRecords.tsx` 排除 `TERMINATED`/`WITHDRAWN`（如 `SRPT / NCT06952686`）、隔离 `SUSPENDED` 为独立标签、`company_guided` 强制要求明确未来日期/季度。
+- **验证结果**：`verify_ledger_parity.py` 通过；`npm run check` 0 错误；`node --test --experimental-strip-types tests/*.test.ts` **27/27** 通过；`npm run build` 成功；`make test` **17 passed**；`git diff --check` 无异常；已生成独立复核报告 `reports/SEEBIO_P0_Remediation_Report_2026-12-22.pdf`。
+- **TEVA 关键前后对照**：`tight (-50%)` 情景由旧 `$495.7M`（10Y DCF 混入现金）时的 `MCTS $2,863.1M vs rNPV -$469.6M (diff +$3,332.6M, ruin 23.7% vs 100.0%)` 收敛至 `p0-v2` 真实 `$919.1M` 预算下的 `MCTS $3,180.4M vs rNPV $3,181.0M (diff -$0.6M, ruin 16.5% vs 16.5%)`。
+- **待续阶段**：P1（Tasks 07–11：YTD→单季现金流烧钱率与 Runway、融资稀释、每股权益桥、Watchlist diff、催化多维筛选）与 P2（Tasks 12–15）。
 - **验证结果**：`npx next typegen`、`npm run check`、`node --test tests/*.test.ts`（18/18 通过）、`git diff --check` 与 `npm run build` 全部通过。未触碰 Codex 工作区未提交的日志与预览截图。
 
 ## 2026-12-21 Toronto · 机构级数据严谨性与量化透明化升级（4 大核心问题根治）

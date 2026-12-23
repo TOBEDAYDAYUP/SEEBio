@@ -578,24 +578,266 @@ export type PipelineProgramModel = {
   visitSharePct: number;
 };
 
+export type ModelStatus =
+  | "completed"
+  | "no_active_programs"
+  | "unavailable_cash"
+  | "stale_cash"
+  | "data_anomaly"
+  | "not_covered";
+
+export const MODEL_VERSION = "p0-v2";
+export const DEFAULT_RD_ALLOCATION_RATIO = 0.45;
+export const CASH_STALE_THRESHOLD_DAYS = 180;
+
+export type RdBudgetBreakdown = {
+  status: "ok" | "unavailable_cash" | "data_anomaly";
+  cashAvailableUsd: number | null;
+  cashDate: string | null;
+  cashPeriod: string | null;
+  cashAgeDays: number | null;
+  cashStale: boolean;
+  futureDisclosure: boolean;
+  allocationRatio: number;
+  externalFinancingUsd: number;
+  tightMultiplier: number;
+  baseBudgetUsd: number | null;
+  budgetUsd: number | null;
+  assetSalePct: number;
+  note: string | null;
+};
+
+export type ExcludedProgramsSummary = {
+  totalTrials: number;
+  excludedInactive: number;
+  excludedHealthyPk: number;
+  excludedDuplicateStem: number;
+  excludedTruncatedOverCap: number;
+  includedPrograms: number;
+  samples: { id: string; reason: string }[];
+};
+
+export type CashFreshnessResult = {
+  isStale: boolean;
+  ageDays: number | null;
+  cashDate: string | null;
+  futureDisclosure: boolean;
+};
+
+export function assessCashFreshness(
+  cashDate: string | null | undefined,
+  asOf: string | null | undefined,
+  thresholdDays = CASH_STALE_THRESHOLD_DAYS,
+): CashFreshnessResult {
+  if (!cashDate || !asOf) {
+    return {
+      isStale: true,
+      ageDays: null,
+      cashDate: cashDate ?? null,
+      futureDisclosure: false,
+    };
+  }
+  const cMs = Date.parse(cashDate.slice(0, 10) + "T00:00:00Z");
+  const aMs = Date.parse(asOf.slice(0, 10) + "T00:00:00Z");
+  if (!Number.isFinite(cMs) || !Number.isFinite(aMs)) {
+    return {
+      isStale: true,
+      ageDays: null,
+      cashDate,
+      futureDisclosure: false,
+    };
+  }
+  const ageDays = Math.floor((aMs - cMs) / 86_400_000);
+  if (ageDays < 0) {
+    return {
+      isStale: true,
+      ageDays,
+      cashDate,
+      futureDisclosure: true,
+    };
+  }
+  return {
+    isStale: ageDays > thresholdDays,
+    ageDays,
+    cashDate,
+    futureDisclosure: false,
+  };
+}
+
+/**
+ * Pure R&D cash budget computation without synthetic floors, caps, or fallbacks.
+ * Validates cash availability BEFORE applying scenario stress multipliers.
+ */
+export function computeRdBudget(
+  cashUsd: number | null | undefined,
+  opts: {
+    allocationRatio?: number;
+    externalFinancingUsd?: number;
+    tightMultiplier?: number;
+  } = {},
+): {
+  status: "ok" | "unavailable_cash" | "data_anomaly";
+  cashAvailableUsd: number | null;
+  allocationRatio: number;
+  externalFinancingUsd: number;
+  tightMultiplier: number;
+  baseBudgetUsd: number | null;
+  budgetUsd: number | null;
+  note: string | null;
+} {
+  const allocationRatio = Math.max(
+    0,
+    Math.min(1, opts.allocationRatio ?? DEFAULT_RD_ALLOCATION_RATIO),
+  );
+  const externalFinancingUsd = Math.max(0, opts.externalFinancingUsd ?? 0);
+  const tightMultiplier = Math.max(0, opts.tightMultiplier ?? 1);
+
+  if (cashUsd === null || cashUsd === undefined || !Number.isFinite(cashUsd)) {
+    return {
+      status: "unavailable_cash",
+      cashAvailableUsd: null,
+      allocationRatio,
+      externalFinancingUsd,
+      tightMultiplier,
+      baseBudgetUsd: null,
+      budgetUsd: null,
+      note: "SEC cash balance unavailable; no synthetic fallback applied.",
+    };
+  }
+  if (cashUsd < 0) {
+    return {
+      status: "data_anomaly",
+      cashAvailableUsd: cashUsd,
+      allocationRatio,
+      externalFinancingUsd,
+      tightMultiplier,
+      baseBudgetUsd: null,
+      budgetUsd: null,
+      note: "Negative reported cash balance detected; flagged as data anomaly.",
+    };
+  }
+  const baseBudgetUsd = cashUsd * allocationRatio + externalFinancingUsd;
+  const budgetUsd = baseBudgetUsd * tightMultiplier;
+  return {
+    status: "ok",
+    cashAvailableUsd: cashUsd,
+    allocationRatio,
+    externalFinancingUsd,
+    tightMultiplier,
+    baseBudgetUsd,
+    budgetUsd,
+    note:
+      externalFinancingUsd > 0
+        ? `Includes explicit external financing (${externalFinancingUsd.toFixed(0)} USD).`
+        : cashUsd === 0
+          ? "Zero reported cash; R&D budget is $0 without external financing."
+          : null,
+  };
+}
+
+export type LedgerState = {
+  q: number;
+  cash: number;
+  jobs: [number, number][]; // [stage (-1 fail, 4 approved), remainingQ]
+  ruined: boolean;
+};
+
+/**
+ * Deterministic single-quarter ledger transition separating spendable cash
+ * from commercial 10-year DCF valuation reward. By default assetSalePct = 0,
+ * so approval PV is credited strictly to valuation reward, never to cash.
+ */
+export function stepLedgerOnce(
+  s: LedgerState,
+  action: number,
+  programs: {
+    stageCostUsd: [number, number, number, number];
+    stageDurationQ: [number, number, number, number];
+    stagePos: [number, number, number, number];
+    payout: number;
+  }[],
+  drawFn: (i: number, k: number, p: number) => boolean,
+  params: {
+    overhead: number;
+    costMult: number;
+    delayAddQ: number;
+    df: number[];
+    assetSalePct?: number;
+  },
+): {
+  nextState: LedgerState;
+  reward: number;
+  cashInflow: number;
+  valuationIncome: number;
+  cost: number;
+  fee: number;
+  shortfallTriggered: boolean;
+} {
+  const assetSalePct = Math.max(0, Math.min(1, params.assetSalePct ?? 0));
+  const fee = Math.min(s.cash, params.overhead);
+  const ruined = s.cash < params.overhead;
+  const jobs: [number, number][] = s.jobs.map(([k, n]) => [k, n]);
+  let cost = 0;
+  let valuationIncome = 0;
+  if (!ruined && action >= 0) {
+    const k = jobs[action][0];
+    cost = programs[action].stageCostUsd[k] * params.costMult;
+    jobs[action] = [
+      k,
+      programs[action].stageDurationQ[k] + params.delayAddQ,
+    ];
+  }
+  for (let i = 0; i < jobs.length; i++) {
+    const [k, n] = jobs[i];
+    if (n === 0 || ruined) continue;
+    if (n > 1) {
+      jobs[i] = [k, n - 1];
+      continue;
+    }
+    const ok = drawFn(i, k, programs[i].stagePos[k]);
+    jobs[i] = [ok ? k + 1 : -1, 0];
+    if (ok && k === 3) valuationIncome += programs[i].payout;
+  }
+  const cashInflow = valuationIncome * assetSalePct;
+  const nextCash = Math.max(0, s.cash - fee - cost + cashInflow);
+  const dfCurr = params.df[Math.min(s.q, params.df.length - 1)];
+  const dfNext = params.df[Math.min(s.q + 1, params.df.length - 1)];
+  const reward = valuationIncome * dfNext - (fee + cost) * dfCurr;
+  return {
+    nextState: { q: s.q + 1, cash: nextCash, jobs, ruined },
+    reward,
+    cashInflow,
+    valuationIncome,
+    cost,
+    fee,
+    shortfallTriggered: ruined || nextCash < params.overhead,
+  };
+}
+
 export type CompanyValuationSummary = {
+  modelVersion: string;
+  modelStatus: ModelStatus;
+  statusReason: string | null;
+  asOf?: string;
   rollouts: number;
   paths: number;
   commercialDcfUsd: number;
   cliff5ySalesUsd: number;
-  pipelineMctsMeanUsd: number;
-  pipelineMctsSeUsd: number;
-  pipelineP10Usd: number;
-  pipelineP50Usd: number;
-  pipelineP90Usd: number;
-  pipelineRnpvPolicyMeanUsd: number;
-  pipelineRnpvPolicySeUsd?: number;
-  pipelineStaticRnpvUsd: number;
-  cashBudgetUsd: number;
-  cashDepletionRatePct: number;
-  rnpvDepletionRatePct?: number;
-  policyDiffMeanUsd?: number;
-  policyDiffSeUsd?: number;
+  pipelineMctsMeanUsd: number | null;
+  pipelineMctsSeUsd: number | null;
+  pipelineP10Usd: number | null;
+  pipelineP50Usd: number | null;
+  pipelineP90Usd: number | null;
+  pipelineRnpvPolicyMeanUsd: number | null;
+  pipelineRnpvPolicySeUsd: number | null;
+  pipelineStaticRnpvUsd: number | null;
+  cashBudgetUsd: number | null;
+  cashDepletionRatePct: number | null;
+  rnpvDepletionRatePct: number | null;
+  policyDiffMeanUsd: number | null;
+  policyDiffSeUsd: number | null;
+  budgetBreakdown: RdBudgetBreakdown;
+  excludedPrograms: ExcludedProgramsSummary;
   mctsOptimalAction: string;
   programs: PipelineProgramModel[];
 };
@@ -708,6 +950,11 @@ export function runCompanyMcts(
     budget?: number;
     paths?: number;
     seed?: number;
+    asOf?: string;
+    allocationRatio?: number;
+    externalFinancingUsd?: number;
+    assetSalePct?: number;
+    allowStaleCash?: boolean;
   } = {},
 ): CompanyValuationSummary {
   const scenario = opts.scenario ?? "baseline";
@@ -715,6 +962,8 @@ export function runCompanyMcts(
   const simsPerStep = opts.budget ?? 512;
   const nPaths = opts.paths ?? 200;
   const rng = mulberry32(opts.seed ?? 42);
+  const asOf = opts.asOf ?? company.financials?.cashDate ?? new Date().toISOString().slice(0, 10);
+  const assetSalePct = Math.max(0, Math.min(1, opts.assetSalePct ?? 0));
 
   const commercialDcfUsd = products.reduce((s, p) => s + p.estDcfUsd, 0);
   const cliff5ySalesUsd = products.reduce(
@@ -729,29 +978,77 @@ export function runCompanyMcts(
 
   const costMult = scenario === "cost" ? 1.35 : 1.0;
   const delayAddQ = scenario === "delay" ? 2 : 0;
-  const baseCash =
-    company.financials?.cashUsd && company.financials.cashUsd > 0
-      ? Math.max(180e6, Math.min(company.financials.cashUsd * 0.45, 4_500e6))
-      : 650e6;
-  const cashBudgetUsd = scenario === "tight" ? baseCash * 0.5 : baseCash;
+  const tightMult = scenario === "tight" ? 0.5 : 1.0;
+
+  const freshness = assessCashFreshness(
+    company.financials?.cashDate ?? null,
+    asOf,
+    CASH_STALE_THRESHOLD_DAYS,
+  );
+  const budgetCalc = computeRdBudget(company.financials?.cashUsd ?? null, {
+    allocationRatio: opts.allocationRatio ?? DEFAULT_RD_ALLOCATION_RATIO,
+    externalFinancingUsd: opts.externalFinancingUsd ?? 0,
+    tightMultiplier: tightMult,
+  });
+  const budgetBreakdown: RdBudgetBreakdown = {
+    status: budgetCalc.status,
+    cashAvailableUsd: budgetCalc.cashAvailableUsd,
+    cashDate: company.financials?.cashDate ?? null,
+    cashPeriod: company.financials?.cashPeriod ?? company.financials?.period ?? null,
+    cashAgeDays: freshness.ageDays,
+    cashStale: freshness.isStale,
+    futureDisclosure: freshness.futureDisclosure,
+    allocationRatio: budgetCalc.allocationRatio,
+    externalFinancingUsd: budgetCalc.externalFinancingUsd,
+    tightMultiplier: budgetCalc.tightMultiplier,
+    baseBudgetUsd: budgetCalc.baseBudgetUsd,
+    budgetUsd: budgetCalc.budgetUsd,
+    assetSalePct,
+    note: freshness.futureDisclosure
+      ? `Cash report date (${freshness.cashDate}) is after as-of (${asOf}); rejected.`
+      : freshness.isStale && freshness.ageDays !== null
+        ? `Cash report is ${freshness.ageDays} days old (> ${CASH_STALE_THRESHOLD_DAYS}d threshold).`
+        : budgetCalc.note,
+  };
+
   const horizon = 32;
   const quarterlyOverhead = 4e6;
   const df = Array.from({ length: horizon + 1 }, (_, q) =>
     Math.pow(1 + rate, -q / 4),
   );
 
-  // Strictly filter to ACTIVE interventional trials (no COMPLETED / TERMINATED / WITHDRAWN / healthy PK)
-  const sortedTrials = trials
-    .filter((t) => ACTIVE_STATUSES.has(t.status) && !isHealthyVolunteerTrial(t))
-    .slice()
-    .sort((a, b) => {
-      const stB = parseStage(b.phase, b.status);
-      const stA = parseStage(a.phase, a.status);
-      if (stB !== stA) return stB - stA;
-      return b.date.localeCompare(a.date);
-    });
+  // Strictly filter to ACTIVE interventional trials (no COMPLETED / TERMINATED / WITHDRAWN / SUSPENDED / healthy PK)
+  let excludedInactive = 0;
+  let excludedHealthyPk = 0;
+  const excludedSamples: { id: string; reason: string }[] = [];
+  const pushExcluded = (id: string, reason: string) => {
+    if (excludedSamples.length < 40) excludedSamples.push({ id, reason });
+  };
+
+  const eligibleTrials: RegistryTrial[] = [];
+  for (const t of trials) {
+    if (!ACTIVE_STATUSES.has(t.status)) {
+      excludedInactive++;
+      pushExcluded(t.id, `inactive_status:${t.status}`);
+      continue;
+    }
+    if (isHealthyVolunteerTrial(t)) {
+      excludedHealthyPk++;
+      pushExcluded(t.id, "healthy_volunteer_pk");
+      continue;
+    }
+    eligibleTrials.push(t);
+  }
+  const sortedTrials = eligibleTrials.slice().sort((a, b) => {
+    const stB = parseStage(b.phase, b.status);
+    const stA = parseStage(a.phase, a.status);
+    if (stB !== stA) return stB - stA;
+    return b.date.localeCompare(a.date);
+  });
 
   const seenIntervention = new Set<string>();
+  let excludedDuplicateStem = 0;
+  let excludedTruncatedOverCap = 0;
   const rawPrograms: {
     id: string;
     label: string;
@@ -765,8 +1062,17 @@ export function runCompanyMcts(
   for (const t of sortedTrials) {
     const iv = selectLeadIntervention(t);
     const key = normalizeProgramStem(iv) || iv.toLowerCase();
-    if (seenIntervention.has(key)) continue;
+    if (seenIntervention.has(key)) {
+      excludedDuplicateStem++;
+      pushExcluded(t.id, `duplicate_stem:${key}`);
+      continue;
+    }
     seenIntervention.add(key);
+    if (rawPrograms.length >= 16) {
+      excludedTruncatedOverCap++;
+      pushExcluded(t.id, "truncated_over_cap_16");
+      continue;
+    }
     const arch = classifyArchetype(
       `${t.title} ${t.conditions.join(" ")} ${iv}`,
       "NDA",
@@ -792,35 +1098,89 @@ export function runCompanyMcts(
       payout,
       peakSales,
     });
-    if (rawPrograms.length >= 16) break;
   }
 
-  if (!rawPrograms.length) {
-    return {
-      rollouts: simsPerStep,
-      paths: nPaths,
-      commercialDcfUsd,
-      cliff5ySalesUsd,
-      pipelineMctsMeanUsd: 0,
-      pipelineMctsSeUsd: 0,
-      pipelineP10Usd: 0,
-      pipelineP50Usd: 0,
-      pipelineP90Usd: 0,
-      pipelineRnpvPolicyMeanUsd: 0,
-      pipelineRnpvPolicySeUsd: 0,
-      pipelineStaticRnpvUsd: 0,
-      cashBudgetUsd,
-      cashDepletionRatePct: 0,
-      rnpvDepletionRatePct: 0,
-      policyDiffMeanUsd: 0,
-      policyDiffSeUsd: 0,
-      mctsOptimalAction:
-        products.length > 0
-          ? "Harvest active commercial franchise cash flows"
-          : "No active pipeline or commercial assets indexed",
-      programs: [],
-    };
+  const excludedPrograms: ExcludedProgramsSummary = {
+    totalTrials: trials.length,
+    excludedInactive,
+    excludedHealthyPk,
+    excludedDuplicateStem,
+    excludedTruncatedOverCap,
+    includedPrograms: rawPrograms.length,
+    samples: excludedSamples,
+  };
+
+  const makeNonCompleted = (
+    status: Exclude<ModelStatus, "completed">,
+    reason: string,
+    staticRnpv: number | null = null,
+    optimalAction = "Simulation paused — resolve data issue or adjust override",
+  ): CompanyValuationSummary => ({
+    modelVersion: MODEL_VERSION,
+    modelStatus: status,
+    statusReason: reason,
+    asOf,
+    rollouts: simsPerStep,
+    paths: nPaths,
+    commercialDcfUsd,
+    cliff5ySalesUsd,
+    pipelineMctsMeanUsd: null,
+    pipelineMctsSeUsd: null,
+    pipelineP10Usd: null,
+    pipelineP50Usd: null,
+    pipelineP90Usd: null,
+    pipelineRnpvPolicyMeanUsd: null,
+    pipelineRnpvPolicySeUsd: null,
+    pipelineStaticRnpvUsd: staticRnpv,
+    cashBudgetUsd: budgetBreakdown.budgetUsd,
+    cashDepletionRatePct: null,
+    rnpvDepletionRatePct: null,
+    policyDiffMeanUsd: null,
+    policyDiffSeUsd: null,
+    budgetBreakdown,
+    excludedPrograms,
+    mctsOptimalAction: optimalAction,
+    programs: [],
+  });
+
+  if (budgetCalc.status === "data_anomaly") {
+    return makeNonCompleted(
+      "data_anomaly",
+      budgetCalc.note || "Reported cash is negative.",
+    );
   }
+  if (budgetCalc.status === "unavailable_cash") {
+    return makeNonCompleted(
+      "unavailable_cash",
+      budgetCalc.note || "SEC cash balance is missing.",
+    );
+  }
+  if (freshness.futureDisclosure) {
+    return makeNonCompleted(
+      "data_anomaly",
+      `Cash disclosure date (${freshness.cashDate}) is after as-of date (${asOf}).`,
+    );
+  }
+  if (freshness.isStale && !opts.allowStaleCash) {
+    return makeNonCompleted(
+      "stale_cash",
+      freshness.ageDays !== null
+        ? `Cash balance is ${freshness.ageDays} days old (${freshness.cashDate}), exceeding the ${CASH_STALE_THRESHOLD_DAYS}-day threshold.`
+        : "Cash disclosure date is missing; freshness cannot be verified.",
+    );
+  }
+  if (!rawPrograms.length) {
+    return makeNonCompleted(
+      "no_active_programs",
+      "No active deduplicated interventional trials after filtering.",
+      null,
+      products.length > 0
+        ? "No active pipeline trials — review commercial portfolio"
+        : "No active pipeline or commercial assets indexed",
+    );
+  }
+
+  const cashBudgetUsd = budgetCalc.budgetUsd!;
 
   const analyticProgram = (
     idx: number,
@@ -850,11 +1210,19 @@ export function runCompanyMcts(
     0,
   );
 
-  type SimState = {
-    q: number;
-    cash: number;
-    jobs: [number, number][]; // [stage (-1 fail, 4 approved), remainingQ]
-    ruined: boolean;
+  type SimState = LedgerState;
+  const ledgerPrograms = rawPrograms.map((p) => ({
+    stageCostUsd: p.arch.stageCostUsd,
+    stageDurationQ: p.arch.stageDurationQ,
+    stagePos: p.arch.stagePos,
+    payout: p.payout,
+  }));
+  const ledgerParams = {
+    overhead: quarterlyOverhead,
+    costMult,
+    delayAddQ,
+    df,
+    assetSalePct,
   };
 
   const legalActions = (s: SimState): number[] => {
@@ -880,33 +1248,8 @@ export function runCompanyMcts(
     action: number,
     drawFn: (i: number, k: number, p: number) => boolean,
   ): [SimState, number] => {
-    const fee = Math.min(s.cash, quarterlyOverhead);
-    const ruined = s.cash < quarterlyOverhead;
-    const jobs: [number, number][] = s.jobs.map(([k, n]) => [k, n]);
-    let cost = 0;
-    let income = 0;
-    if (action >= 0) {
-      const k = jobs[action][0];
-      cost = rawPrograms[action].arch.stageCostUsd[k] * costMult;
-      jobs[action] = [
-        k,
-        rawPrograms[action].arch.stageDurationQ[k] + delayAddQ,
-      ];
-    }
-    for (let i = 0; i < jobs.length; i++) {
-      const [k, n] = jobs[i];
-      if (n === 0 || ruined) continue;
-      if (n > 1) {
-        jobs[i] = [k, n - 1];
-        continue;
-      }
-      const ok = drawFn(i, k, rawPrograms[i].arch.stagePos[k]);
-      jobs[i] = [ok ? k + 1 : -1, 0];
-      if (ok && k === 3) income += rawPrograms[i].payout;
-    }
-    const nextCash = Math.max(0, s.cash - fee - cost + income);
-    const reward = income * df[s.q + 1] - (fee + cost) * df[s.q];
-    return [{ q: s.q + 1, cash: nextCash, jobs, ruined }, reward];
+    const res = stepLedgerOnce(s, action, ledgerPrograms, drawFn, ledgerParams);
+    return [res.nextState, res.reward];
   };
 
   const rnpvChoice = (s: SimState): number => {
@@ -1124,6 +1467,10 @@ export function runCompanyMcts(
       : "Preserve R&D cash (Hold / Defer start)";
 
   return {
+    modelVersion: MODEL_VERSION,
+    modelStatus: "completed",
+    statusReason: null,
+    asOf,
     rollouts: simsPerStep,
     paths: nPaths,
     commercialDcfUsd,
@@ -1141,6 +1488,8 @@ export function runCompanyMcts(
     rnpvDepletionRatePct: (rnpvDepleted / nPaths) * 100,
     policyDiffMeanUsd: diffMean,
     policyDiffSeUsd: diffSe,
+    budgetBreakdown,
+    excludedPrograms,
     mctsOptimalAction,
     programs: rawPrograms.map((p, i) => {
       const visits = rootSearch.visits[i] ?? 0;

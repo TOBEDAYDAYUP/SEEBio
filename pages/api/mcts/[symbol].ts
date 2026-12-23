@@ -17,30 +17,62 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
       const rows = db
         .prepare("SELECT * FROM company_mcts WHERE ticker = ?")
         .all(id);
+      const numOrNull = (v: unknown) =>
+        v === null || v === undefined ? null : Number(v);
       const scenarios: Record<string, unknown> = {};
       for (const r of rows) {
+        const status = r.model_status ? String(r.model_status) : "completed";
+        const budgetRaw = r.budget_json ? JSON.parse(String(r.budget_json)) : null;
+        const excludedRaw = r.excluded_json
+          ? JSON.parse(String(r.excluded_json))
+          : null;
         scenarios[String(r.scenario)] = {
+          modelVersion: r.model_version ? String(r.model_version) : "legacy-v1",
+          modelStatus: status,
+          statusReason: r.status_reason ? String(r.status_reason) : null,
           asOf: String(r.as_of),
           rollouts: Number(r.rollouts),
           paths: Number(r.paths),
           commercialDcfUsd: Number(r.commercial_dcf_usd),
           cliff5ySalesUsd: Number(r.cliff_5y_sales_usd),
-          cashBudgetUsd: Number(r.cash_budget_usd),
-          pipelineMctsMeanUsd: Number(r.mcts_mean_usd),
-          pipelineMctsSeUsd: Number(r.mcts_se_usd),
-          pipelineP10Usd: Number(r.mcts_p10_usd),
-          pipelineP50Usd: Number(r.mcts_p50_usd),
-          pipelineP90Usd: Number(r.mcts_p90_usd),
-          pipelineRnpvPolicyMeanUsd: Number(r.rnpv_mean_usd),
-          pipelineRnpvPolicySeUsd:
-            r.rnpv_se_usd != null ? Number(r.rnpv_se_usd) : 0,
-          pipelineStaticRnpvUsd: Number(r.static_rnpv_usd),
-          cashDepletionRatePct: Number(r.ruin_pct),
-          rnpvDepletionRatePct:
-            r.rnpv_ruin_pct != null ? Number(r.rnpv_ruin_pct) : 0,
-          policyDiffMeanUsd:
-            r.diff_mean_usd != null ? Number(r.diff_mean_usd) : 0,
-          policyDiffSeUsd: r.diff_se_usd != null ? Number(r.diff_se_usd) : 0,
+          cashBudgetUsd: numOrNull(r.cash_budget_usd),
+          pipelineMctsMeanUsd: numOrNull(r.mcts_mean_usd),
+          pipelineMctsSeUsd: numOrNull(r.mcts_se_usd),
+          pipelineP10Usd: numOrNull(r.mcts_p10_usd),
+          pipelineP50Usd: numOrNull(r.mcts_p50_usd),
+          pipelineP90Usd: numOrNull(r.mcts_p90_usd),
+          pipelineRnpvPolicyMeanUsd: numOrNull(r.rnpv_mean_usd),
+          pipelineRnpvPolicySeUsd: numOrNull(r.rnpv_se_usd),
+          pipelineStaticRnpvUsd: numOrNull(r.static_rnpv_usd),
+          cashDepletionRatePct: numOrNull(r.ruin_pct),
+          rnpvDepletionRatePct: numOrNull(r.rnpv_ruin_pct),
+          policyDiffMeanUsd: numOrNull(r.diff_mean_usd),
+          policyDiffSeUsd: numOrNull(r.diff_se_usd),
+          budgetBreakdown: budgetRaw ?? {
+            status: r.cash_budget_usd != null ? "ok" : "unavailable_cash",
+            cashAvailableUsd: numOrNull(r.cash_available_usd),
+            cashDate: r.cash_date ? String(r.cash_date) : null,
+            cashPeriod: null,
+            cashAgeDays: numOrNull(r.cash_age_days),
+            cashStale: r.cash_stale === 1,
+            futureDisclosure: false,
+            allocationRatio: numOrNull(r.allocation_ratio) ?? 0.45,
+            externalFinancingUsd: numOrNull(r.external_financing_usd) ?? 0,
+            tightMultiplier: r.scenario === "tight" ? 0.5 : 1.0,
+            baseBudgetUsd: null,
+            budgetUsd: numOrNull(r.cash_budget_usd),
+            assetSalePct: numOrNull(r.asset_sale_pct) ?? 0,
+            note: null,
+          },
+          excludedPrograms: excludedRaw ?? {
+            totalTrials: 0,
+            excludedInactive: 0,
+            excludedHealthyPk: 0,
+            excludedDuplicateStem: 0,
+            excludedTruncatedOverCap: 0,
+            includedPrograms: 0,
+            samples: [],
+          },
           mctsOptimalAction: String(r.optimal_action),
           programs: JSON.parse(String(r.programs_json)),
         };

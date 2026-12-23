@@ -45,8 +45,13 @@ test("buildCatalystTimeline strictly separates Primary Completion, Expected Read
         filings: [
           {
             date: "2026-11-05",
-            title: "Form 8-K: Phase 3 topline readout update",
+            title: "Form 8-K: Phase 3 topline readout expected Q2 2027",
             source: "https://example.com/8k",
+          },
+          {
+            date: "2026-11-04",
+            title: "Form 8-K: Phase 3 topline readout update",
+            source: "https://example.com/8k-vague",
           },
           {
             date: "2026-11-01",
@@ -85,6 +90,48 @@ test("buildCatalystTimeline strictly separates Primary Completion, Expected Read
         completion: "2026-05-15",
         certainty: "ACTUAL",
       },
+      {
+        id: "NCT06952686",
+        ticker: "srpt",
+        sponsor: "Sarepta",
+        title: "Withdrawn Study With Future Estimated Date",
+        date: "2026-10-01",
+        status: "WITHDRAWN",
+        phase: "PHASE3",
+        source: "https://example.com/ct3",
+        conditions: ["DMD"],
+        interventions: ["SRP-001"],
+        completion: "2030-11-30",
+        certainty: "ESTIMATED",
+      },
+      {
+        id: "NCT00000004",
+        ticker: "teva",
+        sponsor: "Teva",
+        title: "Terminated Study With Future Date",
+        date: "2026-10-01",
+        status: "TERMINATED",
+        phase: "PHASE2",
+        source: "https://example.com/ct4",
+        conditions: ["Pain"],
+        interventions: ["TEV-004"],
+        completion: "2028-09-01",
+        certainty: "ESTIMATED",
+      },
+      {
+        id: "NCT00000005",
+        ticker: "teva",
+        sponsor: "Teva",
+        title: "Suspended Study",
+        date: "2026-11-01",
+        status: "SUSPENDED",
+        phase: "PHASE2",
+        source: "https://example.com/ct5",
+        conditions: ["Anxiety"],
+        interventions: ["TEV-005"],
+        completion: "2028-02-01",
+        certainty: "ESTIMATED",
+      },
     ],
     prices: {},
   };
@@ -94,6 +141,7 @@ test("buildCatalystTimeline strictly separates Primary Completion, Expected Read
 
   assert.equal(byKind("primary_completion").length, 1);
   assert.equal(byKind("primary_completion")[0].provenance, "ClinicalTrials.gov Registry");
+  assert.equal(byKind("primary_completion")[0].trial?.id, "NCT00000001");
 
   assert.equal(byKind("expected_readout").length, 1);
   assert.equal(byKind("expected_readout")[0].provenance, "Model-Inferred Window");
@@ -104,7 +152,16 @@ test("buildCatalystTimeline strictly separates Primary Completion, Expected Read
 
   assert.equal(byKind("company_guided").length, 1);
   assert.equal(byKind("company_guided")[0].provenance, "SEC Filing / Company Disclosure");
+  assert.equal(byKind("company_guided")[0].disclosureDate, "2026-11-05");
+  assert.ok(byKind("company_guided")[0].targetDate);
 
   assert.equal(byKind("actual_results").length, 1);
   assert.equal(byKind("actual_results")[0].provenance, "ClinicalTrials.gov Registry");
+
+  assert.equal(byKind("suspended").length, 1);
+  assert.equal(byKind("suspended")[0].trial?.id, "NCT00000005");
+
+  // Withdrawn and terminated trials must never appear in any future catalyst list
+  assert.equal(timeline.some((e) => e.trial?.id === "NCT06952686"), false);
+  assert.equal(timeline.some((e) => e.trial?.id === "NCT00000004"), false);
 });

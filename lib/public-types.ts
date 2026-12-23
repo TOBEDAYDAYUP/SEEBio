@@ -27,6 +27,18 @@ export type CompanyFinancials = {
   rdUsd: number | null;
   cashUsd: number | null;
   cashDate: string | null;
+  cashPeriod?: string | null;
+  cashFiledDate?: string | null;
+  currency?: string | null;
+  fetchedAt?: string | null;
+  shortTermInvUsd?: number | null;
+  shortTermInvDate?: string | null;
+  ocfQUsd?: number | null;
+  ocfQPeriod?: string | null;
+  ocf4qAvgUsd?: number | null;
+  sharesOutstanding?: number | null;
+  sharesDate?: string | null;
+  sharesKind?: string | null;
   source: string;
 };
 

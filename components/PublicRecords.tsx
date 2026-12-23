@@ -70,6 +70,7 @@ export function PublicRecords({
       company_guided: 0,
       regulatory_decision: 0,
       actual_results: 0,
+      suspended: 0,
     };
     for (const c of catalysts) counts[c.kind]++;
     return counts;
@@ -419,6 +420,7 @@ export function PublicRecords({
               ["company_guided", "Company-Guided (SEC)"],
               ["regulatory_decision", "FDA Approvals"],
               ["actual_results", "Actual Completed"],
+              ["suspended", "Suspended (Paused)"],
             ] as [CatalystDateKind | "all", string][]
           ).map(([k, label]) => (
             <button

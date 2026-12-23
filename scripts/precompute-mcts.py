@@ -216,22 +216,182 @@ def parse_stage(phase: str, status: str) -> int:
     return 2 if "COMPLETED" in status.upper() else 1
 
 
+MODEL_VERSION = "p0-v2"
+DEFAULT_RD_ALLOCATION_RATIO = 0.45
+CASH_STALE_THRESHOLD_DAYS = 180
+
+
+def assess_cash_freshness(cash_date: str | None, as_of: str, threshold_days: int = CASH_STALE_THRESHOLD_DAYS) -> dict:
+    if not cash_date or not as_of:
+        return dict(is_stale=True, age_days=None, cash_date=cash_date, future_disclosure=False)
+    try:
+        cd = datetime.date.fromisoformat(cash_date[:10])
+        ao = datetime.date.fromisoformat(as_of[:10])
+    except ValueError:
+        return dict(is_stale=True, age_days=None, cash_date=cash_date, future_disclosure=False)
+    age = (ao - cd).days
+    if age < 0:
+        return dict(is_stale=True, age_days=age, cash_date=cash_date, future_disclosure=True)
+    return dict(is_stale=age > threshold_days, age_days=age, cash_date=cash_date, future_disclosure=False)
+
+
+def compute_rd_budget(
+    cash_usd: float | None,
+    allocation_ratio: float = DEFAULT_RD_ALLOCATION_RATIO,
+    external_financing_usd: float = 0.0,
+    tight_multiplier: float = 1.0,
+) -> dict:
+    ratio = max(0.0, min(1.0, allocation_ratio))
+    ext = max(0.0, external_financing_usd)
+    mult = max(0.0, tight_multiplier)
+    if cash_usd is None or not math.isfinite(cash_usd):
+        return dict(
+            status="unavailable_cash",
+            cashAvailableUsd=None,
+            allocationRatio=ratio,
+            externalFinancingUsd=ext,
+            tightMultiplier=mult,
+            baseBudgetUsd=None,
+            budgetUsd=None,
+            note="SEC cash balance unavailable; no synthetic fallback applied.",
+        )
+    if cash_usd < 0:
+        return dict(
+            status="data_anomaly",
+            cashAvailableUsd=cash_usd,
+            allocationRatio=ratio,
+            externalFinancingUsd=ext,
+            tightMultiplier=mult,
+            baseBudgetUsd=None,
+            budgetUsd=None,
+            note="Negative reported cash balance detected; flagged as data anomaly.",
+        )
+    base_budget = cash_usd * ratio + ext
+    budget = base_budget * mult
+    note = (
+        f"Includes explicit external financing ({ext:.0f} USD)."
+        if ext > 0
+        else ("Zero reported cash; R&D budget is $0 without external financing." if cash_usd == 0 else None)
+    )
+    return dict(
+        status="ok",
+        cashAvailableUsd=cash_usd,
+        allocationRatio=ratio,
+        externalFinancingUsd=ext,
+        tightMultiplier=mult,
+        baseBudgetUsd=base_budget,
+        budgetUsd=budget,
+        note=note,
+    )
+
+
+def step_ledger_once(
+    q: int,
+    cash: float,
+    jobs: tuple,
+    act: int,
+    programs: list[dict],
+    tbl: list[list[float]],
+    overhead: float,
+    cost_mult: float,
+    delay_add: int,
+    df: list[float],
+    asset_sale_pct: float = 0.0,
+):
+    sale_pct = max(0.0, min(1.0, asset_sale_pct))
+    fee = min(cash, overhead)
+    ruined = cash < overhead
+    nj = list(jobs)
+    cost = 0.0
+    valuation_income = 0.0
+    if not ruined and act >= 0:
+        k = nj[act][0]
+        a = programs[act]["arch"]
+        cost = a["stageCostUsd"][k] * cost_mult
+        nj[act] = (k, a["stageDurationQ"][k] + delay_add)
+    for i, (k, rem) in enumerate(nj):
+        if rem == 0 or ruined:
+            continue
+        if rem > 1:
+            nj[i] = (k, rem - 1)
+        else:
+            ok = tbl[i][k] < programs[i]["arch"]["stagePos"][k]
+            nj[i] = (k + 1 if ok else -1, 0)
+            if ok and k == 3:
+                valuation_income += programs[i]["payout"]
+    cash_inflow = valuation_income * sale_pct
+    nc = max(0.0, cash - fee - cost + cash_inflow)
+    df_curr = df[min(q, len(df) - 1)]
+    df_next = df[min(q + 1, len(df) - 1)]
+    rew = valuation_income * df_next - (fee + cost) * df_curr
+    return q + 1, nc, tuple(nj), ruined, rew, cash_inflow, valuation_income, cost, fee
+
+
 def solve_company_scenario(task):
-    ticker, fin, trials, commercial_dcf, cliff_5y_sales, as_of, scenario, rollouts, paths = task
+    ticker, in_universe, fin, trials, commercial_dcf, cliff_5y_sales, as_of, scenario, rollouts, paths = task
     rng = random.Random(42)
     rate = 0.10
     horizon = 32
     overhead = 4e6
+    asset_sale_pct = 0.0
     df = [(1.0 + rate) ** (-q / 4.0) for q in range(horizon + 1)]
     cost_mult = 1.35 if scenario == "cost" else 1.0
     delay_add = 2 if scenario == "delay" else 0
-    cash_raw = fin.get("cash_usd") if fin else None
-    base_cash = max(180e6, min(cash_raw * 0.45, 4_500e6)) if (cash_raw and cash_raw > 0) else 650e6
-    cash_budget = base_cash * 0.5 if scenario == "tight" else base_cash
+    tight_mult = 0.5 if scenario == "tight" else 1.0
 
-    # Strictly include ACTIVE interventional trials only (no COMPLETED / TERMINATED / WITHDRAWN / healthy PK)
+    cash_raw = fin.get("cash_usd") if fin else None
+    cash_date = fin.get("cash_date") if fin else None
+    cash_period = fin.get("cash_period") if fin else None
+    freshness = assess_cash_freshness(cash_date, as_of, CASH_STALE_THRESHOLD_DAYS)
+    bcalc = compute_rd_budget(cash_raw, DEFAULT_RD_ALLOCATION_RATIO, 0.0, tight_mult)
+    budget_breakdown = dict(
+        status=bcalc["status"],
+        cashAvailableUsd=bcalc["cashAvailableUsd"],
+        cashDate=cash_date,
+        cashPeriod=cash_period,
+        cashAgeDays=freshness["age_days"],
+        cashStale=freshness["is_stale"],
+        futureDisclosure=freshness["future_disclosure"],
+        allocationRatio=bcalc["allocationRatio"],
+        externalFinancingUsd=bcalc["externalFinancingUsd"],
+        tightMultiplier=bcalc["tightMultiplier"],
+        baseBudgetUsd=bcalc["baseBudgetUsd"],
+        budgetUsd=bcalc["budgetUsd"],
+        assetSalePct=asset_sale_pct,
+        note=(
+            f"Cash report date ({cash_date}) is after as-of ({as_of}); rejected."
+            if freshness["future_disclosure"]
+            else (
+                f"Cash report is {freshness['age_days']} days old (> {CASH_STALE_THRESHOLD_DAYS}d threshold)."
+                if freshness["is_stale"] and freshness["age_days"] is not None
+                else bcalc["note"]
+            )
+        ),
+    )
+
+    # Strictly include ACTIVE interventional trials only (no COMPLETED / TERMINATED / WITHDRAWN / SUSPENDED / healthy PK)
+    excluded_inactive = 0
+    excluded_healthy = 0
+    excluded_samples: list[dict] = []
+
+    def add_excl(tid_nct: str, reason: str):
+        if len(excluded_samples) < 40:
+            excluded_samples.append(dict(id=tid_nct, reason=reason))
+
+    eligible = []
+    for t in trials:
+        if t["status"] not in ACTIVE_STATUSES:
+            excluded_inactive += 1
+            add_excl(t["nct"], f"inactive_status:{t['status']}")
+            continue
+        if is_healthy_volunteer(t):
+            excluded_healthy += 1
+            add_excl(t["nct"], "healthy_volunteer_pk")
+            continue
+        eligible.append(t)
+
     sorted_trials = sorted(
-        [t for t in trials if t["status"] in ACTIVE_STATUSES and not is_healthy_volunteer(t)],
+        eligible,
         key=lambda t: (
             parse_stage(t["phase"], t["status"]),
             t["updated"],
@@ -240,13 +400,21 @@ def solve_company_scenario(task):
     )
 
     seen_iv = set()
+    excluded_dup = 0
+    excluded_cap = 0
     programs = []
     for t in sorted_trials:
         lead = select_lead_intervention(t)
         key = normalize_program_stem(lead) or lead.lower()
         if key in seen_iv:
+            excluded_dup += 1
+            add_excl(t["nct"], f"duplicate_stem:{key}")
             continue
         seen_iv.add(key)
+        if len(programs) >= 16:
+            excluded_cap += 1
+            add_excl(t["nct"], "truncated_over_cap_16")
+            continue
         conds = t["conditions"] or []
         arch = classify_archetype(f"{t['title']} {' '.join(conds)} {lead}", "NDA")
         st = parse_stage(t["phase"], t["status"])
@@ -263,12 +431,87 @@ def solve_company_scenario(task):
                 payout=payout,
             )
         )
-        if len(programs) >= 16:
-            break
 
+    excluded_summary = dict(
+        totalTrials=len(trials),
+        excludedInactive=excluded_inactive,
+        excludedHealthyPk=excluded_healthy,
+        excludedDuplicateStem=excluded_dup,
+        excludedTruncatedOverCap=excluded_cap,
+        includedPrograms=len(programs),
+        samples=excluded_samples,
+    )
+
+    def make_non_completed(status: str, reason: str, optimal_action: str):
+        return (
+            ticker,
+            scenario,
+            as_of,
+            MODEL_VERSION,
+            status,
+            reason,
+            rollouts,
+            paths,
+            commercial_dcf,
+            cliff_5y_sales,
+            bcalc["budgetUsd"],
+            bcalc["cashAvailableUsd"],
+            cash_date,
+            freshness["age_days"],
+            1 if freshness["is_stale"] else 0,
+            bcalc["allocationRatio"],
+            bcalc["externalFinancingUsd"],
+            asset_sale_pct,
+            None, None, None, None, None, None, None, None, None, None, None, None,
+            optimal_action,
+            json.dumps([]),
+            json.dumps(excluded_summary),
+            json.dumps(budget_breakdown),
+        )
+
+    if not in_universe:
+        return make_non_completed(
+            "not_covered",
+            "Ticker exists in clinical trials database but is absent from public.companies SEC universe.",
+            "Not covered in SEC public universe",
+        )
+    if bcalc["status"] == "data_anomaly":
+        return make_non_completed(
+            "data_anomaly",
+            bcalc["note"] or "Reported cash is negative.",
+            "Simulation paused — negative reported cash",
+        )
+    if bcalc["status"] == "unavailable_cash":
+        return make_non_completed(
+            "unavailable_cash",
+            bcalc["note"] or "SEC cash balance is missing.",
+            "Simulation paused — SEC cash unavailable",
+        )
+    if freshness["future_disclosure"]:
+        return make_non_completed(
+            "data_anomaly",
+            f"Cash disclosure date ({cash_date}) is after as-of date ({as_of}).",
+            "Simulation paused — invalid future cash date",
+        )
+    if freshness["is_stale"]:
+        return make_non_completed(
+            "stale_cash",
+            (
+                f"Cash balance is {freshness['age_days']} days old ({cash_date}), exceeding the {CASH_STALE_THRESHOLD_DAYS}-day threshold."
+                if freshness["age_days"] is not None
+                else "Cash disclosure date is missing; freshness cannot be verified."
+            ),
+            "Simulation paused — cash filing is stale (>180d)",
+        )
+
+    cash_budget = float(bcalc["budgetUsd"])
     n_prog = len(programs)
     if n_prog == 0:
-        return None
+        return make_non_completed(
+            "no_active_programs",
+            "No active deduplicated interventional trials after filtering.",
+            "No active pipeline trials",
+        )
 
     def analytic(i: int, from_st: int, from_q: int) -> tuple[float, float]:
         p = programs[i]
@@ -306,29 +549,10 @@ def solve_company_scenario(task):
         return acts
 
     def step(q: int, cash: float, jobs: tuple, act: int, tbl: list[list[float]]):
-        fee = min(cash, overhead)
-        ruined = cash < overhead
-        nj = list(jobs)
-        cost = 0.0
-        income = 0.0
-        if act >= 0:
-            k = nj[act][0]
-            a = programs[act]["arch"]
-            cost = a["stageCostUsd"][k] * cost_mult
-            nj[act] = (k, a["stageDurationQ"][k] + delay_add)
-        for i, (k, rem) in enumerate(nj):
-            if rem == 0 or ruined:
-                continue
-            if rem > 1:
-                nj[i] = (k, rem - 1)
-            else:
-                ok = tbl[i][k] < programs[i]["arch"]["stagePos"][k]
-                nj[i] = (k + 1 if ok else -1, 0)
-                if ok and k == 3:
-                    income += programs[i]["payout"]
-        nc = max(0.0, cash - fee - cost + income)
-        rew = income * df[q + 1] - (fee + cost) * df[q]
-        return q + 1, nc, tuple(nj), ruined, rew
+        nq, nc, nj, ruined, rew, _, _, _, _ = step_ledger_once(
+            q, cash, jobs, act, programs, tbl, overhead, cost_mult, delay_add, df, asset_sale_pct
+        )
+        return nq, nc, nj, ruined, rew
 
     def rnpv_act(q: int, cash: float, jobs: tuple) -> int:
         best_a = -1
@@ -514,11 +738,21 @@ def solve_company_scenario(task):
         ticker,
         scenario,
         as_of,
+        MODEL_VERSION,
+        "completed",
+        None,
         rollouts,
         paths,
         commercial_dcf,
         cliff_5y_sales,
         cash_budget,
+        bcalc["cashAvailableUsd"],
+        cash_date,
+        freshness["age_days"],
+        1 if freshness["is_stale"] else 0,
+        bcalc["allocationRatio"],
+        bcalc["externalFinancingUsd"],
+        asset_sale_pct,
         mcts_mean,
         mcts_se,
         p10,
@@ -533,6 +767,8 @@ def solve_company_scenario(task):
         diff_se,
         optimal_action,
         json.dumps(out_programs),
+        json.dumps(excluded_summary),
+        json.dumps(budget_breakdown),
     )
 
 
@@ -563,9 +799,21 @@ def main():
             )
         )
 
+    universe_tickers: set[str] = set()
+    for r in pub.execute("SELECT ticker FROM companies"):
+        universe_tickers.add(str(r[0]).lower())
+
     fin_by_t: dict[str, dict] = {}
-    for r in pub.execute("SELECT ticker, revenue_usd, operating_income_usd, cash_usd FROM company_financials"):
-        fin_by_t[str(r[0]).lower()] = dict(revenue_usd=r[1], operating_income_usd=r[2], cash_usd=r[3])
+    for r in pub.execute(
+        "SELECT ticker, revenue_usd, operating_income_usd, cash_usd, cash_date, cash_period FROM company_financials"
+    ):
+        fin_by_t[str(r[0]).lower()] = dict(
+            revenue_usd=r[1],
+            operating_income_usd=r[2],
+            cash_usd=r[3],
+            cash_date=r[4],
+            cash_period=r[5],
+        )
 
     trials_by_t: dict[str, list[dict]] = {}
     for r in tri.execute("SELECT nct, ticker, title, updated, status, phase, conditions, interventions FROM trials"):
@@ -577,16 +825,17 @@ def main():
             )
         )
 
+    all_tickers = sorted(universe_tickers | set(trials_by_t.keys()))
     tasks = []
-    for tid, trials in sorted(trials_by_t.items()):
-        if not trials:
-            continue
+    for tid in all_tickers:
+        in_universe = tid in universe_tickers
+        trials = trials_by_t.get(tid, [])
         fin = fin_by_t.get(tid)
         comm_dcf, cliff_5y = model_commercial(drugs_by_t.get(tid, []), fin, as_of, 0.10)
         for scenario in ("baseline", "cost", "delay", "tight"):
-            tasks.append((tid, fin, trials, comm_dcf, cliff_5y, as_of, scenario, args.rollouts, args.paths))
+            tasks.append((tid, in_universe, fin, trials, comm_dcf, cliff_5y, as_of, scenario, args.rollouts, args.paths))
 
-    print(f"Precomputing MCTS ({args.rollouts} rollouts, {args.paths} MC paths) for {len(tasks)} company-scenarios...", flush=True)
+    print(f"Precomputing MCTS {MODEL_VERSION} ({args.rollouts} rollouts, {args.paths} MC paths) for {len(tasks)} company-scenarios ({len(all_tickers)} tickers)...", flush=True)
     results = []
     with ProcessPoolExecutor() as pool:
         for idx, res in enumerate(pool.map(solve_company_scenario, tasks, chunksize=8), 1):
@@ -605,36 +854,50 @@ def main():
                     ticker TEXT NOT NULL,
                     scenario TEXT NOT NULL,
                     as_of TEXT NOT NULL,
+                    model_version TEXT NOT NULL,
+                    model_status TEXT NOT NULL,
+                    status_reason TEXT,
                     rollouts INTEGER NOT NULL,
                     paths INTEGER NOT NULL,
                     commercial_dcf_usd REAL NOT NULL,
                     cliff_5y_sales_usd REAL NOT NULL,
-                    cash_budget_usd REAL NOT NULL,
-                    mcts_mean_usd REAL NOT NULL,
-                    mcts_se_usd REAL NOT NULL,
-                    mcts_p10_usd REAL NOT NULL,
-                    mcts_p50_usd REAL NOT NULL,
-                    mcts_p90_usd REAL NOT NULL,
-                    rnpv_mean_usd REAL NOT NULL,
-                    rnpv_se_usd REAL NOT NULL,
-                    static_rnpv_usd REAL NOT NULL,
-                    ruin_pct REAL NOT NULL,
-                    rnpv_ruin_pct REAL NOT NULL,
-                    diff_mean_usd REAL NOT NULL,
-                    diff_se_usd REAL NOT NULL,
+                    cash_budget_usd REAL,
+                    cash_available_usd REAL,
+                    cash_date TEXT,
+                    cash_age_days INTEGER,
+                    cash_stale INTEGER,
+                    allocation_ratio REAL,
+                    external_financing_usd REAL,
+                    asset_sale_pct REAL,
+                    mcts_mean_usd REAL,
+                    mcts_se_usd REAL,
+                    mcts_p10_usd REAL,
+                    mcts_p50_usd REAL,
+                    mcts_p90_usd REAL,
+                    rnpv_mean_usd REAL,
+                    rnpv_se_usd REAL,
+                    static_rnpv_usd REAL,
+                    ruin_pct REAL,
+                    rnpv_ruin_pct REAL,
+                    diff_mean_usd REAL,
+                    diff_se_usd REAL,
                     optimal_action TEXT NOT NULL,
                     programs_json TEXT NOT NULL,
+                    excluded_json TEXT NOT NULL,
+                    budget_json TEXT NOT NULL,
                     PRIMARY KEY (ticker, scenario)
                 );
                 """
             )
             db.executemany(
-                "INSERT INTO company_mcts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "INSERT INTO company_mcts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 results,
             )
         os.replace(path, OUT_DB)
         sz_mb = OUT_DB.stat().st_size / (1024 * 1024)
-        print(f"Saved {len(results)} deep MCTS records to {OUT_DB.name} ({sz_mb:.2f} MB) in {time.time() - t0:.2f}s", flush=True)
+        from collections import Counter
+        st_counts = Counter(r[4] for r in results if r[1] == "baseline")
+        print(f"Saved {len(results)} {MODEL_VERSION} records to {OUT_DB.name} ({sz_mb:.2f} MB) in {time.time() - t0:.2f}s | baseline statuses: {dict(st_counts)}", flush=True)
     finally:
         if os.path.exists(path):
             os.unlink(path)
