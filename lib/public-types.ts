@@ -33,9 +33,12 @@ export type CompanyFinancials = {
   fetchedAt?: string | null;
   shortTermInvUsd?: number | null;
   shortTermInvDate?: string | null;
+  restrictedCashUsd?: number | null;
+  totalDebtUsd?: number | null;
   ocfQUsd?: number | null;
   ocfQPeriod?: string | null;
   ocf4qAvgUsd?: number | null;
+  ocfMethod?: string | null;
   sharesOutstanding?: number | null;
   sharesDate?: string | null;
   sharesKind?: string | null;

@@ -312,6 +312,18 @@
 - **验证结果**：`verify_ledger_parity.py` 通过；`npm run check` 0 错误；`node --test --experimental-strip-types tests/*.test.ts` **27/27** 通过；`npm run build` 成功；`make test` **17 passed**；`git diff --check` 无异常；已生成独立复核报告 `reports/SEEBIO_P0_Remediation_Report_2026-12-22.pdf`。
 - **TEVA 关键前后对照**：`tight (-50%)` 情景由旧 `$495.7M`（10Y DCF 混入现金）时的 `MCTS $2,863.1M vs rNPV -$469.6M (diff +$3,332.6M, ruin 23.7% vs 100.0%)` 收敛至 `p0-v2` 真实 `$919.1M` 预算下的 `MCTS $3,180.4M vs rNPV $3,181.0M (diff -$0.6M, ruin 16.5% vs 16.5%)`。
 - **待续阶段**：P1（Tasks 07–11：YTD→单季现金流烧钱率与 Runway、融资稀释、每股权益桥、Watchlist diff、催化多维筛选）与 P2（Tasks 12–15）。
+
+## 2026-12-22 Toronto · ChatGPT 独立审计整改 Phase P1（Tasks 07–11）
+
+- **基线合并**：与远端 `origin/main` 3 次快照提交完成合并（`b8c3ab2`），确认 `database/mcts.sqlite`（`p0-v2`）`budget > cash = 0` 且已释放重启前锁。
+- **核心交付**：
+  1. **P1-07 现金流烧钱率与 Runway**：新增 `scripts/enrich-sec-companyfacts.py` 抓取 SEC `companyfacts`（`filed <= as_of`）并将 YTD OCF 转为单季（`593/594` 更新、`cash_filed_date=592`、`ocf_q_usd=583`、`ocf_4q_avg_usd=583`、`restricted_cash_usd=340`、`total_debt_usd=322`、`ytd_diff_9m_6m=519`）。`lib/biotech-finance.ts` 实现 `computeCashRunway`（`$125M / ($28M/3) = 13.4 mo`，净流入不返回负数，缺失不返回 `Infinity`）。
+  2. **P1-08 融资与稀释模拟器**：`computeFinancingDilution` + `ValuationBrief.tsx` 支持 `Equity Follow-On / ATM / Convertible`、折价/费用/Shelf 限额警告与情景快照（`100M + $80M @ $4` → `+20M/+20%`、`-16.67%` 股权、`+$80M` 现金）。
+  3. **P1-09 每股权益桥**：`ValuationBrief.tsx` 将 `Valuation & Forecast` 首屏重构为 **Cash Runway → Catalysts & Dilution → Per-Share Equity Bridge**（标注 `Scenario Valuation`，`($800M+$400M+$200M−$150M−$100M)/100M = $11.50`；缺股本或币种错配时自动压制）。
+  4. **P1-10 Watchlist 变更检测与摘要**：`lib/watchlist-monitor.ts` + `components/StockDesk.tsx` 新增 `Changes & Digest` 标签（去重、`old → new` diff、周报订阅本地偏好与无邮件后端诚实提示）。
+  5. **P1-11 催化多维筛选**：`components/PublicRecords.tsx` 新增 Phase / Timeframe / Cash Status / 隐藏推断窗口 / 按 Ticker 分组展开与严格来源 PDUFA 说明。
+- **验证结果**：`npm run check` 0 错误；`node --test --experimental-strip-types tests/*.test.ts` **31/31** 通过；`npm run build` 成功；`make test` **17 passed**；`git diff --check` 无异常；已生成独立复核报告 `reports/SEEBIO_P1_Remediation_Report_2026-12-22.pdf`。
+- **待续阶段**：P2（Tasks 12–15）。
 - **验证结果**：`npx next typegen`、`npm run check`、`node --test tests/*.test.ts`（18/18 通过）、`git diff --check` 与 `npm run build` 全部通过。未触碰 Codex 工作区未提交的日志与预览截图。
 
 ## 2026-12-21 Toronto · 机构级数据严谨性与量化透明化升级（4 大核心问题根治）

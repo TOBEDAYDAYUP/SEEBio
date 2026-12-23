@@ -8,6 +8,8 @@ import {
   CATALYST_KIND_META,
   type CatalystDateKind,
 } from "../lib/catalysts";
+import { computeCashRunway } from "../lib/biotech-finance";
+import { assessCashFreshness } from "../lib/valuation";
 import {
   matchesHorizon,
   remainingYears,
@@ -51,6 +53,11 @@ export function PublicRecords({
   const [q, set] = useState(""),
     [horizon, setHorizon] = useState<HorizonFilter>("all"),
     [catFilter, setCatFilter] = useState<CatalystDateKind | "all">("all"),
+    [phaseFilter, setPhaseFilter] = useState("all"),
+    [timeframeFilter, setTimeframeFilter] = useState("all"),
+    [runwayFilter, setRunwayFilter] = useState("all"),
+    [hideInferred, setHideInferred] = useState(false),
+    [groupByTicker, setGroupByTicker] = useState(false),
     [sort, setSort] = useState("approved_desc"),
     [page, setPage] = useState(0),
     [selectedTrial, setSelectedTrial] = useState<RegistryTrial | null>(null),
@@ -236,12 +243,67 @@ export function PublicRecords({
       "Date / Est. Window",
       "Provenance",
     ];
+    const companyById = new Map(data.companies.map((c) => [c.id, c]));
+    const asOfMs = Date.parse(data.asOf + "T00:00:00Z");
+    const getRunwayTag = (companyId: string) => {
+      const comp = companyById.get(companyId);
+      const fin = comp?.financials;
+      if (!fin || fin.cashUsd === null || fin.cashUsd === undefined) {
+        return "missing_cash";
+      }
+      const fresh = assessCashFreshness(fin.cashDate, data.asOf);
+      if (fresh.isStale) return "stale_cash";
+      const r = computeCashRunway({
+        cashUsd: fin.cashUsd,
+        shortTermInvUsd: fin.shortTermInvUsd,
+        includeShortTermInv: true,
+        restrictedCashUsd: fin.restrictedCashUsd,
+        ocfLatestQUsd: fin.ocfQUsd,
+      });
+      if (r.status === "tight") return "tight_runway";
+      return r.status;
+    };
     const filteredCats = catalysts
-      .filter(
-        (ev) =>
-          (catFilter === "all" || ev.kind === catFilter) &&
-          matches(ev.title, ev.subtitle, ev.ticker, ev.provenance),
-      )
+      .filter((ev) => {
+        if (hideInferred && ev.kind === "expected_readout") return false;
+        if (catFilter !== "all" && ev.kind !== catFilter) return false;
+        if (phaseFilter !== "all") {
+          const ph = ev.trial?.phase || "";
+          if (!ph.toUpperCase().includes(phaseFilter)) return false;
+        }
+        if (timeframeFilter !== "all") {
+          const evMs = Date.parse(ev.sortDate.slice(0, 10) + "T00:00:00Z");
+          const diffDays = Number.isFinite(evMs)
+            ? (evMs - asOfMs) / 86_400_000
+            : NaN;
+          if (timeframeFilter === "past" && !(diffDays < 0)) return false;
+          if (
+            timeframeFilter === "90d" &&
+            !(diffDays >= 0 && diffDays <= 90)
+          )
+            return false;
+          if (
+            timeframeFilter === "180d" &&
+            !(diffDays >= 0 && diffDays <= 180)
+          )
+            return false;
+          if (
+            timeframeFilter === "365d" &&
+            !(diffDays >= 0 && diffDays <= 365)
+          )
+            return false;
+        }
+        if (runwayFilter !== "all") {
+          if (getRunwayTag(ev.companyId) !== runwayFilter) return false;
+        }
+        return matches(
+          ev.title,
+          ev.subtitle,
+          ev.ticker,
+          ev.provenance,
+          ...(ev.trial?.conditions || []),
+        );
+      })
       .sort((a, b) => {
         if (
           (a.kind === "regulatory_decision" || a.kind === "actual_results" || a.kind === "company_guided") &&
@@ -251,42 +313,98 @@ export function PublicRecords({
         }
         return a.sortDate.localeCompare(b.sortDate);
       });
-    rows = filteredCats.map((ev) => {
-      const meta = CATALYST_KIND_META[ev.kind];
-      return [
-        <div className="col-asset">
-          {ev.trial ? (
-            <button
-              type="button"
-              className="text-link-btn"
-              onClick={() => setSelectedTrial(ev.trial!)}
+    if (groupByTicker) {
+      heads = ["Listing / Ticker", "Events", "Next / Latest", "Cash Status", "Trials & Milestones"];
+      const byTk = new Map<string, typeof filteredCats>();
+      for (const ev of filteredCats) {
+        const list = byTk.get(ev.companyId) || [];
+        list.push(ev);
+        byTk.set(ev.companyId, list);
+      }
+      rows = [...byTk.entries()]
+        .sort((a, b) => b[1].length - a[1].length)
+        .map(([cid, list]) => {
+          const rTag = getRunwayTag(cid);
+          return [
+            companyLink(cid, "pipeline"),
+            <strong>{list.length}</strong>,
+            list[0]?.date || "—",
+            <span
+              className={
+                rTag === "tight_runway" || rTag === "stale_cash"
+                  ? "badge badge-down"
+                  : "badge badge-neutral"
+              }
             >
-              {ev.title}
-            </button>
-          ) : (
-            <a href={ev.sourceUrl} target="_blank" rel="noreferrer">
-              <strong>{ev.title}</strong> ↗
-            </a>
-          )}
-          <small className="subline">{ev.subtitle}</small>
-        </div>,
-        companyLink(ev.companyId, ev.trial ? "pipeline" : "products"),
-        <div>
-          <span className={meta.badgeClass}>{meta.shortLabel}</span>
-        </div>,
-        <div style={{ whiteSpace: "nowrap" }}>
-          <strong>{ev.date}</strong>
-          {ev.kind === "primary_completion" && ev.readoutWindowLabel && (
-            <small className="subline muted">
-              Readout: {ev.readoutWindowLabel}
+              {rTag.replaceAll("_", " ")}
+            </span>,
+            <details>
+              <summary style={{ cursor: "pointer", fontSize: "12.5px" }}>
+                Expand {list.length} milestone{list.length > 1 ? "s" : ""}
+              </summary>
+              <div style={{ display: "grid", gap: "4px", marginTop: "6px", fontSize: "12px" }}>
+                {list.slice(0, 12).map((ev) => (
+                  <div key={ev.id}>
+                    <strong>{ev.date}</strong> · {CATALYST_KIND_META[ev.kind].shortLabel} —{" "}
+                    {ev.trial ? (
+                      <button
+                        type="button"
+                        className="text-link-btn"
+                        onClick={() => setSelectedTrial(ev.trial!)}
+                      >
+                        {ev.title}
+                      </button>
+                    ) : (
+                      ev.title
+                    )}
+                  </div>
+                ))}
+              </div>
+            </details>,
+          ];
+        });
+    } else {
+      rows = filteredCats.map((ev) => {
+        const meta = CATALYST_KIND_META[ev.kind];
+        const rTag = getRunwayTag(ev.companyId);
+        return [
+          <div className="col-asset">
+            {ev.trial ? (
+              <button
+                type="button"
+                className="text-link-btn"
+                onClick={() => setSelectedTrial(ev.trial!)}
+              >
+                {ev.title}
+              </button>
+            ) : (
+              <a href={ev.sourceUrl} target="_blank" rel="noreferrer">
+                <strong>{ev.title}</strong> ↗
+              </a>
+            )}
+            <small className="subline">
+              {ev.subtitle}
+              {rTag === "tight_runway" ? " · Tight runway" : rTag === "stale_cash" ? " · Stale cash" : ""}
             </small>
-          )}
-        </div>,
-        <small className="muted" style={{ whiteSpace: "nowrap" }}>
-          {ev.provenance}
-        </small>,
-      ];
-    });
+          </div>,
+          companyLink(ev.companyId, ev.trial ? "pipeline" : "products"),
+          <div>
+            <span className={meta.badgeClass}>{meta.shortLabel}</span>
+          </div>,
+          <div style={{ whiteSpace: "nowrap" }}>
+            <strong>{ev.date}</strong>
+            {ev.kind === "primary_completion" && ev.readoutWindowLabel && (
+              <small className="subline muted">
+                Readout: {ev.readoutWindowLabel}
+              </small>
+            )}
+          </div>,
+          <small className="muted" style={{ whiteSpace: "nowrap" }}>
+            {ev.provenance}
+          </small>,
+        ];
+      });
+    }
   } else {
     heads = [
       "Study",
@@ -411,32 +529,105 @@ export function PublicRecords({
         </div>
       )}
       {view === "catalysts" && (
-        <div className="chips" style={{ marginBottom: "14px" }}>
-          {(
-            [
-              ["all", "All Milestones"],
-              ["primary_completion", "Primary Completion (CT.gov)"],
-              ["expected_readout", "Est. Readout (Inferred)"],
-              ["company_guided", "Company-Guided (SEC)"],
-              ["regulatory_decision", "FDA Approvals"],
-              ["actual_results", "Actual Completed"],
-              ["suspended", "Suspended (Paused)"],
-            ] as [CatalystDateKind | "all", string][]
-          ).map(([k, label]) => (
-            <button
-              key={k}
-              type="button"
-              className="chipbtn"
-              aria-pressed={catFilter === k}
-              onClick={() => {
-                setCatFilter(k);
+        <>
+          <div className="chips" style={{ marginBottom: "10px" }}>
+            {(
+              [
+                ["all", "All Milestones"],
+                ["primary_completion", "Primary Completion (CT.gov)"],
+                ["expected_readout", "Est. Readout (Inferred)"],
+                ["company_guided", "Company-Guided (SEC)"],
+                ["regulatory_decision", "FDA Approvals"],
+                ["actual_results", "Actual Completed"],
+                ["suspended", "Suspended (Paused)"],
+              ] as [CatalystDateKind | "all", string][]
+            ).map(([k, label]) => (
+              <button
+                key={k}
+                type="button"
+                className="chipbtn"
+                aria-pressed={catFilter === k}
+                onClick={() => {
+                  setCatFilter(k);
+                  setPage(0);
+                }}
+              >
+                {label} ({catCounts[k].toLocaleString("en-US")})
+              </button>
+            ))}
+          </div>
+          <div
+            className="toolbar"
+            style={{ marginBottom: "12px", fontSize: "12.5px" }}
+          >
+            <select
+              aria-label="Filter by phase"
+              value={phaseFilter}
+              onChange={(e) => {
+                setPhaseFilter(e.target.value);
                 setPage(0);
               }}
             >
-              {label} ({catCounts[k].toLocaleString("en-US")})
-            </button>
-          ))}
-        </div>
+              <option value="all">All Phases</option>
+              <option value="PHASE3">Phase 3</option>
+              <option value="PHASE2">Phase 2</option>
+              <option value="PHASE1">Phase 1</option>
+              <option value="PHASE4">Phase 4</option>
+            </select>
+            <select
+              aria-label="Filter by timeframe"
+              value={timeframeFilter}
+              onChange={(e) => {
+                setTimeframeFilter(e.target.value);
+                setPage(0);
+              }}
+            >
+              <option value="all">All Dates</option>
+              <option value="90d">Next 90 days</option>
+              <option value="180d">Next 180 days</option>
+              <option value="365d">Next 12 months</option>
+              <option value="past">Historical / Past</option>
+            </select>
+            <select
+              aria-label="Filter by cash status"
+              value={runwayFilter}
+              onChange={(e) => {
+                setRunwayFilter(e.target.value);
+                setPage(0);
+              }}
+            >
+              <option value="all">All Cash States</option>
+              <option value="tight_runway">Tight Runway (&lt;12m)</option>
+              <option value="stale_cash">Stale Cash (&gt;180d)</option>
+              <option value="missing_cash">Missing Cash</option>
+            </select>
+            <label style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+              <input
+                type="checkbox"
+                checked={hideInferred}
+                onChange={(e) => {
+                  setHideInferred(e.target.checked);
+                  setPage(0);
+                }}
+              />
+              Hide model-inferred readouts
+            </label>
+            <label style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+              <input
+                type="checkbox"
+                checked={groupByTicker}
+                onChange={(e) => {
+                  setGroupByTicker(e.target.checked);
+                  setPage(0);
+                }}
+              />
+              Group by ticker
+            </label>
+            <small className="muted">
+              PDUFA dates: source-verified only (none auto-inferred).
+            </small>
+          </div>
+        </>
       )}
       <Table heads={heads} rows={rows.slice(p * 30, p * 30 + 30)} />
       <div className="toolbar">

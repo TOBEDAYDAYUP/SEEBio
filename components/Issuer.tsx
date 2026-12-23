@@ -862,6 +862,8 @@ export function Issuer({
           trials={scoped}
           asOf={asOf}
           initialAsset={focusAsset}
+          marketPrice={prices.at(-1)?.close ?? null}
+          marketPriceDate={prices.at(-1)?.date ?? null}
         />
       )}
     </article>

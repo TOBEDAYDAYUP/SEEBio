@@ -8,6 +8,11 @@ import Icon from "./Icon";
 import { PriceChart, price, move, percent } from "./PriceChart";
 import { ResearchFeed } from "./ResearchFeed";
 import { PublicRecords } from "./PublicRecords";
+import {
+  computeWatchDiffs,
+  deduplicateAnnouncements,
+  type WatchSnapshotItem,
+} from "../lib/watchlist-monitor";
 import { SpotIllustration } from "./SpotIllustration";
 import { Table } from "./Records";
 import { Issuer } from "./Issuer";
@@ -1534,13 +1539,19 @@ export default function StockDesk({
   const storage = useWorkspaceStorage();
   const [selected, setSelected] = useState(""),
     [scope, setScope] = useState("all"),
-    [watchTab, setWatchTab] = useState<"monitor" | "milestones">(
+    [watchTab, setWatchTab] = useState<"monitor" | "milestones" | "changes">(
       view === "alerts" ? "milestones" : "monitor",
     ),
-    [units, setUnits] = useState<Record<string, number>>({});
+    [units, setUnits] = useState<Record<string, number>>({}),
+    [digestEnabled, setDigestEnabled] = useState(false),
+    [snapshotItems, setSnapshotItems] = useState<WatchSnapshotItem[]>([]);
   useEffect(() => {
     try {
       setUnits(JSON.parse(storage.getItem("seebio-holdings") || "{}"));
+      setDigestEnabled(storage.getItem("seebio-digest-optin") === "1");
+      setSnapshotItems(
+        JSON.parse(storage.getItem("seebio-watch-snapshot") || "[]"),
+      );
     } catch {}
   }, []);
   const followed = data.companies.filter((c) => follow.includes(c.id));
@@ -1632,9 +1643,136 @@ export default function StockDesk({
         >
           Followed Milestones
         </button>
+        <button
+          type="button"
+          aria-pressed={watchTab === "changes"}
+          onClick={() => setWatchTab("changes")}
+        >
+          Changes &amp; Digest
+        </button>
       </div>
 
-      {watchTab === "milestones" ? (
+      {watchTab === "changes" ? (
+        (() => {
+          const currentItems: WatchSnapshotItem[] = deduplicateAnnouncements([
+            ...data.trials
+              .filter((t) => follow.includes(t.ticker))
+              .map((t) => ({
+                id: `trial:${t.id}`,
+                ticker: t.ticker.toUpperCase(),
+                title: t.title,
+                date: t.completion || t.date,
+                status: t.status,
+                kind: "trial" as const,
+                sourceUrl: t.source,
+              })),
+            ...followed.flatMap((c) =>
+              c.filings.slice(0, 10).map((f, idx) => ({
+                id: `filing:${c.id}:${idx}:${f.date}`,
+                ticker: c.ticker,
+                title: f.title,
+                date: f.date,
+                kind: "filing" as const,
+                sourceUrl: f.source,
+              })),
+            ),
+          ]);
+          const diffs = computeWatchDiffs(snapshotItems, currentItems);
+          return (
+            <section className="panel">
+              <div className="section-title" style={{ marginTop: 0 }}>
+                <div>
+                  <h2>Watchlist Change Detection &amp; Digest</h2>
+                  <p className="muted" style={{ fontSize: "13px", margin: "4px 0 0" }}>
+                    Deduplicated filings &amp; trials ({currentItems.length} tracked across {followed.length} followed companies). Compares current dates/statuses against your saved browser baseline ({snapshotItems.length} items).
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="secondary small"
+                  onClick={() => {
+                    setSnapshotItems(currentItems);
+                    try {
+                      storage.setItem(
+                        "seebio-watch-snapshot",
+                        JSON.stringify(currentItems),
+                      );
+                    } catch {}
+                  }}
+                >
+                  Save Current Snapshot as Baseline
+                </button>
+              </div>
+              <div
+                style={{
+                  border: "1px dashed var(--line)",
+                  borderRadius: "10px",
+                  padding: "10px 12px",
+                  marginBottom: "14px",
+                  fontSize: "12.5px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "12px",
+                  flexWrap: "wrap",
+                }}
+              >
+                <label style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                  <input
+                    type="checkbox"
+                    checked={digestEnabled}
+                    onChange={(e) => {
+                      const next = e.target.checked;
+                      setDigestEnabled(next);
+                      try {
+                        storage.setItem("seebio-digest-optin", next ? "1" : "0");
+                      } catch {}
+                    }}
+                  />
+                  Enable weekly watchlist digest preference
+                </label>
+                <span className="muted">
+                  {digestEnabled
+                    ? "Local preference saved — automated email delivery backend is not configured in this environment."
+                    : "Unsubscribed (no emails sent)."}
+                </span>
+              </div>
+              {followed.length === 0 ? (
+                <p className="muted">Follow one or more companies to monitor changes.</p>
+              ) : diffs.length === 0 ? (
+                <p className="muted">
+                  No date or status changes detected since your last saved baseline snapshot.
+                </p>
+              ) : (
+                <Table
+                  heads={["Ticker", "Change", "Event / Filing", "Old → New"]}
+                  rows={diffs.slice(0, 60).map((d) => [
+                    <strong key={d.id + "-tk"}>{d.ticker}</strong>,
+                    <span
+                      key={d.id + "-ch"}
+                      className={
+                        d.changeType === "date_changed"
+                          ? "badge badge-accent"
+                          : "badge badge-neutral"
+                      }
+                    >
+                      {d.changeType.replaceAll("_", " ")}
+                    </span>,
+                    <a key={d.id + "-t"} href={d.sourceUrl} target="_blank" rel="noreferrer">
+                      {d.title} ↗
+                    </a>,
+                    d.changeType === "date_changed"
+                      ? `${d.oldDate} → ${d.newDate}`
+                      : d.changeType === "status_changed"
+                        ? `${d.oldStatus} → ${d.newStatus}`
+                        : d.newDate || "—",
+                  ])}
+                />
+              )}
+            </section>
+          );
+        })()
+      ) : watchTab === "milestones" ? (
         <section className="panel">
           <div className="section-title" style={{ marginTop: 0 }}>
             <h2>Followed study milestones</h2>

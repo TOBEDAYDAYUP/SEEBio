@@ -101,9 +101,18 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
                 fetchedAt: strOrNull(f.fetched_at),
                 shortTermInvUsd: numOrNull(f.short_term_inv_usd),
                 shortTermInvDate: strOrNull(f.short_term_inv_date),
+                restrictedCashUsd: finCols.has("restricted_cash_usd")
+                  ? numOrNull(f.restricted_cash_usd)
+                  : null,
+                totalDebtUsd: finCols.has("total_debt_usd")
+                  ? numOrNull(f.total_debt_usd)
+                  : null,
                 ocfQUsd: numOrNull(f.ocf_q_usd),
                 ocfQPeriod: strOrNull(f.ocf_q_period),
                 ocf4qAvgUsd: numOrNull(f.ocf_4q_avg_usd),
+                ocfMethod: finCols.has("ocf_method")
+                  ? strOrNull(f.ocf_method)
+                  : null,
                 sharesOutstanding: numOrNull(f.shares_outstanding),
                 sharesDate: strOrNull(f.shares_date),
                 sharesKind: strOrNull(f.shares_kind),

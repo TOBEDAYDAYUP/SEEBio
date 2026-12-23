@@ -23,6 +23,7 @@ import {
   type ScenarioMode,
 } from "../lib/valuation";
 import { SpotIllustration } from "./SpotIllustration";
+import { ValuationBrief } from "./ValuationBrief";
 
 function usd(v: number | null | undefined) {
   if (v === null || v === undefined || !Number.isFinite(v)) return "—";
@@ -66,11 +67,15 @@ export function CompanyValuationDesk({
   trials,
   asOf,
   initialAsset = "",
+  marketPrice = null,
+  marketPriceDate = null,
 }: {
   company: PublicCompany;
   trials: RegistryTrial[];
   asOf: string;
   initialAsset?: string;
+  marketPrice?: number | null;
+  marketPriceDate?: string | null;
 }) {
   // Don't replace a live ranking with a different precomputed list mid-click.
   const [precomputed, setPrecomputed] = useState<Partial<
@@ -113,6 +118,8 @@ export function CompanyValuationDesk({
       trials={trials}
       asOf={asOf}
       initialAsset={initialAsset}
+      marketPrice={marketPrice}
+      marketPriceDate={marketPriceDate}
       precomputed={precomputed}
     />
   );
@@ -123,12 +130,16 @@ function ValuationResults({
   trials,
   asOf,
   initialAsset,
+  marketPrice,
+  marketPriceDate,
   precomputed,
 }: {
   company: PublicCompany;
   trials: RegistryTrial[];
   asOf: string;
   initialAsset: string;
+  marketPrice?: number | null;
+  marketPriceDate?: string | null;
   precomputed: Partial<Record<ScenarioMode, CompanyValuationSummary>>;
 }) {
   const storage = useWorkspaceStorage();
@@ -381,6 +392,15 @@ function ValuationResults({
         gap: "18px",
       }}
     >
+      <ValuationBrief
+        company={company}
+        trials={trials}
+        asOf={asOf}
+        mcts={mcts}
+        marketPrice={marketPrice}
+        marketPriceDate={marketPriceDate}
+      />
+
       <div className="kpigrid">
         <div className="kpicard">
           <span>Reported Revenue &amp; Cash</span>
@@ -1180,6 +1200,8 @@ export function GlobalMctsDesk({ data }: { data: Coverage }) {
         company={company}
         trials={companyTrials}
         asOf={data.asOf}
+        marketPrice={data.prices[company.id]?.at(-1)?.close ?? null}
+        marketPriceDate={data.prices[company.id]?.at(-1)?.date ?? null}
       />
     </div>
   );
