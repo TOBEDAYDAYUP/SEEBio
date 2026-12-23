@@ -8,6 +8,10 @@ import {
   CATALYST_KIND_META,
   type CatalystDateKind,
 } from "../lib/catalysts";
+import {
+  buildVersionedExportEnvelope,
+  serializeCsv,
+} from "../lib/export-api";
 import { computeCashRunway } from "../lib/biotech-finance";
 import { assessCashFreshness } from "../lib/valuation";
 import {
@@ -95,6 +99,7 @@ export function PublicRecords({
   const matches = (...s: (string | null | undefined)[]) =>
     s.filter(Boolean).join(" ").toLowerCase().includes(text);
   let heads: string[], rows: React.ReactNode[][];
+  let exportCatalysts: Record<string, unknown>[] = [];
   if (view === "drugs") {
     heads = [
       "Product",
@@ -313,6 +318,19 @@ export function PublicRecords({
         }
         return a.sortDate.localeCompare(b.sortDate);
       });
+    exportCatalysts = filteredCats.map((ev) => ({
+      id: ev.id,
+      ticker: ev.ticker,
+      kind: ev.kind,
+      provenance: ev.provenance,
+      date: ev.date,
+      disclosureDate: ev.disclosureDate,
+      targetDate: ev.targetDate,
+      primaryCompletionDate: ev.primaryCompletionDate,
+      readoutWindowLabel: ev.readoutWindowLabel,
+      title: ev.title,
+      sourceUrl: ev.sourceUrl,
+    }));
     if (groupByTicker) {
       heads = ["Listing / Ticker", "Events", "Next / Latest", "Cash Status", "Trials & Milestones"];
       const byTk = new Map<string, typeof filteredCats>();
@@ -623,6 +641,67 @@ export function PublicRecords({
               />
               Group by ticker
             </label>
+            <button
+              type="button"
+              className="secondary small"
+              onClick={() => {
+                const headers = [
+                  "id",
+                  "ticker",
+                  "kind",
+                  "provenance",
+                  "date",
+                  "disclosureDate",
+                  "targetDate",
+                  "primaryCompletionDate",
+                  "readoutWindowLabel",
+                  "title",
+                  "sourceUrl",
+                ];
+                const blob = new Blob(
+                  [serializeCsv(headers, exportCatalysts)],
+                  { type: "text/csv;charset=utf-8" },
+                );
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `seebio-catalysts-${data.asOf}-${exportCatalysts.length}rows.csv`;
+                a.click();
+                URL.revokeObjectURL(url);
+              }}
+            >
+              Export CSV ({exportCatalysts.length})
+            </button>
+            <button
+              type="button"
+              className="secondary small"
+              onClick={() => {
+                const env = buildVersionedExportEnvelope(
+                  "catalysts",
+                  data.asOf,
+                  exportCatalysts,
+                  {
+                    q: q || null,
+                    catFilter,
+                    phaseFilter,
+                    timeframeFilter,
+                    runwayFilter,
+                    hideInferred,
+                  },
+                );
+                const blob = new Blob([JSON.stringify(env, null, 2)], {
+                  type: "application/json;charset=utf-8",
+                });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `seebio-catalysts-${data.asOf}-${exportCatalysts.length}rows.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+              }}
+            >
+              Export JSON ({exportCatalysts.length})
+            </button>
             <small className="muted">
               PDUFA dates: source-verified only (none auto-inferred).
             </small>

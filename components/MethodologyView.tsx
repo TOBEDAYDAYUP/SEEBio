@@ -223,7 +223,23 @@ export function MethodologyView() {
           <Link className="secondary small" href="/workspace?view=sources">
             Inspect Data Sources →
           </Link>
+          <a className="secondary small" href="/api/v1/catalysts?limit=25" target="_blank" rel="noreferrer">
+            API v1 Catalysts (JSON) ↗
+          </a>
+          <a className="secondary small" href="/api/v1/companies?limit=25" target="_blank" rel="noreferrer">
+            API v1 Companies (JSON) ↗
+          </a>
         </div>
+      </section>
+
+      <section className="panel">
+        <h3>5. P0–P2 Audit Remediation &amp; Licensing Boundaries</h3>
+        <p className="muted" style={{ fontSize: "13.5px" }}>
+          Model version <strong>p0-v2</strong> strictly separates spendable R&amp;D cash from 10-year commercial DCF valuation rewards (<code>assetSalePct = 0</code> by default), removes all synthetic budget floors/caps/fallbacks, flags cash older than 180 days as <code>stale_cash</code>, and converts SEC YTD operating cash flows into standalone quarters. Paid commercial feeds such as licensed options implied volatility (IV) and real-time SIP order books are marked <code>unavailable</code> rather than fabricated.
+        </p>
+        <p className="muted" style={{ fontSize: "12.5px", marginBottom: 0 }}>
+          Read-only REST endpoints: <code>/api/v1/companies</code>, <code>/api/v1/catalysts</code> (JSON/CSV with exact active filter row counts), and <code>/api/mcts/[symbol]</code>. Close-based movers, time-split calibration baselines, and event-window studies are exported in <code>lib/movers.ts</code>, <code>lib/calibration.ts</code>, and <code>lib/event-study.ts</code>.
+        </p>
       </section>
     </div>
   );

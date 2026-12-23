@@ -324,6 +324,18 @@
   5. **P1-11 催化多维筛选**：`components/PublicRecords.tsx` 新增 Phase / Timeframe / Cash Status / 隐藏推断窗口 / 按 Ticker 分组展开与严格来源 PDUFA 说明。
 - **验证结果**：`npm run check` 0 错误；`node --test --experimental-strip-types tests/*.test.ts` **31/31** 通过；`npm run build` 成功；`make test` **17 passed**；`git diff --check` 无异常；已生成独立复核报告 `reports/SEEBIO_P1_Remediation_Report_2026-12-22.pdf`。
 - **待续阶段**：P2（Tasks 12–15）。
+
+## 2026-12-22 Toronto · ChatGPT 独立审计整改 Phase P2（Tasks 12–15，全部 15 项任务闭环）
+
+- **基线**：接续 P1 提交 `7c79961`。
+- **核心交付**：
+  1. **P2-12 历史事件窗口收益研究（`lib/event-study.ts`）**：`±1/5/20` 交易日复权收益、盘后事件自动对齐次交易日、重叠事件与停牌/缺 bar 标志；无期权授权时 IV 严格返回 `unavailable`。
+  2. **P2-13 时间切分获批概率校准（`lib/calibration.ts`）**：严格按日期切分的 `Brier Score` 与分桶校准；缺公司级标注结果时诚实返回 `mode: "baseline_only"` 与 4 档公开历史分期基准。
+  3. **P2-14 异动与放量筛选器（`lib/movers.ts`）**：同时间戳排序（剔除错期证券）、20 日均量分母排除 `<= 0`，显式标注 `Close-based Movers`。
+  4. **P2-15 版本化导出 / API v1 / MCP 规范**：新增 `lib/export-api.ts`、`pages/api/v1/companies.ts`、`pages/api/v1/catalysts.ts`、`docs/API_V1_AND_MCP_SPEC.md`，并在 `components/PublicRecords.tsx` Catalysts 栏新增同步筛选行数的 **Export CSV / JSON** 按钮；同步更新 `components/MethodologyView.tsx`。
+- **验证结果**：`npm run check` 0 错误；`node --test --experimental-strip-types tests/*.test.ts` **35/35** 通过；`npm run build` 成功（含 `/api/v1/companies` 与 `/api/v1/catalysts`）；`make test` **17 passed**；`git diff --check` 无异常；已生成独立复核报告 `reports/SEEBIO_P2_Remediation_Report_2026-12-22.pdf`。
+- **外部未解决边界**：商业期权 IV 授权、邮件推送后端、经审计历史临床结果标签库、以及在 Vercel 控制台确认最新推送构建上线（本机无全局 `vercel` CLI）。
+- **收尾状态**：提交并推送 P2 后释放 `antigravity` 写锁，确认 `python3 handoff.py review` 返回 `{"state": "free"}`。
 - **验证结果**：`npx next typegen`、`npm run check`、`node --test tests/*.test.ts`（18/18 通过）、`git diff --check` 与 `npm run build` 全部通过。未触碰 Codex 工作区未提交的日志与预览截图。
 
 ## 2026-12-21 Toronto · 机构级数据严谨性与量化透明化升级（4 大核心问题根治）
