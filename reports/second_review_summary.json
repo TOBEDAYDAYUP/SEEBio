@@ -3,6 +3,7 @@
   "date": "2026-12-26",
   "baselineCommit": "9c434d7579e93f694aca692ee042946970fdc314",
   "referenceTaskCommit": "f73d464cdaee89d8aeb17789a4e7e63438adcfec",
+  "coreCommit": "1bf6c376aa88388e276337ebd0178b402ec3cbd6",
   "branch": "fix/second-review-r01-r12",
   "worktree": "/Users/tommy123/Documents/ChatGPT/SEEBio-r2-review",
   "asOf": "2026-12-22",
@@ -12,11 +13,16 @@
     "localPreview": "VERIFIED_WITH_LIMITATION",
     "production": "NOT_DEPLOYED"
   },
+  "evidenceScreenshots": {
+    "beforeWatchlistFix": "/Users/tommy123/.gemini/antigravity/brain/b49703d3-efd8-4385-bd2d-926fd81dcd15/browser_evidence/43e832b1-c6fd-41cc-9022-e510b9736801/final_step_30.png",
+    "afterWatchlistFixZeroSpuriousDiffs": "/Users/tommy123/.gemini/antigravity/brain/b49703d3-efd8-4385-bd2d-926fd81dcd15/browser_evidence/43e832b1-c6fd-41cc-9022-e510b9736801/final_step_43.png"
+  },
   "suites": {
     "tsc": { "errors": 0 },
-    "nodeTests": { "total": 45, "pass": 45, "fail": 0, "skipped": 0 },
+    "nodeTests": { "total": 46, "pass": 46, "fail": 0, "skipped": 0 },
     "pytest": { "total": 22, "pass": 22, "fail": 0, "skipped": 0 },
     "ledgerParity": { "total": 5, "pass": 5, "fail": 0 },
+    "secIdempotency5Tickers": "PASS",
     "nextBuild": "PASS",
     "gitDiffCheck": "PASS"
   },
@@ -47,11 +53,11 @@
     { "id": "R01", "status": "PASS", "scope": "convertible mutual exclusion" },
     { "id": "R02", "status": "PASS", "scope": "provenance states & suppression" },
     { "id": "R03", "status": "PASS", "scope": "cost stress on future costs only" },
-    { "id": "R04", "status": "PASS", "scope": "grouped catalysts expand all" },
-    { "id": "R05", "status": "PARTIAL", "scope": "watchlist snapshot integrity (localStorage mutation blocked in webview_browser; .slice(0,64) URL collision fixed post-screenshot)" },
-    { "id": "R06", "status": "PARTIAL", "scope": "dual date+status diffs (unit-verified; live browser localStorage injection blocked in webview_browser)" },
+    { "id": "R04", "status": "PASS", "scope": "grouped catalysts expand all (sliceGroupItems + live NVO 58)" },
+    { "id": "R05", "status": "PARTIAL", "scope": "watchlist snapshot integrity (zero spurious diffs verified live post-fix; localStorage injection/account-switch blocked in webview_browser)" },
+    { "id": "R06", "status": "PARTIAL", "scope": "dual date+status diffs (all 7 unit cases pass; live browser localStorage injection blocked in webview_browser)" },
     { "id": "R07", "status": "PASS", "scope": "trading-day overlap detection" },
-    { "id": "R08", "status": "PASS", "scope": "standalone OCF vs annual proxy separation" },
+    { "id": "R08", "status": "PASS", "scope": "standalone OCF vs annual proxy separation + 5-ticker idempotency" },
     { "id": "R09", "status": "PASS", "scope": "strict 4 consecutive quarters average" },
     { "id": "R10", "status": "PASS", "scope": "strict time-split calibration" },
     { "id": "R11", "status": "PASS", "scope": "trial delay propagation" },

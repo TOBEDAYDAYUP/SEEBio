@@ -121,7 +121,7 @@ export function parseWatchBaseline(
 
 /**
  * Persist baseline snapshot safely:
- * - Refuses to overwrite an existing non-empty baseline with empty watchlist/items.
+ * - Refuses to save an empty watchlist or zero tracked items (whether or not a prior baseline exists).
  * - Writes to storage BEFORE confirming success; preserves previous baseline on error.
  */
 export function saveWatchBaseline(
@@ -133,15 +133,12 @@ export function saveWatchBaseline(
   items: WatchSnapshotItem[],
   nowIso = new Date().toISOString(),
 ): { ok: true; snapshot: WatchBaselineSnapshot } | { ok: false; error: string } {
-  const existing = parseWatchBaseline(storage.getItem(WATCH_SNAPSHOT_KEY));
-  const hasExisting =
-    existing.status === "saved" && existing.snapshot.itemCount > 0;
   const cleanIds = [...new Set(companyIds.map((x) => x.toLowerCase()))];
-  if (hasExisting && (cleanIds.length === 0 || items.length === 0)) {
+  if (cleanIds.length === 0 || items.length === 0) {
     return {
       ok: false,
       error:
-        "Refused to overwrite non-empty baseline snapshot with an empty watchlist or zero tracked items.",
+        "Refused to save baseline snapshot with an empty watchlist or zero tracked items.",
     };
   }
   const snapshot: WatchBaselineSnapshot = {

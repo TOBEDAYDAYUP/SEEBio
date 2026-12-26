@@ -347,6 +347,12 @@
 - **验证**：`tsc --noEmit` 0 错误；TS 测试 `45/45`；Python pytest `22/22`；`verify_ledger_parity.py` `5/5`（含零现金/成本/延期/资产出售）；`next build` 成功；`git diff --check` 无异常；实景浏览器验证 `TEVA`/`NSRX`/`RVMD`/`BLTE`/`NVO(58)`/`Watchlist`（`localStorage` 手工注入在 `webview_browser` 受限，R05/R06 诚实标为 `PARTIAL`）。
 - **报告路径**：`reports/SEEBIO_Second_Review.md`、`reports/second_review_summary.json`。
 - **收尾状态**：提交于分支 `fix/second-review-r01-r12`（待用户审阅批准后合并部署），主仓库释放写锁至 `free`。
+
+## 2026-12-26 Toronto · 收尾补强与 0 误报复核（接续 `1bf6c37`）
+
+- **补充改动**：`lib/watchlist-monitor.ts`（`saveWatchBaseline` 禁止任何空列表/0 条目保存，含首次访问）；`lib/catalysts.ts` + `components/PublicRecords.tsx`（抽离纯函数 `sliceGroupItems`）；扩展 `tests/r2-workflows-r04-r05-r06.test.ts` 覆盖 R04 `0/1/12/13/58`、R05 首次空保存拒写与 `guest/userA/userB` 隔离、R06 七类变更边界。
+- **验证**：`npm run check` 0 错误；TS 测试 **`46/46`**；Python pytest **`22/22`**；`verify_ledger_parity.py` **`5/5`**；5-ticker SEC OCF 重复运行幂等完全一致；`GET /api/v1/catalysts` 响应头确认 `X-RateLimit-Policy: advisory only (not enforced server-side); 60 req/min recommended per IP`；Chromium 实景复核 `Watchlist -> Changes & Digest`（`TEVA+SRPT` 80 条）点击保存及刷新后均为 **`0` 误报行**（`final_step_43.png`）。
+- **收尾状态**：更新 `reports/SEEBIO_Second_Review.md` 与 `reports/second_review_summary.json`，提交至 `fix/second-review-r01-r12`（未合并/未推送 `main`、未部署生产），释放主仓库写锁至 `free`。
 - **验证结果**：`npx next typegen`、`npm run check`、`node --test tests/*.test.ts`（18/18 通过）、`git diff --check` 与 `npm run build` 全部通过。未触碰 Codex 工作区未提交的日志与预览截图。
 
 ## 2026-12-21 Toronto · 机构级数据严谨性与量化透明化升级（4 大核心问题根治）

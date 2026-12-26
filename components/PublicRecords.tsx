@@ -6,6 +6,7 @@ import type { PublicCompany, PublicDrug } from "../lib/public-types";
 import {
   buildCatalystTimeline,
   CATALYST_KIND_META,
+  sliceGroupItems,
   type CatalystDateKind,
 } from "../lib/catalysts";
 import {
@@ -353,8 +354,8 @@ export function PublicRecords({
         .map(([cid, list]) => {
           const rTag = getRunwayTag(cid);
           const visibleLimit = expandedLimits[cid] ?? 12;
-          const visibleItems = list.slice(0, visibleLimit);
-          const remaining = Math.max(0, list.length - visibleItems.length);
+          const sliced = sliceGroupItems(list, visibleLimit, 25, 12);
+          const { visibleItems, remaining } = sliced;
           return [
             companyLink(cid, "pipeline"),
             <strong>{list.length}</strong>,
@@ -389,7 +390,7 @@ export function PublicRecords({
                     )}
                   </div>
                 ))}
-                {(remaining > 0 || visibleLimit > 12) && (
+                {(sliced.canExpand || sliced.canCollapse) && (
                   <div
                     style={{
                       display: "flex",
@@ -400,10 +401,10 @@ export function PublicRecords({
                     }}
                   >
                     <small className="muted">
-                      Showing {visibleItems.length} of {list.length}
+                      Showing {sliced.visibleCount} of {sliced.totalCount}
                       {remaining > 0 ? ` · ${remaining} remaining` : ""}
                     </small>
-                    {remaining > 0 && (
+                    {sliced.canExpand && (
                       <>
                         <button
                           type="button"
@@ -411,7 +412,7 @@ export function PublicRecords({
                           onClick={() =>
                             setExpandedLimits((prev) => ({
                               ...prev,
-                              [cid]: Math.min(list.length, visibleLimit + 25),
+                              [cid]: sliced.nextLimit,
                             }))
                           }
                         >
@@ -423,15 +424,15 @@ export function PublicRecords({
                           onClick={() =>
                             setExpandedLimits((prev) => ({
                               ...prev,
-                              [cid]: list.length,
+                              [cid]: sliced.totalCount,
                             }))
                           }
                         >
-                          Show all ({list.length})
+                          Show all ({sliced.totalCount})
                         </button>
                       </>
                     )}
-                    {visibleLimit > 12 && (
+                    {sliced.canCollapse && (
                       <button
                         type="button"
                         className="secondary small"

@@ -355,3 +355,37 @@ export function buildCatalystTimeline(data: Coverage): CatalystEntry[] {
 
   return out;
 }
+
+/**
+ * Pure helper for R04 grouped catalyst pagination/expansion.
+ * Keeps initial view capped at 12 while guaranteeing full access to all items.
+ */
+export function sliceGroupItems<T>(
+  items: T[],
+  limit = 12,
+  step = 25,
+  defaultLimit = 12,
+): {
+  visibleItems: T[];
+  visibleCount: number;
+  totalCount: number;
+  remaining: number;
+  canExpand: boolean;
+  canCollapse: boolean;
+  nextLimit: number;
+} {
+  const totalCount = items.length;
+  const safeLimit = Math.max(defaultLimit, Math.floor(limit));
+  const visibleItems = items.slice(0, safeLimit);
+  const visibleCount = visibleItems.length;
+  const remaining = Math.max(0, totalCount - visibleCount);
+  return {
+    visibleItems,
+    visibleCount,
+    totalCount,
+    remaining,
+    canExpand: remaining > 0,
+    canCollapse: safeLimit > defaultLimit && totalCount > defaultLimit,
+    nextLimit: Math.min(totalCount, safeLimit + step),
+  };
+}
