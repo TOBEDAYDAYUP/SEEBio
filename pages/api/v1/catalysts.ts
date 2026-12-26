@@ -49,7 +49,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   res.setHeader("Cache-Control", "public, max-age=300");
   res.setHeader("X-API-Version", "1.0");
-  res.setHeader("X-RateLimit-Policy", "read-only; 60 req/min recommended per IP");
+  res.setHeader("X-RateLimit-Policy", "advisory only (not enforced server-side); 60 req/min recommended per IP");
   res.setHeader(
     "X-Redistribution-Policy",
     "Public government filings & CT.gov references; PDUFA dates require independent verification",

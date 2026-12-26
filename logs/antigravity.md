@@ -336,6 +336,17 @@
 - **验证结果**：`npm run check` 0 错误；`node --test --experimental-strip-types tests/*.test.ts` **35/35** 通过；`npm run build` 成功（含 `/api/v1/companies` 与 `/api/v1/catalysts`）；`make test` **17 passed**；`git diff --check` 无异常；已生成独立复核报告 `reports/SEEBIO_P2_Remediation_Report_2026-12-22.pdf`。
 - **外部未解决边界**：商业期权 IV 授权、邮件推送后端、经审计历史临床结果标签库、以及在 Vercel 控制台确认最新推送构建上线（本机无全局 `vercel` CLI）。
 - **收尾状态**：提交并推送 P2 后释放 `antigravity` 写锁，确认 `python3 handoff.py review` 返回 `{"state": "free"}`。
+
+## 2026-12-26 Toronto · 第二轮独立复审整改（R01–R12 + P2-14，隔离分支 `fix/second-review-r01-r12`）
+
+- **起始状态**：`origin/main` = `9c434d7`（含参考 `f73d464`），`as_of` = `2026-12-22`，模型版本 `p0-v2`；在 `/Users/tommy123/Documents/ChatGPT/SEEBio-r2-review` 创建隔离 worktree，未合并/推送 `main`，未部署生产，未触碰 Codex 遗留未提交文件。
+- **完成内容**：
+  - **Batch 1（R01/R02/R03/R11）**：可转债互斥双腿（未转股加债/全转股增股，手续费扣一次，分离 `conversionPremiumPct`）；5 态溯源与默认压制（未知债务/基本股未授权代理/不可用管线/权益未核实/币种冲突）；移除净 NPV 成本乘数改为未来成本现金流加压并对比固定基线 vs 重优化 MCTS；`delayMonths` 联动催化窗口余量、连续折现及离散季度 MCTS。
+  - **Batch 2（R08/R09/R10/R07/R12 + P2-14）**：`scripts/enrich-sec-companyfacts.py` 副本验证后全量 594/594 刷新（真实单季 `566`、`annual_div4_proxy` `17` 且 `ocf_q_usd=NULL`、严格连续 4Q `532`、部分 1–3Q `14`）；严格时间切分校准（不回退训练/不用测试拟合基准）；交易日重叠识别与完整 6 窗口 `±1/5/20` 收益（拒混用复权与原始收盘）；部分成交量窗口显式标注。
+  - **Batch 3（R04/R05/R06）**：分组催化支持 `Show more (+25)` / `Show all` / `Collapse to 12` 与筛选重置；Watchlist 快照 v2 安全写入/禁空覆盖/兼容旧数组与双变化 `changes[]`；修复实景浏览器发现的 SEC URL `.slice(0, 64)` 截断碰撞误报 `date changed` 问题；统一 `catalysts.ts` 建议限流响应头。
+- **验证**：`tsc --noEmit` 0 错误；TS 测试 `45/45`；Python pytest `22/22`；`verify_ledger_parity.py` `5/5`（含零现金/成本/延期/资产出售）；`next build` 成功；`git diff --check` 无异常；实景浏览器验证 `TEVA`/`NSRX`/`RVMD`/`BLTE`/`NVO(58)`/`Watchlist`（`localStorage` 手工注入在 `webview_browser` 受限，R05/R06 诚实标为 `PARTIAL`）。
+- **报告路径**：`reports/SEEBIO_Second_Review.md`、`reports/second_review_summary.json`。
+- **收尾状态**：提交于分支 `fix/second-review-r01-r12`（待用户审阅批准后合并部署），主仓库释放写锁至 `free`。
 - **验证结果**：`npx next typegen`、`npm run check`、`node --test tests/*.test.ts`（18/18 通过）、`git diff --check` 与 `npm run build` 全部通过。未触碰 Codex 工作区未提交的日志与预览截图。
 
 ## 2026-12-21 Toronto · 机构级数据严谨性与量化透明化升级（4 大核心问题根治）

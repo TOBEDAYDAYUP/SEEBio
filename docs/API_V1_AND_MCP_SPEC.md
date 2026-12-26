@@ -9,7 +9,9 @@
 ## 1. Governance, Rate Limits & Licensing Boundaries
 
 - **Authentication:** Current v1 endpoints are read-only public research snapshots derived from SEC EDGAR, FDA Drugs@FDA / Purple Book / Orange Book, and ClinicalTrials.gov. API-key metering is recommended before high-volume commercial access.
-- **Rate Limits:** Advisory header `X-RateLimit-Policy: read-only; 60 req/min recommended per IP`. Responses are cached (`Cache-Control: public, max-age=300`).
+- **Rate Limits:** Advisory header only (NOT enforced server-side): `X-RateLimit-Policy: advisory only (not enforced server-side); 60 req/min recommended per IP`. Responses are cached (`Cache-Control: public, max-age=300`).
+- **MCP Status:** Draft JSON schemas only — no live MCP server endpoint is deployed yet.
+- **Event Study Windows:** Complete 6 raw-return windows (`pre1d`, `pre5d`, `pre20d`, `post1d`, `post5d`, `post20d`) with `t0` aligned to the first affected trading bar (after-hours shifts `t0 + 1`). Raw returns are never labeled excess returns unless a benchmark series is supplied.
 - **Redistribution:** Derived summaries reference public U.S. government filings only. Market data quotes (`IEX`) and third-party commercial feeds (e.g., licensed options implied volatility, proprietary PDUFA calendars) are **NOT** redistributed.
 - **Unavailable Paid Datasets:** Implied volatility (IV), real-time SIP order books, and licensed consensus analyst estimates are intentionally returned as `unavailable` rather than synthesized.
 

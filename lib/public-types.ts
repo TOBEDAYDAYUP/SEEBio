@@ -38,7 +38,13 @@ export type CompanyFinancials = {
   ocfQUsd?: number | null;
   ocfQPeriod?: string | null;
   ocf4qAvgUsd?: number | null;
+  ocf4qCount?: number | null;
+  ocfAvailAvgUsd?: number | null;
+  ocfAvailQCount?: number | null;
+  ocfAnnualProxyUsd?: number | null;
+  ocfAnnualProxyPeriod?: string | null;
   ocfMethod?: string | null;
+  ocfFetchStatus?: string | null;
   sharesOutstanding?: number | null;
   sharesDate?: string | null;
   sharesKind?: string | null;

@@ -22,8 +22,9 @@ test("P2-12: computeEventWindowStudy aligns after-hours events and marks IV unav
     volume: i === 11 ? 500_000 : 100_000,
   }));
   const res = computeEventWindowStudy(bars, "2026-10-11", {
+    eventId: "EV-1",
     afterHours: true,
-    otherEventDates: ["2026-10-15"],
+    otherEvents: [{ id: "EV-2", date: "2026-10-15" }],
   });
   assert.equal(res.afterHoursAligned, true);
   assert.equal(res.alignedTradeDate, "2026-10-12");
@@ -48,9 +49,9 @@ test("P2-13: evaluateTimeSplitCalibration handles baseline-only and evaluated ti
 
   const evaluated = evaluateTimeSplitCalibration(
     [
-      { id: "1", date: "2025-05-01", phase: "P3", predictedProb: 0.7, outcome: 1 },
-      { id: "2", date: "2026-06-01", phase: "P3", predictedProb: 0.8, outcome: 1 },
-      { id: "3", date: "2026-08-01", phase: "P2", predictedProb: 0.3, outcome: 0 },
+      { id: "1", predictionDate: "2024-06-01", outcomeKnownDate: "2025-05-01", phase: "P3", predictedProb: 0.7, outcome: 1 },
+      { id: "2", predictionDate: "2026-01-15", outcomeKnownDate: "2026-06-01", phase: "P3", predictedProb: 0.8, outcome: 1 },
+      { id: "3", predictionDate: "2026-02-01", outcomeKnownDate: "2026-08-01", phase: "P2", predictedProb: 0.3, outcome: 0 },
     ],
     "2026-01-01",
   );

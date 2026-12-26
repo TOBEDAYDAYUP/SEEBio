@@ -831,6 +831,10 @@ export type CompanyValuationSummary = {
   pipelineRnpvPolicyMeanUsd: number | null;
   pipelineRnpvPolicySeUsd: number | null;
   pipelineStaticRnpvUsd: number | null;
+  fixedPolicyStressedMeanUsd?: number | null;
+  costIncreasePctApplied?: number;
+  delayMonthsApplied?: number;
+  delayQuartersRounded?: number;
   cashBudgetUsd: number | null;
   cashDepletionRatePct: number | null;
   rnpvDepletionRatePct: number | null;
@@ -940,6 +944,40 @@ function mulberry32(seed: number) {
   };
 }
 
+/**
+ * Stress fixed future revenue/cost present values accurately.
+ * Cost multiplier is applied STRICTLY to future cost cash flows (never to net NPV).
+ * Delay shifts revenue discounting continuously by `delayMonths / 12` years.
+ */
+export function stressFixedCashFlows(params: {
+  revenuePvUsd: number;
+  costPvUsd: number;
+  costIncreasePct: number;
+  delayMonths: number;
+  discountRate: number;
+}): {
+  baseNpvUsd: number;
+  stressedRevenuePvUsd: number;
+  stressedCostPvUsd: number;
+  stressedNpvUsd: number;
+  deltaUsd: number;
+} {
+  const costMult = 1 + Math.max(0, params.costIncreasePct) / 100;
+  const delayYears = Math.max(0, params.delayMonths) / 12;
+  const rate = Math.max(0, params.discountRate);
+  const baseNpvUsd = params.revenuePvUsd - params.costPvUsd;
+  const stressedRevenuePvUsd = params.revenuePvUsd * Math.pow(1 + rate, -delayYears);
+  const stressedCostPvUsd = params.costPvUsd * costMult;
+  const stressedNpvUsd = stressedRevenuePvUsd - stressedCostPvUsd;
+  return {
+    baseNpvUsd,
+    stressedRevenuePvUsd,
+    stressedCostPvUsd,
+    stressedNpvUsd,
+    deltaUsd: stressedNpvUsd - baseNpvUsd,
+  };
+}
+
 export function runCompanyMcts(
   company: PublicCompany,
   trials: RegistryTrial[],
@@ -955,6 +993,10 @@ export function runCompanyMcts(
     externalFinancingUsd?: number;
     assetSalePct?: number;
     allowStaleCash?: boolean;
+    /** Explicit cost stress %; overrides scenario==="cost" default (no double-stressing). */
+    costIncreasePct?: number;
+    /** Explicit trial delay in months; rounded to nearest quarter for discrete MCTS (no double-stressing). */
+    delayMonths?: number;
   } = {},
 ): CompanyValuationSummary {
   const scenario = opts.scenario ?? "baseline";
@@ -976,8 +1018,20 @@ export function runCompanyMcts(
     0,
   );
 
-  const costMult = scenario === "cost" ? 1.35 : 1.0;
-  const delayAddQ = scenario === "delay" ? 2 : 0;
+  const effectiveCostIncreasePct =
+    opts.costIncreasePct !== undefined
+      ? Math.max(0, opts.costIncreasePct)
+      : scenario === "cost"
+        ? 35
+        : 0;
+  const effectiveDelayMonths =
+    opts.delayMonths !== undefined
+      ? Math.max(0, opts.delayMonths)
+      : scenario === "delay"
+        ? 6
+        : 0;
+  const costMult = 1 + effectiveCostIncreasePct / 100;
+  const delayAddQ = Math.round(effectiveDelayMonths / 3);
   const tightMult = scenario === "tight" ? 0.5 : 1.0;
 
   const freshness = assessCashFreshness(
@@ -1409,8 +1463,49 @@ export function runCompanyMcts(
   const rootSearch = chooseMcts(initial, scaleRef);
 
   // Run paired CRN comparison paths for MCTS vs fair cash-constrained Static rNPV policy
+  // plus fixed baseline policy (costMult=1, delayAddQ=0 decision rule) evaluated under stress.
+  const baseAnalyticProgram = (
+    idx: number,
+    fromStage: number,
+    fromQ: number,
+    limit: number,
+  ): [number, number] => {
+    const prog = rawPrograms[idx];
+    let cost = 0;
+    let surv = 1;
+    let q = fromQ;
+    for (let k = fromStage; k < 4; k++) {
+      if (q >= limit) return [-cost, 0];
+      cost += surv * prog.arch.stageCostUsd[k] * df[q];
+      surv *= prog.arch.stagePos[k];
+      q += prog.arch.stageDurationQ[k];
+    }
+    const prob = q <= limit ? surv : 0;
+    return [prob * prog.payout * df[Math.min(q, limit)] - cost, prob];
+  };
+  const fixedBaseChoice = (s: SimState): number => {
+    const acts = legalActions(s);
+    let bestA = -1;
+    let bestV = 0;
+    for (const a of acts) {
+      if (a < 0) continue;
+      const k = s.jobs[a][0];
+      const cost = rawPrograms[a].arch.stageCostUsd[k] * costMult;
+      const durQ = rawPrograms[a].arch.stageDurationQ[k] + delayAddQ;
+      const reserve = quarterlyOverhead * Math.min(durQ, horizon - s.q);
+      if (cost + reserve > s.cash) continue;
+      const [v] = baseAnalyticProgram(a, k, s.q, horizon);
+      if (v > bestV) {
+        bestV = v;
+        bestA = a;
+      }
+    }
+    return bestA;
+  };
+  const isStressed = effectiveCostIncreasePct > 0 || delayAddQ > 0;
   const mctsVals: number[] = [];
   const rnpvVals: number[] = [];
+  const fixedStressVals: number[] = [];
   const diffVals: number[] = [];
   let mctsDepleted = 0;
   let rnpvDepleted = 0;
@@ -1428,6 +1523,18 @@ export function runCompanyMcts(
     }
     if (sR.ruined) rnpvDepleted++;
     rnpvVals.push(valR);
+
+    if (isStressed) {
+      let sF = initial;
+      let valF = 0;
+      while (!sF.ruined && sF.q < horizon) {
+        const a = fixedBaseChoice(sF);
+        const [ns, r] = stepState(sF, a, dr);
+        valF += r;
+        sF = ns;
+      }
+      fixedStressVals.push(valF);
+    }
 
     let sM = initial;
     let valM = 0;
@@ -1457,6 +1564,7 @@ export function runCompanyMcts(
   const mctsSe = seOf(mctsVals, mctsMean);
   const rnpvMean = meanOf(rnpvVals);
   const rnpvSe = seOf(rnpvVals, rnpvMean);
+  const fixedPolicyStressedMeanUsd = isStressed ? meanOf(fixedStressVals) : rnpvMean;
   const diffMean = meanOf(diffVals);
   const diffSe = seOf(diffVals, diffMean);
   const sortedM = mctsVals.slice().sort((a, b) => a - b);
@@ -1483,6 +1591,10 @@ export function runCompanyMcts(
     pipelineRnpvPolicyMeanUsd: rnpvMean,
     pipelineRnpvPolicySeUsd: rnpvSe,
     pipelineStaticRnpvUsd: staticAnalyticRnpvUsd,
+    fixedPolicyStressedMeanUsd,
+    costIncreasePctApplied: effectiveCostIncreasePct,
+    delayMonthsApplied: effectiveDelayMonths,
+    delayQuartersRounded: delayAddQ,
     cashBudgetUsd,
     cashDepletionRatePct: (mctsDepleted / nPaths) * 100,
     rnpvDepletionRatePct: (rnpvDepleted / nPaths) * 100,

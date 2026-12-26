@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Enrich company_financials with exact filed dates, YTD->standalone quarterly OCF, restricted cash, and debt from SEC companyfacts."""
+"""Enrich company_financials with exact filed dates, strictly separated standalone quarterly OCF vs annual proxy, strict consecutive 4Q averages, restricted cash, and debt from SEC companyfacts."""
 from __future__ import annotations
 
 import argparse
@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PUB_DB = ROOT / "database" / "public.sqlite"
 UA = "SEEBIO-Research/1.0 contact@seebio.local"
+VALID_FORMS = ("10-Q", "10-K", "20-F", "10-Q/A", "10-K/A", "6-K", "")
 
 
 def fetch_companyfacts(cik: int) -> dict | None:
@@ -52,7 +53,7 @@ def latest_instant(gaap: dict, tags: list[str], as_of: str) -> tuple[float | Non
             form = str(u.get("form") or "")
             if not end or end > as_of or (filed and filed > as_of):
                 continue
-            if form not in ("10-Q", "10-K", "20-F", "10-Q/A", "10-K/A", "6-K", ""):
+            if form not in VALID_FORMS:
                 continue
             if val is None:
                 continue
@@ -66,11 +67,34 @@ def latest_instant(gaap: dict, tags: list[str], as_of: str) -> tuple[float | Non
     return best[2], best[0], (best[1] or None)
 
 
-def extract_standalone_ocf(gaap: dict, as_of: str) -> tuple[float | None, str | None, float | None, str | None]:
-    """Convert SEC YTD operating cash flow series into standalone quarterly OCF values."""
+def _is_consecutive_quarter(newer_end: str, older_end: str) -> bool:
+    gap = days_between(older_end, newer_end)
+    return gap is not None and 75 <= gap <= 110
+
+
+def extract_standalone_ocf(gaap: dict, as_of: str) -> dict:
+    """Convert SEC USD YTD operating cash flow series into strictly verified standalone quarterly OCF.
+
+    Rules (R08 & R09):
+    - Only USD units, forms in VALID_FORMS, start < end <= as_of, filed <= as_of.
+    - Deduplicate (start, end) keeping latest amendment `filed <= as_of`.
+    - Cumulative differencing strictly requires matching fiscal-year `start` AND ~1 quarter gap (75..110d).
+    - `annual_div4_proxy` is NEVER written to `ocf_q_usd`; it is stored separately in `ocf_annual_proxy_usd`.
+    - `ocf_4q_avg_usd` requires EXACTLY 4 consecutive verified standalone quarters (no gaps, no duplicates, no proxies).
+    """
+    empty = {
+        "ocf_q_usd": None,
+        "ocf_q_period": None,
+        "ocf_4q_avg_usd": None,
+        "ocf_4q_count": 0,
+        "ocf_avail_avg_usd": None,
+        "ocf_avail_q_count": 0,
+        "ocf_annual_proxy_usd": None,
+        "ocf_annual_proxy_period": None,
+        "ocf_method": None,
+    }
     tag = "NetCashProvidedByUsedInOperatingActivities"
     units = gaap.get(tag, {}).get("units", {}).get("USD", [])
-    # Deduplicate by (start, end), keeping latest filed <= as_of
     by_span: dict[tuple[str, str], tuple[str, float]] = {}
     for u in units:
         start = u.get("start")
@@ -80,18 +104,17 @@ def extract_standalone_ocf(gaap: dict, as_of: str) -> tuple[float | None, str | 
         form = str(u.get("form") or "")
         if not start or not end or val is None:
             continue
-        if end > as_of or (filed and filed > as_of):
+        if start >= end or end > as_of or (filed and filed > as_of):
             continue
-        if form not in ("10-Q", "10-K", "20-F", "10-Q/A", "10-K/A", ""):
+        if form not in VALID_FORMS:
             continue
         prev = by_span.get((start, end))
         if prev is None or filed > prev[0]:
             by_span[(start, end)] = (filed, float(val))
 
     if not by_span:
-        return None, None, None, None
+        return empty
 
-    # Group by start date (fiscal year start)
     by_start: dict[str, list[tuple[str, int, float]]] = {}
     for (start, end), (_, val) in by_span.items():
         dur = days_between(start, end)
@@ -100,50 +123,98 @@ def extract_standalone_ocf(gaap: dict, as_of: str) -> tuple[float | None, str | 
         by_start.setdefault(start, []).append((end, dur, val))
 
     standalone_quarters: list[tuple[str, float, str]] = []
+    annual_proxies: list[tuple[str, float]] = []
+
     for start, items in by_start.items():
-        # Pick representative 3M/6M/9M/12M entry per bucket
         q1 = next(((e, v) for e, d, v in sorted(items, reverse=True) if 75 <= d <= 105), None)
         m6 = next(((e, v) for e, d, v in sorted(items, reverse=True) if 165 <= d <= 200), None)
         m9 = next(((e, v) for e, d, v in sorted(items, reverse=True) if 255 <= d <= 290), None)
         fy = next(((e, v) for e, d, v in sorted(items, reverse=True) if 345 <= d <= 385), None)
         if q1:
             standalone_quarters.append((q1[0], q1[1], "standalone_3m"))
-        if m6 and q1:
+        if m6 and q1 and _is_consecutive_quarter(m6[0], q1[0]):
             standalone_quarters.append((m6[0], m6[1] - q1[1], "ytd_diff_6m_3m"))
-        if m9 and m6:
+        if m9 and m6 and _is_consecutive_quarter(m9[0], m6[0]):
             standalone_quarters.append((m9[0], m9[1] - m6[1], "ytd_diff_9m_6m"))
-        if fy and m9:
+        if fy and m9 and _is_consecutive_quarter(fy[0], m9[0]):
             standalone_quarters.append((fy[0], fy[1] - m9[1], "ytd_diff_fy_9m"))
         elif fy and not (q1 or m6 or m9):
-            # Fallback only when no sub-annual breakdowns exist (e.g., 20-F annual filer)
-            standalone_quarters.append((fy[0], fy[1] / 4.0, "annual_div4"))
+            annual_proxies.append((fy[0], fy[1] / 4.0))
 
-    if not standalone_quarters:
-        return None, None, None, None
-
-    # Deduplicate by end date preferring exact diffs over annual_div4
+    # Deduplicate verified standalone quarters by end date (prefer standalone_3m over diff on tie)
     best_by_end: dict[str, tuple[float, str]] = {}
     for end, val, method in standalone_quarters:
         prev = best_by_end.get(end)
-        if prev is None or (prev[1] == "annual_div4" and method != "annual_div4"):
+        if prev is None or (prev[1] != "standalone_3m" and method == "standalone_3m"):
             best_by_end[end] = (val, method)
 
-    ordered = sorted(best_by_end.items(), key=lambda x: x[0], reverse=True)
+    # Also collapse duplicate quarters whose end dates are < 45 days apart (keep latest end)
+    ordered_raw = sorted(best_by_end.items(), key=lambda x: x[0], reverse=True)
+    ordered: list[tuple[str, tuple[float, str]]] = []
+    for end, pair in ordered_raw:
+        if ordered:
+            gap = days_between(end, ordered[-1][0])
+            if gap is not None and gap < 45:
+                continue
+        ordered.append((end, pair))
+
+    latest_proxy = sorted(annual_proxies, key=lambda x: x[0], reverse=True)[0] if annual_proxies else None
+
+    if not ordered:
+        if latest_proxy is not None:
+            return {
+                **empty,
+                "ocf_annual_proxy_usd": latest_proxy[1],
+                "ocf_annual_proxy_period": latest_proxy[0],
+                "ocf_method": "annual_div4_proxy",
+            }
+        return empty
+
     latest_end, (latest_val, latest_method) = ordered[0]
-    recent4 = [v for _, (v, _) in ordered[:4]]
-    avg4 = sum(recent4) / len(recent4) if len(recent4) >= 2 else None
-    return latest_val, latest_end, avg4, latest_method
+    avail_vals = [v for _, (v, _) in ordered[:4]]
+    avail_cnt = len(avail_vals)
+    avail_avg = sum(avail_vals) / avail_cnt if avail_cnt >= 1 else None
+
+    strict_4q_avg = None
+    strict_4q_count = 0
+    if len(ordered) >= 4:
+        cand = ordered[:4]
+        consecutive = all(
+            _is_consecutive_quarter(cand[i][0], cand[i + 1][0]) for i in range(3)
+        )
+        if consecutive:
+            strict_4q_avg = sum(v for _, (v, _) in cand) / 4.0
+            strict_4q_count = 4
+
+    # Only attach annual proxy if it is strictly newer than the latest standalone quarter
+    proxy_usd = None
+    proxy_period = None
+    if latest_proxy is not None and latest_proxy[0] > latest_end:
+        proxy_usd = latest_proxy[1]
+        proxy_period = latest_proxy[0]
+
+    return {
+        "ocf_q_usd": latest_val,
+        "ocf_q_period": latest_end,
+        "ocf_4q_avg_usd": strict_4q_avg,
+        "ocf_4q_count": strict_4q_count,
+        "ocf_avail_avg_usd": avail_avg,
+        "ocf_avail_q_count": avail_cnt,
+        "ocf_annual_proxy_usd": proxy_usd,
+        "ocf_annual_proxy_period": proxy_period,
+        "ocf_method": latest_method,
+    }
 
 
-def process_row(row: tuple[str, int, str | None], as_of: str) -> tuple | None:
-    ticker, cik, prev_cash_date = row
+def process_row(row: tuple[str, int, str | None], as_of: str) -> tuple[str, dict]:
+    ticker, cik, _ = row
     data = fetch_companyfacts(cik)
     if not data:
-        return None
+        return ticker, {"fetch_ok": False}
     gaap = data.get("facts", {}).get("us-gaap", {})
     if not gaap:
-        return None
-    _, cash_end, cash_filed = latest_instant(
+        return ticker, {"fetch_ok": False}
+    _, _, cash_filed = latest_instant(
         gaap,
         [
             "CashAndCashEquivalentsAtCarryingValue",
@@ -162,20 +233,14 @@ def process_row(row: tuple[str, int, str | None], as_of: str) -> tuple | None:
     if debt_lt is not None or debt_curr is not None:
         total_debt = (debt_lt or 0.0) + (debt_curr or 0.0)
 
-    ocf_q, ocf_end, ocf_4q, ocf_method = extract_standalone_ocf(gaap, as_of)
-    if cash_filed is None and prev_cash_date:
-        # keep None if unavailable
-        pass
-    return (
-        cash_filed,
-        restr_val,
-        total_debt,
-        ocf_q,
-        ocf_end,
-        ocf_4q,
-        ocf_method,
-        ticker,
-    )
+    ocf = extract_standalone_ocf(gaap, as_of)
+    return ticker, {
+        "fetch_ok": True,
+        "cash_filed": cash_filed,
+        "restr_val": restr_val,
+        "total_debt": total_debt,
+        **ocf,
+    }
 
 
 def ensure_columns(con: sqlite3.Connection) -> None:
@@ -184,21 +249,80 @@ def ensure_columns(con: sqlite3.Connection) -> None:
         ("restricted_cash_usd", "REAL"),
         ("total_debt_usd", "REAL"),
         ("ocf_method", "TEXT"),
+        ("ocf_4q_count", "INTEGER"),
+        ("ocf_avail_avg_usd", "REAL"),
+        ("ocf_avail_q_count", "INTEGER"),
+        ("ocf_annual_proxy_usd", "REAL"),
+        ("ocf_annual_proxy_period", "TEXT"),
+        ("ocf_fetch_status", "TEXT"),
+        ("sec_enriched_at", "TEXT"),
     ]:
         if name not in cols:
             con.execute(f"ALTER TABLE company_financials ADD COLUMN {name} {typ}")
 
 
+def apply_enrichment_result(
+    con: sqlite3.Connection, ticker: str, res: dict, enriched_at: str
+) -> None:
+    """Persist enrichment result safely:
+    - On fetch_ok=True: overwrite ALL derived OCF columns (clearing stale values to NULL).
+    - On fetch_ok=False: preserve prior values and mark ocf_fetch_status='fetch_failed_stale'.
+    """
+    if not res.get("fetch_ok"):
+        con.execute(
+            "UPDATE company_financials SET ocf_fetch_status = 'fetch_failed_stale' WHERE ticker = ?",
+            (ticker,),
+        )
+        return
+
+    con.execute(
+        """UPDATE company_financials
+           SET cash_filed_date = COALESCE(?, cash_filed_date),
+               restricted_cash_usd = ?,
+               total_debt_usd = ?,
+               ocf_q_usd = ?,
+               ocf_q_period = ?,
+               ocf_4q_avg_usd = ?,
+               ocf_4q_count = ?,
+               ocf_avail_avg_usd = ?,
+               ocf_avail_q_count = ?,
+               ocf_annual_proxy_usd = ?,
+               ocf_annual_proxy_period = ?,
+               ocf_method = ?,
+               ocf_fetch_status = 'ok',
+               sec_enriched_at = ?
+           WHERE ticker = ?""",
+        (
+            res.get("cash_filed"),
+            res.get("restr_val"),
+            res.get("total_debt"),
+            res.get("ocf_q_usd"),
+            res.get("ocf_q_period"),
+            res.get("ocf_4q_avg_usd"),
+            res.get("ocf_4q_count"),
+            res.get("ocf_avail_avg_usd"),
+            res.get("ocf_avail_q_count"),
+            res.get("ocf_annual_proxy_usd"),
+            res.get("ocf_annual_proxy_period"),
+            res.get("ocf_method"),
+            enriched_at,
+            ticker,
+        ),
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--as-of", default=datetime.date.today().isoformat())
+    ap.add_argument("--db", default=str(PUB_DB), help="SQLite DB path (use a copy first)")
     ap.add_argument("--tickers", default="", help="Comma-separated tickers")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
 
     t0 = time.time()
-    con = sqlite3.connect(PUB_DB)
+    enriched_at = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    con = sqlite3.connect(args.db)
     ensure_columns(con)
 
     if args.tickers.strip():
@@ -215,48 +339,28 @@ def main() -> int:
         if args.limit > 0:
             rows = rows[: args.limit]
 
-    print(f"Enriching {len(rows)} companies from SEC companyfacts (as_of={args.as_of}, workers={args.workers})...", flush=True)
-    updated = 0
+    print(
+        f"Enriching {len(rows)} companies into {args.db} (as_of={args.as_of}, workers={args.workers})...",
+        flush=True,
+    )
+    ok_cnt = 0
+    fail_cnt = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
         futs = [pool.submit(process_row, r, args.as_of) for r in rows]
         for idx, fut in enumerate(concurrent.futures.as_completed(futs), 1):
-            res = fut.result()
-            if res is None:
-                continue
-            cash_filed, restr_val, total_debt, ocf_q, ocf_end, ocf_4q, ocf_method, ticker = res
-            sets = []
-            params = []
-            if cash_filed is not None:
-                sets.append("cash_filed_date = ?")
-                params.append(cash_filed)
-            if restr_val is not None:
-                sets.append("restricted_cash_usd = ?")
-                params.append(restr_val)
-            if total_debt is not None:
-                sets.append("total_debt_usd = ?")
-                params.append(total_debt)
-            if ocf_q is not None:
-                sets.append("ocf_q_usd = ?")
-                params.append(ocf_q)
-                sets.append("ocf_q_period = ?")
-                params.append(ocf_end)
-            if ocf_4q is not None:
-                sets.append("ocf_4q_avg_usd = ?")
-                params.append(ocf_4q)
-            if ocf_method is not None:
-                sets.append("ocf_method = ?")
-                params.append(ocf_method)
-            if sets:
-                params.append(ticker)
-                con.execute(f"UPDATE company_financials SET {', '.join(sets)} WHERE ticker = ?", params)
-                updated += 1
+            ticker, res = fut.result()
+            apply_enrichment_result(con, ticker, res, enriched_at)
+            if res.get("fetch_ok"):
+                ok_cnt += 1
+            else:
+                fail_cnt += 1
             if idx % 100 == 0:
                 con.commit()
-                print(f"Progress: {idx}/{len(rows)} ({updated} updated, {time.time() - t0:.1f}s)", flush=True)
+                print(f"Progress: {idx}/{len(rows)} (ok={ok_cnt}, failed={fail_cnt}, {time.time() - t0:.1f}s)", flush=True)
 
     con.commit()
     con.close()
-    print(f"Enrichment complete: {updated}/{len(rows)} updated in {time.time() - t0:.1f}s", flush=True)
+    print(f"Enrichment complete: ok={ok_cnt}, failed={fail_cnt} of {len(rows)} in {time.time() - t0:.1f}s", flush=True)
     return 0
 
 

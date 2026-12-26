@@ -238,7 +238,7 @@ export function MethodologyView() {
           Model version <strong>p0-v2</strong> strictly separates spendable R&amp;D cash from 10-year commercial DCF valuation rewards (<code>assetSalePct = 0</code> by default), removes all synthetic budget floors/caps/fallbacks, flags cash older than 180 days as <code>stale_cash</code>, and converts SEC YTD operating cash flows into standalone quarters. Paid commercial feeds such as licensed options implied volatility (IV) and real-time SIP order books are marked <code>unavailable</code> rather than fabricated.
         </p>
         <p className="muted" style={{ fontSize: "12.5px", marginBottom: 0 }}>
-          Read-only REST endpoints: <code>/api/v1/companies</code>, <code>/api/v1/catalysts</code> (JSON/CSV with exact active filter row counts), and <code>/api/mcts/[symbol]</code>. Close-based movers, time-split calibration baselines, and event-window studies are exported in <code>lib/movers.ts</code>, <code>lib/calibration.ts</code>, and <code>lib/event-study.ts</code>.
+          Read-only REST endpoints: <code>/api/v1/companies</code>, <code>/api/v1/catalysts</code> (JSON/CSV with exact active filter row counts; rate-limit header is advisory only, not enforced server-side). Event studies compute all 6 raw-return windows (<code>±1/±5/±20</code> trading days, with <code>t0</code> shifted for after-hours; raw returns are never labeled excess without a benchmark), and partial 5–19 day volume denominators are labeled explicitly. MCP schemas are documentation only (no live MCP server deployed).
         </p>
       </section>
     </div>

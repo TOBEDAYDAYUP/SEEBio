@@ -11,6 +11,10 @@ import { PublicRecords } from "./PublicRecords";
 import {
   computeWatchDiffs,
   deduplicateAnnouncements,
+  parseWatchBaseline,
+  saveWatchBaseline,
+  WATCH_SNAPSHOT_KEY,
+  type WatchBaselineSnapshot,
   type WatchSnapshotItem,
 } from "../lib/watchlist-monitor";
 import { SpotIllustration } from "./SpotIllustration";
@@ -1544,16 +1548,34 @@ export default function StockDesk({
     ),
     [units, setUnits] = useState<Record<string, number>>({}),
     [digestEnabled, setDigestEnabled] = useState(false),
-    [snapshotItems, setSnapshotItems] = useState<WatchSnapshotItem[]>([]);
+    [baselineState, setBaselineState] = useState<{
+      status: "unsaved" | "saved" | "corrupted";
+      snapshot: WatchBaselineSnapshot | null;
+      error: string | null;
+    }>({ status: "unsaved", snapshot: null, error: null }),
+    [snapshotFeedback, setSnapshotFeedback] = useState<{
+      ok: boolean;
+      message: string;
+    } | null>(null);
   useEffect(() => {
     try {
       setUnits(JSON.parse(storage.getItem("seebio-holdings") || "{}"));
-      setDigestEnabled(storage.getItem("seebio-digest-optin") === "1");
-      setSnapshotItems(
-        JSON.parse(storage.getItem("seebio-watch-snapshot") || "[]"),
-      );
     } catch {}
-  }, []);
+    try {
+      setDigestEnabled(storage.getItem("seebio-digest-optin") === "1");
+    } catch {}
+    try {
+      const parsed = parseWatchBaseline(storage.getItem(WATCH_SNAPSHOT_KEY));
+      setBaselineState(parsed);
+    } catch {
+      setBaselineState({
+        status: "corrupted",
+        snapshot: null,
+        error: "Unable to read stored baseline snapshot.",
+      });
+    }
+    setSnapshotFeedback(null);
+  }, [storage]);
   const followed = data.companies.filter((c) => follow.includes(c.id));
 
   if ((view === "companies" || view === "overview") && id) {
@@ -1654,6 +1676,7 @@ export default function StockDesk({
 
       {watchTab === "changes" ? (
         (() => {
+          const snapshotItems = baselineState.snapshot?.items ?? [];
           const currentItems: WatchSnapshotItem[] = deduplicateAnnouncements([
             ...data.trials
               .filter((t) => follow.includes(t.ticker))
@@ -1667,37 +1690,88 @@ export default function StockDesk({
                 sourceUrl: t.source,
               })),
             ...followed.flatMap((c) =>
-              c.filings.slice(0, 10).map((f, idx) => ({
-                id: `filing:${c.id}:${idx}:${f.date}`,
-                ticker: c.ticker,
-                title: f.title,
-                date: f.date,
-                kind: "filing" as const,
-                sourceUrl: f.source,
-              })),
+              c.filings.slice(0, 10).map((f) => {
+                // Keep the FULL filing URL (SEC EDGAR accession number sits past char 64!)
+                const rawKey = (f.source || `${f.title}|${f.date}`)
+                  .trim()
+                  .toLowerCase();
+                return {
+                  id: `filing:${c.id}:${rawKey}`,
+                  ticker: c.ticker,
+                  title: f.title,
+                  date: f.date,
+                  status: null,
+                  kind: "filing" as const,
+                  sourceUrl: f.source,
+                };
+              }),
             ),
           ]);
           const diffs = computeWatchDiffs(snapshotItems, currentItems);
+          const saveDisabled =
+            (followed.length === 0 || currentItems.length === 0) &&
+            baselineState.status === "saved" &&
+            (baselineState.snapshot?.itemCount ?? 0) > 0;
           return (
             <section className="panel">
               <div className="section-title" style={{ marginTop: 0 }}>
                 <div>
                   <h2>Watchlist Change Detection &amp; Digest</h2>
                   <p className="muted" style={{ fontSize: "13px", margin: "4px 0 0" }}>
-                    Deduplicated filings &amp; trials ({currentItems.length} tracked across {followed.length} followed companies). Compares current dates/statuses against your saved browser baseline ({snapshotItems.length} items).
+                    Deduplicated filings &amp; trials ({currentItems.length} tracked across {followed.length} followed companies).{" "}
+                    {baselineState.status === "saved" && baselineState.snapshot ? (
+                      <>
+                        Baseline: <strong>Saved</strong> ({baselineState.snapshot.savedAt} ·{" "}
+                        {baselineState.snapshot.companyCount} companies ·{" "}
+                        {baselineState.snapshot.itemCount} items · browser-local only).
+                      </>
+                    ) : baselineState.status === "corrupted" ? (
+                      <strong style={{ color: "#b45309" }}>
+                        Baseline corrupted: {baselineState.error}
+                      </strong>
+                    ) : (
+                      <strong>Baseline: Not saved yet (browser-local only).</strong>
+                    )}
                   </p>
+                  {snapshotFeedback && (
+                    <p
+                      role={snapshotFeedback.ok ? "status" : "alert"}
+                      style={{
+                        fontSize: "12.5px",
+                        margin: "6px 0 0",
+                        color: snapshotFeedback.ok ? "#047857" : "#b91c1c",
+                      }}
+                    >
+                      {snapshotFeedback.message}
+                    </p>
+                  )}
                 </div>
                 <button
                   type="button"
                   className="secondary small"
+                  disabled={saveDisabled}
                   onClick={() => {
-                    setSnapshotItems(currentItems);
-                    try {
-                      storage.setItem(
-                        "seebio-watch-snapshot",
-                        JSON.stringify(currentItems),
-                      );
-                    } catch {}
+                    const result = saveWatchBaseline(
+                      storage,
+                      followed.map((c) => c.id),
+                      currentItems,
+                    );
+                    if (result.ok) {
+                      setBaselineState({
+                        status: "saved",
+                        snapshot: result.snapshot,
+                        error: null,
+                      });
+                      setSnapshotFeedback({
+                        ok: true,
+                        message: `Saved baseline: ${result.snapshot.companyCount} companies · ${result.snapshot.itemCount} items at ${result.snapshot.savedAt} (this browser only).`,
+                      });
+                    } else {
+                      setSnapshotFeedback({
+                        ok: false,
+                        message: result.error,
+                      });
+                    }
                   }}
                 >
                   Save Current Snapshot as Baseline
@@ -1746,14 +1820,16 @@ export default function StockDesk({
               ) : (
                 <Table
                   heads={["Ticker", "Change", "Event / Filing", "Old → New"]}
-                  rows={diffs.slice(0, 60).map((d) => [
+                  rows={diffs.slice(0, 80).map((d) => [
                     <strong key={d.id + "-tk"}>{d.ticker}</strong>,
                     <span
                       key={d.id + "-ch"}
                       className={
-                        d.changeType === "date_changed"
-                          ? "badge badge-accent"
-                          : "badge badge-neutral"
+                        d.changeType === "date_and_status_changed"
+                          ? "badge badge-down"
+                          : d.changeType === "date_changed"
+                            ? "badge badge-accent"
+                            : "badge badge-neutral"
                       }
                     >
                       {d.changeType.replaceAll("_", " ")}
@@ -1761,11 +1837,14 @@ export default function StockDesk({
                     <a key={d.id + "-t"} href={d.sourceUrl} target="_blank" rel="noreferrer">
                       {d.title} ↗
                     </a>,
-                    d.changeType === "date_changed"
-                      ? `${d.oldDate} → ${d.newDate}`
-                      : d.changeType === "status_changed"
-                        ? `${d.oldStatus} → ${d.newStatus}`
-                        : d.newDate || "—",
+                    <div key={d.id + "-diff"} style={{ display: "grid", gap: "2px", fontSize: "12px" }}>
+                      {d.changes.map((c) => (
+                        <div key={`${d.id}-${c.field}`}>
+                          <strong>{c.field}:</strong>{" "}
+                          {c.oldValue ?? "None"} → {c.newValue ?? "None"}
+                        </div>
+                      ))}
+                    </div>,
                   ])}
                 />
               )}

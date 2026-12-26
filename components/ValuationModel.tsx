@@ -150,13 +150,21 @@ function ValuationResults({
   const budget = canRunDeep ? requestedBudget : Math.min(requestedBudget, 2048);
   const [forceLive, setForceLive] = useState(false);
   const [allowStaleCash, setAllowStaleCash] = useState(false);
+  const [customCostPct, setCustomCostPct] = useState<number | undefined>(undefined);
+  const [customDelayMo, setCustomDelayMo] = useState<number | undefined>(undefined);
+  const effectiveCostPct =
+    customCostPct !== undefined ? customCostPct : scenario === "cost" ? 35 : 0;
+  const effectiveDelayMo =
+    customDelayMo !== undefined ? customDelayMo : scenario === "delay" ? 6 : 0;
   const modeledProducts = useMemo(
     () => modelCompanyProducts(company, asOf, ratePct / 100),
     [company, asOf, ratePct],
   );
 
+  const hasCustomStress =
+    customCostPct !== undefined || customDelayMo !== undefined;
   const stored =
-    !forceLive && !allowStaleCash && ratePct === 10
+    !forceLive && !allowStaleCash && !hasCustomStress && ratePct === 10
       ? precomputed[scenario]
       : undefined;
 
@@ -170,6 +178,8 @@ function ValuationResults({
       seed: 42,
       asOf,
       allowStaleCash,
+      costIncreasePct: customCostPct,
+      delayMonths: customDelayMo,
     });
   }, [
     stored,
@@ -181,6 +191,8 @@ function ValuationResults({
     budget,
     asOf,
     allowStaleCash,
+    customCostPct,
+    customDelayMo,
   ]);
 
   const mcts = stored ?? liveMcts!;
@@ -399,6 +411,17 @@ function ValuationResults({
         mcts={mcts}
         marketPrice={marketPrice}
         marketPriceDate={marketPriceDate}
+        allowStaleCash={allowStaleCash}
+        costIncreasePct={effectiveCostPct}
+        delayMonths={effectiveDelayMo}
+        onCostIncreaseChange={(pct) => setCustomCostPct(pct)}
+        onDelayMonthsChange={(mo) => setCustomDelayMo(mo)}
+        onResetStress={() => {
+          setCustomCostPct(undefined);
+          setCustomDelayMo(undefined);
+          setScenario("baseline");
+          setForceLive(false);
+        }}
       />
 
       <div className="kpigrid">
@@ -501,7 +524,11 @@ function ValuationResults({
             What-if scenario
             <select
               value={scenario}
-              onChange={(e) => setScenario(e.target.value as ScenarioMode)}
+              onChange={(e) => {
+                setScenario(e.target.value as ScenarioMode);
+                setCustomCostPct(undefined);
+                setCustomDelayMo(undefined);
+              }}
             >
               <option value="baseline">Base Case (Normal Conditions)</option>
               <option value="cost">Trial Costs Jump (+35%)</option>

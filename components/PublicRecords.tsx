@@ -62,6 +62,7 @@ export function PublicRecords({
     [runwayFilter, setRunwayFilter] = useState("all"),
     [hideInferred, setHideInferred] = useState(false),
     [groupByTicker, setGroupByTicker] = useState(false),
+    [expandedLimits, setExpandedLimits] = useState<Record<string, number>>({}),
     [sort, setSort] = useState("approved_desc"),
     [page, setPage] = useState(0),
     [selectedTrial, setSelectedTrial] = useState<RegistryTrial | null>(null),
@@ -258,12 +259,18 @@ export function PublicRecords({
       }
       const fresh = assessCashFreshness(fin.cashDate, data.asOf);
       if (fresh.isStale) return "stale_cash";
+      // R08: Exclude annual_div4 proxies from verified standalone quarterly runway filter
+      const verifiedOcfQ =
+        fin.ocfMethod === "annual_div4" || fin.ocfMethod === "annual_div4_proxy"
+          ? null
+          : fin.ocfQUsd;
       const r = computeCashRunway({
         cashUsd: fin.cashUsd,
         shortTermInvUsd: fin.shortTermInvUsd,
         includeShortTermInv: true,
         restrictedCashUsd: fin.restrictedCashUsd,
-        ocfLatestQUsd: fin.ocfQUsd,
+        ocfLatestQUsd: verifiedOcfQ,
+        ocfAnnualProxyUsd: fin.ocfAnnualProxyUsd,
       });
       if (r.status === "tight") return "tight_runway";
       return r.status;
@@ -331,6 +338,7 @@ export function PublicRecords({
       title: ev.title,
       sourceUrl: ev.sourceUrl,
     }));
+    let groupedCompanyCount = 0;
     if (groupByTicker) {
       heads = ["Listing / Ticker", "Events", "Next / Latest", "Cash Status", "Trials & Milestones"];
       const byTk = new Map<string, typeof filteredCats>();
@@ -339,10 +347,14 @@ export function PublicRecords({
         list.push(ev);
         byTk.set(ev.companyId, list);
       }
+      groupedCompanyCount = byTk.size;
       rows = [...byTk.entries()]
         .sort((a, b) => b[1].length - a[1].length)
         .map(([cid, list]) => {
           const rTag = getRunwayTag(cid);
+          const visibleLimit = expandedLimits[cid] ?? 12;
+          const visibleItems = list.slice(0, visibleLimit);
+          const remaining = Math.max(0, list.length - visibleItems.length);
           return [
             companyLink(cid, "pipeline"),
             <strong>{list.length}</strong>,
@@ -361,7 +373,7 @@ export function PublicRecords({
                 Expand {list.length} milestone{list.length > 1 ? "s" : ""}
               </summary>
               <div style={{ display: "grid", gap: "4px", marginTop: "6px", fontSize: "12px" }}>
-                {list.slice(0, 12).map((ev) => (
+                {visibleItems.map((ev) => (
                   <div key={ev.id}>
                     <strong>{ev.date}</strong> · {CATALYST_KIND_META[ev.kind].shortLabel} —{" "}
                     {ev.trial ? (
@@ -377,6 +389,61 @@ export function PublicRecords({
                     )}
                   </div>
                 ))}
+                {(remaining > 0 || visibleLimit > 12) && (
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: "8px",
+                      alignItems: "center",
+                      flexWrap: "wrap",
+                      marginTop: "6px",
+                    }}
+                  >
+                    <small className="muted">
+                      Showing {visibleItems.length} of {list.length}
+                      {remaining > 0 ? ` · ${remaining} remaining` : ""}
+                    </small>
+                    {remaining > 0 && (
+                      <>
+                        <button
+                          type="button"
+                          className="secondary small"
+                          onClick={() =>
+                            setExpandedLimits((prev) => ({
+                              ...prev,
+                              [cid]: Math.min(list.length, visibleLimit + 25),
+                            }))
+                          }
+                        >
+                          Show more (+{Math.min(25, remaining)})
+                        </button>
+                        <button
+                          type="button"
+                          className="secondary small"
+                          onClick={() =>
+                            setExpandedLimits((prev) => ({
+                              ...prev,
+                              [cid]: list.length,
+                            }))
+                          }
+                        >
+                          Show all ({list.length})
+                        </button>
+                      </>
+                    )}
+                    {visibleLimit > 12 && (
+                      <button
+                        type="button"
+                        className="secondary small"
+                        onClick={() =>
+                          setExpandedLimits((prev) => ({ ...prev, [cid]: 12 }))
+                        }
+                      >
+                        Collapse to 12
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
             </details>,
           ];
@@ -510,6 +577,7 @@ export function PublicRecords({
           onChange={(e) => {
             set(e.target.value);
             setPage(0);
+            setExpandedLimits({});
           }}
         />
         {view === "drugs" && (
@@ -526,7 +594,11 @@ export function PublicRecords({
             <option value="name">Product Name: A → Z</option>
           </select>
         )}
-        <small>{rows.length.toLocaleString("en-US")} records</small>
+        <small>
+          {view === "catalysts" && groupByTicker
+            ? `${rows.length.toLocaleString("en-US")} companies · ${exportCatalysts.length.toLocaleString("en-US")} events`
+            : `${rows.length.toLocaleString("en-US")} records`}
+        </small>
       </div>
       {view === "drugs" && (
         <div className="chips" style={{ marginBottom: "14px" }}>
@@ -568,6 +640,7 @@ export function PublicRecords({
                 onClick={() => {
                   setCatFilter(k);
                   setPage(0);
+                  setExpandedLimits({});
                 }}
               >
                 {label} ({catCounts[k].toLocaleString("en-US")})
@@ -584,6 +657,7 @@ export function PublicRecords({
               onChange={(e) => {
                 setPhaseFilter(e.target.value);
                 setPage(0);
+                setExpandedLimits({});
               }}
             >
               <option value="all">All Phases</option>
@@ -598,6 +672,7 @@ export function PublicRecords({
               onChange={(e) => {
                 setTimeframeFilter(e.target.value);
                 setPage(0);
+                setExpandedLimits({});
               }}
             >
               <option value="all">All Dates</option>
@@ -612,6 +687,7 @@ export function PublicRecords({
               onChange={(e) => {
                 setRunwayFilter(e.target.value);
                 setPage(0);
+                setExpandedLimits({});
               }}
             >
               <option value="all">All Cash States</option>
@@ -626,6 +702,7 @@ export function PublicRecords({
                 onChange={(e) => {
                   setHideInferred(e.target.checked);
                   setPage(0);
+                  setExpandedLimits({});
                 }}
               />
               Hide model-inferred readouts
@@ -637,6 +714,7 @@ export function PublicRecords({
                 onChange={(e) => {
                   setGroupByTicker(e.target.checked);
                   setPage(0);
+                  setExpandedLimits({});
                 }}
               />
               Group by ticker

@@ -110,8 +110,26 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
                 ocfQUsd: numOrNull(f.ocf_q_usd),
                 ocfQPeriod: strOrNull(f.ocf_q_period),
                 ocf4qAvgUsd: numOrNull(f.ocf_4q_avg_usd),
+                ocf4qCount: finCols.has("ocf_4q_count")
+                  ? numOrNull(f.ocf_4q_count)
+                  : null,
+                ocfAvailAvgUsd: finCols.has("ocf_avail_avg_usd")
+                  ? numOrNull(f.ocf_avail_avg_usd)
+                  : null,
+                ocfAvailQCount: finCols.has("ocf_avail_q_count")
+                  ? numOrNull(f.ocf_avail_q_count)
+                  : null,
+                ocfAnnualProxyUsd: finCols.has("ocf_annual_proxy_usd")
+                  ? numOrNull(f.ocf_annual_proxy_usd)
+                  : null,
+                ocfAnnualProxyPeriod: finCols.has("ocf_annual_proxy_period")
+                  ? strOrNull(f.ocf_annual_proxy_period)
+                  : null,
                 ocfMethod: finCols.has("ocf_method")
                   ? strOrNull(f.ocf_method)
+                  : null,
+                ocfFetchStatus: finCols.has("ocf_fetch_status")
+                  ? strOrNull(f.ocf_fetch_status)
                   : null,
                 sharesOutstanding: numOrNull(f.shares_outstanding),
                 sharesDate: strOrNull(f.shares_date),

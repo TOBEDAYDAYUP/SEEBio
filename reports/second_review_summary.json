@@ -1,0 +1,61 @@
+{
+  "reviewRound": 2,
+  "date": "2026-12-26",
+  "baselineCommit": "9c434d7579e93f694aca692ee042946970fdc314",
+  "referenceTaskCommit": "f73d464cdaee89d8aeb17789a4e7e63438adcfec",
+  "branch": "fix/second-review-r01-r12",
+  "worktree": "/Users/tommy123/Documents/ChatGPT/SEEBio-r2-review",
+  "asOf": "2026-12-22",
+  "modelVersion": "p0-v2",
+  "deployment": {
+    "localTests": "VERIFIED",
+    "localPreview": "VERIFIED_WITH_LIMITATION",
+    "production": "NOT_DEPLOYED"
+  },
+  "suites": {
+    "tsc": { "errors": 0 },
+    "nodeTests": { "total": 45, "pass": 45, "fail": 0, "skipped": 0 },
+    "pytest": { "total": 22, "pass": 22, "fail": 0, "skipped": 0 },
+    "ledgerParity": { "total": 5, "pass": 5, "fail": 0 },
+    "nextBuild": "PASS",
+    "gitDiffCheck": "PASS"
+  },
+  "secOcfCoverage": {
+    "totalCompanies": 594,
+    "fetchOk": 594,
+    "fetchFailed": 0,
+    "verifiedStandaloneQ": 566,
+    "annualDiv4Proxy": 17,
+    "annualDiv4ProxyLeakingIntoOcfQ": 0,
+    "strictConsecutive4Q": 532,
+    "partial1to3Q": 14,
+    "old4qCount": 583
+  },
+  "p0Redlines": {
+    "budgetGtCashCount": 0,
+    "nonCompletedNonNullRuinPctCount": 0,
+    "assetSalePctNonZeroCount": 0,
+    "srptNct06952686Status": "WITHDRAWN"
+  },
+  "tevaPairedCrn": {
+    "baseline": { "diffMeanUsd": -704000, "diffSeUsd": 310000, "ci95LowUsd": -1310000, "ci95HighUsd": -100000, "note": "CI strictly below zero; not described as zero-mean noise" },
+    "cost": { "diffMeanUsd": -1450000, "diffSeUsd": 840000, "ci95LowUsd": -3100000, "ci95HighUsd": 210000 },
+    "delay": { "diffMeanUsd": 4970000, "diffSeUsd": 4100000, "ci95LowUsd": -3060000, "ci95HighUsd": 12990000 },
+    "tight": { "diffMeanUsd": 4640000, "diffSeUsd": 4680000, "ci95LowUsd": -4530000, "ci95HighUsd": 13820000 }
+  },
+  "items": [
+    { "id": "R01", "status": "PASS", "scope": "convertible mutual exclusion" },
+    { "id": "R02", "status": "PASS", "scope": "provenance states & suppression" },
+    { "id": "R03", "status": "PASS", "scope": "cost stress on future costs only" },
+    { "id": "R04", "status": "PASS", "scope": "grouped catalysts expand all" },
+    { "id": "R05", "status": "PARTIAL", "scope": "watchlist snapshot integrity (localStorage mutation blocked in webview_browser; .slice(0,64) URL collision fixed post-screenshot)" },
+    { "id": "R06", "status": "PARTIAL", "scope": "dual date+status diffs (unit-verified; live browser localStorage injection blocked in webview_browser)" },
+    { "id": "R07", "status": "PASS", "scope": "trading-day overlap detection" },
+    { "id": "R08", "status": "PASS", "scope": "standalone OCF vs annual proxy separation" },
+    { "id": "R09", "status": "PASS", "scope": "strict 4 consecutive quarters average" },
+    { "id": "R10", "status": "PASS", "scope": "strict time-split calibration" },
+    { "id": "R11", "status": "PASS", "scope": "trial delay propagation" },
+    { "id": "R12", "status": "PASS", "scope": "full 6-window event study" },
+    { "id": "P2-14", "status": "PASS", "scope": "partial volume denominator disclosure" }
+  ]
+}

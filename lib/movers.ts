@@ -7,6 +7,9 @@ export type MoverRow = {
   changePct: number;
   volume: number | null;
   avg20Volume: number | null;
+  avgVolumeDays: number;
+  isPartialVolumeWindow: boolean;
+  avgVolumeLabel: string;
   relativeVolume: number | null;
 };
 
@@ -44,7 +47,8 @@ export function computeCloseBasedMovers(
       label: "Close-based Movers",
       timestamp: null,
       delayNote: "Daily closes only (not real-time intraday movers).",
-      denominatorLabel: "20-day trailing average volume (excluding <= 0)",
+      denominatorLabel:
+        "20-day trailing average volume (excluding <= 0); windows with 5–19 observations are explicitly labeled partial",
       excludedMismatchedTimestamp: 0,
       topGainers: [],
       topLosers: [],
@@ -71,9 +75,17 @@ export function computeCloseBasedMovers(
       .slice(Math.max(0, bars.length - 21), bars.length - 1)
       .map((b) => b.volume ?? 0)
       .filter((v) => v > 0);
+    const avgVolumeDays = trail.length;
+    const isPartialVolumeWindow = avgVolumeDays < 20;
+    const avgVolumeLabel =
+      avgVolumeDays >= 20
+        ? "20D avg vol"
+        : avgVolumeDays >= 5
+          ? `${avgVolumeDays}D partial avg vol (<20 obs)`
+          : "Insufficient volume history (<5 obs)";
     const avg20Volume =
-      trail.length >= 5
-        ? trail.reduce((s, v) => s + v, 0) / trail.length
+      avgVolumeDays >= 5
+        ? trail.reduce((s, v) => s + v, 0) / avgVolumeDays
         : null;
     const volume = last.volume && last.volume > 0 ? last.volume : null;
     const relativeVolume =
@@ -90,6 +102,9 @@ export function computeCloseBasedMovers(
       changePct,
       volume,
       avg20Volume,
+      avgVolumeDays,
+      isPartialVolumeWindow,
+      avgVolumeLabel,
       relativeVolume,
     });
   }
@@ -98,7 +113,8 @@ export function computeCloseBasedMovers(
     label: "Close-based Movers",
     timestamp: canonicalDate,
     delayNote: "Daily closes only (end-of-day, not real-time intraday).",
-    denominatorLabel: "20-day trailing average volume (excluding <= 0)",
+    denominatorLabel:
+      "20-day trailing average volume (excluding <= 0); windows with 5–19 observations are explicitly labeled partial",
     excludedMismatchedTimestamp,
     topGainers: rows
       .slice()

@@ -75,6 +75,7 @@ test("P1-09: computePerShareBridge matches exact PDF example ($11.50) and suppre
     marketedPvUsd: 800e6,
     riskAdjustedPipelineUsd: 400e6,
     netCashUsd: 200e6,
+    debtUsd: 0,
     dilutedShares: null,
   });
   assert.equal(missingShares.status, "suppressed");
@@ -85,6 +86,7 @@ test("P1-09: computePerShareBridge matches exact PDF example ($11.50) and suppre
     marketedPvUsd: 800e6,
     riskAdjustedPipelineUsd: 400e6,
     netCashUsd: 200e6,
+    debtUsd: 0,
     dilutedShares: 100e6,
     currencyMismatch: true,
   });

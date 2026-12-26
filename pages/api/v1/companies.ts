@@ -32,15 +32,21 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       cashUsd: c.financials?.cashUsd ?? null,
       cashDate: c.financials?.cashDate ?? null,
       cashFiledDate: c.financials?.cashFiledDate ?? null,
+      totalDebtUsd: c.financials?.totalDebtUsd ?? null,
+      restrictedCashUsd: c.financials?.restrictedCashUsd ?? null,
       ocfQUsd: c.financials?.ocfQUsd ?? null,
+      ocf4qAvgUsd: c.financials?.ocf4qAvgUsd ?? null,
+      ocf4qCount: c.financials?.ocf4qCount ?? null,
+      ocfAnnualProxyUsd: c.financials?.ocfAnnualProxyUsd ?? null,
       ocfMethod: c.financials?.ocfMethod ?? null,
       sharesOutstanding: c.financials?.sharesOutstanding ?? null,
+      sharesKind: c.financials?.sharesKind ?? null,
       source: c.source,
     }));
 
   res.setHeader("Cache-Control", "public, max-age=300");
   res.setHeader("X-API-Version", "1.0");
-  res.setHeader("X-RateLimit-Policy", "read-only; 60 req/min recommended per IP");
+  res.setHeader("X-RateLimit-Policy", "advisory only (not enforced server-side); 60 req/min recommended per IP");
   res.setHeader(
     "X-Redistribution-Policy",
     "Public government filings only; commercial redistribution requires source verification",
@@ -55,9 +61,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       "cashUsd",
       "cashDate",
       "cashFiledDate",
+      "totalDebtUsd",
+      "restrictedCashUsd",
       "ocfQUsd",
+      "ocf4qAvgUsd",
+      "ocf4qCount",
+      "ocfAnnualProxyUsd",
       "ocfMethod",
       "sharesOutstanding",
+      "sharesKind",
       "source",
     ];
     res.setHeader("Content-Type", "text/csv; charset=utf-8");
