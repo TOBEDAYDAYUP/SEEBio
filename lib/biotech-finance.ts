@@ -11,12 +11,262 @@ export type ValueProvenance =
   | "verified"
   | "verified_zero"
   | "model_estimate"
+  | "stale"
   | "unavailable"
   | "user_assumption"
   | "not_applicable";
 
 export const OCF_STALE_THRESHOLD_DAYS = 180;
 export const OCF_CASH_LAG_THRESHOLD_DAYS = 110;
+export const DEBT_STALE_THRESHOLD_DAYS = 180;
+
+export type DebtCompleteness =
+  | "complete"
+  | "partial_lt_only"
+  | "partial_st_only"
+  | "unavailable"
+  | "unknown";
+
+export type DebtFreshness = "fresh" | "stale" | "unknown";
+
+export type DebtEligibility =
+  | "eligible"
+  | "stale_excluded"
+  | "partial_excluded"
+  | "unavailable_excluded"
+  | "unknown_freshness_excluded"
+  | "user_override";
+
+export type DebtValuationInput = {
+  totalDebtUsd: number | null | undefined;
+  debtDate?: string | null;
+  debtLtUsd?: number | null;
+  debtStUsd?: number | null;
+  debtCompleteness?: string | null;
+  debtIsStale?: boolean | null;
+  debtMethod?: string | null;
+  asOf?: string | null;
+  thresholdDays?: number;
+};
+
+export type ResolvedDebtForValuation = {
+  /** Debt USD eligible for default or overridden valuation (null when excluded). */
+  valuationDebtUsd: number | null;
+  provenance: ValueProvenance;
+  completeness: DebtCompleteness;
+  freshness: DebtFreshness;
+  eligibility: DebtEligibility;
+  valuationEligible: boolean;
+  /** Preserved raw historical SEC figures (never zeroed or discarded). */
+  historicalDebtUsd: number | null;
+  historicalDebtDate: string | null;
+  historicalLtUsd: number | null;
+  historicalStUsd: number | null;
+  debtAgeDays: number | null;
+  exclusionReason: string | null;
+};
+
+function parseStrictIsoDateMs(s: string | null | undefined): number | null {
+  if (!s) return null;
+  const iso = s.slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+  const ms = Date.parse(iso + "T00:00:00Z");
+  if (!Number.isFinite(ms)) return null;
+  return new Date(ms).toISOString().slice(0, 10) === iso ? ms : null;
+}
+
+/**
+ * Independently assess SEC balance-sheet debt freshness.
+ * Never assumes unknown freshness (legacy DB without freshness columns) is fresh.
+ */
+export function assessDebtFreshness(
+  debtDate: string | null | undefined,
+  asOf: string | null | undefined,
+  debtIsStaleFlag?: boolean | null,
+  thresholdDays = DEBT_STALE_THRESHOLD_DAYS,
+): { freshness: DebtFreshness; ageDays: number | null } {
+  const dMs = parseStrictIsoDateMs(debtDate);
+  const aMs = parseStrictIsoDateMs(asOf);
+  const ageDays = dMs !== null && aMs !== null ? Math.floor((aMs - dMs) / 86_400_000) : null;
+
+  if (debtIsStaleFlag === true) {
+    return { freshness: "stale", ageDays };
+  }
+  if (ageDays !== null) {
+    if (ageDays < 0 || ageDays > thresholdDays) {
+      return { freshness: "stale", ageDays };
+    }
+    return { freshness: "fresh", ageDays };
+  }
+  if (debtIsStaleFlag === false) {
+    return { freshness: "fresh", ageDays: null };
+  }
+  return { freshness: "unknown", ageDays: null };
+}
+
+function normalizeDebtCompleteness(raw: string | null | undefined): DebtCompleteness {
+  if (
+    raw === "complete" ||
+    raw === "partial_lt_only" ||
+    raw === "partial_st_only" ||
+    raw === "unavailable"
+  ) {
+    return raw;
+  }
+  return "unknown";
+}
+
+/**
+ * Resolve SEC balance-sheet debt for current equity valuation (R4-01).
+ * - Keeps completeness and freshness strictly separate.
+ * - ONLY `complete` + explicitly `fresh` debt enters default valuation.
+ * - Stale, partial, unavailable, and unknown-freshness debt are excluded (null, never 0)
+ *   while preserving raw historical values/dates for reference.
+ * - Explicit manual overrides (including "0") are permitted and tagged `user_assumption`.
+ */
+export function resolveDebtForValuation(
+  input: DebtValuationInput,
+  overrideMillionsStr?: string | null,
+): ResolvedDebtForValuation {
+  const completeness = normalizeDebtCompleteness(input.debtCompleteness);
+  const { freshness, ageDays } = assessDebtFreshness(
+    input.debtDate,
+    input.asOf,
+    input.debtIsStale,
+    input.thresholdDays ?? DEBT_STALE_THRESHOLD_DAYS,
+  );
+  const historicalDebtUsd =
+    input.totalDebtUsd !== null &&
+    input.totalDebtUsd !== undefined &&
+    Number.isFinite(input.totalDebtUsd) &&
+    input.totalDebtUsd >= 0
+      ? input.totalDebtUsd
+      : null;
+  const historicalDebtDate =
+    typeof input.debtDate === "string" && input.debtDate.trim()
+      ? input.debtDate.trim().slice(0, 10)
+      : null;
+  const historicalLtUsd =
+    input.debtLtUsd !== null &&
+    input.debtLtUsd !== undefined &&
+    Number.isFinite(input.debtLtUsd)
+      ? input.debtLtUsd
+      : null;
+  const historicalStUsd =
+    input.debtStUsd !== null &&
+    input.debtStUsd !== undefined &&
+    Number.isFinite(input.debtStUsd)
+      ? input.debtStUsd
+      : null;
+
+  const base = {
+    completeness,
+    freshness,
+    historicalDebtUsd,
+    historicalDebtDate,
+    historicalLtUsd,
+    historicalStUsd,
+    debtAgeDays: ageDays,
+  };
+
+  const trimmed = (overrideMillionsStr ?? "").trim();
+  if (trimmed !== "") {
+    const parsed = Number(trimmed);
+    if (Number.isFinite(parsed) && parsed >= 0) {
+      return {
+        ...base,
+        valuationDebtUsd: parsed * 1e6,
+        provenance: "user_assumption",
+        eligibility: "user_override",
+        valuationEligible: true,
+        exclusionReason: null,
+      };
+    }
+    return {
+      ...base,
+      valuationDebtUsd: null,
+      provenance: "unavailable",
+      eligibility: "unavailable_excluded",
+      valuationEligible: false,
+      exclusionReason:
+        "Manual debt override is invalid (must be a non-negative finite number) — never defaulted to $0.",
+    };
+  }
+
+  if (completeness === "partial_lt_only" || completeness === "partial_st_only") {
+    return {
+      ...base,
+      valuationDebtUsd: null,
+      provenance: "unavailable",
+      eligibility: "partial_excluded",
+      valuationEligible: false,
+      exclusionReason: `SEC debt is incomplete (${completeness}${historicalDebtDate ? `, ${historicalDebtDate}` : ""}) — missing side is NOT defaulted to $0. Enter an explicit assumption to compute equity value.`,
+    };
+  }
+  if (completeness === "unavailable") {
+    return {
+      ...base,
+      valuationDebtUsd: null,
+      provenance: "unavailable",
+      eligibility: "unavailable_excluded",
+      valuationEligible: false,
+      exclusionReason:
+        "Total debt unknown (SEC unavailable) — enter an explicit assumption to compute equity value.",
+    };
+  }
+  if (completeness === "unknown") {
+    return {
+      ...base,
+      valuationDebtUsd: null,
+      provenance: "unavailable",
+      eligibility: "unknown_freshness_excluded",
+      valuationEligible: false,
+      exclusionReason:
+        "SEC debt completeness metadata is missing (legacy database) — excluded from default valuation. Enter an explicit assumption to compute equity value.",
+    };
+  }
+  if (freshness === "stale") {
+    const ageLabel = ageDays !== null ? `, ${ageDays}d old` : "";
+    return {
+      ...base,
+      valuationDebtUsd: null,
+      provenance: "stale",
+      eligibility: "stale_excluded",
+      valuationEligible: false,
+      exclusionReason: `Historical SEC debt (${historicalDebtDate || "date unknown"}${ageLabel}) is stale (>180d) and excluded from default equity valuation — enter an explicit assumption to compute equity value.`,
+    };
+  }
+  if (freshness === "unknown") {
+    return {
+      ...base,
+      valuationDebtUsd: null,
+      provenance: "unavailable",
+      eligibility: "unknown_freshness_excluded",
+      valuationEligible: false,
+      exclusionReason:
+        "SEC debt freshness cannot be verified (missing debt date or freshness flag) — excluded from default valuation. Enter an explicit assumption to compute equity value.",
+    };
+  }
+  if (historicalDebtUsd === null) {
+    return {
+      ...base,
+      valuationDebtUsd: null,
+      provenance: "unavailable",
+      eligibility: "unavailable_excluded",
+      valuationEligible: false,
+      exclusionReason:
+        "Total debt unknown (SEC unavailable) — enter an explicit assumption to compute equity value.",
+    };
+  }
+  return {
+    ...base,
+    valuationDebtUsd: historicalDebtUsd,
+    provenance: historicalDebtUsd === 0 ? "verified_zero" : "verified",
+    eligibility: "eligible",
+    valuationEligible: true,
+    exclusionReason: null,
+  };
+}
 
 export type OcfFreshnessResult = {
   isStale: boolean;
@@ -555,6 +805,10 @@ export type BridgeInput = {
   /** Total debt (kept strictly separate from unrestricted cash). */
   debtUsd: number | null | undefined;
   debtProvenance?: ValueProvenance;
+  debtDate?: string | null;
+  debtCompleteness?: string | null;
+  debtIsStale?: boolean | null;
+  debtExclusionReason?: string | null;
   unallocatedHqUsd?: number | null;
   hqProvenance?: ValueProvenance;
   dilutedShares: number | null | undefined;
@@ -617,13 +871,35 @@ export function computePerShareBridge(input: BridgeInput): BridgeResult {
         ? "verified_zero"
         : "verified");
 
-  const debtProv: ValueProvenance =
+  let debtProv: ValueProvenance =
     input.debtProvenance ??
     (input.debtUsd === null || input.debtUsd === undefined || !Number.isFinite(input.debtUsd)
       ? "unavailable"
       : input.debtUsd === 0
         ? "verified_zero"
         : "verified");
+  let debtRejectedReason: string | null = null;
+  if (debtProv !== "user_assumption") {
+    const staleByDate =
+      input.debtDate !== undefined && input.debtDate !== null
+        ? assessDebtFreshness(input.debtDate, input.valuationDate, input.debtIsStale).freshness === "stale"
+        : false;
+    if (debtProv === "stale" || input.debtIsStale === true || staleByDate) {
+      debtProv = "stale";
+      debtRejectedReason =
+        input.debtExclusionReason ||
+        `Historical SEC debt (${input.debtDate || "date unknown"}) is stale (>180d) and excluded from default valuation — enter an explicit assumption to compute equity value.`;
+    } else if (
+      input.debtCompleteness !== undefined &&
+      input.debtCompleteness !== null &&
+      input.debtCompleteness !== "complete"
+    ) {
+      debtProv = "unavailable";
+      debtRejectedReason =
+        input.debtExclusionReason ||
+        `SEC debt is incomplete (${input.debtCompleteness}) — enter an explicit assumption to compute equity value.`;
+    }
+  }
 
   const pipelineProv: ValueProvenance =
     input.pipelineProvenance === "verified"
@@ -678,8 +954,19 @@ export function computePerShareBridge(input: BridgeInput): BridgeResult {
   if (input.staleCash && !input.staleCashOverridden) {
     suppressionReasons.push("Cash filing is stale (>180d) without explicit override.");
   }
-  if (debtProv === "unavailable" || input.debtUsd === null || input.debtUsd === undefined || !Number.isFinite(input.debtUsd)) {
-    suppressionReasons.push("Total debt unknown (SEC unavailable) — enter an explicit assumption to compute equity value.");
+  if (
+    debtRejectedReason ||
+    debtProv === "stale" ||
+    debtProv === "unavailable" ||
+    input.debtUsd === null ||
+    input.debtUsd === undefined ||
+    !Number.isFinite(input.debtUsd)
+  ) {
+    suppressionReasons.push(
+      debtRejectedReason ||
+        input.debtExclusionReason ||
+        "Total debt unknown (SEC unavailable) — enter an explicit assumption to compute equity value.",
+    );
   }
   if (pipelineProv === "unavailable") {
     suppressionReasons.push("Pipeline valuation unavailable — resolve data issue before computing full per-share value.");
@@ -691,6 +978,7 @@ export function computePerShareBridge(input: BridgeInput): BridgeResult {
       : null;
   const debtVal =
     debtProv !== "unavailable" &&
+    debtProv !== "stale" &&
     input.debtUsd !== null &&
     input.debtUsd !== undefined &&
     Number.isFinite(input.debtUsd)

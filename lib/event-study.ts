@@ -15,6 +15,41 @@ export type OtherEventRef = {
 
 export type ReturnBasis = "adjusted_close" | "unadjusted_close" | "mixed_rejected";
 
+export type WindowKey =
+  | "pre1d"
+  | "pre5d"
+  | "pre20d"
+  | "post1d"
+  | "post5d"
+  | "post20d";
+
+export type WindowValidityStatus =
+  | "valid"
+  | "valid_with_internal_gaps"
+  | "invalid";
+
+export type WindowValidity = {
+  valid: boolean;
+  status: WindowValidityStatus;
+  reason: string | null;
+  expectedStartDate: string | null;
+  expectedEndDate: string | null;
+  missingDates: string[];
+  internalGapDates: string[];
+  haltedDates: string[];
+};
+
+export type WindowDistributionStats = {
+  validCount: number;
+  excludedCount: number;
+  validWithInternalGapsCount: number;
+  meanPct: number | null;
+  medianPct: number | null;
+  positiveRatePct: number | null;
+  minPct: number | null;
+  maxPct: number | null;
+};
+
 export type EventWindowStudy = {
   eventId: string | null;
   eventDate: string;
@@ -29,16 +64,19 @@ export type EventWindowStudy = {
   sampleOngoing: boolean;
   missingBarsDetected: boolean;
   missingTradeDates: string[];
+  haltedTradeDates: string[];
   verifiedHalt: boolean;
   haltedOrMissingBars: boolean;
-  /** Pre-event raw returns: P[t0-1] / P[t0-1-k] - 1 */
+  /** Pre-event raw returns: P[t0-1] / P[t0-1-k] - 1 (null if endpoint missing/halted) */
   pre1dRetPct: number | null;
   pre5dRetPct: number | null;
   pre20dRetPct: number | null;
-  /** Reaction window raw returns: P[t0+k-1] / P[t0-1] - 1 */
+  /** Reaction window raw returns: P[t0+k-1] / P[t0-1] - 1 (null if endpoint missing/halted) */
   ret1dPct: number | null;
   ret5dPct: number | null;
   ret20dPct: number | null;
+  /** Per-window independent validity metadata & reasons (R4-02). */
+  windowValidity: Record<WindowKey, WindowValidity>;
   /** Optional benchmark-adjusted excess returns (only when benchmarkBars supplied). */
   excessReturns: {
     pre1dPct: number | null;
@@ -48,6 +86,7 @@ export type EventWindowStudy = {
     post5dPct: number | null;
     post20dPct: number | null;
   } | null;
+  excessWindowValidity: Record<WindowKey, WindowValidity> | null;
   endpoints: {
     pre1d: string;
     pre5d: string;
@@ -65,18 +104,14 @@ export type EventWindowStudy = {
   note: string;
 };
 
-function alignEventIndex(
-  ordered: PriceBar[],
-  eventDate: string,
-  afterHours?: boolean,
-): { idx: number; afterHoursAligned: boolean } {
-  let idx = ordered.findIndex((b) => b.date >= eventDate);
-  if (idx < 0) return { idx: -1, afterHoursAligned: Boolean(afterHours) };
-  const exactMatch = ordered[idx].date === eventDate;
-  const afterHoursAligned = Boolean(afterHours && exactMatch);
-  if (afterHoursAligned) idx += 1;
-  return { idx, afterHoursAligned };
-}
+const WINDOW_KEYS: WindowKey[] = [
+  "pre1d",
+  "pre5d",
+  "pre20d",
+  "post1d",
+  "post5d",
+  "post20d",
+];
 
 function easterSundayUtc(year: number): Date {
   // Anonymous Gregorian algorithm for Good Friday computation
@@ -149,7 +184,6 @@ export function isUsMarketHoliday(isoDate: string): boolean {
       observeFixedHoliday(yr, 11, 25), // Christmas
     ]);
     if (yr >= 2022) set.add(observeFixedHoliday(yr, 5, 19)); // Juneteenth
-    // Next year's New Year's observed on Dec 31 of yr
     if (observeFixedHoliday(yr + 1, 0, 1).startsWith(String(yr))) {
       set.add(observeFixedHoliday(yr + 1, 0, 1));
     }
@@ -158,58 +192,230 @@ export function isUsMarketHoliday(isoDate: string): boolean {
   return set.has(isoDate.slice(0, 10));
 }
 
-function detectMissingTradeDates(
-  bars: PriceBar[],
-  startIdx: number,
-  endIdx: number,
+function buildExpectedTradingCalendar(
+  ordered: PriceBar[],
+  eventDate: string,
   tradingCalendarDates?: string[],
   benchmarkBars?: PriceBar[],
 ): string[] {
-  const lo = Math.max(0, startIdx);
-  const hi = Math.min(bars.length - 1, endIdx);
-  if (hi <= lo) return [];
-  const startDate = bars[lo].date.slice(0, 10);
-  const endDate = bars[hi].date.slice(0, 10);
-  const present = new Set(bars.slice(lo, hi + 1).map((b) => b.date.slice(0, 10)));
-
   if (Array.isArray(tradingCalendarDates) && tradingCalendarDates.length > 0) {
-    return tradingCalendarDates
-      .map((d) => d.slice(0, 10))
-      .filter((d) => d >= startDate && d <= endDate && !present.has(d))
-      .sort();
+    return [...new Set(tradingCalendarDates.map((d) => d.slice(0, 10)))].sort();
   }
-
-  const missingSet = new Set<string>();
-  if (Array.isArray(benchmarkBars) && benchmarkBars.length > 0) {
-    for (const bm of benchmarkBars) {
-      const d = bm.date.slice(0, 10);
-      if (d >= startDate && d <= endDate && !present.has(d)) missingSet.add(d);
+  const calSet = new Set<string>();
+  for (const b of ordered) calSet.add(b.date.slice(0, 10));
+  if (Array.isArray(benchmarkBars)) {
+    for (const bm of benchmarkBars) calSet.add(bm.date.slice(0, 10));
+  }
+  const evClean = eventDate.slice(0, 10);
+  const bounds = [...calSet, evClean].sort();
+  if (bounds.length > 0) {
+    const cur = new Date(Date.parse(bounds[0] + "T00:00:00Z"));
+    const endMs = Date.parse(bounds[bounds.length - 1] + "T00:00:00Z");
+    if (Number.isFinite(cur.getTime()) && Number.isFinite(endMs)) {
+      while (cur.getTime() <= endMs) {
+        const dow = cur.getUTCDay();
+        const iso = cur.toISOString().slice(0, 10);
+        if (dow !== 0 && dow !== 6 && !isUsMarketHoliday(iso)) {
+          calSet.add(iso);
+        }
+        cur.setUTCDate(cur.getUTCDate() + 1);
+      }
     }
   }
+  return [...calSet].sort();
+}
 
-  const cur = new Date(Date.parse(startDate + "T00:00:00Z"));
-  const endMs = Date.parse(endDate + "T00:00:00Z");
-  while (cur.getTime() <= endMs) {
-    const dow = cur.getUTCDay();
-    const iso = cur.toISOString().slice(0, 10);
-    if (dow !== 0 && dow !== 6 && !isUsMarketHoliday(iso) && !present.has(iso)) {
-      missingSet.add(iso);
-    }
-    cur.setUTCDate(cur.getUTCDate() + 1);
+function alignCalendarIndex(
+  expectedDates: string[],
+  eventDate: string,
+  afterHours?: boolean,
+): { calIdx: number; afterHoursAligned: boolean } {
+  const ev = eventDate.slice(0, 10);
+  let calIdx = expectedDates.findIndex((d) => d >= ev);
+  if (calIdx < 0) return { calIdx: -1, afterHoursAligned: Boolean(afterHours) };
+  // Legitimate weekend/holiday (not in expectedDates) advances to next trading day without double-shifting
+  const exactMatch = expectedDates[calIdx] === ev;
+  const afterHoursAligned = Boolean(afterHours && exactMatch);
+  if (afterHoursAligned) calIdx += 1;
+  return { calIdx, afterHoursAligned };
+}
+
+function invalidWindow(
+  reason: string,
+  expectedStartDate: string | null = null,
+  expectedEndDate: string | null = null,
+  missingDates: string[] = [],
+  haltedDates: string[] = [],
+): WindowValidity {
+  return {
+    valid: false,
+    status: "invalid",
+    reason,
+    expectedStartDate,
+    expectedEndDate,
+    missingDates,
+    internalGapDates: [],
+    haltedDates,
+  };
+}
+
+function allInvalidWindows(reason: string): Record<WindowKey, WindowValidity> {
+  return {
+    pre1d: invalidWindow(reason),
+    pre5d: invalidWindow(reason),
+    pre20d: invalidWindow(reason),
+    post1d: invalidWindow(reason),
+    post5d: invalidWindow(reason),
+    post20d: invalidWindow(reason),
+  };
+}
+
+function evaluatePriceBasis(bars: PriceBar[]): ReturnBasis {
+  const adjCount = bars.filter((b) => Number.isFinite(b.adjClose)).length;
+  return adjCount === bars.length && bars.length > 0
+    ? "adjusted_close"
+    : adjCount === 0
+      ? "unadjusted_close"
+      : "mixed_rejected";
+}
+
+function evalFixedCalendarWindow(params: {
+  expectedDates: string[];
+  barByDate: Map<string, PriceBar>;
+  px: (b: PriceBar) => number;
+  sIdx: number;
+  eIdx: number;
+  firstBarCalIdx: number;
+  lastBarCalIdx: number;
+  baselineCalIdx: number;
+  prefix?: string;
+}): { value: number | null; validity: WindowValidity } {
+  const {
+    expectedDates,
+    barByDate,
+    px,
+    sIdx,
+    eIdx,
+    firstBarCalIdx,
+    lastBarCalIdx,
+    baselineCalIdx,
+    prefix = "",
+  } = params;
+  const pfx = (r: string) => (prefix ? `${prefix}_${r}` : r);
+
+  if (sIdx < 0 || sIdx < firstBarCalIdx) {
+    return {
+      value: null,
+      validity: invalidWindow(
+        pfx("insufficient_history"),
+        sIdx >= 0 && sIdx < expectedDates.length ? expectedDates[sIdx] : null,
+        eIdx >= 0 && eIdx < expectedDates.length ? expectedDates[eIdx] : null,
+      ),
+    };
   }
-  return [...missingSet].sort();
+  if (eIdx >= expectedDates.length || eIdx > lastBarCalIdx) {
+    return {
+      value: null,
+      validity: invalidWindow(
+        pfx("insufficient_future_observations"),
+        expectedDates[sIdx] ?? null,
+        eIdx < expectedDates.length ? expectedDates[eIdx] : null,
+      ),
+    };
+  }
+
+  const startDate = expectedDates[sIdx];
+  const endDate = expectedDates[eIdx];
+  const baselineDate = expectedDates[baselineCalIdx] ?? null;
+  const startBar = barByDate.get(startDate);
+  const endBar = barByDate.get(endDate);
+  const baselineBar = baselineDate ? barByDate.get(baselineDate) : undefined;
+
+  if (!baselineBar) {
+    return {
+      value: null,
+      validity: invalidWindow(
+        pfx("missing_baseline_bar"),
+        startDate,
+        endDate,
+        baselineDate ? [baselineDate] : [],
+      ),
+    };
+  }
+  if (!startBar) {
+    return {
+      value: null,
+      validity: invalidWindow(pfx("missing_start_bar"), startDate, endDate, [startDate]),
+    };
+  }
+  if (!endBar) {
+    return {
+      value: null,
+      validity: invalidWindow(pfx("missing_end_bar"), startDate, endDate, [endDate]),
+    };
+  }
+
+  const endpointHalts: string[] = [];
+  if (baselineBar.halted === true && baselineDate) endpointHalts.push(baselineDate);
+  if (startBar.halted === true && startDate !== baselineDate) endpointHalts.push(startDate);
+  if (endBar.halted === true && endDate !== baselineDate && endDate !== startDate) {
+    endpointHalts.push(endDate);
+  }
+  if (endpointHalts.length > 0) {
+    return {
+      value: null,
+      validity: invalidWindow(
+        pfx("verified_trading_halt"),
+        startDate,
+        endDate,
+        [],
+        endpointHalts,
+      ),
+    };
+  }
+
+  const internalGapDates: string[] = [];
+  const internalHalts: string[] = [];
+  for (let i = sIdx + 1; i < eIdx; i++) {
+    const d = expectedDates[i];
+    const b = barByDate.get(d);
+    if (!b) internalGapDates.push(d);
+    else if (b.halted === true) internalHalts.push(d);
+  }
+
+  const startPx = px(startBar);
+  const endPx = px(endBar);
+  const value = ((endPx - startPx) / startPx) * 100;
+  const hasInternalIssue = internalGapDates.length > 0 || internalHalts.length > 0;
+  return {
+    value,
+    validity: {
+      valid: true,
+      status: hasInternalIssue ? "valid_with_internal_gaps" : "valid",
+      reason:
+        internalGapDates.length > 0
+          ? pfx("internal_missing_bars")
+          : internalHalts.length > 0
+            ? pfx("internal_verified_halt")
+            : null,
+      expectedStartDate: startDate,
+      expectedEndDate: endDate,
+      missingDates: internalGapDates,
+      internalGapDates,
+      haltedDates: internalHalts,
+    },
+  };
 }
 
 /**
- * Full ±1 / ±5 / ±20 trading-day event window study (R07, R12 & Round 3 Task 7).
- * - Aligns t0 to first affected trading day (after-hours on a trading day shifts t0 + 1).
- * - Rejects mixed adjClose / raw close series instead of silently blending.
- * - Detects even SINGLE missing weekday trading bars (plus optional verified calendar / benchmark dates).
- * - Always discloses uncertainty when exchange trading calendar is not explicitly verified.
- * - Counts overlapping events strictly in TRADING DAYS (<= 20 trading days), excluding only self ID
- *   while retaining distinct same-day events.
- * - Distinguishes ongoing sample period, missing bars, and verified halts (`halted: true`).
- * - Raw returns are NEVER called excess returns unless `benchmarkBars` is explicitly supplied.
+ * Full ±1 / ±5 / ±20 expected-trading-day event window study (R07, R12, R3-T7 & R4-02).
+ * - Indexes strictly on the expected trading calendar (never compresses indices across missing bars).
+ * - Legitimate weekends / holidays advance to the next expected trading day.
+ * - Missing expected trading days leave exact dates intact; affected endpoint windows return `null`.
+ * - Windows with complete valid endpoints and internal gaps still return exact fixed-endpoint returns
+ *   flagged `status: "valid_with_internal_gaps"`.
+ * - Benchmark-adjusted returns enforce identical calendar & halt integrity checks.
+ * - Always discloses uncertainty when exchange trading calendar is unverified.
  * - IV remains strictly `unavailable`.
  */
 export function computeEventWindowStudy(
@@ -245,14 +451,7 @@ export function computeEventWindowStudy(
     .filter((b) => Number.isFinite(b.adjClose ?? b.close) && (b.adjClose ?? b.close) > 0)
     .sort((a, b) => a.date.localeCompare(b.date));
 
-  const adjCount = ordered.filter((b) => Number.isFinite(b.adjClose)).length;
-  const priceBasis: ReturnBasis =
-    adjCount === ordered.length && ordered.length > 0
-      ? "adjusted_close"
-      : adjCount === 0
-        ? "unadjusted_close"
-        : "mixed_rejected";
-
+  const priceBasis = evaluatePriceBasis(ordered);
   const calendarVerified =
     opts.calendarVerified === true ||
     (Array.isArray(opts.tradingCalendarDates) && opts.tradingCalendarDates.length > 0);
@@ -261,6 +460,7 @@ export function computeEventWindowStudy(
 
   const makeEmpty = (
     note: string,
+    reasonCode: string,
     basis: ReturnBasis = priceBasis,
     missing = true,
   ): EventWindowStudy => ({
@@ -287,6 +487,7 @@ export function computeEventWindowStudy(
     sampleOngoing: false,
     missingBarsDetected: missing,
     missingTradeDates: [],
+    haltedTradeDates: [],
     verifiedHalt: false,
     haltedOrMissingBars: missing,
     pre1dRetPct: null,
@@ -295,7 +496,9 @@ export function computeEventWindowStudy(
     ret1dPct: null,
     ret5dPct: null,
     ret20dPct: null,
+    windowValidity: allInvalidWindows(reasonCode),
     excessReturns: null,
+    excessWindowValidity: null,
     endpoints,
     volumeSpikeRatio: null,
     impliedVolatility: ivUnavailable,
@@ -305,99 +508,234 @@ export function computeEventWindowStudy(
   if (priceBasis === "mixed_rejected") {
     return makeEmpty(
       "Mixed adjusted and unadjusted close prices detected; refusing to compute biased returns.",
+      "mixed_price_basis_rejected",
       "mixed_rejected",
       true,
     );
   }
   if (ordered.length < 2) {
-    return makeEmpty("Insufficient price history for event study.");
+    return makeEmpty(
+      "Insufficient price history for event study.",
+      "insufficient_history",
+    );
   }
 
-  const { idx: t0Idx, afterHoursAligned } = alignEventIndex(
+  const orderedBenchmark = (opts.benchmarkBars || [])
+    .slice()
+    .filter((b) => Number.isFinite(b.adjClose ?? b.close) && (b.adjClose ?? b.close) > 0)
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  const expectedDates = buildExpectedTradingCalendar(
     ordered,
+    eventDate,
+    opts.tradingCalendarDates,
+    orderedBenchmark,
+  );
+  const { calIdx: t0CalIdx, afterHoursAligned } = alignCalendarIndex(
+    expectedDates,
     eventDate,
     opts.afterHours,
   );
-  if (t0Idx < 0 || t0Idx <= 0 || t0Idx >= ordered.length) {
+  if (t0CalIdx < 0 || t0CalIdx >= expectedDates.length) {
     return makeEmpty(
-      "Missing adjacent trading bar for baseline or after-hours alignment.",
+      "Event date falls outside the expected trading calendar.",
+      "insufficient_future_observations",
     );
   }
+  if (t0CalIdx === 0) {
+    return makeEmpty(
+      "Missing adjacent prior trading day for baseline close.",
+      "insufficient_history",
+    );
+  }
+
+  const barByDate = new Map(ordered.map((b) => [b.date.slice(0, 10), b]));
+  const calIdxByDate = new Map(expectedDates.map((d, i) => [d, i]));
+  const firstBarCalIdx =
+    expectedDates.findIndex((d) => d >= ordered[0].date.slice(0, 10));
+  let lastBarCalIdx = -1;
+  const lastBarDate = ordered[ordered.length - 1].date.slice(0, 10);
+  for (let i = expectedDates.length - 1; i >= 0; i--) {
+    if (expectedDates[i] <= lastBarDate) {
+      lastBarCalIdx = i;
+      break;
+    }
+  }
+  const safeFirstCal = firstBarCalIdx >= 0 ? firstBarCalIdx : 0;
+  const safeLastCal = lastBarCalIdx >= 0 ? lastBarCalIdx : -1;
 
   const px = (b: PriceBar) =>
     priceBasis === "adjusted_close" ? b.adjClose! : b.close;
-  const base = px(ordered[t0Idx - 1]);
-  const postPct = (idx: number) =>
-    idx >= 0 && idx < ordered.length ? ((px(ordered[idx]) - base) / base) * 100 : null;
-  const prePct = (k: number) => {
-    const startIdx = t0Idx - 1 - k;
-    return startIdx >= 0 ? ((base - px(ordered[startIdx])) / px(ordered[startIdx])) * 100 : null;
+
+  const windowSpecs: Record<WindowKey, [number, number]> = {
+    pre1d: [t0CalIdx - 2, t0CalIdx - 1],
+    pre5d: [t0CalIdx - 6, t0CalIdx - 1],
+    pre20d: [t0CalIdx - 21, t0CalIdx - 1],
+    post1d: [t0CalIdx - 1, t0CalIdx],
+    post5d: [t0CalIdx - 1, t0CalIdx + 4],
+    post20d: [t0CalIdx - 1, t0CalIdx + 19],
   };
 
-  const pre1dRetPct = prePct(1);
-  const pre5dRetPct = prePct(5);
-  const pre20dRetPct = prePct(20);
-  const ret1dPct = postPct(t0Idx);
-  const ret5dPct = postPct(t0Idx + 4);
-  const ret20dPct = postPct(t0Idx + 19);
-
-  const sampleOngoing = t0Idx + 19 >= ordered.length;
-  const missingTradeDates = detectMissingTradeDates(
-    ordered,
-    Math.max(0, t0Idx - 21),
-    Math.min(ordered.length - 1, t0Idx + 19),
-    opts.tradingCalendarDates,
-    opts.benchmarkBars,
-  );
-  const missingBarsDetected = missingTradeDates.length > 0;
-  const verifiedHalt = ordered
-    .slice(Math.max(0, t0Idx - 1), Math.min(ordered.length, t0Idx + 20))
-    .some((b) => b.halted === true);
-
-  let excessReturns: EventWindowStudy["excessReturns"] = null;
-  if (opts.benchmarkBars && opts.benchmarkBars.length > 0) {
-    const bmMap = new Map(
-      opts.benchmarkBars.map((b) => [
-        b.date,
-        priceBasis === "adjusted_close" ? b.adjClose : b.close,
-      ]),
-    );
-    const bmBase = bmMap.get(ordered[t0Idx - 1].date);
-    const diffPost = (raw: number | null, idx: number) => {
-      if (raw === null || !bmBase || idx < 0 || idx >= ordered.length) return null;
-      const bmPx = bmMap.get(ordered[idx].date);
-      if (!bmPx || !Number.isFinite(bmPx)) return null;
-      return raw - ((bmPx - bmBase) / bmBase) * 100;
-    };
-    const diffPre = (raw: number | null, k: number) => {
-      const startIdx = t0Idx - 1 - k;
-      if (raw === null || !bmBase || startIdx < 0) return null;
-      const bmPx = bmMap.get(ordered[startIdx].date);
-      if (!bmPx || !Number.isFinite(bmPx)) return null;
-      return raw - ((bmBase - bmPx) / bmPx) * 100;
-    };
-    excessReturns = {
-      pre1dPct: diffPre(pre1dRetPct, 1),
-      pre5dPct: diffPre(pre5dRetPct, 5),
-      pre20dPct: diffPre(pre20dRetPct, 20),
-      post1dPct: diffPost(ret1dPct, t0Idx),
-      post5dPct: diffPost(ret5dPct, t0Idx + 4),
-      post20dPct: diffPost(ret20dPct, t0Idx + 19),
-    };
+  const baselineCalIdx = t0CalIdx - 1;
+  const rawResults = {} as Record<WindowKey, { value: number | null; validity: WindowValidity }>;
+  const windowValidity = {} as Record<WindowKey, WindowValidity>;
+  for (const key of WINDOW_KEYS) {
+    const [sIdx, eIdx] = windowSpecs[key];
+    const r = evalFixedCalendarWindow({
+      expectedDates,
+      barByDate,
+      px,
+      sIdx,
+      eIdx,
+      firstBarCalIdx: safeFirstCal,
+      lastBarCalIdx: safeLastCal,
+      baselineCalIdx,
+    });
+    rawResults[key] = r;
+    windowValidity[key] = r.validity;
   }
 
-  const prev20Vols = ordered
-    .slice(Math.max(0, t0Idx - 20), t0Idx)
-    .map((b) => b.volume ?? 0)
-    .filter((v) => v > 0);
+  const scanStart = Math.max(safeFirstCal, t0CalIdx - 21);
+  const scanEnd = Math.min(safeLastCal, t0CalIdx + 19);
+  const missingTradeDates: string[] = [];
+  const haltedTradeDates: string[] = [];
+  for (let i = scanStart; i <= scanEnd; i++) {
+    const d = expectedDates[i];
+    if (!d) continue;
+    const b = barByDate.get(d);
+    if (!b) missingTradeDates.push(d);
+    else if (b.halted === true && i >= Math.max(0, t0CalIdx - 1)) haltedTradeDates.push(d);
+  }
+  const sampleOngoing = t0CalIdx + 19 > safeLastCal;
+  const missingBarsDetected = missingTradeDates.length > 0;
+  const verifiedHalt = haltedTradeDates.length > 0;
+
+  let excessReturns: EventWindowStudy["excessReturns"] = null;
+  let excessWindowValidity: Record<WindowKey, WindowValidity> | null = null;
+  if (orderedBenchmark.length > 0) {
+    const bmBasis = evaluatePriceBasis(orderedBenchmark);
+    const bmByDate = new Map(orderedBenchmark.map((b) => [b.date.slice(0, 10), b]));
+    const bmPx = (b: PriceBar) =>
+      priceBasis === "adjusted_close" ? b.adjClose! : b.close;
+    const bmFirstIdx = expectedDates.findIndex((d) => d >= orderedBenchmark[0].date.slice(0, 10));
+    let bmLastIdx = -1;
+    const bmLastDate = orderedBenchmark[orderedBenchmark.length - 1].date.slice(0, 10);
+    for (let i = expectedDates.length - 1; i >= 0; i--) {
+      if (expectedDates[i] <= bmLastDate) {
+        bmLastIdx = i;
+        break;
+      }
+    }
+
+    if (bmBasis === "mixed_rejected" || (priceBasis === "adjusted_close" && bmBasis !== "adjusted_close")) {
+      const reason =
+        bmBasis === "mixed_rejected"
+          ? "benchmark_mixed_price_basis_rejected"
+          : "benchmark_price_basis_mismatch";
+      excessReturns = {
+        pre1dPct: null,
+        pre5dPct: null,
+        pre20dPct: null,
+        post1dPct: null,
+        post5dPct: null,
+        post20dPct: null,
+      };
+      excessWindowValidity = allInvalidWindows(reason);
+    } else {
+      const exVal = {} as Record<WindowKey, number | null>;
+      excessWindowValidity = {} as Record<WindowKey, WindowValidity>;
+      for (const key of WINDOW_KEYS) {
+        const stockRes = rawResults[key];
+        const [sIdx, eIdx] = windowSpecs[key];
+        if (!stockRes.validity.valid || stockRes.value === null) {
+          exVal[key] = null;
+          excessWindowValidity[key] = invalidWindow(
+            `stock_window_invalid:${stockRes.validity.reason || "invalid"}`,
+            stockRes.validity.expectedStartDate,
+            stockRes.validity.expectedEndDate,
+            stockRes.validity.missingDates,
+            stockRes.validity.haltedDates,
+          );
+          continue;
+        }
+        const bmRes = evalFixedCalendarWindow({
+          expectedDates,
+          barByDate: bmByDate,
+          px: bmPx,
+          sIdx,
+          eIdx,
+          firstBarCalIdx: bmFirstIdx >= 0 ? bmFirstIdx : 0,
+          lastBarCalIdx: bmLastIdx,
+          baselineCalIdx,
+          prefix: "benchmark",
+        });
+        if (!bmRes.validity.valid || bmRes.value === null) {
+          exVal[key] = null;
+          excessWindowValidity[key] = bmRes.validity;
+          continue;
+        }
+        exVal[key] = stockRes.value - bmRes.value;
+        const unionGaps = [
+          ...new Set([
+            ...stockRes.validity.internalGapDates,
+            ...bmRes.validity.internalGapDates,
+          ]),
+        ].sort();
+        const unionHalts = [
+          ...new Set([
+            ...stockRes.validity.haltedDates,
+            ...bmRes.validity.haltedDates,
+          ]),
+        ].sort();
+        const hasGaps = unionGaps.length > 0 || unionHalts.length > 0;
+        excessWindowValidity[key] = {
+          valid: true,
+          status: hasGaps ? "valid_with_internal_gaps" : "valid",
+          reason:
+            unionGaps.length > 0
+              ? stockRes.validity.internalGapDates.length > 0 && bmRes.validity.internalGapDates.length > 0
+                ? "internal_missing_bars_stock_and_benchmark"
+                : stockRes.validity.internalGapDates.length > 0
+                  ? "internal_missing_bars"
+                  : "benchmark_internal_missing_bars"
+              : unionHalts.length > 0
+                ? "internal_verified_halt"
+                : null,
+          expectedStartDate: stockRes.validity.expectedStartDate,
+          expectedEndDate: stockRes.validity.expectedEndDate,
+          missingDates: unionGaps,
+          internalGapDates: unionGaps,
+          haltedDates: unionHalts,
+        };
+      }
+      excessReturns = {
+        pre1dPct: exVal.pre1d,
+        pre5dPct: exVal.pre5d,
+        pre20dPct: exVal.pre20d,
+        post1dPct: exVal.post1d,
+        post5dPct: exVal.post5d,
+        post20dPct: exVal.post20d,
+      };
+    }
+  }
+
+  // Volume spike strictly requires a present non-halted bar at expected t0 and >=5 non-halted prior bars
+  const t0Bar = barByDate.get(expectedDates[t0CalIdx]);
+  const prev20Vols: number[] = [];
+  for (let i = Math.max(0, t0CalIdx - 20); i < t0CalIdx; i++) {
+    const b = barByDate.get(expectedDates[i]);
+    if (b && b.halted !== true && b.volume !== undefined && b.volume > 0) {
+      prev20Vols.push(b.volume);
+    }
+  }
   const avgVol =
     prev20Vols.length >= 5
       ? prev20Vols.reduce((s, v) => s + v, 0) / prev20Vols.length
       : null;
-  const t0Vol = ordered[t0Idx].volume ?? 0;
+  const t0Vol = t0Bar && t0Bar.halted !== true ? (t0Bar.volume ?? 0) : 0;
   const volumeSpikeRatio = avgVol && avgVol > 0 && t0Vol > 0 ? t0Vol / avgVol : null;
 
-  // R07: Deduplicate by stable ID, exclude ONLY self, measure overlap strictly in TRADING DAYS (<= 20)
+  // R07 / R4-02: Overlap measured strictly on EXPECTED TRADING CALENDAR indices (never compressed)
   const seenOtherIds = new Set<string>();
   const overlappingEventIds: string[] = [];
   let hasUncertainTiming = opts.timingKnown === false;
@@ -405,15 +743,19 @@ export function computeEventWindowStudy(
     if (!oe.id || oe.id === eventId || seenOtherIds.has(oe.id)) continue;
     seenOtherIds.add(oe.id);
     if (oe.timingKnown === false) hasUncertainTiming = true;
-    const { idx: otherT0 } = alignEventIndex(ordered, oe.date, oe.afterHours);
-    if (otherT0 >= 0 && Math.abs(otherT0 - t0Idx) <= 20) {
+    const { calIdx: otherCalIdx } = alignCalendarIndex(
+      expectedDates,
+      oe.date,
+      oe.afterHours,
+    );
+    if (otherCalIdx >= 0 && Math.abs(otherCalIdx - t0CalIdx) <= 20) {
       overlappingEventIds.push(oe.id);
     }
   }
+  void calIdxByDate;
+
   const uncertaintyParts: string[] = [];
-  if (!calendarVerified) {
-    uncertaintyParts.push(unverifiedCalendarNote);
-  }
+  if (!calendarVerified) uncertaintyParts.push(unverifiedCalendarNote);
   if (hasUncertainTiming) {
     uncertaintyParts.push(
       "One or more event announcement timestamps are unknown (intraday vs after-hours).",
@@ -426,7 +768,7 @@ export function computeEventWindowStudy(
   return {
     eventId,
     eventDate,
-    alignedTradeDate: ordered[t0Idx].date,
+    alignedTradeDate: expectedDates[t0CalIdx],
     afterHoursAligned,
     priceBasis,
     overlappingEvents: overlappingEventIds.length,
@@ -437,21 +779,148 @@ export function computeEventWindowStudy(
     sampleOngoing,
     missingBarsDetected,
     missingTradeDates,
+    haltedTradeDates,
     verifiedHalt,
     haltedOrMissingBars: missingBarsDetected || verifiedHalt,
-    pre1dRetPct,
-    pre5dRetPct,
-    pre20dRetPct,
-    ret1dPct,
-    ret5dPct,
-    ret20dPct,
+    pre1dRetPct: rawResults.pre1d.value,
+    pre5dRetPct: rawResults.pre5d.value,
+    pre20dRetPct: rawResults.pre20d.value,
+    ret1dPct: rawResults.post1d.value,
+    ret5dPct: rawResults.post5d.value,
+    ret20dPct: rawResults.post20d.value,
+    windowValidity,
     excessReturns,
+    excessWindowValidity,
     endpoints,
     volumeSpikeRatio,
     impliedVolatility: ivUnavailable,
     note:
       priceBasis === "unadjusted_close"
-        ? "Raw unadjusted close returns (splits/dividends NOT adjusted). Historical magnitude never implies future direction."
-        : "Raw returns unless benchmarkBars supplied (see excessReturns). Historical magnitude never implies future direction.",
+        ? "Raw unadjusted close returns (splits/dividends NOT adjusted). Missing or halted endpoint windows return null (never 0). Historical magnitude never implies future direction."
+        : "Raw returns unless benchmarkBars supplied (see excessReturns). Missing or halted endpoint windows return null (never 0). Historical magnitude never implies future direction.",
+  };
+}
+
+function computeStatsFromValues(
+  values: (number | null)[],
+  validWithInternalGapsCount: number,
+): WindowDistributionStats {
+  const valid = values
+    .filter((v): v is number => v !== null && Number.isFinite(v))
+    .sort((a, b) => a - b);
+  const validCount = valid.length;
+  const excludedCount = values.length - validCount;
+  if (validCount === 0) {
+    return {
+      validCount: 0,
+      excludedCount,
+      validWithInternalGapsCount,
+      meanPct: null,
+      medianPct: null,
+      positiveRatePct: null,
+      minPct: null,
+      maxPct: null,
+    };
+  }
+  const meanPct = valid.reduce((s, x) => s + x, 0) / validCount;
+  const mid = Math.floor(validCount / 2);
+  const medianPct =
+    validCount % 2 === 1 ? valid[mid] : (valid[mid - 1] + valid[mid]) / 2;
+  const positiveCount = valid.filter((x) => x > 0).length;
+  return {
+    validCount,
+    excludedCount,
+    validWithInternalGapsCount,
+    meanPct,
+    medianPct,
+    positiveRatePct: (positiveCount / validCount) * 100,
+    minPct: valid[0],
+    maxPct: valid[validCount - 1],
+  };
+}
+
+/**
+ * Aggregate distribution statistics across event studies (R4-02).
+ * Missing/invalid windows (`null`) are STRICTLY excluded from means, medians, and win rates — NEVER treated as 0.
+ */
+export function summarizeEventStudyDistribution(
+  studies: EventWindowStudy[],
+): {
+  totalEvents: number;
+  raw: Record<WindowKey, WindowDistributionStats>;
+  excess: Record<WindowKey, WindowDistributionStats>;
+} {
+  const getRaw = (s: EventWindowStudy, k: WindowKey): number | null => {
+    if (!s.windowValidity[k].valid) return null;
+    if (k === "pre1d") return s.pre1dRetPct;
+    if (k === "pre5d") return s.pre5dRetPct;
+    if (k === "pre20d") return s.pre20dRetPct;
+    if (k === "post1d") return s.ret1dPct;
+    if (k === "post5d") return s.ret5dPct;
+    return s.ret20dPct;
+  };
+  const getExcess = (s: EventWindowStudy, k: WindowKey): number | null => {
+    if (!s.excessReturns || !s.excessWindowValidity?.[k].valid) return null;
+    if (k === "pre1d") return s.excessReturns.pre1dPct;
+    if (k === "pre5d") return s.excessReturns.pre5dPct;
+    if (k === "pre20d") return s.excessReturns.pre20dPct;
+    if (k === "post1d") return s.excessReturns.post1dPct;
+    if (k === "post5d") return s.excessReturns.post5dPct;
+    return s.excessReturns.post20dPct;
+  };
+  const raw = {} as Record<WindowKey, WindowDistributionStats>;
+  const excess = {} as Record<WindowKey, WindowDistributionStats>;
+  for (const k of WINDOW_KEYS) {
+    raw[k] = computeStatsFromValues(
+      studies.map((s) => getRaw(s, k)),
+      studies.filter((s) => s.windowValidity[k].status === "valid_with_internal_gaps").length,
+    );
+    excess[k] = computeStatsFromValues(
+      studies.map((s) => getExcess(s, k)),
+      studies.filter((s) => s.excessWindowValidity?.[k].status === "valid_with_internal_gaps").length,
+    );
+  }
+  return { totalEvents: studies.length, raw, excess };
+}
+
+/**
+ * Flat JSON/CSV-ready serialization preserving `null` returns (never `0`),
+ * per-window validity status/reason, missing/halted dates, and calendar verification state.
+ */
+export function serializeEventStudyRow(study: EventWindowStudy): Record<string, string | number | boolean | null> {
+  return {
+    eventId: study.eventId,
+    eventDate: study.eventDate,
+    alignedTradeDate: study.alignedTradeDate,
+    afterHoursAligned: study.afterHoursAligned,
+    priceBasis: study.priceBasis,
+    calendarVerified: study.calendarVerified,
+    calendarUncertainty: study.calendarUncertainty,
+    missingBarsDetected: study.missingBarsDetected,
+    missingTradeDates: study.missingTradeDates.join(";"),
+    haltedTradeDates: study.haltedTradeDates.join(";"),
+    verifiedHalt: study.verifiedHalt,
+    sampleOngoing: study.sampleOngoing,
+    overlappingEvents: study.overlappingEvents,
+    pre1dRetPct: study.pre1dRetPct,
+    pre1dStatus: study.windowValidity.pre1d.status,
+    pre1dReason: study.windowValidity.pre1d.reason,
+    pre5dRetPct: study.pre5dRetPct,
+    pre5dStatus: study.windowValidity.pre5d.status,
+    pre5dReason: study.windowValidity.pre5d.reason,
+    pre20dRetPct: study.pre20dRetPct,
+    pre20dStatus: study.windowValidity.pre20d.status,
+    pre20dReason: study.windowValidity.pre20d.reason,
+    ret1dPct: study.ret1dPct,
+    post1dStatus: study.windowValidity.post1d.status,
+    post1dReason: study.windowValidity.post1d.reason,
+    ret5dPct: study.ret5dPct,
+    post5dStatus: study.windowValidity.post5d.status,
+    post5dReason: study.windowValidity.post5d.reason,
+    ret20dPct: study.ret20dPct,
+    post20dStatus: study.windowValidity.post20d.status,
+    post20dReason: study.windowValidity.post20d.reason,
+    volumeSpikeRatio: study.volumeSpikeRatio,
+    impliedVolatilityStatus: study.impliedVolatility.status,
   };
 }

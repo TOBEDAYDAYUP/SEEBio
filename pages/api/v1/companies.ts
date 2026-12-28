@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { readCoverage } from "../../../lib/coverage";
+import { resolveDebtForValuation } from "../../../lib/biotech-finance";
 import {
   buildVersionedExportEnvelope,
   serializeCsv,
@@ -24,37 +25,53 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const filtered = coverage.companies
     .filter((c) => !ticker || c.ticker.toUpperCase() === ticker)
     .slice(0, limit)
-    .map((c) => ({
-      ticker: c.ticker,
-      name: c.name,
-      exchange: c.exchange,
-      drugCount: c.drugs.length,
-      cashUsd: c.financials?.cashUsd ?? null,
-      cashDate: c.financials?.cashDate ?? null,
-      cashFiledDate: c.financials?.cashFiledDate ?? null,
-      totalDebtUsd: c.financials?.totalDebtUsd ?? null,
-      debtDate: c.financials?.debtDate ?? null,
-      debtLtUsd: c.financials?.debtLtUsd ?? null,
-      debtStUsd: c.financials?.debtStUsd ?? null,
-      debtCompleteness: c.financials?.debtCompleteness ?? null,
-      debtMethod: c.financials?.debtMethod ?? null,
-      debtIsStale: c.financials?.debtIsStale ?? null,
-      restrictedCashUsd: c.financials?.restrictedCashUsd ?? null,
-      ocfQUsd: c.financials?.ocfQUsd ?? null,
-      ocfQPeriod: c.financials?.ocfQPeriod ?? null,
-      ocf4qAvgUsd: c.financials?.ocf4qAvgUsd ?? null,
-      ocf4qCount: c.financials?.ocf4qCount ?? null,
-      ocfAnnualProxyUsd: c.financials?.ocfAnnualProxyUsd ?? null,
-      ocfAnnualProxyPeriod: c.financials?.ocfAnnualProxyPeriod ?? null,
-      ocfAgeDays: c.financials?.ocfAgeDays ?? null,
-      ocfIsStale: c.financials?.ocfIsStale ?? null,
-      ocfStaleQUsd: c.financials?.ocfStaleQUsd ?? null,
-      ocfStaleQPeriod: c.financials?.ocfStaleQPeriod ?? null,
-      ocfMethod: c.financials?.ocfMethod ?? null,
-      sharesOutstanding: c.financials?.sharesOutstanding ?? null,
-      sharesKind: c.financials?.sharesKind ?? null,
-      source: c.source,
-    }));
+    .map((c) => {
+      const debtEval = resolveDebtForValuation({
+        totalDebtUsd: c.financials?.totalDebtUsd ?? null,
+        debtDate: c.financials?.debtDate ?? null,
+        debtLtUsd: c.financials?.debtLtUsd ?? null,
+        debtStUsd: c.financials?.debtStUsd ?? null,
+        debtCompleteness: c.financials?.debtCompleteness ?? null,
+        debtIsStale: c.financials?.debtIsStale ?? null,
+        debtMethod: c.financials?.debtMethod ?? null,
+        asOf: coverage.asOf,
+      });
+      return {
+        ticker: c.ticker,
+        name: c.name,
+        exchange: c.exchange,
+        drugCount: c.drugs.length,
+        cashUsd: c.financials?.cashUsd ?? null,
+        cashDate: c.financials?.cashDate ?? null,
+        cashFiledDate: c.financials?.cashFiledDate ?? null,
+        totalDebtUsd: c.financials?.totalDebtUsd ?? null,
+        debtDate: c.financials?.debtDate ?? null,
+        debtLtUsd: c.financials?.debtLtUsd ?? null,
+        debtStUsd: c.financials?.debtStUsd ?? null,
+        debtCompleteness: c.financials?.debtCompleteness ?? null,
+        debtMethod: c.financials?.debtMethod ?? null,
+        debtIsStale: c.financials?.debtIsStale ?? null,
+        debtFreshness: debtEval.freshness,
+        debtValuationEligible: debtEval.valuationEligible,
+        debtValuationStatus: debtEval.eligibility,
+        valuationDebtUsd: debtEval.valuationDebtUsd,
+        restrictedCashUsd: c.financials?.restrictedCashUsd ?? null,
+        ocfQUsd: c.financials?.ocfQUsd ?? null,
+        ocfQPeriod: c.financials?.ocfQPeriod ?? null,
+        ocf4qAvgUsd: c.financials?.ocf4qAvgUsd ?? null,
+        ocf4qCount: c.financials?.ocf4qCount ?? null,
+        ocfAnnualProxyUsd: c.financials?.ocfAnnualProxyUsd ?? null,
+        ocfAnnualProxyPeriod: c.financials?.ocfAnnualProxyPeriod ?? null,
+        ocfAgeDays: c.financials?.ocfAgeDays ?? null,
+        ocfIsStale: c.financials?.ocfIsStale ?? null,
+        ocfStaleQUsd: c.financials?.ocfStaleQUsd ?? null,
+        ocfStaleQPeriod: c.financials?.ocfStaleQPeriod ?? null,
+        ocfMethod: c.financials?.ocfMethod ?? null,
+        sharesOutstanding: c.financials?.sharesOutstanding ?? null,
+        sharesKind: c.financials?.sharesKind ?? null,
+        source: c.source,
+      };
+    });
 
   res.setHeader("Cache-Control", "public, max-age=300");
   res.setHeader("X-API-Version", "1.0");
@@ -80,6 +97,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       "debtCompleteness",
       "debtMethod",
       "debtIsStale",
+      "debtFreshness",
+      "debtValuationEligible",
+      "debtValuationStatus",
+      "valuationDebtUsd",
       "restrictedCashUsd",
       "ocfQUsd",
       "ocfQPeriod",

@@ -389,3 +389,14 @@
   7. **Task 7**：`lib/event-study.ts` 新增 `isUsMarketHoliday` 及逐工作日缺失检测（单删周三/周五均可检出），未验证日历强制披露不确定性。
 - **验证结果**：`tsc` `0` errors · TS `52/52` pass · Python pytest `24/24` pass · Ledger parity `5/5` pass · SEC 594/594 ok + 5-ticker 幂等 PASS · `npm run build` PASS · 本地 API 核验 PASS · `git diff --check` PASS。
 - **报告产物**：`reports/SEEBIO_Third_Review.md`、`reports/third_review_summary.json`。
+
+
+## 2026-12-28 America/Toronto · 第四轮最终合并前整改（R4-01 Stale Debt Propagation & R4-02 Calendar-Indexed Event Study）
+
+- **工作分支 / PR**：`fix/second-review-r01-r12` @ `/Users/tommy123/Documents/ChatGPT/SEEBio-r2-review`（PR #1，基线 `ae85a834`，未合并 `main`，未部署生产，Codex 7 个未提交文件全程未动）。
+- **核心改动**：
+  1. **R4-01 (P0)**：`lib/biotech-finance.ts` 新增 `stale` 溯源状态、`assessDebtFreshness` 与 `resolveDebtForValuation`，分离债务完整性与新鲜度；仅 `complete` + 明确 `fresh` 债务可默认进入估值，过期/部分/未知/缺新鲜度字段均排除（`valuationDebtUsd=null`，保留历史原值与日期）；加固 `computePerShareBridge`；`components/ValuationBrief.tsx` 同步更新 `Base`/`Post-Financing`/`If-Converted`、历史参考提示与 `Clear` 恢复；`pages/api/v1/companies.ts` 在 JSON/CSV 新增 `debtFreshness`、`debtValuationEligible`、`debtValuationStatus`、`valuationDebtUsd`。
+  2. **R4-02 (P1)**：重构 `lib/event-study.ts` 严格按预期交易日历对齐与取数（禁止缺失交易日后压缩索引），精准修复 ChatGPT `2026-12-09` 复现案例（`alignedTradeDate="2026-12-09"`, `ret1dPct=null`, `pre1d` 有效, `post5d` `valid_with_internal_gaps`），补齐每窗口独立 `windowValidity`、`excessWindowValidity`、`summarizeEventStudyDistribution`（排除 `null`，绝不当作 `0`）与 `serializeEventStudyRow`。
+  3. 同步更新 `components/MethodologyView.tsx` 与 `docs/API_V1_AND_MCP_SPEC.md`，新增 `tests/r4-stale-debt-and-event-study.test.ts`（24 项必需边界测试）。
+- **验证结果**：`tsc` `0` errors · TS `76/76` pass · Python pytest `24/24` pass · Ledger parity `5/5` pass · `npm run build` PASS · `git diff --check` PASS · P0 红线全 `0` · TEVA 四情景 Pipeline MCTS Mean 逐位不变。
+- **报告产物**：`reports/SEEBIO_Fourth_Review.md`、`reports/fourth_review_summary.json`。

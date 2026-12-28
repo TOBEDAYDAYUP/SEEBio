@@ -7,6 +7,7 @@ import {
   computeFinancingDilution,
   computePerShareBridge,
   monthsBetweenIso,
+  resolveDebtForValuation,
   resolveProvenancedUsd,
   type FinancingInstrument,
   type ValueProvenance,
@@ -33,6 +34,7 @@ const PROV_META: Record<ValueProvenance, { label: string; cls: string }> = {
   verified: { label: "Verified", cls: "badge badge-up" },
   verified_zero: { label: "Verified 0", cls: "badge badge-neutral" },
   model_estimate: { label: "Model Estimate", cls: "badge badge-neutral" },
+  stale: { label: "Stale (>180d)", cls: "badge badge-down" },
   unavailable: { label: "Unavailable", cls: "badge badge-down" },
   user_assumption: { label: "Assumption", cls: "badge badge-accent" },
   not_applicable: { label: "N/A", cls: "badge badge-neutral" },
@@ -123,7 +125,33 @@ export function ValuationBrief({
     restrictedOverrideStr,
   );
   const financingRes = resolveProvenancedUsd(0, completedFinancingStr);
-  const debtRes = resolveProvenancedUsd(fin?.totalDebtUsd, debtOverrideStr);
+  const debtRes = useMemo(
+    () =>
+      resolveDebtForValuation(
+        {
+          totalDebtUsd: fin?.totalDebtUsd,
+          debtDate: fin?.debtDate,
+          debtLtUsd: fin?.debtLtUsd,
+          debtStUsd: fin?.debtStUsd,
+          debtCompleteness: fin?.debtCompleteness,
+          debtIsStale: fin?.debtIsStale,
+          debtMethod: fin?.debtMethod,
+          asOf,
+        },
+        debtOverrideStr,
+      ),
+    [
+      fin?.totalDebtUsd,
+      fin?.debtDate,
+      fin?.debtLtUsd,
+      fin?.debtStUsd,
+      fin?.debtCompleteness,
+      fin?.debtIsStale,
+      fin?.debtMethod,
+      asOf,
+      debtOverrideStr,
+    ],
+  );
   const hqRes =
     hqOverrideStr.trim() !== ""
       ? resolveProvenancedUsd(null, hqOverrideStr)
@@ -283,8 +311,9 @@ export function ValuationBrief({
         pipelineProvenance: pipelineProv,
         netCashUsd: runway.effectiveLiquidityUsd,
         cashProvenance: cashProv,
-        debtUsd: debtRes.value,
+        debtUsd: debtRes.valuationDebtUsd,
         debtProvenance: debtRes.provenance,
+        debtExclusionReason: debtRes.exclusionReason,
         unallocatedHqUsd: hqRes.value,
         hqProvenance: hqRes.provenance,
         dilutedShares: existingShares > 0 ? existingShares : null,
@@ -300,11 +329,13 @@ export function ValuationBrief({
       mcts.commercialDcfUsd,
       mcts.modelStatus,
       mcts.pipelineMctsMeanUsd,
+      marketedProv,
       pipelineProv,
       runway.effectiveLiquidityUsd,
       cashProv,
-      debtRes.value,
+      debtRes.valuationDebtUsd,
       debtRes.provenance,
+      debtRes.exclusionReason,
       hqRes.value,
       hqRes.provenance,
       existingShares,
@@ -335,8 +366,11 @@ export function ValuationBrief({
             : null,
         cashProvenance: cashProv,
         debtUsd:
-          debtRes.value !== null ? debtRes.value + dilution.debtAddedUsd : null,
+          debtRes.valuationDebtUsd !== null
+            ? debtRes.valuationDebtUsd + dilution.debtAddedUsd
+            : null,
         debtProvenance: debtRes.provenance,
+        debtExclusionReason: debtRes.exclusionReason,
         unallocatedHqUsd: hqRes.value,
         hqProvenance: hqRes.provenance,
         dilutedShares:
@@ -357,12 +391,14 @@ export function ValuationBrief({
       mcts.commercialDcfUsd,
       mcts.modelStatus,
       mcts.pipelineMctsMeanUsd,
+      marketedProv,
       pipelineProv,
       runway.effectiveLiquidityUsd,
       dilution,
       cashProv,
-      debtRes.value,
+      debtRes.valuationDebtUsd,
       debtRes.provenance,
+      debtRes.exclusionReason,
       hqRes.value,
       hqRes.provenance,
       existingShares,
@@ -392,8 +428,9 @@ export function ValuationBrief({
           ? runway.effectiveLiquidityUsd + convIfConvLeg.cashAddedUsd
           : null,
       cashProvenance: cashProv,
-      debtUsd: debtRes.value,
+      debtUsd: debtRes.valuationDebtUsd,
       debtProvenance: debtRes.provenance,
+      debtExclusionReason: debtRes.exclusionReason,
       unallocatedHqUsd: hqRes.value,
       hqProvenance: hqRes.provenance,
       dilutedShares: convIfConvLeg.postShares,
@@ -410,11 +447,13 @@ export function ValuationBrief({
     mcts.commercialDcfUsd,
     mcts.modelStatus,
     mcts.pipelineMctsMeanUsd,
+    marketedProv,
     pipelineProv,
     runway.effectiveLiquidityUsd,
     cashProv,
-    debtRes.value,
+    debtRes.valuationDebtUsd,
     debtRes.provenance,
+    debtRes.exclusionReason,
     hqRes.value,
     hqRes.provenance,
     fin?.sharesKind,
@@ -971,18 +1010,24 @@ export function ValuationBrief({
                 <td className="num">
                   {bridgeBase.components.debtUsd !== null
                     ? `−${usd(bridgeBase.components.debtUsd)}`
-                    : "Unknown"}
+                    : debtRes.eligibility === "stale_excluded" && debtRes.historicalDebtUsd !== null
+                      ? `Excluded (Hist: ${usd(debtRes.historicalDebtUsd)})`
+                      : "Unknown"}
                 </td>
                 <td className="num">
                   {bridgePostPrimary.components.debtUsd !== null
                     ? `−${usd(bridgePostPrimary.components.debtUsd)}`
-                    : "Unknown"}
+                    : debtRes.eligibility === "stale_excluded" && debtRes.historicalDebtUsd !== null
+                      ? `Excluded (Hist: ${usd(debtRes.historicalDebtUsd)})`
+                      : "Unknown"}
                 </td>
                 {bridgeIfConverted && (
                   <td className="num">
                     {bridgeIfConverted.components.debtUsd !== null
                       ? `−${usd(bridgeIfConverted.components.debtUsd)}`
-                      : "Unknown"}
+                      : debtRes.eligibility === "stale_excluded" && debtRes.historicalDebtUsd !== null
+                        ? `Excluded (Hist: ${usd(debtRes.historicalDebtUsd)})`
+                        : "Unknown"}
                   </td>
                 )}
               </tr>
@@ -1040,6 +1085,21 @@ export function ValuationBrief({
             Per-share value suppressed: {bridgeBase.suppressionReasons.join(" ")}
           </p>
         )}
+        {debtRes.eligibility === "stale_excluded" && debtRes.historicalDebtUsd !== null && (
+          <p className="muted" style={{ fontSize: "12px", margin: "0 0 8px" }}>
+            Historical SEC debt reference ({debtRes.historicalDebtDate || "date unknown"}
+            {debtRes.debtAgeDays !== null ? `, ${debtRes.debtAgeDays}d old` : ""}):{" "}
+            <strong>{usd(debtRes.historicalDebtUsd)}</strong> — stale (&gt;180d) and excluded from default valuation (never defaulted to $0). Enter an explicit override to run a scenario.
+          </p>
+        )}
+        {debtRes.eligibility === "user_override" &&
+          debtRes.historicalDebtUsd !== null &&
+          debtRes.freshness === "stale" && (
+            <p className="muted" style={{ fontSize: "12px", margin: "0 0 8px" }}>
+              Manual debt assumption active ({usd(debtRes.valuationDebtUsd)}). Preserved historical SEC reference ({debtRes.historicalDebtDate || "date unknown"}):{" "}
+              <strong>{usd(debtRes.historicalDebtUsd)}</strong> (stale &gt;180d). Clear override to restore default exclusion.
+            </p>
+          )}
         {(fin?.totalDebtUsd === null || fin?.totalDebtUsd === undefined) &&
           fin?.debtCompleteness?.startsWith("partial_") && (
             <p className="muted" style={{ fontSize: "12px", margin: "0 0 8px" }}>
@@ -1055,13 +1115,15 @@ export function ValuationBrief({
               <input
                 type="number"
                 min="0"
-                style={{ width: "96px" }}
+                style={{ width: "110px" }}
                 placeholder={
-                  fin?.totalDebtUsd === null || fin?.totalDebtUsd === undefined
-                    ? "Unknown"
-                    : fin.totalDebtUsd === 0
-                      ? "0 (SEC)"
-                      : String((fin.totalDebtUsd / 1e6).toFixed(1))
+                  debtRes.eligibility === "stale_excluded" && debtRes.historicalDebtUsd !== null
+                    ? `Stale (${(debtRes.historicalDebtUsd / 1e6).toFixed(1)})`
+                    : !debtRes.valuationEligible || debtRes.historicalDebtUsd === null
+                      ? "Unknown"
+                      : debtRes.historicalDebtUsd === 0
+                        ? "0 (SEC)"
+                        : String((debtRes.historicalDebtUsd / 1e6).toFixed(1))
                 }
                 value={debtOverrideStr}
                 onChange={(e) => setDebtOverrideStr(e.target.value)}
