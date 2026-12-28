@@ -105,8 +105,9 @@ test("R02: computePerShareBridge distinguishes unknown debt, verified zero, user
   const normal = finance.computePerShareBridge({
     valuationDate: "2026-12-22",
     marketedPvUsd: 800e6,
+    marketedProvenance: "model_estimate",
     riskAdjustedPipelineUsd: 400e6,
-    pipelineProvenance: "verified",
+    pipelineProvenance: "model_estimate",
     netCashUsd: 200e6,
     cashProvenance: "verified",
     debtUsd: 150e6,
@@ -118,6 +119,10 @@ test("R02: computePerShareBridge distinguishes unknown debt, verified zero, user
   });
   assert.equal(normal.status, "ok");
   assert.equal(normal.perShareUsd, 11.5);
+  assert.equal(normal.provenance.marketed, "model_estimate");
+  assert.equal(normal.provenance.pipeline, "model_estimate");
+  assert.equal(normal.provenance.cash, "verified");
+  assert.equal(normal.provenance.debt, "verified");
   assert.equal(normal.provenance.hq, "user_assumption");
 
   // Unknown debt MUST suppress per-share valuation instead of coercing to $0

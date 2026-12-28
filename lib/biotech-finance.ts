@@ -4,14 +4,87 @@ export type RunwayStatus =
   | "net_inflow"
   | "unknown"
   | "stale_cash"
+  | "stale_ocf"
   | "unavailable_cash";
 
 export type ValueProvenance =
   | "verified"
   | "verified_zero"
+  | "model_estimate"
   | "unavailable"
   | "user_assumption"
   | "not_applicable";
+
+export const OCF_STALE_THRESHOLD_DAYS = 180;
+export const OCF_CASH_LAG_THRESHOLD_DAYS = 110;
+
+export type OcfFreshnessResult = {
+  isStale: boolean;
+  ageDays: number | null;
+  futureDisclosure: boolean;
+  lagsCashFiling: boolean;
+  cashLagDays: number | null;
+};
+
+/**
+ * Assess standalone quarterly OCF freshness independently from cash balance freshness.
+ * Rejects missing/invalid dates, future periods, >180d old quarters, and quarters lagging
+ * the balance-sheet cash date by >110 days.
+ */
+export function assessOcfFreshness(
+  ocfPeriod: string | null | undefined,
+  asOf: string | null | undefined,
+  cashDate?: string | null,
+  thresholdDays = OCF_STALE_THRESHOLD_DAYS,
+  maxCashLagDays = OCF_CASH_LAG_THRESHOLD_DAYS,
+): OcfFreshnessResult {
+  if (!ocfPeriod || !asOf) {
+    return {
+      isStale: true,
+      ageDays: null,
+      futureDisclosure: false,
+      lagsCashFiling: false,
+      cashLagDays: null,
+    };
+  }
+  const oMs = Date.parse(ocfPeriod.slice(0, 10) + "T00:00:00Z");
+  const aMs = Date.parse(asOf.slice(0, 10) + "T00:00:00Z");
+  if (!Number.isFinite(oMs) || !Number.isFinite(aMs)) {
+    return {
+      isStale: true,
+      ageDays: null,
+      futureDisclosure: false,
+      lagsCashFiling: false,
+      cashLagDays: null,
+    };
+  }
+  const ageDays = Math.floor((aMs - oMs) / 86_400_000);
+  if (ageDays < 0) {
+    return {
+      isStale: true,
+      ageDays,
+      futureDisclosure: true,
+      lagsCashFiling: false,
+      cashLagDays: null,
+    };
+  }
+  let cashLagDays: number | null = null;
+  let lagsCashFiling = false;
+  if (cashDate) {
+    const cMs = Date.parse(cashDate.slice(0, 10) + "T00:00:00Z");
+    if (Number.isFinite(cMs)) {
+      cashLagDays = Math.floor((cMs - oMs) / 86_400_000);
+      lagsCashFiling = cashLagDays > maxCashLagDays;
+    }
+  }
+  return {
+    isStale: ageDays > thresholdDays || lagsCashFiling,
+    ageDays,
+    futureDisclosure: false,
+    lagsCashFiling,
+    cashLagDays,
+  };
+}
 
 export type CashRunwayInput = {
   cashUsd: number | null | undefined;
@@ -20,6 +93,11 @@ export type CashRunwayInput = {
   restrictedCashUsd?: number | null;
   completedFinancingUsd?: number | null;
   ocfLatestQUsd: number | null | undefined;
+  ocfQPeriod?: string | null;
+  ocfIsStale?: boolean;
+  ocfStaleQPeriod?: string | null;
+  asOf?: string | null;
+  cashDate?: string | null;
   ocf4QAvgUsd?: number | null;
   ocfAnnualProxyUsd?: number | null;
   nextWindowStartMonths?: number | null;
@@ -39,6 +117,7 @@ export type CashRunwayResult = {
   headroomToStartMonths: number | null;
   headroomToEndMonths: number | null;
   staleCashOverridden: boolean;
+  ocfStale: boolean;
   note: string;
 };
 
@@ -93,6 +172,7 @@ export function computeCashRunway(input: CashRunwayInput): CashRunwayResult {
       headroomToStartMonths: null,
       headroomToEndMonths: null,
       staleCashOverridden: false,
+      ocfStale: false,
       note: "Cash balance unavailable — runway cannot be estimated.",
     };
   }
@@ -125,8 +205,35 @@ export function computeCashRunway(input: CashRunwayInput): CashRunwayResult {
     return { burn, months: effectiveLiquidityUsd / burn };
   };
 
-  const latest = calcMonths(input.ocfLatestQUsd);
-  const avg4 = calcMonths(input.ocf4QAvgUsd);
+  const hasLatestOcf =
+    input.ocfLatestQUsd !== null &&
+    input.ocfLatestQUsd !== undefined &&
+    Number.isFinite(input.ocfLatestQUsd);
+  const ocfFreshness =
+    input.ocfIsStale === true
+      ? {
+          isStale: true,
+          ageDays: null as number | null,
+          futureDisclosure: false,
+          lagsCashFiling: false,
+          cashLagDays: null as number | null,
+        }
+      : hasLatestOcf && input.asOf
+        ? assessOcfFreshness(input.ocfQPeriod ?? null, input.asOf, input.cashDate ?? null)
+        : {
+            isStale: false,
+            ageDays: null as number | null,
+            futureDisclosure: false,
+            lagsCashFiling: false,
+            cashLagDays: null as number | null,
+          };
+
+  const latest = ocfFreshness.isStale
+    ? { burn: null as number | null, months: null as number | null }
+    : calcMonths(input.ocfLatestQUsd);
+  const avg4 = ocfFreshness.isStale
+    ? { burn: null as number | null, months: null as number | null }
+    : calcMonths(input.ocf4QAvgUsd);
 
   if (input.cashStale && !input.allowStaleCash) {
     return {
@@ -139,17 +246,37 @@ export function computeCashRunway(input: CashRunwayInput): CashRunwayResult {
       headroomToStartMonths: null,
       headroomToEndMonths: null,
       staleCashOverridden: false,
-      note: "Cash filing is stale (>180d); default runway risk conclusion paused.",
+      ocfStale: ocfFreshness.isStale,
+      note: ocfFreshness.isStale
+        ? "Both cash filing and standalone quarterly OCF are stale (>180d); runway conclusions paused."
+        : "Cash filing is stale (>180d); default runway risk conclusion paused.",
     };
   }
 
   const staleCashOverridden = Boolean(input.cashStale && input.allowStaleCash);
 
-  if (
-    input.ocfLatestQUsd === null ||
-    input.ocfLatestQUsd === undefined ||
-    !Number.isFinite(input.ocfLatestQUsd)
-  ) {
+  // Round 3 Task 2 / Codex #3: Independent OCF freshness guard.
+  // Stale standalone quarters NEVER produce "Cash-Generating" or runway months, even if allowStaleCash=true.
+  if (ocfFreshness.isStale) {
+    const periodLabel = input.ocfStaleQPeriod || input.ocfQPeriod || "unknown period";
+    return {
+      status: "stale_ocf",
+      effectiveLiquidityUsd,
+      monthlyBurnLatestUsd: null,
+      monthlyBurn4QAvgUsd: null,
+      runwayMonthsLatest: null,
+      runwayMonths4QAvg: null,
+      headroomToStartMonths: null,
+      headroomToEndMonths: null,
+      staleCashOverridden,
+      ocfStale: true,
+      note: ocfFreshness.lagsCashFiling
+        ? `Standalone quarterly OCF (${periodLabel}) lags cash balance date (${input.cashDate}) by ${ocfFreshness.cashLagDays}d (>110d); excluded from current runway.`
+        : `Standalone quarterly OCF (${periodLabel}) is stale (>180d); historical quarter excluded from current runway.`,
+    };
+  }
+
+  if (!hasLatestOcf) {
     const hasProxy =
       input.ocfAnnualProxyUsd !== null &&
       input.ocfAnnualProxyUsd !== undefined &&
@@ -164,13 +291,14 @@ export function computeCashRunway(input: CashRunwayInput): CashRunwayResult {
       headroomToStartMonths: null,
       headroomToEndMonths: null,
       staleCashOverridden,
+      ocfStale: false,
       note: hasProxy
         ? "Verified standalone quarterly OCF unavailable (FY/4 annual proxy is shown separately and excluded from verified runway)."
         : "Quarterly operating cash flow unavailable — runway unknown (never assumed infinite).",
     };
   }
 
-  if (input.ocfLatestQUsd >= 0) {
+  if (input.ocfLatestQUsd! >= 0) {
     return {
       status: "net_inflow",
       effectiveLiquidityUsd,
@@ -181,7 +309,8 @@ export function computeCashRunway(input: CashRunwayInput): CashRunwayResult {
       headroomToStartMonths: null,
       headroomToEndMonths: null,
       staleCashOverridden,
-      note: "Net operating cash inflow in latest standalone quarter (cash-generating; runway N/A).",
+      ocfStale: false,
+      note: "Net operating cash inflow in latest fresh standalone quarter (cash-generating; runway N/A).",
     };
   }
 
@@ -214,6 +343,7 @@ export function computeCashRunway(input: CashRunwayInput): CashRunwayResult {
     headroomToStartMonths: headroomStart,
     headroomToEndMonths: headroomEnd,
     staleCashOverridden,
+    ocfStale: false,
     note: staleCashOverridden
       ? "Stale cash override active (>180d). Treat runway estimate as illustrative."
       : isTight
@@ -471,9 +601,13 @@ export type BridgeResult = {
 export function computePerShareBridge(input: BridgeInput): BridgeResult {
   const suppressionReasons: string[] = [];
 
+  // Round 3 Task 3 / Codex #1: Modeled valuations (Commercial DCF & Pipeline MCTS) are
+  // strictly labeled `model_estimate`, never `verified` SEC disclosures.
   const marketedProv: ValueProvenance =
-    input.marketedProvenance ??
-    (input.marketedPvUsd === 0 ? "verified_zero" : "verified");
+    input.marketedProvenance === "verified"
+      ? "model_estimate"
+      : (input.marketedProvenance ??
+        (input.marketedPvUsd === 0 ? "not_applicable" : "model_estimate"));
 
   const cashProv: ValueProvenance =
     input.cashProvenance ??
@@ -492,12 +626,14 @@ export function computePerShareBridge(input: BridgeInput): BridgeResult {
         : "verified");
 
   const pipelineProv: ValueProvenance =
-    input.pipelineProvenance ??
-    (input.riskAdjustedPipelineUsd === null || !Number.isFinite(input.riskAdjustedPipelineUsd)
-      ? "unavailable"
-      : input.riskAdjustedPipelineUsd === 0
-        ? "verified_zero"
-        : "verified");
+    input.pipelineProvenance === "verified"
+      ? "model_estimate"
+      : (input.pipelineProvenance ??
+        (input.riskAdjustedPipelineUsd === null || !Number.isFinite(input.riskAdjustedPipelineUsd)
+          ? "unavailable"
+          : input.riskAdjustedPipelineUsd === 0
+            ? "not_applicable"
+            : "model_estimate"));
 
   const hqVal =
     input.unallocatedHqUsd !== null &&

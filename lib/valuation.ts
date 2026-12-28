@@ -755,6 +755,7 @@ export function stepLedgerOnce(
     stageDurationQ: [number, number, number, number];
     stagePos: [number, number, number, number];
     payout: number;
+    initialStage?: number;
   }[],
   drawFn: (i: number, k: number, p: number) => boolean,
   params: {
@@ -781,10 +782,14 @@ export function stepLedgerOnce(
   let valuationIncome = 0;
   if (!ruined && action >= 0) {
     const k = jobs[action][0];
-    cost = programs[action].stageCostUsd[k] * params.costMult;
+    const prog = programs[action];
+    const applyDelay =
+      params.delayAddQ > 0 &&
+      (prog.initialStage !== undefined ? k === prog.initialStage : s.q === 0);
+    cost = prog.stageCostUsd[k] * params.costMult;
     jobs[action] = [
       k,
-      programs[action].stageDurationQ[k] + params.delayAddQ,
+      prog.stageDurationQ[k] + (applyDelay ? params.delayAddQ : 0),
     ];
   }
   for (let i = 0; i < jobs.length; i++) {
@@ -835,6 +840,7 @@ export type CompanyValuationSummary = {
   costIncreasePctApplied?: number;
   delayMonthsApplied?: number;
   delayQuartersRounded?: number;
+  delaySemantics?: "once_per_program_current_stage";
   cashBudgetUsd: number | null;
   cashDepletionRatePct: number | null;
   rnpvDepletionRatePct: number | null;
@@ -1250,7 +1256,7 @@ export function runCompanyMcts(
       if (q >= limit) return [-cost, 0];
       cost += surv * prog.arch.stageCostUsd[k] * costMult * df[q];
       surv *= prog.arch.stagePos[k];
-      q += prog.arch.stageDurationQ[k] + delayAddQ;
+      q += prog.arch.stageDurationQ[k] + (k === prog.stage ? delayAddQ : 0);
     }
     const prob = q <= limit ? surv : 0;
     return [prob * prog.payout * df[Math.min(q, limit)] - cost, prob];
@@ -1270,6 +1276,7 @@ export function runCompanyMcts(
     stageDurationQ: p.arch.stageDurationQ,
     stagePos: p.arch.stagePos,
     payout: p.payout,
+    initialStage: p.stage,
   }));
   const ledgerParams = {
     overhead: quarterlyOverhead,
@@ -1314,7 +1321,9 @@ export function runCompanyMcts(
       if (a < 0) continue;
       const k = s.jobs[a][0];
       const cost = rawPrograms[a].arch.stageCostUsd[k] * costMult;
-      const durQ = rawPrograms[a].arch.stageDurationQ[k] + delayAddQ;
+      const durQ =
+        rawPrograms[a].arch.stageDurationQ[k] +
+        (k === rawPrograms[a].stage ? delayAddQ : 0);
       // Overhead survival reserve ensures fair benchmark without suicidal 1-quarter insolvency
       const reserve = quarterlyOverhead * Math.min(durQ, horizon - s.q);
       if (cost + reserve > s.cash) continue;
@@ -1491,7 +1500,9 @@ export function runCompanyMcts(
       if (a < 0) continue;
       const k = s.jobs[a][0];
       const cost = rawPrograms[a].arch.stageCostUsd[k] * costMult;
-      const durQ = rawPrograms[a].arch.stageDurationQ[k] + delayAddQ;
+      const durQ =
+        rawPrograms[a].arch.stageDurationQ[k] +
+        (k === rawPrograms[a].stage ? delayAddQ : 0);
       const reserve = quarterlyOverhead * Math.min(durQ, horizon - s.q);
       if (cost + reserve > s.cash) continue;
       const [v] = baseAnalyticProgram(a, k, s.q, horizon);
@@ -1595,6 +1606,7 @@ export function runCompanyMcts(
     costIncreasePctApplied: effectiveCostIncreasePct,
     delayMonthsApplied: effectiveDelayMonths,
     delayQuartersRounded: delayAddQ,
+    delaySemantics: "once_per_program_current_stage",
     cashBudgetUsd,
     cashDepletionRatePct: (mctsDepleted / nPaths) * 100,
     rnpvDepletionRatePct: (rnpvDepleted / nPaths) * 100,

@@ -107,6 +107,28 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
                 totalDebtUsd: finCols.has("total_debt_usd")
                   ? numOrNull(f.total_debt_usd)
                   : null,
+                debtDate: finCols.has("debt_date")
+                  ? strOrNull(f.debt_date)
+                  : null,
+                debtLtUsd: finCols.has("debt_lt_usd")
+                  ? numOrNull(f.debt_lt_usd)
+                  : null,
+                debtStUsd: finCols.has("debt_st_usd")
+                  ? numOrNull(f.debt_st_usd)
+                  : null,
+                debtCompleteness: finCols.has("debt_completeness")
+                  ? strOrNull(f.debt_completeness)
+                  : null,
+                debtMethod: finCols.has("debt_method")
+                  ? strOrNull(f.debt_method)
+                  : null,
+                debtIsStale: finCols.has("debt_is_stale")
+                  ? f.debt_is_stale === 1
+                    ? true
+                    : f.debt_is_stale === 0
+                      ? false
+                      : null
+                  : null,
                 ocfQUsd: numOrNull(f.ocf_q_usd),
                 ocfQPeriod: strOrNull(f.ocf_q_period),
                 ocf4qAvgUsd: numOrNull(f.ocf_4q_avg_usd),
@@ -124,6 +146,22 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
                   : null,
                 ocfAnnualProxyPeriod: finCols.has("ocf_annual_proxy_period")
                   ? strOrNull(f.ocf_annual_proxy_period)
+                  : null,
+                ocfAgeDays: finCols.has("ocf_age_days")
+                  ? numOrNull(f.ocf_age_days)
+                  : null,
+                ocfIsStale: finCols.has("ocf_is_stale")
+                  ? f.ocf_is_stale === 1
+                    ? true
+                    : f.ocf_is_stale === 0
+                      ? false
+                      : null
+                  : null,
+                ocfStaleQUsd: finCols.has("ocf_stale_q_usd")
+                  ? numOrNull(f.ocf_stale_q_usd)
+                  : null,
+                ocfStaleQPeriod: finCols.has("ocf_stale_q_period")
+                  ? strOrNull(f.ocf_stale_q_period)
                   : null,
                 ocfMethod: finCols.has("ocf_method")
                   ? strOrNull(f.ocf_method)

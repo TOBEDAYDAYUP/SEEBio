@@ -20,7 +20,7 @@
 ## 2. REST Endpoints
 
 ### `GET /api/v1/companies`
-Returns SEC-anchored biopharma company metadata, cash filing dates, standalone quarterly operating cash flow (`ocfMethod`), and shares outstanding.
+Returns SEC-anchored biopharma company metadata, cash filing dates, standalone quarterly operating cash flow with independent freshness fields (`ocfMethod`, `ocfIsStale`, `ocfAgeDays`, `ocfStaleQUsd`, `ocfStaleQPeriod`), single-period balance-sheet debt fields (`totalDebtUsd`, `debtDate`, `debtLtUsd`, `debtStUsd`, `debtCompleteness`, `debtMethod`, `debtIsStale`), and shares outstanding. Missing debt components never default to `0`; partial issuers return `totalDebtUsd: null` with explicit `debtCompleteness` (`partial_lt_only` / `partial_st_only`).
 
 | Query Param | Type | Default | Description |
 | --- | --- | --- | --- |

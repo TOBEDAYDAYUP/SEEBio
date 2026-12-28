@@ -374,3 +374,18 @@
   4. **问题四 · 临床完成日期与结果公布/催化日期严格区分（[catalysts.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio/lib/catalysts.ts)、[PublicRecords.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/PublicRecords.tsx)、[StockDesk.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/StockDesk.tsx)）**：
      - 严格拆分 `Primary Completion Date`（ClinicalTrials.gov 注册库）、`Expected Data Readout`（模型推断窗口：Ph2/3 `+2–4m`、Ph1 `+1–3m`）、`Company-Guided Catalyst`（SEC 披露）、`Regulatory Decision Date`（FDA 官方获批）与 `Actual Completed` 五类并配筛选标签与来源声明；`Overview` 卡片改标 `PCD`。
 - **验证结果**：`npx next typegen`、`npm run check`（0 错误）、`node --test tests/*.test.ts`（**23/23 通过**，新增 `tests/catalysts.test.ts` 及扩展 `tests/valuation.test.ts`）、`git diff --check`、`npm run build` 与 `make test`（**17 passed**）全部通过。
+
+
+## 2026-12-27 / 2026-12-28 America/Toronto · 第三轮独立审查整改（7 项必修 + 3 项 Codex PR #1 审查意见）
+
+- **工作分支 / Worktree**：`fix/second-review-r01-r12` @ `/Users/tommy123/Documents/ChatGPT/SEEBio-r2-review`（PR #1，未合并 `main`、未部署生产，主仓库与 Codex 7 个未提交文件全程未动）。
+- **完成内容**：
+  1. **Task 1 + Codex #2**：`lib/valuation.ts`、`scripts/precompute-mcts.py`、`scripts/verify_ledger_parity.py`、`lib/catalysts.ts`、`components/ValuationBrief.tsx`、`pages/api/mcts/[symbol].ts` 统一延期语义为 `once_per_program_current_stage`（仅当前阶段叠加一次，不跨后续阶段累加）；重算全库 672 条 `delay` 与 `TEVA` 4 情景（`TEVA delay` MCTS 由 `$2,942.95M` 修正为 `$3,385.13M`）。
+  2. **Task 2 + Codex #3**：`scripts/enrich-sec-companyfacts.py` 与 `lib/biotech-finance.ts` 新增独立 OCF 新鲜度（`>180d` 或滞后 `cash_date >110d`），隔离 6 家过期单季（含 `NBP` 2020-12-31 `+$152.258M`），`allowStaleCash=true` 下亦严格返回 `stale_ocf`。
+  3. **Task 3 + Codex #1**：新增 `model_estimate` 来源标签，`Commercial DCF` 与 `Pipeline MCTS` 绝不显示绿色 `Verified`。
+  4. **Task 4**：重构 `extract_debt_same_period` 严格锚定单一报告期并杜绝重复计入与缺失补 `0`；核对 `TEVA` Q3 2026 10-Q（`0000818686-26-000006`）实际总有息金融债为 `$16.718B`（`LongTermNotesAndLoans $12.680B + DebtCurrent $4.038B`），修正 `GILD` `$26.231B`、`LLY` `$49.503B`、`JNJ` `$44.651B`、`PFE` `$62.671B`、`SRPT` `$857.364M`、`HCM` `$93.160M` 等；全库 `complete=97`（`16.3%`）、`partial_lt_only=101`、`partial_st_only=34`、`unavailable=362`。
+  5. **Task 5**：`lib/watchlist-monitor.ts` 新增 `isValidWatchSnapshotItem` 逐项严格校验 v2/legacy 快照，阻断 `{"version":2,"items":[null]}` 等损坏数据。
+  6. **Task 6**：`lib/calibration.ts` 在无可靠带时区时间戳时严格要求 `predictionDate < outcomeKnownDate`（同日剔除）。
+  7. **Task 7**：`lib/event-study.ts` 新增 `isUsMarketHoliday` 及逐工作日缺失检测（单删周三/周五均可检出），未验证日历强制披露不确定性。
+- **验证结果**：`tsc` `0` errors · TS `52/52` pass · Python pytest `24/24` pass · Ledger parity `5/5` pass · SEC 594/594 ok + 5-ticker 幂等 PASS · `npm run build` PASS · 本地 API 核验 PASS · `git diff --check` PASS。
+- **报告产物**：`reports/SEEBIO_Third_Review.md`、`reports/third_review_summary.json`。

@@ -11,7 +11,7 @@ import {
   type FinancingInstrument,
   type ValueProvenance,
 } from "../lib/biotech-finance";
-import { buildCatalystTimeline } from "../lib/catalysts";
+import { buildCatalystTimeline, shiftIsoByMonths } from "../lib/catalysts";
 import type { CompanyValuationSummary } from "../lib/valuation";
 
 function usd(v: number | null | undefined) {
@@ -32,6 +32,7 @@ function fmtPerShare(v: number | null | undefined) {
 const PROV_META: Record<ValueProvenance, { label: string; cls: string }> = {
   verified: { label: "Verified", cls: "badge badge-up" },
   verified_zero: { label: "Verified 0", cls: "badge badge-neutral" },
+  model_estimate: { label: "Model Estimate", cls: "badge badge-neutral" },
   unavailable: { label: "Unavailable", cls: "badge badge-down" },
   user_assumption: { label: "Assumption", cls: "badge badge-accent" },
   not_applicable: { label: "N/A", cls: "badge badge-neutral" },
@@ -158,10 +159,17 @@ export function ValuationBrief({
     baseWinStartMo !== null ? baseWinStartMo + Math.max(0, delayMonths) : null;
   const delayedWinEndMo =
     baseWinEndMo !== null ? baseWinEndMo + Math.max(0, delayMonths) : null;
+  const shiftedCatalystDate = nextCatalyst
+    ? shiftIsoByMonths(nextCatalyst.date, Math.max(0, delayMonths))
+    : null;
 
   const isCashStale = Boolean(mcts.budgetBreakdown?.cashStale);
+  const isOcfStaleFlag =
+    fin?.ocfIsStale === true || fin?.ocfMethod === "stale_standalone_ocf";
   const verifiedStandaloneOcf =
-    fin?.ocfMethod === "annual_div4" || fin?.ocfMethod === "annual_div4_proxy"
+    fin?.ocfMethod === "annual_div4" ||
+    fin?.ocfMethod === "annual_div4_proxy" ||
+    isOcfStaleFlag
       ? null
       : (fin?.ocfQUsd ?? null);
   const annualProxyOcf =
@@ -170,9 +178,12 @@ export function ValuationBrief({
       ? (fin?.ocfQUsd ?? null)
       : null);
   const strict4qAvg =
-    fin?.ocf4qCount === 4 ? (fin?.ocf4qAvgUsd ?? null) : null;
+    !isOcfStaleFlag && fin?.ocf4qCount === 4 ? (fin?.ocf4qAvgUsd ?? null) : null;
   const partialAvg =
-    strict4qAvg === null && fin?.ocfAvailAvgUsd !== null && fin?.ocfAvailAvgUsd !== undefined
+    !isOcfStaleFlag &&
+    strict4qAvg === null &&
+    fin?.ocfAvailAvgUsd !== null &&
+    fin?.ocfAvailAvgUsd !== undefined
       ? { avg: fin.ocfAvailAvgUsd, n: fin.ocfAvailQCount ?? 0 }
       : null;
 
@@ -186,6 +197,11 @@ export function ValuationBrief({
         completedFinancingUsd:
           completedFinancingStr.trim() !== "" ? (financingRes.value ?? 0) : 0,
         ocfLatestQUsd: verifiedStandaloneOcf,
+        ocfQPeriod: fin?.ocfQPeriod ?? null,
+        ocfIsStale: isOcfStaleFlag,
+        ocfStaleQPeriod: fin?.ocfStaleQPeriod ?? null,
+        asOf,
+        cashDate: fin?.cashDate ?? null,
         ocf4QAvgUsd: strict4qAvg,
         ocfAnnualProxyUsd: annualProxyOcf,
         nextWindowStartMonths: delayedWinStartMo,
@@ -195,11 +211,13 @@ export function ValuationBrief({
       }),
     [
       fin,
+      asOf,
       includeSti,
       restrictedRes.value,
       completedFinancingStr,
       financingRes.value,
       verifiedStandaloneOcf,
+      isOcfStaleFlag,
       strict4qAvg,
       annualProxyOcf,
       delayedWinStartMo,
@@ -236,9 +254,11 @@ export function ValuationBrief({
     ],
   );
 
+  const marketedProv: ValueProvenance =
+    mcts.commercialDcfUsd > 0 ? "model_estimate" : "not_applicable";
   const pipelineProv: ValueProvenance =
     mcts.modelStatus === "completed"
-      ? "verified"
+      ? "model_estimate"
       : mcts.modelStatus === "no_active_programs"
         ? "not_applicable"
         : "unavailable";
@@ -255,6 +275,7 @@ export function ValuationBrief({
       computePerShareBridge({
         valuationDate: asOf,
         marketedPvUsd: mcts.commercialDcfUsd,
+        marketedProvenance: marketedProv,
         riskAdjustedPipelineUsd:
           mcts.modelStatus === "no_active_programs"
             ? 0
@@ -302,6 +323,7 @@ export function ValuationBrief({
       computePerShareBridge({
         valuationDate: asOf,
         marketedPvUsd: mcts.commercialDcfUsd,
+        marketedProvenance: marketedProv,
         riskAdjustedPipelineUsd:
           mcts.modelStatus === "no_active_programs"
             ? 0
@@ -359,6 +381,7 @@ export function ValuationBrief({
     return computePerShareBridge({
       valuationDate: asOf,
       marketedPvUsd: mcts.commercialDcfUsd,
+      marketedProvenance: marketedProv,
       riskAdjustedPipelineUsd:
         mcts.modelStatus === "no_active_programs"
           ? 0
@@ -408,21 +431,24 @@ export function ValuationBrief({
     net_inflow: "badge badge-up",
     unknown: "badge badge-neutral",
     stale_cash: "badge badge-down",
+    stale_ocf: "badge badge-down",
     unavailable_cash: "badge badge-neutral",
   }[runway.status];
 
   const runwayLabel =
     runway.status === "net_inflow"
       ? "Cash-Generating (Net Inflow)"
-      : runway.status === "unknown"
-        ? "Unknown (No Verified Q OCF)"
-        : runway.status === "stale_cash"
-          ? "Paused (Stale Cash >180d)"
-          : runway.status === "unavailable_cash"
-            ? "Unavailable Cash"
-            : runway.runwayMonthsLatest !== null
-              ? `${runway.runwayMonthsLatest.toFixed(1)} mo${runway.staleCashOverridden ? " (Stale Override)" : ""}`
-              : "N/A";
+      : runway.status === "stale_ocf"
+        ? "Paused (Stale OCF >180d)"
+        : runway.status === "unknown"
+          ? "Unknown (No Verified Q OCF)"
+          : runway.status === "stale_cash"
+            ? "Paused (Stale Cash >180d)"
+            : runway.status === "unavailable_cash"
+              ? "Unavailable Cash"
+              : runway.runwayMonthsLatest !== null
+                ? `${runway.runwayMonthsLatest.toFixed(1)} mo${runway.staleCashOverridden ? " (Stale Override)" : ""}`
+                : "N/A";
 
   const saveSnapshot = () => {
     const leg = dilution.convertibleLegs?.ifConverted;
@@ -535,9 +561,11 @@ export function ValuationBrief({
             <small>
               {verifiedStandaloneOcf !== null
                 ? `${fin?.ocfQPeriod || "Period N/A"} (${fin?.ocfMethod || "SEC"})`
-                : annualProxyOcf !== null
-                  ? `Est. FY/4 proxy: ${usd(annualProxyOcf)} (annual_div4_proxy — not verified Q)`
-                  : "No SEC quarterly OCF"}
+                : isOcfStaleFlag
+                  ? `Last Q ${fin?.ocfStaleQPeriod || "N/A"} (${usd(fin?.ocfStaleQUsd)}) excluded — stale >180d`
+                  : annualProxyOcf !== null
+                    ? `Est. FY/4 proxy: ${usd(annualProxyOcf)} (annual_div4_proxy — not verified Q)`
+                    : "No SEC quarterly OCF"}
               {strict4qAvg !== null
                 ? ` · 4Q avg ${usd(strict4qAvg)}`
                 : partialAvg && partialAvg.n > 0
@@ -549,12 +577,14 @@ export function ValuationBrief({
             <span>Next Active Catalyst</span>
             <strong>
               {nextCatalyst
-                ? `${nextCatalyst.date}${delayMonths > 0 ? ` (+${delayMonths}m delay)` : ""}`
+                ? delayMonths > 0 && shiftedCatalystDate
+                  ? `${shiftedCatalystDate} (was ${nextCatalyst.date})`
+                  : nextCatalyst.date
                 : "None indexed"}
             </strong>
             <small>
               {nextCatalyst
-                ? `${nextCatalyst.ticker} · ${nextCatalyst.kind.replaceAll("_", " ")}`
+                ? `${nextCatalyst.ticker} · ${nextCatalyst.kind.replaceAll("_", " ")}${delayMonths > 0 ? ` (+${delayMonths}m once/program)` : ""}`
                 : "No active future readout/completion"}
             </small>
           </div>
@@ -779,7 +809,7 @@ export function ValuationBrief({
         )}
         {stressAllowed && (costIncreasePct > 0 || delayMonths > 0) && (
           <p className="muted" style={{ fontSize: "12px", margin: "0 0 8px" }}>
-            Stress applied directly to future cost cash flows (+{costIncreasePct}%) and trial timeline ({delayMonths} mo → {Math.round(delayMonths / 3)}Q discrete MCTS rounding).{" "}
+            Stress applied directly to future cost cash flows (+{costIncreasePct}%) and once per program on its current active stage ({delayMonths} mo → {Math.round(delayMonths / 3)}Q discrete MCTS rounding; unified across Catalyst Timeline, Cash Runway, Static rNPV, and MCTS).{" "}
             {mcts.fixedPolicyStressedMeanUsd !== undefined &&
               mcts.fixedPolicyStressedMeanUsd !== null &&
               mcts.pipelineMctsMeanUsd !== null && (
@@ -1010,6 +1040,14 @@ export function ValuationBrief({
             Per-share value suppressed: {bridgeBase.suppressionReasons.join(" ")}
           </p>
         )}
+        {(fin?.totalDebtUsd === null || fin?.totalDebtUsd === undefined) &&
+          fin?.debtCompleteness?.startsWith("partial_") && (
+            <p className="muted" style={{ fontSize: "12px", margin: "0 0 8px" }}>
+              Partial SEC debt ({fin.debtDate || "period N/A"}): LT{" "}
+              <strong>{usd(fin.debtLtUsd)}</strong> / ST{" "}
+              <strong>{usd(fin.debtStUsd)}</strong> ({fin.debtCompleteness} — missing side is NOT defaulted to $0).
+            </p>
+          )}
         <div className="toolbar" style={{ marginBottom: 0, fontSize: "12px" }}>
           <label>
             Debt override ($M)

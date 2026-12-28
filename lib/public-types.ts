@@ -35,6 +35,12 @@ export type CompanyFinancials = {
   shortTermInvDate?: string | null;
   restrictedCashUsd?: number | null;
   totalDebtUsd?: number | null;
+  debtDate?: string | null;
+  debtLtUsd?: number | null;
+  debtStUsd?: number | null;
+  debtCompleteness?: string | null;
+  debtMethod?: string | null;
+  debtIsStale?: boolean | null;
   ocfQUsd?: number | null;
   ocfQPeriod?: string | null;
   ocf4qAvgUsd?: number | null;
@@ -43,6 +49,10 @@ export type CompanyFinancials = {
   ocfAvailQCount?: number | null;
   ocfAnnualProxyUsd?: number | null;
   ocfAnnualProxyPeriod?: string | null;
+  ocfAgeDays?: number | null;
+  ocfIsStale?: boolean | null;
+  ocfStaleQUsd?: number | null;
+  ocfStaleQPeriod?: string | null;
   ocfMethod?: string | null;
   ocfFetchStatus?: string | null;
   sharesOutstanding?: number | null;

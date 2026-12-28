@@ -260,9 +260,12 @@ export function PublicRecords({
       }
       const fresh = assessCashFreshness(fin.cashDate, data.asOf);
       if (fresh.isStale) return "stale_cash";
-      // R08: Exclude annual_div4 proxies from verified standalone quarterly runway filter
+      // R08 & Round 3 Task 2: Exclude annual_div4 proxies AND stale standalone quarters from runway filter
       const verifiedOcfQ =
-        fin.ocfMethod === "annual_div4" || fin.ocfMethod === "annual_div4_proxy"
+        fin.ocfMethod === "annual_div4" ||
+        fin.ocfMethod === "annual_div4_proxy" ||
+        fin.ocfMethod === "stale_standalone_ocf" ||
+        fin.ocfIsStale === true
           ? null
           : fin.ocfQUsd;
       const r = computeCashRunway({
@@ -271,6 +274,11 @@ export function PublicRecords({
         includeShortTermInv: true,
         restrictedCashUsd: fin.restrictedCashUsd,
         ocfLatestQUsd: verifiedOcfQ,
+        ocfQPeriod: fin.ocfQPeriod,
+        ocfIsStale: fin.ocfIsStale === true || fin.ocfMethod === "stale_standalone_ocf",
+        ocfStaleQPeriod: fin.ocfStaleQPeriod,
+        asOf: data.asOf,
+        cashDate: fin.cashDate,
         ocfAnnualProxyUsd: fin.ocfAnnualProxyUsd,
       });
       if (r.status === "tight") return "tight_runway";
@@ -694,6 +702,7 @@ export function PublicRecords({
               <option value="all">All Cash States</option>
               <option value="tight_runway">Tight Runway (&lt;12m)</option>
               <option value="stale_cash">Stale Cash (&gt;180d)</option>
+              <option value="stale_ocf">Stale OCF (&gt;180d)</option>
               <option value="missing_cash">Missing Cash</option>
             </select>
             <label style={{ display: "flex", alignItems: "center", gap: "5px" }}>

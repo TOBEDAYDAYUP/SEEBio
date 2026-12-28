@@ -306,9 +306,12 @@ def step_ledger_once(
     valuation_income = 0.0
     if not ruined and act >= 0:
         k = nj[act][0]
-        a = programs[act]["arch"]
+        prog = programs[act]
+        a = prog["arch"]
+        init_stage = prog.get("initialStage", prog.get("stage"))
+        extra_q = delay_add if (delay_add > 0 and (k == init_stage if init_stage is not None else q == 0)) else 0
         cost = a["stageCostUsd"][k] * cost_mult
-        nj[act] = (k, a["stageDurationQ"][k] + delay_add)
+        nj[act] = (k, a["stageDurationQ"][k] + extra_q)
     for i, (k, rem) in enumerate(nj):
         if rem == 0 or ruined:
             continue
@@ -516,6 +519,7 @@ def solve_company_scenario(task):
     def analytic(i: int, from_st: int, from_q: int) -> tuple[float, float]:
         p = programs[i]
         a = p["arch"]
+        init_st = p["stage"]
         cost = 0.0
         surv = 1.0
         q = from_q
@@ -524,7 +528,7 @@ def solve_company_scenario(task):
                 return -cost, 0.0
             cost += surv * a["stageCostUsd"][k] * cost_mult * df[q]
             surv *= a["stagePos"][k]
-            q += a["stageDurationQ"][k] + delay_add
+            q += a["stageDurationQ"][k] + (delay_add if k == init_st else 0)
         prob = surv if q <= horizon else 0.0
         return prob * p["payout"] * df[min(q, horizon)] - cost, prob
 
@@ -564,7 +568,7 @@ def solve_company_scenario(task):
             if 0 <= k < 4 and rem == 0:
                 a_spec = programs[i]["arch"]
                 cost = a_spec["stageCostUsd"][k] * cost_mult
-                dur_q = a_spec["stageDurationQ"][k] + delay_add
+                dur_q = a_spec["stageDurationQ"][k] + (delay_add if k == programs[i]["stage"] else 0)
                 # Overhead survival reserve ensures fair benchmark without suicidal 1-quarter insolvency
                 reserve = overhead * min(dur_q, horizon - q)
                 if cost <= avail and cost + reserve <= cash:
@@ -776,7 +780,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rollouts", type=int, default=4096)
     parser.add_argument("--paths", type=int, default=1000)
+    parser.add_argument("--scenarios", default="", help="Comma-separated subset of baseline,cost,delay,tight")
+    parser.add_argument("--tickers", default="", help="Comma-separated subset of tickers")
     args = parser.parse_args()
+
+    selected_scenarios = (
+        [s.strip().lower() for s in args.scenarios.split(",") if s.strip()]
+        if args.scenarios.strip()
+        else ["baseline", "cost", "delay", "tight"]
+    )
+    selected_tickers = (
+        {t.strip().lower() for t in args.tickers.split(",") if t.strip()}
+        if args.tickers.strip()
+        else None
+    )
+    partial_update = bool((args.scenarios.strip() or args.tickers.strip()) and OUT_DB.exists())
 
     t0 = time.time()
     pub = sqlite3.connect(PUB_DB)
@@ -826,13 +844,15 @@ def main():
         )
 
     all_tickers = sorted(universe_tickers | set(trials_by_t.keys()))
+    if selected_tickers is not None:
+        all_tickers = [t for t in all_tickers if t in selected_tickers]
     tasks = []
     for tid in all_tickers:
         in_universe = tid in universe_tickers
         trials = trials_by_t.get(tid, [])
         fin = fin_by_t.get(tid)
         comm_dcf, cliff_5y = model_commercial(drugs_by_t.get(tid, []), fin, as_of, 0.10)
-        for scenario in ("baseline", "cost", "delay", "tight"):
+        for scenario in selected_scenarios:
             tasks.append((tid, in_universe, fin, trials, comm_dcf, cliff_5y, as_of, scenario, args.rollouts, args.paths))
 
     print(f"Precomputing MCTS {MODEL_VERSION} ({args.rollouts} rollouts, {args.paths} MC paths) for {len(tasks)} company-scenarios ({len(all_tickers)} tickers)...", flush=True)
@@ -847,57 +867,67 @@ def main():
     fd, path = tempfile.mkstemp(prefix=".mcts-", dir=OUT_DB.parent)
     os.close(fd)
     try:
-        with sqlite3.connect(path) as db:
-            db.executescript(
-                """
-                CREATE TABLE company_mcts (
-                    ticker TEXT NOT NULL,
-                    scenario TEXT NOT NULL,
-                    as_of TEXT NOT NULL,
-                    model_version TEXT NOT NULL,
-                    model_status TEXT NOT NULL,
-                    status_reason TEXT,
-                    rollouts INTEGER NOT NULL,
-                    paths INTEGER NOT NULL,
-                    commercial_dcf_usd REAL NOT NULL,
-                    cliff_5y_sales_usd REAL NOT NULL,
-                    cash_budget_usd REAL,
-                    cash_available_usd REAL,
-                    cash_date TEXT,
-                    cash_age_days INTEGER,
-                    cash_stale INTEGER,
-                    allocation_ratio REAL,
-                    external_financing_usd REAL,
-                    asset_sale_pct REAL,
-                    mcts_mean_usd REAL,
-                    mcts_se_usd REAL,
-                    mcts_p10_usd REAL,
-                    mcts_p50_usd REAL,
-                    mcts_p90_usd REAL,
-                    rnpv_mean_usd REAL,
-                    rnpv_se_usd REAL,
-                    static_rnpv_usd REAL,
-                    ruin_pct REAL,
-                    rnpv_ruin_pct REAL,
-                    diff_mean_usd REAL,
-                    diff_se_usd REAL,
-                    optimal_action TEXT NOT NULL,
-                    programs_json TEXT NOT NULL,
-                    excluded_json TEXT NOT NULL,
-                    budget_json TEXT NOT NULL,
-                    PRIMARY KEY (ticker, scenario)
-                );
-                """
-            )
-            db.executemany(
-                "INSERT INTO company_mcts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                results,
-            )
+        if partial_update:
+            import shutil
+            shutil.copy2(OUT_DB, path)
+            with sqlite3.connect(path) as db:
+                db.executemany(
+                    "INSERT OR REPLACE INTO company_mcts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    results,
+                )
+        else:
+            with sqlite3.connect(path) as db:
+                db.executescript(
+                    """
+                    CREATE TABLE company_mcts (
+                        ticker TEXT NOT NULL,
+                        scenario TEXT NOT NULL,
+                        as_of TEXT NOT NULL,
+                        model_version TEXT NOT NULL,
+                        model_status TEXT NOT NULL,
+                        status_reason TEXT,
+                        rollouts INTEGER NOT NULL,
+                        paths INTEGER NOT NULL,
+                        commercial_dcf_usd REAL NOT NULL,
+                        cliff_5y_sales_usd REAL NOT NULL,
+                        cash_budget_usd REAL,
+                        cash_available_usd REAL,
+                        cash_date TEXT,
+                        cash_age_days INTEGER,
+                        cash_stale INTEGER,
+                        allocation_ratio REAL,
+                        external_financing_usd REAL,
+                        asset_sale_pct REAL,
+                        mcts_mean_usd REAL,
+                        mcts_se_usd REAL,
+                        mcts_p10_usd REAL,
+                        mcts_p50_usd REAL,
+                        mcts_p90_usd REAL,
+                        rnpv_mean_usd REAL,
+                        rnpv_se_usd REAL,
+                        static_rnpv_usd REAL,
+                        ruin_pct REAL,
+                        rnpv_ruin_pct REAL,
+                        diff_mean_usd REAL,
+                        diff_se_usd REAL,
+                        optimal_action TEXT NOT NULL,
+                        programs_json TEXT NOT NULL,
+                        excluded_json TEXT NOT NULL,
+                        budget_json TEXT NOT NULL,
+                        PRIMARY KEY (ticker, scenario)
+                    );
+                    """
+                )
+                db.executemany(
+                    "INSERT INTO company_mcts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    results,
+                )
         os.replace(path, OUT_DB)
         sz_mb = OUT_DB.stat().st_size / (1024 * 1024)
         from collections import Counter
-        st_counts = Counter(r[4] for r in results if r[1] == "baseline")
-        print(f"Saved {len(results)} {MODEL_VERSION} records to {OUT_DB.name} ({sz_mb:.2f} MB) in {time.time() - t0:.2f}s | baseline statuses: {dict(st_counts)}", flush=True)
+        st_counts = Counter(r[4] for r in results)
+        mode_label = "Partial updated" if partial_update else "Saved"
+        print(f"{mode_label} {len(results)} {MODEL_VERSION} records to {OUT_DB.name} ({sz_mb:.2f} MB) in {time.time() - t0:.2f}s | statuses: {dict(st_counts)}", flush=True)
     finally:
         if os.path.exists(path):
             os.unlink(path)

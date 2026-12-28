@@ -532,7 +532,7 @@ function ValuationResults({
             >
               <option value="baseline">Base Case (Normal Conditions)</option>
               <option value="cost">Trial Costs Jump (+35%)</option>
-              <option value="delay">Clinical Delays (+6 Months)</option>
+              <option value="delay">Clinical Delays (+6 Months, Once/Program)</option>
               <option value="tight">Tighter R&amp;D Cash (-50%)</option>
             </select>
           </label>

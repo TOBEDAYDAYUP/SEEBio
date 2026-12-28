@@ -2,14 +2,32 @@ export type LabeledOutcome = {
   id: string;
   /** Date the model prediction was issued (ISO YYYY-MM-DD). */
   predictionDate?: string;
+  /** Optional timezone-aware ISO-8601 timestamp when prediction was issued. */
+  predictionTimestamp?: string;
   /** Date the true outcome became publicly known (ISO YYYY-MM-DD). */
   outcomeKnownDate?: string;
+  /** Optional timezone-aware ISO-8601 timestamp when outcome became publicly known. */
+  outcomeKnownTimestamp?: string;
   /** Legacy alias — accepted ONLY when both predictionDate and outcomeKnownDate are absent? No: rejected for strict temporal safety unless caller supplies explicit dates. */
   date?: string;
   phase: string;
   predictedProb: number; // 0..1
   outcome: 0 | 1;
 };
+
+function isValidIsoDate(s: string | undefined): s is string {
+  if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const ms = Date.parse(s + "T00:00:00Z");
+  if (!Number.isFinite(ms)) return false;
+  return new Date(ms).toISOString().slice(0, 10) === s;
+}
+
+function isValidIsoTimestamp(s: string | undefined): s is string {
+  if (!s || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/.test(s)) {
+    return false;
+  }
+  return Number.isFinite(Date.parse(s));
+}
 
 export type CalibrationBin = {
   label: string;
@@ -88,10 +106,12 @@ export function buildCalibrationBins(
 }
 
 /**
- * Strict time-split calibration evaluator (R10):
+ * Strict time-split calibration evaluator (R10 & Round 3 Task 6):
  * - Deduplicates by stable `id`.
- * - Rejects invalid probabilities (<0, >1, NaN), non-binary outcomes, missing temporal fields,
- *   lookahead (`predictionDate > outcomeKnownDate`), and outcomes unknown as of `asOfDate`.
+ * - Rejects invalid probabilities (<0, >1, NaN), non-binary outcomes, missing/invalid ISO dates,
+ *   lookahead, and outcomes unknown as of `asOfDate`.
+ * - When reliable timezone-aware timestamps are both present: requires `predictionTimestamp < outcomeKnownTimestamp`.
+ * - When timestamps are missing/date-only: STRICTLY requires `predictionDate < outcomeKnownDate` (same-day excluded).
  * - Train set: `outcomeKnownDate < splitDateIso` (delayed outcomes never leak into train).
  * - Test set: `predictionDate >= splitDateIso` (predictions made strictly at/after split).
  * - NEVER falls back to training/full samples when test is empty.
@@ -105,6 +125,21 @@ export function evaluateTimeSplitCalibration(
     frozenExternalBaselineProb?: number;
   } = {},
 ): CalibrationReport {
+  if (!isValidIsoDate(splitDateIso) || (opts.asOfDate !== undefined && !isValidIsoDate(opts.asOfDate))) {
+    return {
+      mode: "baseline_only",
+      sampleSize: 0,
+      trainCount: 0,
+      testCount: 0,
+      excludedCount: outcomes.length,
+      trainBaseRate: null,
+      brierScore: null,
+      baselineBrier: null,
+      bins: buildCalibrationBins([], 5),
+      phaseBaselines: HISTORICAL_PHASE_BASELINES,
+      note: "Invalid splitDateIso or asOfDate supplied; refusing to evaluate calibration.",
+    };
+  }
   const seenIds = new Set<string>();
   const valid: (LabeledOutcome & {
     predictionDate: string;
@@ -128,9 +163,27 @@ export function evaluateTimeSplitCalibration(
     }
     const pred = o.predictionDate;
     const known = o.outcomeKnownDate;
-    if (!pred || !known || pred > known) {
+    if (!isValidIsoDate(pred) || !isValidIsoDate(known)) {
       excludedCount++;
       continue;
+    }
+    const hasBothTimestamps =
+      isValidIsoTimestamp(o.predictionTimestamp) &&
+      isValidIsoTimestamp(o.outcomeKnownTimestamp);
+    if (hasBothTimestamps) {
+      if (
+        pred > known ||
+        Date.parse(o.predictionTimestamp!) >= Date.parse(o.outcomeKnownTimestamp!)
+      ) {
+        excludedCount++;
+        continue;
+      }
+    } else {
+      // Without reliable timezone-aware timestamps, strictly require predictionDate < outcomeKnownDate
+      if (pred >= known) {
+        excludedCount++;
+        continue;
+      }
     }
     if (opts.asOfDate && known > opts.asOfDate) {
       excludedCount++;

@@ -38,6 +38,8 @@ def run_case(
     df = [(1.0 + rate) ** (-q / 4.0) for q in range(33)]
     programs = [
         dict(
+            stage=2,
+            initialStage=2,
             arch=dict(
                 stageCostUsd=[28e6, 75e6, 210e6, 25e6],
                 stageDurationQ=[2, 2, 3, 2],
@@ -46,6 +48,8 @@ def run_case(
             payout=1_250e6,
         ),
         dict(
+            stage=1,
+            initialStage=1,
             arch=dict(
                 stageCostUsd=[20e6, 40e6, 110e6, 18e6],
                 stageDurationQ=[1, 2, 2, 1],
@@ -87,6 +91,7 @@ def run_case(
                     stageDurationQ=p["arch"]["stageDurationQ"],
                     stagePos=p["arch"]["stagePos"],
                     payout=p["payout"],
+                    initialStage=p["initialStage"],
                 )
                 for p in programs
             ],
@@ -162,7 +167,19 @@ def main() -> int:
     run_case("baseline_12q", 400e6, actions, cost_mult=1.0, delay_add=0, asset_sale_pct=0.0)
     run_case("zero_cash", 0.0, [0, -1, -1, -1], cost_mult=1.0, delay_add=0, asset_sale_pct=0.0)
     run_case("cost_stress_1.2x", 450e6, actions, cost_mult=1.2, delay_add=0, asset_sale_pct=0.0)
-    run_case("delay_add_2q", 400e6, [0, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1], cost_mult=1.0, delay_add=2, asset_sale_pct=0.0)
+    # delay_add_2q: Program 0 starts at stage 2 (dur 3+2=5Q -> finishes q=5), then starts stage 3 at q=5
+    # (dur 2+0=2Q, NOT 2+2=4Q!) and approves at q=7.
+    delay_summary = run_case(
+        "delay_add_2q",
+        400e6,
+        [0, -1, -1, -1, -1, 0, -1, -1, -1, -1],
+        cost_mult=1.0,
+        delay_add=2,
+        asset_sale_pct=0.0,
+    )
+    assert delay_summary["peakValuationInflowUsd"] == 1_250e6, (
+        f"Expected approval once delay was applied only to initial stage; got {delay_summary}"
+    )
     run_case("asset_sale_25pct", 400e6, actions, cost_mult=1.0, delay_add=0, asset_sale_pct=0.25)
     return 0
 

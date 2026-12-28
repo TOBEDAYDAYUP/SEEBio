@@ -23,9 +23,12 @@ export type EventWindowStudy = {
   priceBasis: ReturnBasis;
   overlappingEvents: number;
   overlappingEventIds: string[];
+  calendarVerified: boolean;
+  calendarUncertainty: string | null;
   overlapUncertainty: string | null;
   sampleOngoing: boolean;
   missingBarsDetected: boolean;
+  missingTradeDates: string[];
   verifiedHalt: boolean;
   haltedOrMissingBars: boolean;
   /** Pre-event raw returns: P[t0-1] / P[t0-1-k] - 1 */
@@ -75,22 +78,134 @@ function alignEventIndex(
   return { idx, afterHoursAligned };
 }
 
-function detectGap(bars: PriceBar[], startIdx: number, endIdx: number): boolean {
-  for (let i = Math.max(1, startIdx + 1); i <= Math.min(bars.length - 1, endIdx); i++) {
-    const prev = Date.parse(bars[i - 1].date + "T00:00:00Z");
-    const curr = Date.parse(bars[i].date + "T00:00:00Z");
-    if (Number.isFinite(prev) && Number.isFinite(curr)) {
-      const calGap = (curr - prev) / 86_400_000;
-      if (calGap > 5) return true; // longer than standard long holiday weekend
+function easterSundayUtc(year: number): Date {
+  // Anonymous Gregorian algorithm for Good Friday computation
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(Date.UTC(year, month - 1, day));
+}
+
+function nthWeekdayOfMonth(year: number, monthIdx: number, dow: number, n: number): string {
+  const d = new Date(Date.UTC(year, monthIdx, 1));
+  let count = 0;
+  while (d.getUTCMonth() === monthIdx) {
+    if (d.getUTCDay() === dow) {
+      count++;
+      if (count === n) return d.toISOString().slice(0, 10);
+    }
+    d.setUTCDate(d.getUTCDate() + 1);
+  }
+  return "";
+}
+
+function lastWeekdayOfMonth(year: number, monthIdx: number, dow: number): string {
+  const d = new Date(Date.UTC(year, monthIdx + 1, 0));
+  while (d.getUTCDay() !== dow) d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
+function observeFixedHoliday(year: number, monthIdx: number, day: number): string {
+  const d = new Date(Date.UTC(year, monthIdx, day));
+  const dow = d.getUTCDay();
+  if (dow === 6) d.setUTCDate(d.getUTCDate() - 1);
+  else if (dow === 0) d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
+const holidayCache = new Map<number, Set<string>>();
+
+/**
+ * Standard NYSE/Nasdaq full-day market holidays (used as fallback when no
+ * verified exchange calendar array is provided; never guarantees special closures).
+ */
+export function isUsMarketHoliday(isoDate: string): boolean {
+  const yr = Number(isoDate.slice(0, 4));
+  if (!Number.isInteger(yr)) return false;
+  let set = holidayCache.get(yr);
+  if (!set) {
+    const easter = easterSundayUtc(yr);
+    const goodFriday = new Date(easter.getTime() - 2 * 86_400_000).toISOString().slice(0, 10);
+    set = new Set<string>([
+      observeFixedHoliday(yr, 0, 1), // New Year's Day
+      nthWeekdayOfMonth(yr, 0, 1, 3), // MLK Jr. Day
+      nthWeekdayOfMonth(yr, 1, 1, 3), // Presidents' Day
+      goodFriday, // Good Friday
+      lastWeekdayOfMonth(yr, 4, 1), // Memorial Day
+      observeFixedHoliday(yr, 6, 4), // Independence Day
+      nthWeekdayOfMonth(yr, 8, 1, 1), // Labor Day
+      nthWeekdayOfMonth(yr, 10, 4, 4), // Thanksgiving
+      observeFixedHoliday(yr, 11, 25), // Christmas
+    ]);
+    if (yr >= 2022) set.add(observeFixedHoliday(yr, 5, 19)); // Juneteenth
+    // Next year's New Year's observed on Dec 31 of yr
+    if (observeFixedHoliday(yr + 1, 0, 1).startsWith(String(yr))) {
+      set.add(observeFixedHoliday(yr + 1, 0, 1));
+    }
+    holidayCache.set(yr, set);
+  }
+  return set.has(isoDate.slice(0, 10));
+}
+
+function detectMissingTradeDates(
+  bars: PriceBar[],
+  startIdx: number,
+  endIdx: number,
+  tradingCalendarDates?: string[],
+  benchmarkBars?: PriceBar[],
+): string[] {
+  const lo = Math.max(0, startIdx);
+  const hi = Math.min(bars.length - 1, endIdx);
+  if (hi <= lo) return [];
+  const startDate = bars[lo].date.slice(0, 10);
+  const endDate = bars[hi].date.slice(0, 10);
+  const present = new Set(bars.slice(lo, hi + 1).map((b) => b.date.slice(0, 10)));
+
+  if (Array.isArray(tradingCalendarDates) && tradingCalendarDates.length > 0) {
+    return tradingCalendarDates
+      .map((d) => d.slice(0, 10))
+      .filter((d) => d >= startDate && d <= endDate && !present.has(d))
+      .sort();
+  }
+
+  const missingSet = new Set<string>();
+  if (Array.isArray(benchmarkBars) && benchmarkBars.length > 0) {
+    for (const bm of benchmarkBars) {
+      const d = bm.date.slice(0, 10);
+      if (d >= startDate && d <= endDate && !present.has(d)) missingSet.add(d);
     }
   }
-  return false;
+
+  const cur = new Date(Date.parse(startDate + "T00:00:00Z"));
+  const endMs = Date.parse(endDate + "T00:00:00Z");
+  while (cur.getTime() <= endMs) {
+    const dow = cur.getUTCDay();
+    const iso = cur.toISOString().slice(0, 10);
+    if (dow !== 0 && dow !== 6 && !isUsMarketHoliday(iso) && !present.has(iso)) {
+      missingSet.add(iso);
+    }
+    cur.setUTCDate(cur.getUTCDate() + 1);
+  }
+  return [...missingSet].sort();
 }
 
 /**
- * Full ±1 / ±5 / ±20 trading-day event window study (R07 & R12).
+ * Full ±1 / ±5 / ±20 trading-day event window study (R07, R12 & Round 3 Task 7).
  * - Aligns t0 to first affected trading day (after-hours on a trading day shifts t0 + 1).
  * - Rejects mixed adjClose / raw close series instead of silently blending.
+ * - Detects even SINGLE missing weekday trading bars (plus optional verified calendar / benchmark dates).
+ * - Always discloses uncertainty when exchange trading calendar is not explicitly verified.
  * - Counts overlapping events strictly in TRADING DAYS (<= 20 trading days), excluding only self ID
  *   while retaining distinct same-day events.
  * - Distinguishes ongoing sample period, missing bars, and verified halts (`halted: true`).
@@ -105,6 +220,7 @@ export function computeEventWindowStudy(
     afterHours?: boolean;
     timingKnown?: boolean;
     calendarVerified?: boolean;
+    tradingCalendarDates?: string[];
     otherEvents?: OtherEventRef[];
     benchmarkBars?: PriceBar[];
   } = {},
@@ -137,6 +253,12 @@ export function computeEventWindowStudy(
         ? "unadjusted_close"
         : "mixed_rejected";
 
+  const calendarVerified =
+    opts.calendarVerified === true ||
+    (Array.isArray(opts.tradingCalendarDates) && opts.tradingCalendarDates.length > 0);
+  const unverifiedCalendarNote =
+    "Exchange trading calendar unverified; missing-bar detection and overlap counts rely on available price bars and standard US market holidays.";
+
   const makeEmpty = (
     note: string,
     basis: ReturnBasis = priceBasis,
@@ -149,12 +271,22 @@ export function computeEventWindowStudy(
     priceBasis: basis,
     overlappingEvents: 0,
     overlappingEventIds: [],
+    calendarVerified,
+    calendarUncertainty: !calendarVerified ? unverifiedCalendarNote : null,
     overlapUncertainty:
-      opts.calendarVerified === false || opts.timingKnown === false
-        ? "Exchange calendar or announcement timestamp unverified."
+      !calendarVerified || opts.timingKnown === false
+        ? [
+            !calendarVerified ? unverifiedCalendarNote : null,
+            opts.timingKnown === false
+              ? "Event announcement timestamp unknown (intraday vs after-hours)."
+              : null,
+          ]
+            .filter(Boolean)
+            .join(" ")
         : null,
     sampleOngoing: false,
     missingBarsDetected: missing,
+    missingTradeDates: [],
     verifiedHalt: false,
     haltedOrMissingBars: missing,
     pre1dRetPct: null,
@@ -210,11 +342,14 @@ export function computeEventWindowStudy(
   const ret20dPct = postPct(t0Idx + 19);
 
   const sampleOngoing = t0Idx + 19 >= ordered.length;
-  const missingBarsDetected = detectGap(
+  const missingTradeDates = detectMissingTradeDates(
     ordered,
     Math.max(0, t0Idx - 21),
     Math.min(ordered.length - 1, t0Idx + 19),
+    opts.tradingCalendarDates,
+    opts.benchmarkBars,
   );
+  const missingBarsDetected = missingTradeDates.length > 0;
   const verifiedHalt = ordered
     .slice(Math.max(0, t0Idx - 1), Math.min(ordered.length, t0Idx + 20))
     .some((b) => b.halted === true);
@@ -275,12 +410,18 @@ export function computeEventWindowStudy(
       overlappingEventIds.push(oe.id);
     }
   }
+  const uncertaintyParts: string[] = [];
+  if (!calendarVerified) {
+    uncertaintyParts.push(unverifiedCalendarNote);
+  }
+  if (hasUncertainTiming) {
+    uncertaintyParts.push(
+      "One or more event announcement timestamps are unknown (intraday vs after-hours).",
+    );
+  }
+  const calendarUncertainty = !calendarVerified ? unverifiedCalendarNote : null;
   const overlapUncertainty =
-    opts.calendarVerified === false
-      ? "Exchange trading calendar unverified; overlap measured on available price bar indices."
-      : hasUncertainTiming
-        ? "One or more event announcement timestamps are unknown (intraday vs after-hours)."
-        : null;
+    uncertaintyParts.length > 0 ? uncertaintyParts.join(" ") : null;
 
   return {
     eventId,
@@ -290,9 +431,12 @@ export function computeEventWindowStudy(
     priceBasis,
     overlappingEvents: overlappingEventIds.length,
     overlappingEventIds,
+    calendarVerified,
+    calendarUncertainty,
     overlapUncertainty,
     sampleOngoing,
     missingBarsDetected,
+    missingTradeDates,
     verifiedHalt,
     haltedOrMissingBars: missingBarsDetected || verifiedHalt,
     pre1dRetPct,

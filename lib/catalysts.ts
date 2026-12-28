@@ -108,6 +108,21 @@ function addDaysIso(isoDate: string, days: number): string | null {
 }
 
 /**
+ * Shift a catalyst ISO date once by `delayMonths` (mean Gregorian month 30.4375 days).
+ * Unified with Cash Runway headroom and once-per-program MCTS / Static rNPV delay semantics.
+ */
+export function shiftIsoByMonths(
+  isoDate: string | null | undefined,
+  delayMonths: number,
+): string | null {
+  if (!isoDate || !Number.isFinite(delayMonths)) return null;
+  const base = isoDate.slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(base)) return null;
+  if (delayMonths <= 0) return base;
+  return addDaysIso(base, Math.round(delayMonths * 30.4375));
+}
+
+/**
  * Infer an approximate topline readout window after ClinicalTrials.gov
  * Primary Completion Date (strictly labeled Model-Inferred Window).
  */

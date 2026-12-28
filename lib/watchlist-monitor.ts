@@ -51,8 +51,25 @@ function normNullable(v: string | null | undefined): string | null {
   return t ? t : null;
 }
 
+export function isValidWatchSnapshotItem(x: unknown): x is WatchSnapshotItem {
+  if (!x || typeof x !== "object" || Array.isArray(x)) return false;
+  const o = x as Record<string, unknown>;
+  if (typeof o.id !== "string" || !o.id.trim()) return false;
+  if (typeof o.ticker !== "string" || !o.ticker.trim()) return false;
+  if (typeof o.title !== "string" || !o.title.trim()) return false;
+  if (typeof o.date !== "string") return false;
+  if (o.kind !== "trial" && o.kind !== "filing") return false;
+  if (typeof o.sourceUrl !== "string") return false;
+  if (o.status !== undefined && o.status !== null && typeof o.status !== "string") {
+    return false;
+  }
+  return true;
+}
+
 /**
  * Parse stored baseline snapshot supporting both v2 envelope and legacy array format.
+ * Strictly validates EVERY item element so corrupted payloads like `{"version":2,"items":[null]}`
+ * return `corrupted` rather than crashing downstream consumers (Round 3 Task 5).
  */
 export function parseWatchBaseline(
   raw: string | null | undefined,
@@ -61,13 +78,16 @@ export function parseWatchBaseline(
     return { status: "unsaved", snapshot: null, error: null };
   }
   try {
-    const parsed = JSON.parse(raw);
+    const parsed: unknown = JSON.parse(raw);
     if (Array.isArray(parsed)) {
-      const items = parsed.filter(
-        (x): x is WatchSnapshotItem =>
-          Boolean(x && typeof x.id === "string" && typeof x.ticker === "string"),
-      );
-      const companyIds = [...new Set(items.map((x) => x.ticker.toLowerCase()))];
+      if (!parsed.every(isValidWatchSnapshotItem)) {
+        return {
+          status: "corrupted",
+          snapshot: null,
+          error: "Legacy snapshot array contains invalid item entries.",
+        };
+      }
+      const companyIds = [...new Set(parsed.map((x) => x.ticker.toLowerCase()))];
       return {
         status: "saved",
         snapshot: {
@@ -76,8 +96,8 @@ export function parseWatchBaseline(
           scope: "browser-local",
           companyIds,
           companyCount: companyIds.length,
-          itemCount: items.length,
-          items,
+          itemCount: parsed.length,
+          items: parsed,
         },
         error: null,
       };
@@ -85,22 +105,77 @@ export function parseWatchBaseline(
     if (
       parsed &&
       typeof parsed === "object" &&
-      parsed.version === 2 &&
-      Array.isArray(parsed.items)
+      !Array.isArray(parsed) &&
+      (parsed as Record<string, unknown>).version === 2 &&
+      Array.isArray((parsed as Record<string, unknown>).items)
     ) {
-      const companyIds = Array.isArray(parsed.companyIds)
-        ? parsed.companyIds.filter((x: unknown): x is string => typeof x === "string")
-        : [];
+      const obj = parsed as Record<string, unknown>;
+      const rawItems = obj.items as unknown[];
+      if (!rawItems.every(isValidWatchSnapshotItem)) {
+        return {
+          status: "corrupted",
+          snapshot: null,
+          error: "Stored v2 snapshot contains malformed or null items.",
+        };
+      }
+      if (obj.savedAt !== undefined && (typeof obj.savedAt !== "string" || !obj.savedAt.trim())) {
+        return {
+          status: "corrupted",
+          snapshot: null,
+          error: "Stored v2 snapshot has invalid savedAt timestamp.",
+        };
+      }
+      if (obj.scope !== undefined && obj.scope !== "browser-local") {
+        return {
+          status: "corrupted",
+          snapshot: null,
+          error: "Stored v2 snapshot has unrecognized scope.",
+        };
+      }
+      if (
+        obj.companyIds !== undefined &&
+        (!Array.isArray(obj.companyIds) ||
+          !obj.companyIds.every((x: unknown) => typeof x === "string" && x.trim().length > 0))
+      ) {
+        return {
+          status: "corrupted",
+          snapshot: null,
+          error: "Stored v2 snapshot has invalid companyIds.",
+        };
+      }
+      if (
+        obj.companyCount !== undefined &&
+        (typeof obj.companyCount !== "number" || !Number.isInteger(obj.companyCount) || obj.companyCount < 0)
+      ) {
+        return {
+          status: "corrupted",
+          snapshot: null,
+          error: "Stored v2 snapshot has invalid companyCount.",
+        };
+      }
+      if (
+        obj.itemCount !== undefined &&
+        (typeof obj.itemCount !== "number" || !Number.isInteger(obj.itemCount) || obj.itemCount < 0)
+      ) {
+        return {
+          status: "corrupted",
+          snapshot: null,
+          error: "Stored v2 snapshot has invalid itemCount.",
+        };
+      }
+      const companyIds = Array.isArray(obj.companyIds)
+        ? (obj.companyIds as string[]).map((x) => x.trim().toLowerCase())
+        : [...new Set(rawItems.map((x) => x.ticker.toLowerCase()))];
       return {
         status: "saved",
         snapshot: {
           version: 2,
-          savedAt: typeof parsed.savedAt === "string" ? parsed.savedAt : "unknown",
+          savedAt: typeof obj.savedAt === "string" ? obj.savedAt : "unknown",
           scope: "browser-local",
           companyIds,
           companyCount: companyIds.length,
-          itemCount: parsed.items.length,
-          items: parsed.items,
+          itemCount: rawItems.length,
+          items: rawItems,
         },
         error: null,
       };
@@ -171,10 +246,12 @@ export function saveWatchBaseline(
 export function deduplicateAnnouncements(
   items: WatchSnapshotItem[],
 ): WatchSnapshotItem[] {
+  if (!Array.isArray(items)) return [];
   const seenUrl = new Set<string>();
   const seenKey = new Set<string>();
   const out: WatchSnapshotItem[] = [];
   for (const item of items) {
+    if (!isValidWatchSnapshotItem(item)) continue;
     const tk = item.ticker.toLowerCase();
     const cleanUrl = (item.sourceUrl || "").trim().toLowerCase();
     const scopedUrl = cleanUrl ? `${tk}|${cleanUrl}` : "";

@@ -48,6 +48,9 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
           rnpvDepletionRatePct: numOrNull(r.rnpv_ruin_pct),
           policyDiffMeanUsd: numOrNull(r.diff_mean_usd),
           policyDiffSeUsd: numOrNull(r.diff_se_usd),
+          delayMonthsApplied: r.scenario === "delay" ? 6 : 0,
+          delayQuartersRounded: r.scenario === "delay" ? 2 : 0,
+          delaySemantics: "once_per_program_current_stage",
           budgetBreakdown: budgetRaw ?? {
             status: r.cash_budget_usd != null ? "ok" : "unavailable_cash",
             cashAvailableUsd: numOrNull(r.cash_available_usd),
