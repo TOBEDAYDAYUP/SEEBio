@@ -50,6 +50,41 @@ function makeCompany(cashUsd: number | null, cashDate: string | null): PublicCom
   };
 }
 
+function makeVerifiedAudit(
+  name: string,
+  canonicalAsset: string,
+  economicShare = 1,
+  costShare = 1,
+) {
+  const sel = {
+    name,
+    armRole: "experimental",
+    canonicalAsset,
+    ownershipStatus:
+      economicShare === 1 ? "verified_wholly_owned" : "co_developed_verified",
+    rightsEvidenceTier: "verified_economic_rights" as const,
+    evidenceStatus: "verified",
+    economicShare,
+    costShare,
+    territory: "Worldwide",
+    eligibleForValuation: true,
+    basis: "Synthetic verified SEC filing test fixture.",
+    sourceUrl:
+      "https://www.sec.gov/Archives/edgar/data/1/000000000126000001/test-20260930.htm",
+    accessionNumber: "0000000001-26-000001",
+    disclosureDate: "2026-11-01",
+    relevantSection: "Note 3 (Collaborations)",
+  };
+  return {
+    eligibleForValuation: true,
+    selected: sel,
+    trialRightsTier: "verified_economic_rights" as const,
+    exclusionReason: null,
+    exclusionNote: null,
+    interventions: [sel],
+  };
+}
+
 function makeActiveTrial(id = "NCT00000001"): RegistryTrial {
   return {
     id,
@@ -64,6 +99,7 @@ function makeActiveTrial(id = "NCT00000001"): RegistryTrial {
     certainty: "ESTIMATED",
     conditions: ["Solid Tumor"],
     interventions: ["TB-101"],
+    ownershipAudit: makeVerifiedAudit("TB-101", "tb-101"),
   };
 }
 

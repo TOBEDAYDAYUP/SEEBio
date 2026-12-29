@@ -1,0 +1,95 @@
+{
+  "reviewRound": 3,
+  "date": "2026-12-28",
+  "prNumber": 1,
+  "prUrl": "https://github.com/TOBEDAYDAYUP/SEEBio/pull/1",
+  "branch": "fix/second-review-r01-r12",
+  "baseCommit": "4ff5ee75c9bfb9805a5df9170db935318f4ce100",
+  "asOf": "2026-12-22",
+  "modelVersion": "p0-v2",
+  "deployment": {
+    "mergedToMain": false,
+    "productionDeployed": false,
+    "target": "preview"
+  },
+  "suites": {
+    "tscErrors": 0,
+    "nodeTests": { "total": 52, "pass": 52, "fail": 0, "skipped": 0 },
+    "pytest": { "total": 24, "pass": 24, "fail": 0, "skipped": 0 },
+    "ledgerParity": { "total": 5, "pass": 5, "fail": 0 },
+    "secEnrichment": { "total": 594, "ok": 594, "failed": 0, "seconds": 63.2 },
+    "secIdempotency5Tickers": "PASS",
+    "mctsRecomputeDelay": { "rows": 672, "seconds": 7.77, "statuses": { "completed": 329, "no_active_programs": 211, "unavailable_cash": 99, "stale_cash": 31, "not_covered": 2 } },
+    "mctsRecomputeTeva": { "rows": 4, "seconds": 1.92 },
+    "nextBuild": "PASS",
+    "gitDiffCheck": "PASS"
+  },
+  "ocfCoverage": {
+    "totalCompanies": 594,
+    "freshVerifiedStandaloneQ": 560,
+    "freshVerifiedStandaloneQPct": 94.3,
+    "strictConsecutive4Q": 530,
+    "strictConsecutive4QPct": 89.2,
+    "invalid4QAvgCount": 0,
+    "partial1to3Q": 12,
+    "staleStandaloneOcf": 6,
+    "staleStandaloneOcfTickers": [
+      { "ticker": "HCM", "period": "2019-12-31", "ageDays": 2548, "staleOcfUsd": -17386000 },
+      { "ticker": "NBP", "period": "2020-12-31", "ageDays": 2182, "staleOcfUsd": 152258000, "annualProxyUsd": -45949500, "annualProxyPeriod": "2023-12-31" },
+      { "ticker": "TXMD", "period": "2023-03-31", "ageDays": 1362, "staleOcfUsd": -8701000 },
+      { "ticker": "CMMB", "period": "2023-06-30", "ageDays": 1271, "staleOcfUsd": -7486000 },
+      { "ticker": "SCNI", "period": "2023-06-30", "ageDays": 1271, "staleOcfUsd": -2876000 },
+      { "ticker": "EOCN", "period": "2025-12-31", "ageDays": 356, "staleOcfUsd": -1945000 }
+    ],
+    "annualDiv4ProxyOnly": 17,
+    "annualDiv4ProxyLeakIntoOcfQ": 0,
+    "noOcfData": 11
+  },
+  "debtCoverage": {
+    "totalCompanies": 594,
+    "complete": 97,
+    "completePct": 16.3,
+    "completeFresh180d": 90,
+    "completeStale180d": 7,
+    "partialLtOnly": 101,
+    "partialStOnly": 34,
+    "unavailable": 362,
+    "partialOrUnavailableNonNullTotalDebt": 0,
+    "completeNullTotalDebt": 0,
+    "tevaAudit": {
+      "filing": "10-Q",
+      "accession": "0000818686-26-000006",
+      "periodEnd": "2026-09-30",
+      "filedDate": "2026-11-03",
+      "previousErroneousTotalUsd": 32867000000,
+      "previousErrorReason": "Mixed 2017-12-31 LongTermDebt ($28.829B) with 2026-09-30 LongTermDebtCurrent ($4.038B)",
+      "longTermNotesAndLoansUsd": 12680000000,
+      "debtCurrentUsd": 4038000000,
+      "verifiedTotalDebtUsd": 16718000000,
+      "operatingLeaseNoncurrentExcludedUsd": 266000000
+    }
+  },
+  "p0Redlines": {
+    "totalRows": 2688,
+    "budgetGtCashCount": 0,
+    "nonCompletedNonNullRuinPctCount": 0,
+    "assetSalePctNonZeroCount": 0,
+    "srptNct06952686": { "status": "WITHDRAWN", "phase": "PHASE3", "completion": "2030-11-30" }
+  },
+  "tevaScenarios": {
+    "delaySemantics": "once_per_program_current_stage",
+    "baseline": { "budgetUsd": 1838250000, "mctsMeanUsd": 3600507997, "mctsSeUsd": 91500000, "rnpvMeanUsd": 3601212734, "staticRnpvUsd": 3696934914, "ruinMctsPct": 0.0, "ruinRnpvPct": 0.0, "diffMeanUsd": -704737, "diffSeUsd": 310743, "ci95LowUsd": -1313782, "ci95HighUsd": -95692 },
+    "cost": { "budgetUsd": 1838250000, "mctsMeanUsd": 3495213841, "mctsSeUsd": 90480000, "rnpvMeanUsd": 3496659184, "staticRnpvUsd": 3479906883, "ruinMctsPct": 0.0, "ruinRnpvPct": 0.0, "diffMeanUsd": -1445343, "diffSeUsd": 844665, "ci95LowUsd": -3100856, "ci95HighUsd": 210170 },
+    "delay": { "budgetUsd": 1838250000, "mctsMeanUsd": 3385129403, "mctsSeUsd": 86480000, "rnpvMeanUsd": 3385186584, "staticRnpvUsd": 3502411566, "ruinMctsPct": 0.0, "ruinRnpvPct": 0.0, "diffMeanUsd": -57181, "diffSeUsd": 178000, "ci95LowUsd": -406055, "ci95HighUsd": 291692, "previousStackedMctsMeanUsd": 2942947348 },
+    "tight": { "budgetUsd": 919125000, "mctsMeanUsd": 3109235502, "mctsSeUsd": 84780000, "rnpvMeanUsd": 3104594957, "staticRnpvUsd": 3696934914, "ruinMctsPct": 15.3, "ruinRnpvPct": 15.4, "diffMeanUsd": 4640544, "diffSeUsd": 4680926, "ci95LowUsd": -4533902, "ci95HighUsd": 13814991 }
+  },
+  "tasks": [
+    { "id": "R3-T1 / Codex #2", "status": "PASS", "scope": "once-per-program delay semantics across MCTS, Static rNPV, Cash Runway, and Catalyst Timeline" },
+    { "id": "R3-T2 / Codex #3", "status": "PASS", "scope": "independent OCF freshness guard quarantining 6 stale quarters including NBP 2020-12-31" },
+    { "id": "R3-T3 / Codex #1", "status": "PASS", "scope": "model_estimate provenance for Commercial DCF and Pipeline MCTS (never verified)" },
+    { "id": "R3-T4", "status": "PASS", "scope": "same-period SEC debt extraction without zero coercion or double-counting (TEVA $16.718B verified)" },
+    { "id": "R3-T5", "status": "PASS", "scope": "strict structural validation of Watchlist Snapshot v2 and legacy arrays" },
+    { "id": "R3-T6", "status": "PASS", "scope": "strict predictionDate < outcomeKnownDate when timestamps missing" },
+    { "id": "R3-T7", "status": "PASS", "scope": "single missing weekday bar detection and mandatory unverified calendar uncertainty" }
+  ]
+}

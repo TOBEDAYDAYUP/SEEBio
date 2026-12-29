@@ -26,6 +26,9 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
         const excludedRaw = r.excluded_json
           ? JSON.parse(String(r.excluded_json))
           : null;
+        const rightsCoverageRaw = r.rights_coverage_json
+          ? JSON.parse(String(r.rights_coverage_json))
+          : (excludedRaw?.rightsCoverage ?? null);
         scenarios[String(r.scenario)] = {
           modelVersion: r.model_version ? String(r.model_version) : "legacy-v1",
           modelStatus: status,
@@ -48,6 +51,9 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
           rnpvDepletionRatePct: numOrNull(r.rnpv_ruin_pct),
           policyDiffMeanUsd: numOrNull(r.diff_mean_usd),
           policyDiffSeUsd: numOrNull(r.diff_se_usd),
+          delayMonthsApplied: r.scenario === "delay" ? 6 : 0,
+          delayQuartersRounded: r.scenario === "delay" ? 2 : 0,
+          delaySemantics: "once_per_program_current_stage",
           budgetBreakdown: budgetRaw ?? {
             status: r.cash_budget_usd != null ? "ok" : "unavailable_cash",
             cashAvailableUsd: numOrNull(r.cash_available_usd),
@@ -68,11 +74,20 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
             totalTrials: 0,
             excludedInactive: 0,
             excludedHealthyPk: 0,
+            excludedComparatorOrBackground: 0,
+            excludedThirdPartyOwned: 0,
+            excludedVerifiedAssetAssociation: 0,
+            excludedInferredSponsorAssociation: 0,
+            excludedPartneredUnverifiedSplit: 0,
+            excludedUnverifiedOwnership: 0,
             excludedDuplicateStem: 0,
             excludedTruncatedOverCap: 0,
             includedPrograms: 0,
             samples: [],
           },
+          rightsCoverage: rightsCoverageRaw,
+          containsHypotheticalAssumptions: false,
+          hypotheticalProgramCount: 0,
           mctsOptimalAction: String(r.optimal_action),
           programs: JSON.parse(String(r.programs_json)),
         };

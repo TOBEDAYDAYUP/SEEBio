@@ -559,10 +559,340 @@ export function modelCompanyProducts(
 
 export type ScenarioMode = "baseline" | "cost" | "delay" | "tight";
 
+export type RightsEvidenceTier =
+  | "verified_economic_rights"
+  | "verified_asset_association"
+  | "inferred_sponsor_association"
+  | "unknown_economic_rights"
+  | "user_assumption"
+  | "excluded_non_sponsor";
+
+export const VERIFIED_OWNERSHIP_STATUSES = new Set([
+  "co_developed_verified",
+  "co_commercialized_verified",
+  "licensed_verified",
+  "verified_wholly_owned",
+]);
+
+export const NON_ZERO_VALUE_DISCLOSURE =
+  "Excluded assets lack verified economic-rights evidence; exclusion does not imply zero asset value.";
+
+export type HypotheticalRightsOverride = {
+  economicShare: number;
+  costShare: number;
+  basis?: string;
+  territory?: string | null;
+};
+
+export type OwnershipEligibilityCategory =
+  | "eligible"
+  | "comparator_or_background"
+  | "third_party_owned"
+  | "verified_asset_association"
+  | "inferred_sponsor_association"
+  | "partnered_unverified_split"
+  | "unverified_ownership";
+
+export type OwnershipEligibilityResult =
+  | {
+      eligible: true;
+      category: "eligible";
+      reason: null;
+      name: string;
+      canonicalAsset: string;
+      ownershipStatus: string;
+      rightsEvidenceTier: RightsEvidenceTier;
+      evidenceStatus: string;
+      economicShare: number;
+      costShare: number;
+      territory: string | null;
+      partner: string | null;
+      basis: string | null;
+      sourceUrl: string | null;
+      accessionNumber: string | null;
+      disclosureDate: string | null;
+      relevantSection: string | null;
+      isHypotheticalAssumption: boolean;
+    }
+  | {
+      eligible: false;
+      category: Exclude<OwnershipEligibilityCategory, "eligible">;
+      reason: string;
+    };
+
+export function isValidSpecificSourceUrl(url: unknown): url is string {
+  if (typeof url !== "string") return false;
+  const u = url.trim();
+  if (!u.startsWith("https://") && !u.startsWith("http://")) return false;
+  const low = u.toLowerCase();
+  if (low.includes("sec.gov/edgar/browse/") && low.includes("cik=")) return false;
+  if (low.includes("sec.gov/cgi-bin/browse-edgar")) return false;
+  return true;
+}
+
+function isValidShareValue(val: unknown, strictlyPositive: boolean): val is number {
+  if (typeof val !== "number" || !Number.isFinite(val)) return false;
+  return strictlyPositive ? val > 0 && val <= 1 : val >= 0 && val <= 1;
+}
+
+/**
+ * Shared fail-closed ownership eligibility validator (exact parity with
+ * scripts/precompute-mcts.py:evaluate_trial_ownership_eligibility).
+ */
+export function evaluateTrialOwnershipEligibility(
+  trial: Pick<RegistryTrial, "id" | "ownershipAudit">,
+  hypotheticalRightsOverrides?: Record<string, HypotheticalRightsOverride>,
+): OwnershipEligibilityResult {
+  const oa = trial.ownershipAudit;
+  if (!oa || typeof oa !== "object") {
+    return {
+      eligible: false,
+      category: "unverified_ownership",
+      reason: "ownership:missing_audit",
+    };
+  }
+
+  // Optional strictly separated user-supplied hypothetical assumption (never default / never precomputed)
+  if (hypotheticalRightsOverrides && typeof hypotheticalRightsOverrides === "object") {
+    const exclR = oa.exclusionReason || "";
+    const isNonSponsorOnly =
+      exclR === "comparator_or_background_only" ||
+      exclR === "no_drug_biological_interventions" ||
+      exclR === "third_party_owned" ||
+      oa.trialRightsTier === "excluded_non_sponsor";
+    if (!isNonSponsorOnly) {
+      const assocIv = (oa.interventions || []).find(
+        (iv) =>
+          iv &&
+          iv.armRole === "experimental" &&
+          iv.rightsEvidenceTier !== "excluded_non_sponsor",
+      );
+      const ovKey =
+        (trial.id && Object.prototype.hasOwnProperty.call(hypotheticalRightsOverrides, trial.id)
+          ? trial.id
+          : null) ??
+        (assocIv?.canonicalAsset &&
+        Object.prototype.hasOwnProperty.call(
+          hypotheticalRightsOverrides,
+          assocIv.canonicalAsset,
+        )
+          ? assocIv.canonicalAsset
+          : null);
+      if (ovKey !== null) {
+        const ov = hypotheticalRightsOverrides[ovKey];
+        if (
+          ov &&
+          isValidShareValue(ov.economicShare, true) &&
+          isValidShareValue(ov.costShare, false) &&
+          assocIv &&
+          typeof assocIv.name === "string" &&
+          assocIv.name.trim() &&
+          typeof assocIv.canonicalAsset === "string" &&
+          assocIv.canonicalAsset.trim()
+        ) {
+          return {
+            eligible: true,
+            category: "eligible",
+            reason: null,
+            name: assocIv.name.trim(),
+            canonicalAsset: assocIv.canonicalAsset.trim(),
+            ownershipStatus: "user_assumption_override",
+            rightsEvidenceTier: "user_assumption",
+            evidenceStatus: "user_assumption",
+            economicShare: ov.economicShare,
+            costShare: ov.costShare,
+            territory: ov.territory ?? assocIv.territory ?? null,
+            partner: assocIv.partner ?? null,
+            basis: ov.basis || "Hypothetical user-supplied economic rights assumption.",
+            sourceUrl: null,
+            accessionNumber: null,
+            disclosureDate: null,
+            relevantSection: null,
+            isHypotheticalAssumption: true,
+          };
+        }
+      }
+    }
+  }
+
+  if (oa.eligibleForValuation !== true) {
+    const reason = oa.exclusionReason || "unverified_ownership";
+    if (
+      reason === "comparator_or_background_only" ||
+      reason === "no_drug_biological_interventions"
+    ) {
+      return {
+        eligible: false,
+        category: "comparator_or_background",
+        reason: `ownership:${reason}`,
+      };
+    }
+    if (reason === "third_party_owned") {
+      return {
+        eligible: false,
+        category: "third_party_owned",
+        reason: `ownership:${reason}`,
+      };
+    }
+    if (
+      reason === "verified_asset_association_only" ||
+      oa.trialRightsTier === "verified_asset_association"
+    ) {
+      return {
+        eligible: false,
+        category: "verified_asset_association",
+        reason: `ownership:${reason}`,
+      };
+    }
+    if (
+      reason === "inferred_sponsor_association_only" ||
+      oa.trialRightsTier === "inferred_sponsor_association"
+    ) {
+      return {
+        eligible: false,
+        category: "inferred_sponsor_association",
+        reason: `ownership:${reason}`,
+      };
+    }
+    if (reason === "partnered_unverified_split") {
+      return {
+        eligible: false,
+        category: "partnered_unverified_split",
+        reason: `ownership:${reason}`,
+      };
+    }
+    return {
+      eligible: false,
+      category: "unverified_ownership",
+      reason: `ownership:${reason}`,
+    };
+  }
+
+  const sel = oa.selected;
+  if (
+    !sel ||
+    typeof sel !== "object" ||
+    sel.eligibleForValuation !== true ||
+    typeof sel.name !== "string" ||
+    !sel.name.trim() ||
+    typeof sel.canonicalAsset !== "string" ||
+    !sel.canonicalAsset.trim()
+  ) {
+    return {
+      eligible: false,
+      category: "unverified_ownership",
+      reason: "ownership:missing_or_invalid_selected",
+    };
+  }
+
+  if (sel.rightsEvidenceTier !== "verified_economic_rights") {
+    const tier = sel.rightsEvidenceTier || "missing";
+    const category: Exclude<OwnershipEligibilityCategory, "eligible"> =
+      tier === "verified_asset_association"
+        ? "verified_asset_association"
+        : tier === "inferred_sponsor_association"
+          ? "inferred_sponsor_association"
+          : "unverified_ownership";
+    return {
+      eligible: false,
+      category,
+      reason: `ownership:unverified_evidence_tier:${tier}`,
+    };
+  }
+
+  if (sel.evidenceStatus !== "verified") {
+    return {
+      eligible: false,
+      category: "unverified_ownership",
+      reason: "ownership:unverified_evidence_status",
+    };
+  }
+
+  if (!sel.ownershipStatus || !VERIFIED_OWNERSHIP_STATUSES.has(sel.ownershipStatus)) {
+    return {
+      eligible: false,
+      category: "unverified_ownership",
+      reason: `ownership:unverified_status:${sel.ownershipStatus || "missing"}`,
+    };
+  }
+
+  if (!isValidSpecificSourceUrl(sel.sourceUrl)) {
+    return {
+      eligible: false,
+      category: "unverified_ownership",
+      reason: "ownership:invalid_source_url",
+    };
+  }
+
+  if (!isValidShareValue(sel.economicShare, true)) {
+    return {
+      eligible: false,
+      category: "unverified_ownership",
+      reason: "ownership:invalid_economic_share",
+    };
+  }
+
+  if (!isValidShareValue(sel.costShare, false)) {
+    return {
+      eligible: false,
+      category: "unverified_ownership",
+      reason: "ownership:invalid_cost_share",
+    };
+  }
+
+  return {
+    eligible: true,
+    category: "eligible",
+    reason: null,
+    name: sel.name.trim(),
+    canonicalAsset: sel.canonicalAsset.trim(),
+    ownershipStatus: sel.ownershipStatus,
+    rightsEvidenceTier: "verified_economic_rights",
+    evidenceStatus: "verified",
+    economicShare: sel.economicShare,
+    costShare: sel.costShare,
+    territory: sel.territory ?? null,
+    partner: sel.partner ?? null,
+    basis: sel.basis ?? null,
+    sourceUrl: sel.sourceUrl.trim(),
+    accessionNumber: sel.accessionNumber ?? null,
+    disclosureDate: sel.disclosureDate ?? null,
+    relevantSection: sel.relevantSection ?? null,
+    isHypotheticalAssumption: false,
+  };
+}
+
+export type RightsCoverageSummary = {
+  totalActiveNonPkTrials: number;
+  verifiedEconomicRightsTrials: number;
+  verifiedAssetAssociationTrials: number;
+  inferredSponsorAssociationTrials: number;
+  unknownEconomicRightsTrials: number;
+  excludedComparatorOrThirdPartyTrials: number;
+  includedUniquePrograms: number;
+  valuationCoveragePct: number | null;
+  sponsorAssociatedUnverifiedTrials: number;
+  exclusionDisclosure: string;
+};
+
 export type PipelineProgramModel = {
   id: string;
   label: string;
   trialId: string;
+  canonicalAsset?: string | null;
+  ownershipStatus?: string | null;
+  rightsEvidenceTier?: RightsEvidenceTier | null;
+  evidenceStatus?: string | null;
+  economicShare?: number | null;
+  costShare?: number | null;
+  territory?: string | null;
+  partner?: string | null;
+  ownershipBasis?: string | null;
+  ownershipSourceUrl?: string | null;
+  accessionNumber?: string | null;
+  disclosureDate?: string | null;
+  relevantSection?: string | null;
+  isHypotheticalAssumption?: boolean;
   archetype: ArchetypeSpec;
   stage: number; // 0: Ph1, 1: Ph2, 2: Ph3, 3: Reg/Approval
   stageLabel: string;
@@ -581,18 +911,23 @@ export type PipelineProgramModel = {
 export type ModelStatus =
   | "completed"
   | "no_active_programs"
+  | "unverified_pipeline_rights"
   | "unavailable_cash"
   | "stale_cash"
+  | "uncertain_cash_basis"
   | "data_anomaly"
   | "not_covered";
 
-export const MODEL_VERSION = "p0-v2";
+export const MODEL_VERSION = "p0-v4";
 export const DEFAULT_RD_ALLOCATION_RATIO = 0.45;
 export const CASH_STALE_THRESHOLD_DAYS = 180;
 
 export type RdBudgetBreakdown = {
-  status: "ok" | "unavailable_cash" | "data_anomaly";
+  status: "ok" | "unavailable_cash" | "uncertain_cash_basis" | "data_anomaly";
   cashAvailableUsd: number | null;
+  cashReportedUsd?: number | null;
+  cashBasis?: string | null;
+  cashBasisUncertain?: boolean;
   cashDate: string | null;
   cashPeriod: string | null;
   cashAgeDays: number | null;
@@ -611,9 +946,16 @@ export type ExcludedProgramsSummary = {
   totalTrials: number;
   excludedInactive: number;
   excludedHealthyPk: number;
+  excludedComparatorOrBackground?: number;
+  excludedThirdPartyOwned?: number;
+  excludedVerifiedAssetAssociation?: number;
+  excludedInferredSponsorAssociation?: number;
+  excludedPartneredUnverifiedSplit?: number;
+  excludedUnverifiedOwnership?: number;
   excludedDuplicateStem: number;
   excludedTruncatedOverCap: number;
   includedPrograms: number;
+  rightsCoverage?: RightsCoverageSummary;
   samples: { id: string; reason: string }[];
 };
 
@@ -755,6 +1097,7 @@ export function stepLedgerOnce(
     stageDurationQ: [number, number, number, number];
     stagePos: [number, number, number, number];
     payout: number;
+    initialStage?: number;
   }[],
   drawFn: (i: number, k: number, p: number) => boolean,
   params: {
@@ -781,10 +1124,14 @@ export function stepLedgerOnce(
   let valuationIncome = 0;
   if (!ruined && action >= 0) {
     const k = jobs[action][0];
-    cost = programs[action].stageCostUsd[k] * params.costMult;
+    const prog = programs[action];
+    const applyDelay =
+      params.delayAddQ > 0 &&
+      (prog.initialStage !== undefined ? k === prog.initialStage : s.q === 0);
+    cost = prog.stageCostUsd[k] * params.costMult;
     jobs[action] = [
       k,
-      programs[action].stageDurationQ[k] + params.delayAddQ,
+      prog.stageDurationQ[k] + (applyDelay ? params.delayAddQ : 0),
     ];
   }
   for (let i = 0; i < jobs.length; i++) {
@@ -831,6 +1178,11 @@ export type CompanyValuationSummary = {
   pipelineRnpvPolicyMeanUsd: number | null;
   pipelineRnpvPolicySeUsd: number | null;
   pipelineStaticRnpvUsd: number | null;
+  fixedPolicyStressedMeanUsd?: number | null;
+  costIncreasePctApplied?: number;
+  delayMonthsApplied?: number;
+  delayQuartersRounded?: number;
+  delaySemantics?: "once_per_program_current_stage";
   cashBudgetUsd: number | null;
   cashDepletionRatePct: number | null;
   rnpvDepletionRatePct: number | null;
@@ -838,6 +1190,9 @@ export type CompanyValuationSummary = {
   policyDiffSeUsd: number | null;
   budgetBreakdown: RdBudgetBreakdown;
   excludedPrograms: ExcludedProgramsSummary;
+  rightsCoverage?: RightsCoverageSummary;
+  containsHypotheticalAssumptions?: boolean;
+  hypotheticalProgramCount?: number;
   mctsOptimalAction: string;
   programs: PipelineProgramModel[];
 };
@@ -940,6 +1295,40 @@ function mulberry32(seed: number) {
   };
 }
 
+/**
+ * Stress fixed future revenue/cost present values accurately.
+ * Cost multiplier is applied STRICTLY to future cost cash flows (never to net NPV).
+ * Delay shifts revenue discounting continuously by `delayMonths / 12` years.
+ */
+export function stressFixedCashFlows(params: {
+  revenuePvUsd: number;
+  costPvUsd: number;
+  costIncreasePct: number;
+  delayMonths: number;
+  discountRate: number;
+}): {
+  baseNpvUsd: number;
+  stressedRevenuePvUsd: number;
+  stressedCostPvUsd: number;
+  stressedNpvUsd: number;
+  deltaUsd: number;
+} {
+  const costMult = 1 + Math.max(0, params.costIncreasePct) / 100;
+  const delayYears = Math.max(0, params.delayMonths) / 12;
+  const rate = Math.max(0, params.discountRate);
+  const baseNpvUsd = params.revenuePvUsd - params.costPvUsd;
+  const stressedRevenuePvUsd = params.revenuePvUsd * Math.pow(1 + rate, -delayYears);
+  const stressedCostPvUsd = params.costPvUsd * costMult;
+  const stressedNpvUsd = stressedRevenuePvUsd - stressedCostPvUsd;
+  return {
+    baseNpvUsd,
+    stressedRevenuePvUsd,
+    stressedCostPvUsd,
+    stressedNpvUsd,
+    deltaUsd: stressedNpvUsd - baseNpvUsd,
+  };
+}
+
 export function runCompanyMcts(
   company: PublicCompany,
   trials: RegistryTrial[],
@@ -955,6 +1344,12 @@ export function runCompanyMcts(
     externalFinancingUsd?: number;
     assetSalePct?: number;
     allowStaleCash?: boolean;
+    /** Explicit cost stress %; overrides scenario==="cost" default (no double-stressing). */
+    costIncreasePct?: number;
+    /** Explicit trial delay in months; rounded to nearest quarter for discrete MCTS (no double-stressing). */
+    delayMonths?: number;
+    /** Optional strictly separated user-supplied hypothetical rights overrides (never default). */
+    hypotheticalRightsOverrides?: Record<string, HypotheticalRightsOverride>;
   } = {},
 ): CompanyValuationSummary {
   const scenario = opts.scenario ?? "baseline";
@@ -976,23 +1371,45 @@ export function runCompanyMcts(
     0,
   );
 
-  const costMult = scenario === "cost" ? 1.35 : 1.0;
-  const delayAddQ = scenario === "delay" ? 2 : 0;
+  const effectiveCostIncreasePct =
+    opts.costIncreasePct !== undefined
+      ? Math.max(0, opts.costIncreasePct)
+      : scenario === "cost"
+        ? 35
+        : 0;
+  const effectiveDelayMonths =
+    opts.delayMonths !== undefined
+      ? Math.max(0, opts.delayMonths)
+      : scenario === "delay"
+        ? 6
+        : 0;
+  const costMult = 1 + effectiveCostIncreasePct / 100;
+  const delayAddQ = Math.round(effectiveDelayMonths / 3);
   const tightMult = scenario === "tight" ? 0.5 : 1.0;
 
+  const cashBasisUncertain = company.financials?.cashBasisUncertain === true;
+  const cashForBudget = cashBasisUncertain
+    ? null
+    : company.financials?.cashAvailableUsd !== undefined &&
+        company.financials?.cashAvailableUsd !== null
+      ? company.financials.cashAvailableUsd
+      : (company.financials?.cashUsd ?? null);
   const freshness = assessCashFreshness(
     company.financials?.cashDate ?? null,
     asOf,
     CASH_STALE_THRESHOLD_DAYS,
   );
-  const budgetCalc = computeRdBudget(company.financials?.cashUsd ?? null, {
+  const budgetCalc = computeRdBudget(cashForBudget, {
     allocationRatio: opts.allocationRatio ?? DEFAULT_RD_ALLOCATION_RATIO,
     externalFinancingUsd: opts.externalFinancingUsd ?? 0,
     tightMultiplier: tightMult,
   });
   const budgetBreakdown: RdBudgetBreakdown = {
-    status: budgetCalc.status,
-    cashAvailableUsd: budgetCalc.cashAvailableUsd,
+    status: cashBasisUncertain ? "uncertain_cash_basis" : budgetCalc.status,
+    cashAvailableUsd: cashBasisUncertain ? null : budgetCalc.cashAvailableUsd,
+    cashReportedUsd: company.financials?.cashUsd ?? null,
+    cashBasis: company.financials?.cashBasis ?? null,
+    cashBasisUncertain,
     cashDate: company.financials?.cashDate ?? null,
     cashPeriod: company.financials?.cashPeriod ?? company.financials?.period ?? null,
     cashAgeDays: freshness.ageDays,
@@ -1004,11 +1421,13 @@ export function runCompanyMcts(
     baseBudgetUsd: budgetCalc.baseBudgetUsd,
     budgetUsd: budgetCalc.budgetUsd,
     assetSalePct,
-    note: freshness.futureDisclosure
-      ? `Cash report date (${freshness.cashDate}) is after as-of (${asOf}); rejected.`
-      : freshness.isStale && freshness.ageDays !== null
-        ? `Cash report is ${freshness.ageDays} days old (> ${CASH_STALE_THRESHOLD_DAYS}d threshold).`
-        : budgetCalc.note,
+    note: cashBasisUncertain
+      ? "Cash reporting basis (unrestricted vs restricted) could not be verified for this period; simulation paused."
+      : freshness.futureDisclosure
+        ? `Cash report date (${freshness.cashDate}) is after as-of (${asOf}); rejected.`
+        : freshness.isStale && freshness.ageDays !== null
+          ? `Cash report is ${freshness.ageDays} days old (> ${CASH_STALE_THRESHOLD_DAYS}d threshold).`
+          : budgetCalc.note,
   };
 
   const horizon = 32;
@@ -1017,15 +1436,24 @@ export function runCompanyMcts(
     Math.pow(1 + rate, -q / 4),
   );
 
-  // Strictly filter to ACTIVE interventional trials (no COMPLETED / TERMINATED / WITHDRAWN / SUSPENDED / healthy PK)
+  // Strictly filter to ACTIVE interventional trials with fail-closed ownership verification (Round 4.2 P0)
   let excludedInactive = 0;
   let excludedHealthyPk = 0;
+  let excludedComparatorOrBackground = 0;
+  let excludedThirdPartyOwned = 0;
+  let excludedVerifiedAssetAssociation = 0;
+  let excludedInferredSponsorAssociation = 0;
+  let excludedPartneredUnverifiedSplit = 0;
+  let excludedUnverifiedOwnership = 0;
   const excludedSamples: { id: string; reason: string }[] = [];
   const pushExcluded = (id: string, reason: string) => {
     if (excludedSamples.length < 40) excludedSamples.push({ id, reason });
   };
 
-  const eligibleTrials: RegistryTrial[] = [];
+  const eligibleEntries: {
+    trial: RegistryTrial;
+    check: Extract<OwnershipEligibilityResult, { eligible: true }>;
+  }[] = [];
   for (const t of trials) {
     if (!ACTIVE_STATUSES.has(t.status)) {
       excludedInactive++;
@@ -1037,13 +1465,34 @@ export function runCompanyMcts(
       pushExcluded(t.id, "healthy_volunteer_pk");
       continue;
     }
-    eligibleTrials.push(t);
+    const check = evaluateTrialOwnershipEligibility(
+      t,
+      opts.hypotheticalRightsOverrides,
+    );
+    if (!check.eligible) {
+      if (check.category === "comparator_or_background") {
+        excludedComparatorOrBackground++;
+      } else if (check.category === "third_party_owned") {
+        excludedThirdPartyOwned++;
+      } else if (check.category === "verified_asset_association") {
+        excludedVerifiedAssetAssociation++;
+      } else if (check.category === "inferred_sponsor_association") {
+        excludedInferredSponsorAssociation++;
+      } else if (check.category === "partnered_unverified_split") {
+        excludedPartneredUnverifiedSplit++;
+      } else {
+        excludedUnverifiedOwnership++;
+      }
+      pushExcluded(t.id, check.reason);
+      continue;
+    }
+    eligibleEntries.push({ trial: t, check });
   }
-  const sortedTrials = eligibleTrials.slice().sort((a, b) => {
-    const stB = parseStage(b.phase, b.status);
-    const stA = parseStage(a.phase, a.status);
+  const sortedEntries = eligibleEntries.slice().sort((a, b) => {
+    const stB = parseStage(b.trial.phase, b.trial.status);
+    const stA = parseStage(a.trial.phase, a.trial.status);
     if (stB !== stA) return stB - stA;
-    return b.date.localeCompare(a.date);
+    return b.trial.date.localeCompare(a.trial.date);
   });
 
   const seenIntervention = new Set<string>();
@@ -1053,18 +1502,32 @@ export function runCompanyMcts(
     id: string;
     label: string;
     trialId: string;
+    canonicalAsset: string;
+    ownershipStatus: string;
+    rightsEvidenceTier: RightsEvidenceTier;
+    evidenceStatus: string;
+    economicShare: number;
+    costShare: number;
+    territory: string | null;
+    partner: string | null;
+    ownershipBasis: string | null;
+    ownershipSourceUrl: string | null;
+    accessionNumber: string | null;
+    disclosureDate: string | null;
+    relevantSection: string | null;
+    isHypotheticalAssumption: boolean;
     arch: ArchetypeSpec;
     stage: number;
     payout: number;
     peakSales: number;
   }[] = [];
 
-  for (const t of sortedTrials) {
-    const iv = selectLeadIntervention(t);
-    const key = normalizeProgramStem(iv) || iv.toLowerCase();
+  for (const { trial: t, check } of sortedEntries) {
+    const iv = check.name;
+    const key = check.canonicalAsset;
     if (seenIntervention.has(key)) {
       excludedDuplicateStem++;
-      pushExcluded(t.id, `duplicate_stem:${key}`);
+      pushExcluded(t.id, `duplicate_canonical:${key}`);
       continue;
     }
     seenIntervention.add(key);
@@ -1073,15 +1536,27 @@ export function runCompanyMcts(
       pushExcluded(t.id, "truncated_over_cap_16");
       continue;
     }
-    const arch = classifyArchetype(
+    const baseArch = classifyArchetype(
       `${t.title} ${t.conditions.join(" ")} ${iv}`,
       "NDA",
     );
+    const econShare = check.economicShare;
+    const costShare = check.costShare;
+    const arch: ArchetypeSpec = {
+      ...baseArch,
+      stageCostUsd: baseArch.stageCostUsd.map((c) => c * costShare) as [
+        number,
+        number,
+        number,
+        number,
+      ],
+    };
     const stage = parseStage(t.phase, t.status);
     const peakSales =
       arch.eligiblePatients *
       (arch.treatedSharePct / 100) *
-      arch.annualPriceUsd;
+      arch.annualPriceUsd *
+      econShare;
     const payout = tenYearDcf(
       peakSales,
       arch.marginPct,
@@ -1093,6 +1568,20 @@ export function runCompanyMcts(
       id: t.id,
       label: `${iv} (${t.conditions[0] || t.id})`,
       trialId: t.id,
+      canonicalAsset: key,
+      ownershipStatus: check.ownershipStatus,
+      rightsEvidenceTier: check.rightsEvidenceTier,
+      evidenceStatus: check.evidenceStatus,
+      economicShare: econShare,
+      costShare,
+      territory: check.territory,
+      partner: check.partner,
+      ownershipBasis: check.basis,
+      ownershipSourceUrl: check.sourceUrl,
+      accessionNumber: check.accessionNumber,
+      disclosureDate: check.disclosureDate,
+      relevantSection: check.relevantSection,
+      isHypotheticalAssumption: check.isHypotheticalAssumption,
       arch,
       stage,
       payout,
@@ -1100,13 +1589,56 @@ export function runCompanyMcts(
     });
   }
 
+  const verifiedEligibleTrialsCount = eligibleEntries.filter(
+    (e) => !e.check.isHypotheticalAssumption,
+  ).length;
+  const hypotheticalProgramCount = rawPrograms.filter(
+    (p) => p.isHypotheticalAssumption,
+  ).length;
+  const containsHypotheticalAssumptions = hypotheticalProgramCount > 0;
+  const unknownEconomicRightsTrials =
+    excludedPartneredUnverifiedSplit + excludedUnverifiedOwnership;
+  const sponsorAssociatedUnverifiedTrials =
+    excludedVerifiedAssetAssociation + excludedInferredSponsorAssociation;
+  const totalActiveNonPkTrials =
+    eligibleEntries.length +
+    excludedComparatorOrBackground +
+    excludedThirdPartyOwned +
+    sponsorAssociatedUnverifiedTrials +
+    unknownEconomicRightsTrials;
+  const rightsCoverage: RightsCoverageSummary = {
+    totalActiveNonPkTrials,
+    verifiedEconomicRightsTrials: verifiedEligibleTrialsCount,
+    verifiedAssetAssociationTrials: excludedVerifiedAssetAssociation,
+    inferredSponsorAssociationTrials: excludedInferredSponsorAssociation,
+    unknownEconomicRightsTrials,
+    excludedComparatorOrThirdPartyTrials:
+      excludedComparatorOrBackground + excludedThirdPartyOwned,
+    includedUniquePrograms: rawPrograms.length,
+    valuationCoveragePct:
+      totalActiveNonPkTrials > 0
+        ? Number(
+            ((verifiedEligibleTrialsCount / totalActiveNonPkTrials) * 100).toFixed(1),
+          )
+        : null,
+    sponsorAssociatedUnverifiedTrials,
+    exclusionDisclosure: NON_ZERO_VALUE_DISCLOSURE,
+  };
+
   const excludedPrograms: ExcludedProgramsSummary = {
     totalTrials: trials.length,
     excludedInactive,
     excludedHealthyPk,
+    excludedComparatorOrBackground,
+    excludedThirdPartyOwned,
+    excludedVerifiedAssetAssociation,
+    excludedInferredSponsorAssociation,
+    excludedPartneredUnverifiedSplit,
+    excludedUnverifiedOwnership,
     excludedDuplicateStem,
     excludedTruncatedOverCap,
     includedPrograms: rawPrograms.length,
+    rightsCoverage,
     samples: excludedSamples,
   };
 
@@ -1139,10 +1671,19 @@ export function runCompanyMcts(
     policyDiffSeUsd: null,
     budgetBreakdown,
     excludedPrograms,
+    rightsCoverage,
+    containsHypotheticalAssumptions: false,
+    hypotheticalProgramCount: 0,
     mctsOptimalAction: optimalAction,
     programs: [],
   });
 
+  if (cashBasisUncertain) {
+    return makeNonCompleted(
+      "uncertain_cash_basis",
+      "Cash reporting basis (unrestricted vs restricted cash) could not be verified for this period.",
+    );
+  }
   if (budgetCalc.status === "data_anomaly") {
     return makeNonCompleted(
       "data_anomaly",
@@ -1170,6 +1711,16 @@ export function runCompanyMcts(
     );
   }
   if (!rawPrograms.length) {
+    const unverifiedRightsCount =
+      sponsorAssociatedUnverifiedTrials + unknownEconomicRightsTrials;
+    if (unverifiedRightsCount > 0) {
+      return makeNonCompleted(
+        "unverified_pipeline_rights",
+        `${unverifiedRightsCount} active non-PK clinical trial(s) excluded pending verified economic rights; exclusion does not imply zero asset value.`,
+        null,
+        "Simulation paused — unverified pipeline economic rights",
+      );
+    }
     return makeNonCompleted(
       "no_active_programs",
       "No active deduplicated interventional trials after filtering.",
@@ -1196,7 +1747,7 @@ export function runCompanyMcts(
       if (q >= limit) return [-cost, 0];
       cost += surv * prog.arch.stageCostUsd[k] * costMult * df[q];
       surv *= prog.arch.stagePos[k];
-      q += prog.arch.stageDurationQ[k] + delayAddQ;
+      q += prog.arch.stageDurationQ[k] + (k === prog.stage ? delayAddQ : 0);
     }
     const prob = q <= limit ? surv : 0;
     return [prob * prog.payout * df[Math.min(q, limit)] - cost, prob];
@@ -1216,6 +1767,7 @@ export function runCompanyMcts(
     stageDurationQ: p.arch.stageDurationQ,
     stagePos: p.arch.stagePos,
     payout: p.payout,
+    initialStage: p.stage,
   }));
   const ledgerParams = {
     overhead: quarterlyOverhead,
@@ -1260,7 +1812,9 @@ export function runCompanyMcts(
       if (a < 0) continue;
       const k = s.jobs[a][0];
       const cost = rawPrograms[a].arch.stageCostUsd[k] * costMult;
-      const durQ = rawPrograms[a].arch.stageDurationQ[k] + delayAddQ;
+      const durQ =
+        rawPrograms[a].arch.stageDurationQ[k] +
+        (k === rawPrograms[a].stage ? delayAddQ : 0);
       // Overhead survival reserve ensures fair benchmark without suicidal 1-quarter insolvency
       const reserve = quarterlyOverhead * Math.min(durQ, horizon - s.q);
       if (cost + reserve > s.cash) continue;
@@ -1409,8 +1963,51 @@ export function runCompanyMcts(
   const rootSearch = chooseMcts(initial, scaleRef);
 
   // Run paired CRN comparison paths for MCTS vs fair cash-constrained Static rNPV policy
+  // plus fixed baseline policy (costMult=1, delayAddQ=0 decision rule) evaluated under stress.
+  const baseAnalyticProgram = (
+    idx: number,
+    fromStage: number,
+    fromQ: number,
+    limit: number,
+  ): [number, number] => {
+    const prog = rawPrograms[idx];
+    let cost = 0;
+    let surv = 1;
+    let q = fromQ;
+    for (let k = fromStage; k < 4; k++) {
+      if (q >= limit) return [-cost, 0];
+      cost += surv * prog.arch.stageCostUsd[k] * df[q];
+      surv *= prog.arch.stagePos[k];
+      q += prog.arch.stageDurationQ[k];
+    }
+    const prob = q <= limit ? surv : 0;
+    return [prob * prog.payout * df[Math.min(q, limit)] - cost, prob];
+  };
+  const fixedBaseChoice = (s: SimState): number => {
+    const acts = legalActions(s);
+    let bestA = -1;
+    let bestV = 0;
+    for (const a of acts) {
+      if (a < 0) continue;
+      const k = s.jobs[a][0];
+      const cost = rawPrograms[a].arch.stageCostUsd[k] * costMult;
+      const durQ =
+        rawPrograms[a].arch.stageDurationQ[k] +
+        (k === rawPrograms[a].stage ? delayAddQ : 0);
+      const reserve = quarterlyOverhead * Math.min(durQ, horizon - s.q);
+      if (cost + reserve > s.cash) continue;
+      const [v] = baseAnalyticProgram(a, k, s.q, horizon);
+      if (v > bestV) {
+        bestV = v;
+        bestA = a;
+      }
+    }
+    return bestA;
+  };
+  const isStressed = effectiveCostIncreasePct > 0 || delayAddQ > 0;
   const mctsVals: number[] = [];
   const rnpvVals: number[] = [];
+  const fixedStressVals: number[] = [];
   const diffVals: number[] = [];
   let mctsDepleted = 0;
   let rnpvDepleted = 0;
@@ -1428,6 +2025,18 @@ export function runCompanyMcts(
     }
     if (sR.ruined) rnpvDepleted++;
     rnpvVals.push(valR);
+
+    if (isStressed) {
+      let sF = initial;
+      let valF = 0;
+      while (!sF.ruined && sF.q < horizon) {
+        const a = fixedBaseChoice(sF);
+        const [ns, r] = stepState(sF, a, dr);
+        valF += r;
+        sF = ns;
+      }
+      fixedStressVals.push(valF);
+    }
 
     let sM = initial;
     let valM = 0;
@@ -1457,6 +2066,7 @@ export function runCompanyMcts(
   const mctsSe = seOf(mctsVals, mctsMean);
   const rnpvMean = meanOf(rnpvVals);
   const rnpvSe = seOf(rnpvVals, rnpvMean);
+  const fixedPolicyStressedMeanUsd = isStressed ? meanOf(fixedStressVals) : rnpvMean;
   const diffMean = meanOf(diffVals);
   const diffSe = seOf(diffVals, diffMean);
   const sortedM = mctsVals.slice().sort((a, b) => a - b);
@@ -1483,6 +2093,11 @@ export function runCompanyMcts(
     pipelineRnpvPolicyMeanUsd: rnpvMean,
     pipelineRnpvPolicySeUsd: rnpvSe,
     pipelineStaticRnpvUsd: staticAnalyticRnpvUsd,
+    fixedPolicyStressedMeanUsd,
+    costIncreasePctApplied: effectiveCostIncreasePct,
+    delayMonthsApplied: effectiveDelayMonths,
+    delayQuartersRounded: delayAddQ,
+    delaySemantics: "once_per_program_current_stage",
     cashBudgetUsd,
     cashDepletionRatePct: (mctsDepleted / nPaths) * 100,
     rnpvDepletionRatePct: (rnpvDepleted / nPaths) * 100,
@@ -1490,6 +2105,9 @@ export function runCompanyMcts(
     policyDiffSeUsd: diffSe,
     budgetBreakdown,
     excludedPrograms,
+    rightsCoverage,
+    containsHypotheticalAssumptions,
+    hypotheticalProgramCount,
     mctsOptimalAction,
     programs: rawPrograms.map((p, i) => {
       const visits = rootSearch.visits[i] ?? 0;
@@ -1497,6 +2115,20 @@ export function runCompanyMcts(
         id: p.id,
         label: p.label,
         trialId: p.trialId,
+        canonicalAsset: p.canonicalAsset,
+        ownershipStatus: p.ownershipStatus,
+        rightsEvidenceTier: p.rightsEvidenceTier,
+        evidenceStatus: p.evidenceStatus,
+        economicShare: p.economicShare,
+        costShare: p.costShare,
+        territory: p.territory,
+        partner: p.partner,
+        ownershipBasis: p.ownershipBasis,
+        ownershipSourceUrl: p.ownershipSourceUrl,
+        accessionNumber: p.accessionNumber,
+        disclosureDate: p.disclosureDate,
+        relevantSection: p.relevantSection,
+        isHypotheticalAssumption: p.isHypotheticalAssumption,
         archetype: p.arch,
         stage: p.stage,
         stageLabel: STAGE_NAMES[p.stage],

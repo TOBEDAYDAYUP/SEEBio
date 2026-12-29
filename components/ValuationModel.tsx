@@ -150,13 +150,21 @@ function ValuationResults({
   const budget = canRunDeep ? requestedBudget : Math.min(requestedBudget, 2048);
   const [forceLive, setForceLive] = useState(false);
   const [allowStaleCash, setAllowStaleCash] = useState(false);
+  const [customCostPct, setCustomCostPct] = useState<number | undefined>(undefined);
+  const [customDelayMo, setCustomDelayMo] = useState<number | undefined>(undefined);
+  const effectiveCostPct =
+    customCostPct !== undefined ? customCostPct : scenario === "cost" ? 35 : 0;
+  const effectiveDelayMo =
+    customDelayMo !== undefined ? customDelayMo : scenario === "delay" ? 6 : 0;
   const modeledProducts = useMemo(
     () => modelCompanyProducts(company, asOf, ratePct / 100),
     [company, asOf, ratePct],
   );
 
+  const hasCustomStress =
+    customCostPct !== undefined || customDelayMo !== undefined;
   const stored =
-    !forceLive && !allowStaleCash && ratePct === 10
+    !forceLive && !allowStaleCash && !hasCustomStress && ratePct === 10
       ? precomputed[scenario]
       : undefined;
 
@@ -170,6 +178,8 @@ function ValuationResults({
       seed: 42,
       asOf,
       allowStaleCash,
+      costIncreasePct: customCostPct,
+      delayMonths: customDelayMo,
     });
   }, [
     stored,
@@ -181,6 +191,8 @@ function ValuationResults({
     budget,
     asOf,
     allowStaleCash,
+    customCostPct,
+    customDelayMo,
   ]);
 
   const mcts = stored ?? liveMcts!;
@@ -366,6 +378,8 @@ function ValuationResults({
     completed: `${mcts.paths.toLocaleString("en-US")} Scenarios`,
     unavailable_cash: "Unavailable Cash",
     stale_cash: "Stale Cash (>180d)",
+    uncertain_cash_basis: "Uncertain Cash Basis",
+    unverified_pipeline_rights: "Unverified Pipeline Rights",
     data_anomaly: "Data Anomaly",
     no_active_programs: "No Active Programs",
     not_covered: "Not Covered",
@@ -399,6 +413,17 @@ function ValuationResults({
         mcts={mcts}
         marketPrice={marketPrice}
         marketPriceDate={marketPriceDate}
+        allowStaleCash={allowStaleCash}
+        costIncreasePct={effectiveCostPct}
+        delayMonths={effectiveDelayMo}
+        onCostIncreaseChange={(pct) => setCustomCostPct(pct)}
+        onDelayMonthsChange={(mo) => setCustomDelayMo(mo)}
+        onResetStress={() => {
+          setCustomCostPct(undefined);
+          setCustomDelayMo(undefined);
+          setScenario("baseline");
+          setForceLive(false);
+        }}
       />
 
       <div className="kpigrid">
@@ -501,11 +526,15 @@ function ValuationResults({
             What-if scenario
             <select
               value={scenario}
-              onChange={(e) => setScenario(e.target.value as ScenarioMode)}
+              onChange={(e) => {
+                setScenario(e.target.value as ScenarioMode);
+                setCustomCostPct(undefined);
+                setCustomDelayMo(undefined);
+              }}
             >
               <option value="baseline">Base Case (Normal Conditions)</option>
               <option value="cost">Trial Costs Jump (+35%)</option>
-              <option value="delay">Clinical Delays (+6 Months)</option>
+              <option value="delay">Clinical Delays (+6 Months, Once/Program)</option>
               <option value="tight">Tighter R&amp;D Cash (-50%)</option>
             </select>
           </label>
@@ -739,10 +768,58 @@ function ValuationResults({
             <p className="muted" style={{ fontSize: "12.5px", margin: "8px 0" }}>
               Inactive/terminated/withdrawn/suspended:{" "}
               <strong>{excl.excludedInactive}</strong> · Healthy volunteer PK:{" "}
-              <strong>{excl.excludedHealthyPk}</strong> · Duplicate drug stems:{" "}
+              <strong>{excl.excludedHealthyPk}</strong>
+              {excl.excludedComparatorOrBackground !== undefined && (
+                <>
+                  {" "}· Comparator/background only:{" "}
+                  <strong>{excl.excludedComparatorOrBackground}</strong>
+                </>
+              )}
+              {excl.excludedThirdPartyOwned !== undefined && (
+                <>
+                  {" "}· Third-party owned:{" "}
+                  <strong>{excl.excludedThirdPartyOwned}</strong>
+                </>
+              )}
+              {excl.excludedVerifiedAssetAssociation !== undefined && (
+                <>
+                  {" "}· Asset association only (unverified rights):{" "}
+                  <strong>{excl.excludedVerifiedAssetAssociation}</strong>
+                </>
+              )}
+              {excl.excludedInferredSponsorAssociation !== undefined && (
+                <>
+                  {" "}· Inferred sponsor association (orgStudyId only):{" "}
+                  <strong>{excl.excludedInferredSponsorAssociation}</strong>
+                </>
+              )}
+              {excl.excludedPartneredUnverifiedSplit !== undefined && (
+                <>
+                  {" "}· Partnered (unverified split):{" "}
+                  <strong>{excl.excludedPartneredUnverifiedSplit}</strong>
+                </>
+              )}
+              {excl.excludedUnverifiedOwnership !== undefined && (
+                <>
+                  {" "}· Unverified ownership:{" "}
+                  <strong>{excl.excludedUnverifiedOwnership}</strong>
+                </>
+              )}
+              {" "}· Duplicate canonical assets:{" "}
               <strong>{excl.excludedDuplicateStem}</strong> · Truncated above
               16-program cap: <strong>{excl.excludedTruncatedOverCap}</strong>
             </p>
+            {(mcts.rightsCoverage ?? excl.rightsCoverage) && (() => {
+              const rc = (mcts.rightsCoverage ?? excl.rightsCoverage)!;
+              return (
+                <p className="muted" style={{ fontSize: "12.5px", margin: "4px 0 8px" }}>
+                  <strong>Rights Coverage:</strong>{" "}
+                  {rc.verifiedEconomicRightsTrials}/{rc.totalActiveNonPkTrials} active non-PK trials verified
+                  {rc.valuationCoveragePct !== null ? ` (${rc.valuationCoveragePct.toFixed(1)}%)` : ""}
+                  {" "}· {rc.exclusionDisclosure}
+                </p>
+              );
+            })()}
             {excl.samples.length > 0 && (
               <div style={{ fontSize: "12px", maxHeight: "140px", overflow: "auto" }}>
                 {excl.samples.slice(0, 20).map((s, idx) => (

@@ -6,6 +6,7 @@ import type { PublicCompany, PublicDrug } from "../lib/public-types";
 import {
   buildCatalystTimeline,
   CATALYST_KIND_META,
+  sliceGroupItems,
   type CatalystDateKind,
 } from "../lib/catalysts";
 import {
@@ -62,6 +63,7 @@ export function PublicRecords({
     [runwayFilter, setRunwayFilter] = useState("all"),
     [hideInferred, setHideInferred] = useState(false),
     [groupByTicker, setGroupByTicker] = useState(false),
+    [expandedLimits, setExpandedLimits] = useState<Record<string, number>>({}),
     [sort, setSort] = useState("approved_desc"),
     [page, setPage] = useState(0),
     [selectedTrial, setSelectedTrial] = useState<RegistryTrial | null>(null),
@@ -258,12 +260,29 @@ export function PublicRecords({
       }
       const fresh = assessCashFreshness(fin.cashDate, data.asOf);
       if (fresh.isStale) return "stale_cash";
+      // R08 & Round 3 Task 2: Exclude annual_div4 proxies AND stale standalone quarters from runway filter
+      const verifiedOcfQ =
+        fin.ocfMethod === "annual_div4" ||
+        fin.ocfMethod === "annual_div4_proxy" ||
+        fin.ocfMethod === "stale_standalone_ocf" ||
+        fin.ocfIsStale === true
+          ? null
+          : fin.ocfQUsd;
       const r = computeCashRunway({
         cashUsd: fin.cashUsd,
         shortTermInvUsd: fin.shortTermInvUsd,
         includeShortTermInv: true,
         restrictedCashUsd: fin.restrictedCashUsd,
-        ocfLatestQUsd: fin.ocfQUsd,
+        restrictedCashDate: fin.restrictedCashDate,
+        cashBasis: fin.cashBasis,
+        cashBasisUncertain: fin.cashBasisUncertain,
+        ocfLatestQUsd: verifiedOcfQ,
+        ocfQPeriod: fin.ocfQPeriod,
+        ocfIsStale: fin.ocfIsStale === true || fin.ocfMethod === "stale_standalone_ocf",
+        ocfStaleQPeriod: fin.ocfStaleQPeriod,
+        asOf: data.asOf,
+        cashDate: fin.cashDate,
+        ocfAnnualProxyUsd: fin.ocfAnnualProxyUsd,
       });
       if (r.status === "tight") return "tight_runway";
       return r.status;
@@ -331,6 +350,7 @@ export function PublicRecords({
       title: ev.title,
       sourceUrl: ev.sourceUrl,
     }));
+    let groupedCompanyCount = 0;
     if (groupByTicker) {
       heads = ["Listing / Ticker", "Events", "Next / Latest", "Cash Status", "Trials & Milestones"];
       const byTk = new Map<string, typeof filteredCats>();
@@ -339,10 +359,14 @@ export function PublicRecords({
         list.push(ev);
         byTk.set(ev.companyId, list);
       }
+      groupedCompanyCount = byTk.size;
       rows = [...byTk.entries()]
         .sort((a, b) => b[1].length - a[1].length)
         .map(([cid, list]) => {
           const rTag = getRunwayTag(cid);
+          const visibleLimit = expandedLimits[cid] ?? 12;
+          const sliced = sliceGroupItems(list, visibleLimit, 25, 12);
+          const { visibleItems, remaining } = sliced;
           return [
             companyLink(cid, "pipeline"),
             <strong>{list.length}</strong>,
@@ -361,7 +385,7 @@ export function PublicRecords({
                 Expand {list.length} milestone{list.length > 1 ? "s" : ""}
               </summary>
               <div style={{ display: "grid", gap: "4px", marginTop: "6px", fontSize: "12px" }}>
-                {list.slice(0, 12).map((ev) => (
+                {visibleItems.map((ev) => (
                   <div key={ev.id}>
                     <strong>{ev.date}</strong> · {CATALYST_KIND_META[ev.kind].shortLabel} —{" "}
                     {ev.trial ? (
@@ -377,6 +401,61 @@ export function PublicRecords({
                     )}
                   </div>
                 ))}
+                {(sliced.canExpand || sliced.canCollapse) && (
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: "8px",
+                      alignItems: "center",
+                      flexWrap: "wrap",
+                      marginTop: "6px",
+                    }}
+                  >
+                    <small className="muted">
+                      Showing {sliced.visibleCount} of {sliced.totalCount}
+                      {remaining > 0 ? ` · ${remaining} remaining` : ""}
+                    </small>
+                    {sliced.canExpand && (
+                      <>
+                        <button
+                          type="button"
+                          className="secondary small"
+                          onClick={() =>
+                            setExpandedLimits((prev) => ({
+                              ...prev,
+                              [cid]: sliced.nextLimit,
+                            }))
+                          }
+                        >
+                          Show more (+{Math.min(25, remaining)})
+                        </button>
+                        <button
+                          type="button"
+                          className="secondary small"
+                          onClick={() =>
+                            setExpandedLimits((prev) => ({
+                              ...prev,
+                              [cid]: sliced.totalCount,
+                            }))
+                          }
+                        >
+                          Show all ({sliced.totalCount})
+                        </button>
+                      </>
+                    )}
+                    {sliced.canCollapse && (
+                      <button
+                        type="button"
+                        className="secondary small"
+                        onClick={() =>
+                          setExpandedLimits((prev) => ({ ...prev, [cid]: 12 }))
+                        }
+                      >
+                        Collapse to 12
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
             </details>,
           ];
@@ -510,6 +589,7 @@ export function PublicRecords({
           onChange={(e) => {
             set(e.target.value);
             setPage(0);
+            setExpandedLimits({});
           }}
         />
         {view === "drugs" && (
@@ -526,7 +606,11 @@ export function PublicRecords({
             <option value="name">Product Name: A → Z</option>
           </select>
         )}
-        <small>{rows.length.toLocaleString("en-US")} records</small>
+        <small>
+          {view === "catalysts" && groupByTicker
+            ? `${rows.length.toLocaleString("en-US")} companies · ${exportCatalysts.length.toLocaleString("en-US")} events`
+            : `${rows.length.toLocaleString("en-US")} records`}
+        </small>
       </div>
       {view === "drugs" && (
         <div className="chips" style={{ marginBottom: "14px" }}>
@@ -568,6 +652,7 @@ export function PublicRecords({
                 onClick={() => {
                   setCatFilter(k);
                   setPage(0);
+                  setExpandedLimits({});
                 }}
               >
                 {label} ({catCounts[k].toLocaleString("en-US")})
@@ -584,6 +669,7 @@ export function PublicRecords({
               onChange={(e) => {
                 setPhaseFilter(e.target.value);
                 setPage(0);
+                setExpandedLimits({});
               }}
             >
               <option value="all">All Phases</option>
@@ -598,6 +684,7 @@ export function PublicRecords({
               onChange={(e) => {
                 setTimeframeFilter(e.target.value);
                 setPage(0);
+                setExpandedLimits({});
               }}
             >
               <option value="all">All Dates</option>
@@ -612,11 +699,13 @@ export function PublicRecords({
               onChange={(e) => {
                 setRunwayFilter(e.target.value);
                 setPage(0);
+                setExpandedLimits({});
               }}
             >
               <option value="all">All Cash States</option>
               <option value="tight_runway">Tight Runway (&lt;12m)</option>
               <option value="stale_cash">Stale Cash (&gt;180d)</option>
+              <option value="stale_ocf">Stale OCF (&gt;180d)</option>
               <option value="missing_cash">Missing Cash</option>
             </select>
             <label style={{ display: "flex", alignItems: "center", gap: "5px" }}>
@@ -626,6 +715,7 @@ export function PublicRecords({
                 onChange={(e) => {
                   setHideInferred(e.target.checked);
                   setPage(0);
+                  setExpandedLimits({});
                 }}
               />
               Hide model-inferred readouts
@@ -637,6 +727,7 @@ export function PublicRecords({
                 onChange={(e) => {
                   setGroupByTicker(e.target.checked);
                   setPage(0);
+                  setExpandedLimits({});
                 }}
               />
               Group by ticker

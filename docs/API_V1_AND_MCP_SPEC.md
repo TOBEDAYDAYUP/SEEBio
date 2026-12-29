@@ -9,7 +9,9 @@
 ## 1. Governance, Rate Limits & Licensing Boundaries
 
 - **Authentication:** Current v1 endpoints are read-only public research snapshots derived from SEC EDGAR, FDA Drugs@FDA / Purple Book / Orange Book, and ClinicalTrials.gov. API-key metering is recommended before high-volume commercial access.
-- **Rate Limits:** Advisory header `X-RateLimit-Policy: read-only; 60 req/min recommended per IP`. Responses are cached (`Cache-Control: public, max-age=300`).
+- **Rate Limits:** Advisory header only (NOT enforced server-side): `X-RateLimit-Policy: advisory only (not enforced server-side); 60 req/min recommended per IP`. Responses are cached (`Cache-Control: public, max-age=300`).
+- **MCP Status:** Draft JSON schemas only — no live MCP server endpoint is deployed yet.
+- **Event Study Windows:** Complete 6 raw-return windows (`pre1d`, `pre5d`, `pre20d`, `post1d`, `post5d`, `post20d`) indexed strictly on the expected trading calendar (never compressing indices across missing trading bars; after-hours shifts `t0 + 1` on the expected calendar). Missing/halted endpoint windows return `null` with per-window `windowValidity` status/reasons and are excluded from distribution statistics (never `0`). Raw returns are never labeled excess returns unless a benchmark series is supplied.
 - **Redistribution:** Derived summaries reference public U.S. government filings only. Market data quotes (`IEX`) and third-party commercial feeds (e.g., licensed options implied volatility, proprietary PDUFA calendars) are **NOT** redistributed.
 - **Unavailable Paid Datasets:** Implied volatility (IV), real-time SIP order books, and licensed consensus analyst estimates are intentionally returned as `unavailable` rather than synthesized.
 
@@ -18,7 +20,7 @@
 ## 2. REST Endpoints
 
 ### `GET /api/v1/companies`
-Returns SEC-anchored biopharma company metadata, cash filing dates, standalone quarterly operating cash flow (`ocfMethod`), and shares outstanding.
+Returns SEC-anchored biopharma company metadata, cash filing dates, standalone quarterly operating cash flow with independent freshness fields (`ocfMethod`, `ocfIsStale`, `ocfAgeDays`, `ocfStaleQUsd`, `ocfStaleQPeriod`), single-period balance-sheet debt fields (`totalDebtUsd`, `debtDate`, `debtLtUsd`, `debtStUsd`, `debtCompleteness`, `debtMethod`, `debtIsStale`), explicit debt valuation-applicability fields (`debtFreshness`, `debtValuationEligible`, `debtValuationStatus`, `valuationDebtUsd`), and shares outstanding. Raw historical debt values are preserved for auditability, while only `complete` + `fresh` debt produces a non-null `valuationDebtUsd` (missing/stale/partial/unknown-freshness debt never defaults to `0`).
 
 | Query Param | Type | Default | Description |
 | --- | --- | --- | --- |

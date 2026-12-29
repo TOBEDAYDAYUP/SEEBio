@@ -336,6 +336,23 @@
 - **验证结果**：`npm run check` 0 错误；`node --test --experimental-strip-types tests/*.test.ts` **35/35** 通过；`npm run build` 成功（含 `/api/v1/companies` 与 `/api/v1/catalysts`）；`make test` **17 passed**；`git diff --check` 无异常；已生成独立复核报告 `reports/SEEBIO_P2_Remediation_Report_2026-12-22.pdf`。
 - **外部未解决边界**：商业期权 IV 授权、邮件推送后端、经审计历史临床结果标签库、以及在 Vercel 控制台确认最新推送构建上线（本机无全局 `vercel` CLI）。
 - **收尾状态**：提交并推送 P2 后释放 `antigravity` 写锁，确认 `python3 handoff.py review` 返回 `{"state": "free"}`。
+
+## 2026-12-26 Toronto · 第二轮独立复审整改（R01–R12 + P2-14，隔离分支 `fix/second-review-r01-r12`）
+
+- **起始状态**：`origin/main` = `9c434d7`（含参考 `f73d464`），`as_of` = `2026-12-22`，模型版本 `p0-v2`；在 `/Users/tommy123/Documents/ChatGPT/SEEBio-r2-review` 创建隔离 worktree，未合并/推送 `main`，未部署生产，未触碰 Codex 遗留未提交文件。
+- **完成内容**：
+  - **Batch 1（R01/R02/R03/R11）**：可转债互斥双腿（未转股加债/全转股增股，手续费扣一次，分离 `conversionPremiumPct`）；5 态溯源与默认压制（未知债务/基本股未授权代理/不可用管线/权益未核实/币种冲突）；移除净 NPV 成本乘数改为未来成本现金流加压并对比固定基线 vs 重优化 MCTS；`delayMonths` 联动催化窗口余量、连续折现及离散季度 MCTS。
+  - **Batch 2（R08/R09/R10/R07/R12 + P2-14）**：`scripts/enrich-sec-companyfacts.py` 副本验证后全量 594/594 刷新（真实单季 `566`、`annual_div4_proxy` `17` 且 `ocf_q_usd=NULL`、严格连续 4Q `532`、部分 1–3Q `14`）；严格时间切分校准（不回退训练/不用测试拟合基准）；交易日重叠识别与完整 6 窗口 `±1/5/20` 收益（拒混用复权与原始收盘）；部分成交量窗口显式标注。
+  - **Batch 3（R04/R05/R06）**：分组催化支持 `Show more (+25)` / `Show all` / `Collapse to 12` 与筛选重置；Watchlist 快照 v2 安全写入/禁空覆盖/兼容旧数组与双变化 `changes[]`；修复实景浏览器发现的 SEC URL `.slice(0, 64)` 截断碰撞误报 `date changed` 问题；统一 `catalysts.ts` 建议限流响应头。
+- **验证**：`tsc --noEmit` 0 错误；TS 测试 `45/45`；Python pytest `22/22`；`verify_ledger_parity.py` `5/5`（含零现金/成本/延期/资产出售）；`next build` 成功；`git diff --check` 无异常；实景浏览器验证 `TEVA`/`NSRX`/`RVMD`/`BLTE`/`NVO(58)`/`Watchlist`（`localStorage` 手工注入在 `webview_browser` 受限，R05/R06 诚实标为 `PARTIAL`）。
+- **报告路径**：`reports/SEEBIO_Second_Review.md`、`reports/second_review_summary.json`。
+- **收尾状态**：提交于分支 `fix/second-review-r01-r12`（待用户审阅批准后合并部署），主仓库释放写锁至 `free`。
+
+## 2026-12-26 Toronto · 收尾补强与 0 误报复核（接续 `1bf6c37`）
+
+- **补充改动**：`lib/watchlist-monitor.ts`（`saveWatchBaseline` 禁止任何空列表/0 条目保存，含首次访问）；`lib/catalysts.ts` + `components/PublicRecords.tsx`（抽离纯函数 `sliceGroupItems`）；扩展 `tests/r2-workflows-r04-r05-r06.test.ts` 覆盖 R04 `0/1/12/13/58`、R05 首次空保存拒写与 `guest/userA/userB` 隔离、R06 七类变更边界。
+- **验证**：`npm run check` 0 错误；TS 测试 **`46/46`**；Python pytest **`22/22`**；`verify_ledger_parity.py` **`5/5`**；5-ticker SEC OCF 重复运行幂等完全一致；`GET /api/v1/catalysts` 响应头确认 `X-RateLimit-Policy: advisory only (not enforced server-side); 60 req/min recommended per IP`；Chromium 实景复核 `Watchlist -> Changes & Digest`（`TEVA+SRPT` 80 条）点击保存及刷新后均为 **`0` 误报行**（`final_step_43.png`）。
+- **收尾状态**：更新 `reports/SEEBIO_Second_Review.md` 与 `reports/second_review_summary.json`，提交至 `fix/second-review-r01-r12`（未合并/未推送 `main`、未部署生产），释放主仓库写锁至 `free`。
 - **验证结果**：`npx next typegen`、`npm run check`、`node --test tests/*.test.ts`（18/18 通过）、`git diff --check` 与 `npm run build` 全部通过。未触碰 Codex 工作区未提交的日志与预览截图。
 
 ## 2026-12-21 Toronto · 机构级数据严谨性与量化透明化升级（4 大核心问题根治）
@@ -357,3 +374,77 @@
   4. **问题四 · 临床完成日期与结果公布/催化日期严格区分（[catalysts.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio/lib/catalysts.ts)、[PublicRecords.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/PublicRecords.tsx)、[StockDesk.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio/components/StockDesk.tsx)）**：
      - 严格拆分 `Primary Completion Date`（ClinicalTrials.gov 注册库）、`Expected Data Readout`（模型推断窗口：Ph2/3 `+2–4m`、Ph1 `+1–3m`）、`Company-Guided Catalyst`（SEC 披露）、`Regulatory Decision Date`（FDA 官方获批）与 `Actual Completed` 五类并配筛选标签与来源声明；`Overview` 卡片改标 `PCD`。
 - **验证结果**：`npx next typegen`、`npm run check`（0 错误）、`node --test tests/*.test.ts`（**23/23 通过**，新增 `tests/catalysts.test.ts` 及扩展 `tests/valuation.test.ts`）、`git diff --check`、`npm run build` 与 `make test`（**17 passed**）全部通过。
+
+
+## 2026-12-27 / 2026-12-28 America/Toronto · 第三轮独立审查整改（7 项必修 + 3 项 Codex PR #1 审查意见）
+
+- **工作分支 / Worktree**：`fix/second-review-r01-r12` @ `/Users/tommy123/Documents/ChatGPT/SEEBio-r2-review`（PR #1，未合并 `main`、未部署生产，主仓库与 Codex 7 个未提交文件全程未动）。
+- **完成内容**：
+  1. **Task 1 + Codex #2**：`lib/valuation.ts`、`scripts/precompute-mcts.py`、`scripts/verify_ledger_parity.py`、`lib/catalysts.ts`、`components/ValuationBrief.tsx`、`pages/api/mcts/[symbol].ts` 统一延期语义为 `once_per_program_current_stage`（仅当前阶段叠加一次，不跨后续阶段累加）；重算全库 672 条 `delay` 与 `TEVA` 4 情景（`TEVA delay` MCTS 由 `$2,942.95M` 修正为 `$3,385.13M`）。
+  2. **Task 2 + Codex #3**：`scripts/enrich-sec-companyfacts.py` 与 `lib/biotech-finance.ts` 新增独立 OCF 新鲜度（`>180d` 或滞后 `cash_date >110d`），隔离 6 家过期单季（含 `NBP` 2020-12-31 `+$152.258M`），`allowStaleCash=true` 下亦严格返回 `stale_ocf`。
+  3. **Task 3 + Codex #1**：新增 `model_estimate` 来源标签，`Commercial DCF` 与 `Pipeline MCTS` 绝不显示绿色 `Verified`。
+  4. **Task 4**：重构 `extract_debt_same_period` 严格锚定单一报告期并杜绝重复计入与缺失补 `0`；核对 `TEVA` Q3 2026 10-Q（`0000818686-26-000006`）实际总有息金融债为 `$16.718B`（`LongTermNotesAndLoans $12.680B + DebtCurrent $4.038B`），修正 `GILD` `$26.231B`、`LLY` `$49.503B`、`JNJ` `$44.651B`、`PFE` `$62.671B`、`SRPT` `$857.364M`、`HCM` `$93.160M` 等；全库 `complete=97`（`16.3%`）、`partial_lt_only=101`、`partial_st_only=34`、`unavailable=362`。
+  5. **Task 5**：`lib/watchlist-monitor.ts` 新增 `isValidWatchSnapshotItem` 逐项严格校验 v2/legacy 快照，阻断 `{"version":2,"items":[null]}` 等损坏数据。
+  6. **Task 6**：`lib/calibration.ts` 在无可靠带时区时间戳时严格要求 `predictionDate < outcomeKnownDate`（同日剔除）。
+  7. **Task 7**：`lib/event-study.ts` 新增 `isUsMarketHoliday` 及逐工作日缺失检测（单删周三/周五均可检出），未验证日历强制披露不确定性。
+- **验证结果**：`tsc` `0` errors · TS `52/52` pass · Python pytest `24/24` pass · Ledger parity `5/5` pass · SEC 594/594 ok + 5-ticker 幂等 PASS · `npm run build` PASS · 本地 API 核验 PASS · `git diff --check` PASS。
+- **报告产物**：`reports/SEEBIO_Third_Review.md`、`reports/third_review_summary.json`。
+
+
+## 2026-12-28 America/Toronto · 第四轮最终合并前整改（R4-01 Stale Debt Propagation & R4-02 Calendar-Indexed Event Study）
+
+- **工作分支 / PR**：`fix/second-review-r01-r12` @ `/Users/tommy123/Documents/ChatGPT/SEEBio-r2-review`（PR #1，基线 `ae85a834`，未合并 `main`，未部署生产，Codex 7 个未提交文件全程未动）。
+- **核心改动**：
+  1. **R4-01 (P0)**：`lib/biotech-finance.ts` 新增 `stale` 溯源状态、`assessDebtFreshness` 与 `resolveDebtForValuation`，分离债务完整性与新鲜度；仅 `complete` + 明确 `fresh` 债务可默认进入估值，过期/部分/未知/缺新鲜度字段均排除（`valuationDebtUsd=null`，保留历史原值与日期）；加固 `computePerShareBridge`；`components/ValuationBrief.tsx` 同步更新 `Base`/`Post-Financing`/`If-Converted`、历史参考提示与 `Clear` 恢复；`pages/api/v1/companies.ts` 在 JSON/CSV 新增 `debtFreshness`、`debtValuationEligible`、`debtValuationStatus`、`valuationDebtUsd`。
+  2. **R4-02 (P1)**：重构 `lib/event-study.ts` 严格按预期交易日历对齐与取数（禁止缺失交易日后压缩索引），精准修复 ChatGPT `2026-12-09` 复现案例（`alignedTradeDate="2026-12-09"`, `ret1dPct=null`, `pre1d` 有效, `post5d` `valid_with_internal_gaps`），补齐每窗口独立 `windowValidity`、`excessWindowValidity`、`summarizeEventStudyDistribution`（排除 `null`，绝不当作 `0`）与 `serializeEventStudyRow`。
+  3. 同步更新 `components/MethodologyView.tsx` 与 `docs/API_V1_AND_MCP_SPEC.md`，新增 `tests/r4-stale-debt-and-event-study.test.ts`（24 项必需边界测试）。
+- **验证结果**：`tsc` `0` errors · TS `76/76` pass · Python pytest `24/24` pass · Ledger parity `5/5` pass · `npm run build` PASS · `git diff --check` PASS · P0 红线全 `0` · TEVA 四情景 Pipeline MCTS Mean 逐位不变。
+- **报告产物**：`reports/SEEBIO_Fourth_Review.md`、`reports/fourth_review_summary.json`。
+
+## 2026-12-29 — Round 4.1 Final Data Integrity Gate (PR #1, branch `fix/second-review-r01-r12`)
+- **Scope**: Executed the 4 approved Round 4.1 data integrity fixes strictly on isolated worktree `/Users/tommy123/Documents/ChatGPT/SEEBio-r2-review` (`fix/second-review-r01-r12`); `main`, production (`seebio.vercel.app`), and Codex's 7 uncommitted files untouched; Round 5 UI redesign kept frozen.
+- **P0 Debt Completeness**: Refactored `scripts/enrich-sec-companyfacts.py` (`extract_debt_same_period`) to prioritize comprehensive aggregates (`DebtAndCapitalLeaseObligations`), separate broad aggregates from narrow components (adding `ConvertibleDebtNoncurrent`), detect sibling contradictions (`OPK` reconciled to `$477.395M`, `NUVB` reconciled to `$285.425M`, `MCK` `$9.200B`), preserve carrying values on `SPRB`/`AQST`, and demote narrow-component-only issuers (`ARWR`, `CYRX`, `JNJ`, etc.) to `partial_component_only` (`total_debt_usd = NULL`, excluded from default valuation). Re-enriched all `594/594` issuers (`0` failures).
+- **P0 Restricted Cash Integrity**: Removed cross-period `latest_instant` restricted cash fallback; added `extract_cash_and_restricted_same_period` enforcing exact `cash_date`, protecting against mistagged combined carrying values (`SRZN` `$100.988M` → `$635K`), stopping double-deduction on `unrestricted_reported` (`JNJ` restored `$16.91B`, `APUS`/`IMNN`), and pausing `EPRX`/`RMTX` as `uncertain_cash_basis`.
+- **P0 Pipeline Ownership Integrity**: Created `data/verified_asset_rights.json` and `scripts/enrich-trials-ownership.py`; enriched all `2,112/2,112` trials (`0` fetch misses) with CT.gov v2 structural `armGroups`, `interventions`, `collaborators`, canonical asset alias deduplication, and ownership verification. Recomputed all `2,688` `database/mcts.sqlite` rows at `model_version = "p0-v3"` (`1,206` trials excluded; `JNJ` `$24.716B → $19.114B`; `TEVA` `$3.601B → $3.211B` with 50% Sanofi share on `TEV-48574`).
+- **P1 Event Calendar Boundary**: Fixed `lib/event-study.ts` to extend overlap calendars across `[t0-20, t0+20]` without clipping out-of-calendar past events (`2020-01-02`) to index `0` or dropping post-calendar events (`2026-12-21`), disclosing `overlapCalendarCoverage` and `overlapUncertainty`.
+- **Verification**: `tsc --noEmit` 0 errors; TS tests `85/85`; pytest `41/41`; `verify_ledger_parity.py` `5/5`; `npm run build` PASS; `git diff --check` PASS; SQLite P0 redlines all 0 violations.
+- **Deliverables**: `reports/SEEBIO_Round_4_1_Integrity_Report.md`, `reports/round_4_1_summary.json`, `reports/financial_corrections.csv`, `reports/pipeline_ownership_audit.csv`, `tests/test_r41_integrity.py`, `tests/r41-integrity-gate.test.ts`.
+
+
+## 2026-12-29 America/Toronto · Round 4.2 Targeted Ownership Integrity Fix (`p0-v4`)
+
+- **工作分支 / PR**：`fix/second-review-r01-r12` @ `/Users/tommy123/Documents/ChatGPT/SEEBio-r2-review`（PR #1，未合并 `main`，未部署生产，主仓库与 Codex 7 个未提交文件全程未动）。
+- **核心改动**：
+  1. **R4.2-01 (P0 · Python / TS Ownership Parity)**：在 `lib/valuation.ts`（`evaluateTrialOwnershipEligibility`）与 `scripts/precompute-mcts.py`（`evaluate_trial_ownership_eligibility`）实现逐项一致的 Fail-Closed 权益准入校验（缺失审计、`eligibleForValuation !== true`、缺失/无效 `selected`、非 `verified_economic_rights` 层级、非 `verified` 状态、非特定档案 URL 或 `edgar/browse/?CIK=`、`economicShare` ∉ `(0,1]`、`costShare` ∉ `[0,1]` 一律剔除，绝不回退默认 `1`）；新增 `MODEL_VERSION = "p0-v4"`、`unverified_pipeline_rights` 模型状态（禁止将未核实权益资产视为 `$0` 管线）与 `rightsCoverage` 披露；`scripts/verify_ownership_parity.py` 核验 **2,149** 项用例（37 项对抗合成 + 2,112 项真实试验），**差异 = `0`**，并确认 ChatGPT 复现的 `TEV-53408` 缺失审计用例返回 `unverified_pipeline_rights`、`programs=0`、`pipelineMctsMeanUsd=null`。
+  2. **R4.2-02 (P0 · 5-Tier Economic Rights Evidence)**：重构 `scripts/enrich-trials-ownership.py` 与 `data/verified_asset_rights.json` v2.0；FDA NDA/BLA 申请人与药物代码前缀不再赋予 100% 权益，降级为 `verified_asset_association`（`economicShare=null, costShare=null, eligibleForValuation=false`）；仅 `orgStudyId` 命中降为 `inferred_sponsor_association`；新增 `MRNA` 代码截断 bug 修复（`strip_dose_and_route` 此前将 `mRNA-4157`/`mRNA-1273` 等截为 `mrna`，导致 25 个无关疫苗误匹配 `intismeran`）。
+  3. **R4.2-03 (P1 · Source Traceability)**：彻底清除全部 `sec.gov/edgar/browse/?CIK=` 通用公司首页链接；仅保留 **11** 条经一手 SEC 10-K/10-Q/20-F 原文核验的 `verified_economic_rights` 条目（含修正 `JNJ`/`ABBV` `ibrutinib` 研发成本为 `60%/40%`），其余 **43** 条历史/代理/受限权益条目（含新增核查的 `TEVA` `tev-53408` Royalty Pharma `$500M`、`emrusolmin`/`tev-56286` MODAG、`duvakitug` Blackstone `$400M` 及 `RVMD` Royalty Pharma + BeOne）全部诚实降级为 `unverified`。
+- **全库重算统计（`p0-v4`）**：`total=2,112` 项试验中，`verified_economic_rights=22`（6 个唯一资产）、`verified_asset_association=801`、`inferred_sponsor_association=83`、`unknown_economic_rights=1,068`、`excluded_non_sponsor=138`、`default_excluded=2,090`；活跃非 PK 覆盖率 `22/1,886 = 1.17%`；`company_mcts` 基线：`completed=4`（`JNJ`, `BMY`, `MRK`, `MRNA`）、`unverified_pipeline_rights=305`、`no_active_programs=230`。
+- **验证结果**：`npx next typegen && npm run check` `0` 错误；TS 测试 **`89/89`** PASS；`.venv/bin/python -m pytest -q tests/` **`46/46`** PASS；`verify_ledger_parity.py` **`5/5`** PASS；`verify_ownership_parity.py` **`2,149/2,149`（`0` 差异）** PASS；`npm run build` PASS；`git diff --check` PASS。
+- **报告产物**：`reports/SEEBIO_Round_4_2_Ownership_Report.md`、`reports/round_4_2_summary.json`、`reports/pipeline_ownership_audit.csv`。
+
+
+## 2026-12-29 America/Toronto · Round 4.3 Refresh Reliability, BMY/MRK Diagnostic & Round 4 Closure (`p0-v4`)
+
+- **工作分支 / PR**：`fix/second-review-r01-r12` @ `/Users/tommy123/Documents/ChatGPT/SEEBio-r2-review`（PR #1，未合并 `main`，未部署生产，主仓库与 Codex 7 个未提交文件全程未动）。
+- **收尾政策**：FINAL SCOPE FREEZE — Round 4.3 为 Round 4 最终开发迭代（无 Round 4.4 / 4.5）。
+- **核心改动**：
+  1. **R4.3-01 (P0 · 17 列 Schema 兼容与 UPSERT)**：重构 [refresh-trials.py](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r2-review/scripts/refresh-trials.py) 移除两处位置参数 11 列 `INSERT OR REPLACE`，改为显式 17 列 `ON CONFLICT(nct) DO UPDATE` + NULL 安全 `IS` 变更检测：未变化行保留 6 列权益字段，变化行重置为 `NULL` 强制重审，兼容 11 列历史库迁移，入库前确定性去重。
+  2. **R4.3-02 (P0 · 原子暂存刷新与版本锁)**：暂存副本上先完成 `--only-missing --strict` 与 `--audit-only`（`check=True`）再做 `PRAGMA quick_check`、17 列校验、权益门禁与同步 `mcts.sqlite` 版本锁（`p0-v4`），发布前备份至 `database/.backups/`，发布失败自动回滚并写结构化 JSON 日志至 `database/.refresh-logs/`；`enrich-trials-ownership.py` 新增 `--only-missing`/`--strict`/`--pub-db` 且跳过无变更行写入；`precompute-mcts.py` 新增 `--tri-db`/`--pub-db`/`--out-db`/`--strict-version` 禁止混合版本更新；`.github/workflows/refresh.yml` 同步暂存与提交 `mcts.sqlite`；`.gitignore` 忽略备份与日志目录。
+  3. **真实隔离刷新额外修复**：实测发现 Teva 在 CT.gov 的在研发起主体名称已变更为 `Teva Branded Pharmaceutical Products R&D LLC`，且旧 `fetch_sponsor` 未优先拉取活跃试验，导致增量刷新误删全部 9 项活跃试验；已修正 `SPONSORS["teva"]`、`EXTRA_ALIASES["teva"]` 与 `fetch_sponsor`（优先跨别名拉取活跃试验再补全历史），二次实测保留全部活跃试验并捕获 1 项新增 `NOT_YET_RECRUITING` 试验，重复执行 `added=0, updated=0, deleted=0`（逻辑行哈希一致）。
+  4. **R4.3-04 (`BMY`/`MRK` 模型诊断 · 未改模型)**：两者均为 1 个已验证 NSCLC 3 期 `Oncology` 原型项目、`PoS=49.28%`、`0.5/0.5` 分成、非受限研发预算（`$4,308.3M` vs `$4,297.5M` vs 最大花费 `$245.5M`）及固定种子 `42`，故输出完全一致（`$944,515,041.99`）；观察到跨情景树搜索与评估共享 `rng` 导致抽样波动，列为 Backlog，不修改参数。
+- **验证结果**：`npx next typegen && npm run check` `0` 错误；TS 测试 **`89/89`** PASS；`.venv/bin/python -m pytest -q tests/` **`59/59`** PASS（含新增 13 项 R4.3 回归测试）；`verify_ledger_parity.py` **`5/5`** PASS；`verify_ownership_parity.py` **`2,149/2,149`（`0` 差异）** PASS；`npm run build` PASS；`git diff --check` PASS。
+- **报告产物**：`reports/SEEBIO_Round_4_3_Refresh_Report.md`、`reports/refresh_regression_summary.json`、`reports/SEEBIO_Round_4_Release_Readiness.md`（结论：**GO — Round 4 CLOSED，待用户批准合并上线**）。
+
+
+## 2026-12-29 America/Toronto · 定点 Release Hotfix（GitHub Codex Review `#5084449807`）
+
+- **工作分支 / PR**：`fix/second-review-r01-r12` @ `/Users/tommy123/Documents/ChatGPT/SEEBio-r2-review`（PR #1；严格零范围扩展，不改模型假设、不降权益标准、不启动 Round 5 UI）。
+- **核心修复**（[refresh-trials.py](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r2-review/scripts/refresh-trials.py)）：
+  - 新增 `_rollback_live_db` 独立跟踪 `trials.sqlite`（`live_trials_replaced` / `trials_existed_before`）与 `mcts.sqlite`（`live_mcts_replaced` / `mcts_existed_before`）替换与回滚状态。
+  - 若 `after_publish` 或 `write_manifest`（含成功日志写入失败）在双库替换后异常，同时恢复两库至原备份 SHA256；首次建库无历史备份时删除新建库以恢复缺失状态；`refresh_failure` 写入包裹 `try/except`，不阻断双库回滚且不掩盖原始异常。
+  - 失败清单记录 `rolledBackTrials`、`rolledBackMcts`、`rollbackErrors` 及双库回滚后 `liveChecksums`。
+- **新增回归测试**（[test_r43_refresh_reliability.py](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r2-review/tests/test_r43_refresh_reliability.py)）：
+  - #14 `test_post_publish_success_manifest_failure_rolls_back_both_databases`（子用例 A：注入 `refresh_ok` 写入失败并核验双库 SHA256 与失败清单；子用例 B：真实不可写 `log_dir` 文件阻断双日志仍完成双库 SHA256 回滚）
+  - #15 `test_first_time_creation_post_publish_failure_removes_both_new_databases`
+  - #16 `test_mixed_existing_trials_first_time_mcts_post_publish_failure_rollback`
+- **验证结果**：`npx next typegen && npm run check` `0` 错误；TS 测试 **`89/89`** PASS；`.venv/bin/python -m pytest -q tests/` **`62/62`** PASS；`verify_ledger_parity.py` **`5/5`** PASS；`verify_ownership_parity.py` **`2,149/2,149`（`0` 差异）** PASS；`npm run build` PASS；`git diff --check` PASS；`database/*.sqlite` 零改动。

@@ -108,6 +108,21 @@ function addDaysIso(isoDate: string, days: number): string | null {
 }
 
 /**
+ * Shift a catalyst ISO date once by `delayMonths` (mean Gregorian month 30.4375 days).
+ * Unified with Cash Runway headroom and once-per-program MCTS / Static rNPV delay semantics.
+ */
+export function shiftIsoByMonths(
+  isoDate: string | null | undefined,
+  delayMonths: number,
+): string | null {
+  if (!isoDate || !Number.isFinite(delayMonths)) return null;
+  const base = isoDate.slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(base)) return null;
+  if (delayMonths <= 0) return base;
+  return addDaysIso(base, Math.round(delayMonths * 30.4375));
+}
+
+/**
  * Infer an approximate topline readout window after ClinicalTrials.gov
  * Primary Completion Date (strictly labeled Model-Inferred Window).
  */
@@ -354,4 +369,38 @@ export function buildCatalystTimeline(data: Coverage): CatalystEntry[] {
   }
 
   return out;
+}
+
+/**
+ * Pure helper for R04 grouped catalyst pagination/expansion.
+ * Keeps initial view capped at 12 while guaranteeing full access to all items.
+ */
+export function sliceGroupItems<T>(
+  items: T[],
+  limit = 12,
+  step = 25,
+  defaultLimit = 12,
+): {
+  visibleItems: T[];
+  visibleCount: number;
+  totalCount: number;
+  remaining: number;
+  canExpand: boolean;
+  canCollapse: boolean;
+  nextLimit: number;
+} {
+  const totalCount = items.length;
+  const safeLimit = Math.max(defaultLimit, Math.floor(limit));
+  const visibleItems = items.slice(0, safeLimit);
+  const visibleCount = visibleItems.length;
+  const remaining = Math.max(0, totalCount - visibleCount);
+  return {
+    visibleItems,
+    visibleCount,
+    totalCount,
+    remaining,
+    canExpand: remaining > 0,
+    canCollapse: safeLimit > defaultLimit && totalCount > defaultLimit,
+    nextLimit: Math.min(totalCount, safeLimit + step),
+  };
 }

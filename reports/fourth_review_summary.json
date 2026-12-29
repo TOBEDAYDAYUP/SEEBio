@@ -1,0 +1,68 @@
+{
+  "reviewRound": 4,
+  "date": "2026-12-28",
+  "prNumber": 1,
+  "prUrl": "https://github.com/TOBEDAYDAYUP/SEEBio/pull/1",
+  "branch": "fix/second-review-r01-r12",
+  "baseCommit": "ae85a8344b13c698dda030c791fd8b0d160fbeb2",
+  "asOf": "2026-12-22",
+  "modelVersion": "p0-v2",
+  "deployment": {
+    "mergedToMain": false,
+    "productionDeployed": false,
+    "target": "preview"
+  },
+  "suites": {
+    "tscErrors": 0,
+    "nodeTests": { "total": 76, "pass": 76, "fail": 0, "skipped": 0 },
+    "pytest": { "total": 24, "pass": 24, "fail": 0, "skipped": 0 },
+    "ledgerParity": { "total": 5, "pass": 5, "fail": 0 },
+    "nextBuild": "PASS",
+    "gitDiffCheck": "PASS"
+  },
+  "p0Redlines": {
+    "totalRows": 2688,
+    "budgetGtCashCount": 0,
+    "nonCompletedNonNullRuinPctCount": 0,
+    "assetSalePctNonZeroCount": 0,
+    "srptNct06952686": { "status": "WITHDRAWN", "phase": "PHASE3", "completion": "2030-11-30" }
+  },
+  "tevaMctsMeansUnchanged": {
+    "baselineUsd": 3600507996.8251266,
+    "costUsd": 3495213840.9179044,
+    "delayUsd": 3385129402.596338,
+    "tightUsd": 3109235501.9188967,
+    "unchangedFromRound3": true
+  },
+  "debtEligibilityDistribution": {
+    "totalCompanies": 594,
+    "eligibleCompleteFresh": 90,
+    "staleExcludedCompleteStale": 7,
+    "staleExcludedTickers": ["ADAG", "ALDX", "HCM", "MENS", "PRGO", "QGEN", "ZYBT"],
+    "partialLtOnly": 101,
+    "partialStOnly": 34,
+    "unavailable": 362
+  },
+  "tasks": [
+    {
+      "id": "R4-01",
+      "priority": "P0",
+      "status": "PASS",
+      "testsPassed": 12,
+      "testsTotal": 12,
+      "scope": "Stale debt propagation separated from completeness; default valuation excludes stale/partial/unavailable/unknown-freshness debt; manual override tagged user_assumption across Base/Post/If-Converted; /api/v1/companies exposes debtFreshness, debtValuationEligible, debtValuationStatus, valuationDebtUsd."
+    },
+    {
+      "id": "R4-02",
+      "priority": "P1",
+      "status": "PASS",
+      "testsPassed": 12,
+      "testsTotal": 12,
+      "scope": "Expected-trading-calendar-indexed event study; no index compression across missing trading bars; exact ChatGPT 2026-12-09 repro yields alignedTradeDate=2026-12-09 and ret1dPct=null; per-window validity/reasons; internal gaps preserve fixed endpoints; benchmark parity; null excluded from aggregate stats; flat JSON/CSV serializer."
+    }
+  ],
+  "verificationLimits": {
+    "browserInteractiveOverrideUi": "NOT TESTED (logic covered by unit tests and next build)",
+    "livePreviewApiVerification": "Pending post-push Vercel Preview build; evidence reported in PR #1 comment and final response"
+  }
+}
