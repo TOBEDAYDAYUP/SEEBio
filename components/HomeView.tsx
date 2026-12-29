@@ -7,6 +7,8 @@ import { buildCatalystTimeline } from "../lib/catalysts";
 import { companyResearchUrl } from "../lib/global-search";
 import {
   buildSparklinePath,
+  formatCompanyDisplayName,
+  formatWatchlistMarketMeta,
   getGreetingHeadline,
   selectHomeCatalysts,
   selectHomeRecentUpdates,
@@ -175,13 +177,33 @@ export function HomeView({
 
   const marketMeta = useMemo(() => {
     let latest = "";
+    let maxSparkSessions = 0;
     const targetList = visibleWatchlist.length ? visibleWatchlist : data.companies;
     for (const c of targetList) {
       const pts = historyMap[c.id] || data.prices[c.id] || [];
       const d = pts.at(-1)?.date || "";
       if (d > latest) latest = d;
     }
-    if (!latest) return { latestDate: null, isStale: false };
+    for (const c of visibleWatchlist) {
+      const pts = historyMap[c.id] || data.prices[c.id] || [];
+      const validCount = pts.filter(
+        (p) =>
+          typeof p.close === "number" &&
+          Number.isFinite(p.close) &&
+          p.close > 0 &&
+          Boolean(p.date),
+      ).length;
+      if (validCount >= 5) {
+        maxSparkSessions = Math.max(maxSparkSessions, Math.min(30, validCount));
+      }
+    }
+    if (!latest) {
+      return {
+        latestDate: null,
+        isStale: false,
+        sparkSessions: null as number | null,
+      };
+    }
     const diffDays = Math.round(
       (Date.parse(todayIso + "T12:00:00Z") - Date.parse(latest + "T12:00:00Z")) /
         86_400_000,
@@ -189,8 +211,16 @@ export function HomeView({
     return {
       latestDate: latest,
       isStale: Number.isFinite(diffDays) && diffDays > 4,
+      sparkSessions: maxSparkSessions >= 5 ? maxSparkSessions : null,
     };
   }, [visibleWatchlist, data.companies, data.prices, historyMap, todayIso]);
+
+  const marketMetaLabel = formatWatchlistMarketMeta({
+    latestDate: marketMeta.latestDate,
+    isStale: marketMeta.isStale,
+    sparkSessions: marketMeta.sparkSessions,
+    hasSparklines: visibleWatchlist.length > 0 && marketMeta.sparkSessions !== null,
+  });
 
   return (
     <div className="ws-home">
@@ -215,7 +245,7 @@ export function HomeView({
 
       {/* C. My Watchlist */}
       <section className="ws-home-section" aria-labelledby="ws-watchlist-heading">
-        <div className="ws-section-head">
+        <div className="ws-section-head has-sub">
           <h2 id="ws-watchlist-heading" className="ws-section-heading">
             My watchlist
           </h2>
@@ -236,6 +266,9 @@ export function HomeView({
             </a>
           </div>
         </div>
+        <p className="ws-section-sub" data-testid="watchlist-market-meta">
+          {marketMetaLabel}
+        </p>
 
         {addOpen && (
           <div className="ws-watch-adder">
@@ -278,6 +311,7 @@ export function HomeView({
                   type="button"
                   className="ws-adder-chip"
                   title={c.name}
+                  aria-label={`Add ${c.ticker}, ${c.name} to watchlist`}
                   onClick={() => {
                     toggle(c.id);
                     setAddQuery("");
@@ -285,7 +319,7 @@ export function HomeView({
                 >
                   <Icon name="plus" size={12} />
                   <strong>{c.ticker}</strong>
-                  <span>{c.name}</span>
+                  <span>{formatCompanyDisplayName(c.name)}</span>
                 </button>
               ))}
               {!pickerMatches.length && (
@@ -307,11 +341,13 @@ export function HomeView({
                   key={c.id}
                   type="button"
                   className="ws-adder-chip"
+                  title={c.name}
+                  aria-label={`Add ${c.ticker}, ${c.name} to watchlist`}
                   onClick={() => toggle(c.id)}
                 >
                   <Icon name="plus" size={12} />
                   <strong>{c.ticker}</strong>
-                  <span>{c.name}</span>
+                  <span>{formatCompanyDisplayName(c.name)}</span>
                 </button>
               ))}
             </div>
@@ -331,6 +367,7 @@ export function HomeView({
                   key={c.id}
                   role="listitem"
                   className="ws-watch-row"
+                  aria-label={`${c.ticker}, ${c.name}`}
                   tabIndex={0}
                   onClick={() => router.push(href)}
                   onKeyDown={(e) => {
@@ -342,7 +379,9 @@ export function HomeView({
                   <CompanyMark ticker={c.ticker} size={30} />
                   <div className="ws-watch-id">
                     <strong className="ws-watch-ticker">{c.ticker}</strong>
-                    <span className="ws-watch-name">{c.name}</span>
+                    <span className="ws-watch-name" title={c.name}>
+                      {formatCompanyDisplayName(c.name)}
+                    </span>
                   </div>
                   <div className="ws-watch-spark">
                     <WatchSparkline points={pts} />
@@ -472,11 +511,7 @@ export function HomeView({
       {/* F. Calm Data Provenance Footnote */}
       <footer className="ws-home-footnote">
         <span>
-          {marketMeta.latestDate
-            ? `30-session sparkline · 1D close change as of ${marketMeta.latestDate}${marketMeta.isStale ? " (delayed snapshot)" : ""}`
-            : "Market closes unavailable"}
-          {" · "}
-          Public data as of {data.asOf}
+          Public data as of {data.asOf} · ClinicalTrials.gov, Drugs@FDA &amp; SEC EDGAR
         </span>
       </footer>
     </div>

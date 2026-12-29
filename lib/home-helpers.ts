@@ -16,6 +16,21 @@ const MONTHS_SHORT = [
   "DEC",
 ];
 
+const MONTHS_TITLE = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
 const NON_DRUG_TERMS = new Set([
   "placebo",
   "saline",
@@ -467,6 +482,120 @@ export function selectHomeRecentUpdates(
     out.push(r);
   }
   return out;
+}
+
+/**
+ * Formats an ISO YYYY-MM-DD date as e.g. "Dec 21, 2026" without timezone drift.
+ */
+export function formatIsoDateReadable(isoDate: string): string {
+  const raw = (isoDate || "").trim();
+  const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return raw;
+  const year = match[1];
+  const monthIdx = Number(match[2]) - 1;
+  const day = Number(match[3]);
+  const month = MONTHS_TITLE[monthIdx];
+  if (!month || !Number.isFinite(day) || day < 1 || day > 31) return raw;
+  return `${month} ${day}, ${year}`;
+}
+
+/**
+ * Formats the concise watchlist market-context caption shown directly under
+ * "My watchlist" so users see that sparkline period and 1D change differ.
+ * Never hardcodes dates, session counts, or freshness labels.
+ */
+export function formatWatchlistMarketMeta(options: {
+  latestDate: string | null;
+  isStale: boolean;
+  sparkSessions?: number | null;
+  hasSparklines?: boolean;
+}): string {
+  if (!options.latestDate) return "Market closes unavailable";
+  const segments: string[] = [];
+  if (
+    options.hasSparklines !== false &&
+    typeof options.sparkSessions === "number" &&
+    Number.isFinite(options.sparkSessions) &&
+    options.sparkSessions >= 5
+  ) {
+    segments.push(`${Math.floor(options.sparkSessions)}-session trend`);
+  }
+  segments.push("1D change");
+  segments.push(`Close ${formatIsoDateReadable(options.latestDate)}`);
+  if (options.isStale) {
+    segments.push("Delayed");
+  }
+  return segments.join(" · ");
+}
+
+function isUsableCompanyDisplayName(name: string): boolean {
+  const compact = name.replace(/\s+/g, "");
+  return compact.length >= 2 && !/^(?:the|a|an)$/i.test(name.trim());
+}
+
+/**
+ * Generic corporate legal-suffix normalization for compact list/mobile display.
+ * Contains no hardcoded per-company exceptions; callers preserve the full legal
+ * name in accessible attributes (`title`, `aria-label`) and company detail pages.
+ */
+export function formatCompanyDisplayName(legalName: string): string {
+  const original = (legalName || "").trim().replace(/\s+/g, " ");
+  if (!original) return "";
+
+  let current = original;
+  for (let pass = 0; pass < 4; pass++) {
+    const prev = current;
+
+    const withoutEntity = current
+      .replace(
+        /(?:,\s*|\s+)(?:Public\s+Limited\s+Company|Incorporated|Inc\.?|Corporation|Corp\.?|Limited|Ltd\.?|P\.?L\.?C\.?|N\.?V\.?|S\.?A\.?|S\.?p\.?A\.?|A\/S|L\.?L\.?C\.?|L\.?P\.?|GmbH|K\.?K\.?)\s*$/i,
+        "",
+      )
+      .replace(/[,\s]+$/g, "")
+      .trim();
+    if (withoutEntity !== current && isUsableCompanyDisplayName(withoutEntity)) {
+      current = withoutEntity;
+    }
+
+    const withoutShortEu = current
+      .replace(/(?:,\s*|\s+)(?:SE|AG|NV|SA|LP|AB)\.?\s*$/, "")
+      .replace(/[,\s]+$/g, "")
+      .trim();
+    if (withoutShortEu !== current && isUsableCompanyDisplayName(withoutShortEu)) {
+      current = withoutShortEu;
+    }
+
+    if (/&\s+Company$/i.test(current)) {
+      const contracted = current.replace(/&\s+Company$/i, "& Co.").trim();
+      if (isUsableCompanyDisplayName(contracted)) current = contracted;
+    } else if (/(?:,\s*|\s+)and\s+Company$/i.test(current)) {
+      const stripped = current
+        .replace(/(?:,\s*|\s+)and\s+Company$/i, "")
+        .replace(/[,\s]+$/g, "")
+        .trim();
+      if (isUsableCompanyDisplayName(stripped)) current = stripped;
+    } else if (/(?:,\s*|\s+)Company$/i.test(current)) {
+      const stripped = current
+        .replace(/(?:,\s*|\s+)Company$/i, "")
+        .replace(/[,\s]+$/g, "")
+        .trim();
+      if (isUsableCompanyDisplayName(stripped)) current = stripped;
+    } else if (
+      /(?:,\s*|\s+)Co\.?$/i.test(current) &&
+      !/(?:&|and)\s+Co\.?$/i.test(current)
+    ) {
+      const stripped = current
+        .replace(/(?:,\s*|\s+)Co\.?$/i, "")
+        .replace(/[,\s]+$/g, "")
+        .trim();
+      if (isUsableCompanyDisplayName(stripped)) current = stripped;
+    }
+
+    current = current.replace(/[,\s]+$/g, "").trim();
+    if (current === prev) break;
+  }
+
+  return isUsableCompanyDisplayName(current) ? current : original;
 }
 
 /**

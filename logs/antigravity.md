@@ -478,3 +478,17 @@
   - 真实浏览器（`127.0.0.1:3106`）：`Pembrolizumab`（AZN 未出现在 Drugs）、`Rescue Medications`（0 药物结果）、`Rilvegostomig`（中性 `Trial asset association`）、`NCT06627647`（直达 `tab=pipeline&trial=NCT06627647` 并自动筛选与开窗）、`Enter`/`Space` 移除 `BMY` 不跳转且刷新后持久化、Hero 与 Modal `Escape` 退出与焦点恢复全部通过；6 视口零横向溢出、0 控制台错误、0 hydration 警告。
   - 登录态说明：本地隔离 worktree 未挂载生产 Clerk 会话（不复制主仓密钥文件），故真实登录态用户名问候与云端同步写入未在本轮实测，已在报告中诚实标注。
   - 7 张实景截图及 `MANIFEST.json` 已打包为单一可下载 ZIP：`reports/SEEBIO_Round_5_1_Screenshots.zip`。
+
+
+## 2026-12-29 America/Toronto · Round 5.1 Final Visual Approval Corrections（最终视觉微调）
+
+- **分支 / PR**：`feature/round-5-1-home-navigation`（PR #2，未合并 `main`、未部署生产、未启动 Round 5.2；主仓库与 Codex 7 个未提交文件全程未动）。
+- **3 项限定改动**：
+  1. **桌面端主内容宽度**（[globals.css](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/app/globals.css)）：`.ws-home` 由 `min(880px, 100%)` 增至 `min(1000px, 100%)`（`+13.6%`），折叠侧栏 `.ws-shell.is-collapsed .ws-home` 扩至 `min(1120px, 100%)`；同步平衡 `.ws-help`（`860px / 960px`）、`.ws-watch-row` 比例、`.ws-spark` 上限 `172px` 与 `prefers-reduced-motion`。
+  2. **Watchlist 行情说明前置**（[home-helpers.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/lib/home-helpers.ts)、[HomeView.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/components/HomeView.tsx)、[globals.css](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/app/globals.css)）：新增 `formatIsoDateReadable` 与 `formatWatchlistMarketMeta`（动态计算会话数、日期与延迟标记，无硬编码），在 `My watchlist` 标题正下方渲染 `30-session trend · 1D change · Close Dec 21, 2026 · Delayed`；底部页脚精简为 `Public data as of 2026-12-22 · ClinicalTrials.gov, Drugs@FDA & SEC EDGAR`，避免重复。
+  3. **移动端公司名规范化**（[home-helpers.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/lib/home-helpers.ts)、[HomeView.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/components/HomeView.tsx)、[globals.css](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/app/globals.css)）：新增通用法人后缀规范化函数 `formatCompanyDisplayName`（零单公司硬编码例外，保留 `& Co.` 标准简称并含长度/冠词安全护栏），经全库 `670` 家公司只读校验零漏剥/零空值；`<= 700px` 采用 `价格 / 1D 涨跌` 纵向堆叠网格，保留 `title`、`aria-label` 与公司详情页完整法定名称。
+- **验证与交付证据**：
+  - 自动化：`npx next typegen` PASS · `npm run check` `0` 错误 · TS **`100/100`** PASS（[r51-home-search.test.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/tests/r51-home-search.test.ts) 新增 2 项测试） · pytest **`62/62`** PASS · `npm run build` PASS · `git diff --check` PASS · 受保护目录/模型/DB 零改动。
+  - 实景浏览器（`127.0.0.1:3107`）：`1440×900` 展开 `1000px` / 折叠 `1120px`，`1920×1080` 展开 `1000px` / 折叠 `1120px`，`1280×800` 展开 `938.73px` / 折叠 `1114.73px`，`768×1024` 抽屉模式 `709.64px`，`390×844` 与 `320×568` 零横向溢出；`Johnson & Johnson`、`Bristol-Myers Squibb`、`Merck & Co.` 均完整单行显示，BMY 详情页 `<h1>` 保留 `Bristol-Myers Squibb Company`；`0` 控制台错误、`0` hydration 警告。
+  - 认证会话状态：`NOT TESTED`（本地隔离 worktree 无已授权 Clerk 测试会话，仅验证访客模式及纯函数单测）。
+  - 截图包：更新 7 张最新截图与 `MANIFEST.json` 至 `reports/SEEBIO_Round_5_1_Screenshots.zip`。

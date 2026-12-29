@@ -9,6 +9,9 @@ const {
   summarizeWatchlistQuote,
   buildSparklinePath,
   formatCatalystDateShort,
+  formatIsoDateReadable,
+  formatWatchlistMarketMeta,
+  formatCompanyDisplayName,
   selectHomeCatalysts,
   selectHomeRecentUpdates,
   shouldHandleRowKeyActivation,
@@ -484,4 +487,75 @@ test("Codex P2 #5086873104: watchlist row keyboard handler ignores nested Remove
   assert.equal(shouldHandleRowKeyActivation({ key: "Enter", target: removeBtn, currentTarget: row }), false);
   assert.equal(shouldHandleRowKeyActivation({ key: " ", target: removeBtn, currentTarget: row }), false);
   assert.equal(shouldHandleRowKeyActivation({ key: "Tab", target: row, currentTarget: row }), false);
+});
+
+test("formatWatchlistMarketMeta formats dynamic dates, session counts, and freshness truthfully", () => {
+  assert.equal(formatIsoDateReadable("2026-12-21"), "Dec 21, 2026");
+  assert.equal(formatIsoDateReadable("2027-01-05"), "Jan 5, 2027");
+  assert.equal(
+    formatWatchlistMarketMeta({
+      latestDate: "2026-12-21",
+      isStale: true,
+      sparkSessions: 30,
+    }),
+    "30-session trend · 1D change · Close Dec 21, 2026 · Delayed",
+  );
+  assert.equal(
+    formatWatchlistMarketMeta({
+      latestDate: "2026-12-29",
+      isStale: false,
+      sparkSessions: 30,
+    }),
+    "30-session trend · 1D change · Close Dec 29, 2026",
+  );
+  assert.equal(
+    formatWatchlistMarketMeta({
+      latestDate: "2027-01-05",
+      isStale: false,
+      sparkSessions: 14,
+    }),
+    "14-session trend · 1D change · Close Jan 5, 2027",
+  );
+  assert.equal(
+    formatWatchlistMarketMeta({
+      latestDate: "2026-12-21",
+      isStale: true,
+      sparkSessions: 30,
+      hasSparklines: false,
+    }),
+    "1D change · Close Dec 21, 2026 · Delayed",
+  );
+  assert.equal(
+    formatWatchlistMarketMeta({
+      latestDate: null,
+      isStale: false,
+    }),
+    "Market closes unavailable",
+  );
+});
+
+test("formatCompanyDisplayName applies generic corporate suffix normalization without hardcoded exceptions", () => {
+  assert.equal(formatCompanyDisplayName("Johnson & Johnson"), "Johnson & Johnson");
+  assert.equal(formatCompanyDisplayName("Bristol-Myers Squibb Company"), "Bristol-Myers Squibb");
+  assert.equal(formatCompanyDisplayName("Merck & Company Inc."), "Merck & Co.");
+  assert.equal(formatCompanyDisplayName("Merck & Co., Inc."), "Merck & Co.");
+  assert.equal(formatCompanyDisplayName("Eli Lilly and Company"), "Eli Lilly");
+  assert.equal(formatCompanyDisplayName("AbbVie Inc."), "AbbVie");
+  assert.equal(formatCompanyDisplayName("AstraZeneca PLC"), "AstraZeneca");
+  assert.equal(formatCompanyDisplayName("Novo Nordisk A/S"), "Novo Nordisk");
+  assert.equal(formatCompanyDisplayName("BioNTech SE"), "BioNTech");
+  assert.equal(formatCompanyDisplayName("HUTCHMED (China) Limited"), "HUTCHMED (China)");
+  assert.equal(
+    formatCompanyDisplayName("Teva Pharmaceutical Industries Ltd."),
+    "Teva Pharmaceutical Industries",
+  );
+  assert.equal(
+    formatCompanyDisplayName("Takeda Pharmaceutical Company Limited"),
+    "Takeda Pharmaceutical",
+  );
+  assert.equal(formatCompanyDisplayName("Eisai Co., Ltd."), "Eisai");
+  // Safety guards
+  assert.equal(formatCompanyDisplayName("Company"), "Company");
+  assert.equal(formatCompanyDisplayName("The Company Inc."), "The Company");
+  assert.equal(formatCompanyDisplayName(""), "");
 });

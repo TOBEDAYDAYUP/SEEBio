@@ -83,3 +83,11 @@ https://seebio.vercel.app 生产 dpl_GnFvSAdJaLpamA7g7jJPgwz9d1RA 由本地文�
 - 已在 `feature/round-5-1-home-navigation`（PR #2）修复 3 项 Codex P2：`#5086873087`（严格按 `ownershipAudit.interventions` 区分试验干预与在研资产，排除对照组/背景药/第三方及非特异性治疗，未验证权益使用中性标签 `Trial intervention (<TICKER>-sponsored · <PHASE>)` 且高证据等级优先去重）、`#5086873094`（搜索/催化剂/更新保留精确 `trial=NCT...` 参数，`Pipeline` 自动筛选并弹出对应试验详情）、`#5086873104`（`shouldHandleRowKeyActivation` + Remove 按钮 `onKeyDown` `stopPropagation` 阻断 `Enter`/`Space` 冒泡导航）。
 - 加固并实测验证 `Escape` 退出与焦点恢复（Hero 搜索保留焦点于输入框，Modal 搜索焦点恢复至触发按钮）。
 - 7 张实景截图打包于 `reports/SEEBIO_Round_5_1_Screenshots.zip` 供外部审查下载。未合并 `main`、未部署生产、未启动 Round 5.2。
+
+## 2026-12-29 Toronto · Round 5.1 Final Visual Approval Corrections（最终视觉审批微调）
+- 按 ChatGPT 视觉审批意见完成 3 项限定微调（严守 Scope Freeze，零金融模型/数据库/权益规则改动）：
+  1. **桌面端主内容宽度**：`.ws-home` 由 `min(880px, 100%)` 增至 `min(1000px, 100%)`（`+13.6%`）；侧栏折叠后扩展至 `min(1120px, 100%)`（超宽屏 `1920px` 仍保持合理居中留白）。
+  2. **Watchlist 行情说明前置**：新增动态辅助函数 `formatWatchlistMarketMeta` / `formatIsoDateReadable`，将 `30-session trend · 1D change · Close Dec 21, 2026 · Delayed` 直接置于 `My watchlist` 标题下方，消除走势图与 1D 涨跌周期误解；底部页脚精简为公共数据源快照说明，避免重复。
+  3. **移动端公司名规范化**：新增通用法人后缀规范化函数 `formatCompanyDisplayName`（无任何单公司硬编码例外，全量 `670` 家公司校验通过），移动端改为 `价格 / 1D 涨跌` 纵向堆叠布局，使 `390px` 与 `320px` 均完整单行显示 `Johnson & Johnson`、`Bristol-Myers Squibb`、`Merck & Co.`（无截断）；完整法定名称保留于 `title`、`aria-label` 与公司详情页 `<h1>`。
+- 自动化验证：`tsc` `0` 错误 · TS **`100/100`** PASS · pytest **`62/62`** PASS · `next build` PASS · 6 视口零横向溢出 · 0 控制台/hydration 错误。已更新 7 张最新截图打包于 `reports/SEEBIO_Round_5_1_Screenshots.zip`。
+- 登录态说明：本地隔离 worktree 无已授权 Clerk 测试会话，真实登录态问候与云端同步写入诚实标记为 `NOT TESTED`。未合并 `main`、未部署生产、未启动 Round 5.2。
