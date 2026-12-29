@@ -624,6 +624,30 @@ def _atomic_restore(backup_path: Path, live_path: Path) -> None:
             os.unlink(tmp_name)
 
 
+def _rollback_live_db(
+    replaced: bool,
+    existed_before: bool,
+    backup_path: Path | None,
+    live_path: Path,
+    label: str,
+    errors: list[str],
+) -> bool:
+    if not replaced:
+        return False
+    try:
+        if existed_before:
+            if backup_path is not None and backup_path.exists():
+                _atomic_restore(backup_path, live_path)
+                return True
+            errors.append(f"Missing backup for {label}: {backup_path}")
+            return False
+        live_path.unlink(missing_ok=True)
+        return True
+    except Exception as rb_err:
+        errors.append(f"Failed to roll back {label}: {rb_err}")
+        return False
+
+
 def _write_manifest(log_dir: Path, prefix: str, payload: dict) -> Path:
     log_dir.mkdir(parents=True, exist_ok=True)
     out = log_dir / f"{prefix}_{_utc_stamp()}.json"
@@ -670,6 +694,9 @@ def refresh_trials(
     trials_backup: Path | None = None
     mcts_backup: Path | None = None
     live_trials_replaced = False
+    live_mcts_replaced = False
+    trials_existed_before = db_path.exists()
+    mcts_existed_before = mcts_db_path.exists()
 
     def default_enrich(staging_db: Path, only_missing: bool, strict: bool, audit_only: bool) -> None:
         enricher = ROOT / "scripts" / "enrich-trials-ownership.py"
@@ -877,7 +904,12 @@ def refresh_trials(
             if publish_hook is not None:
                 publish_hook("before_mcts_replace")
             os.replace(staging_mcts, mcts_db_path)
+            live_mcts_replaced = True
             staging_mcts = None
+
+        stage = "post_publish"
+        if publish_hook is not None:
+            publish_hook("after_publish")
 
         manifest = {
             "status": "ok",
@@ -896,14 +928,28 @@ def refresh_trials(
                 "mctsSha256": _sha256(mcts_db_path) if mcts_db_path.exists() else None,
             },
         }
+        stage = "write_manifest"
         log_path = _write_manifest(log_dir, "refresh_ok", manifest)
         manifest["logPath"] = str(log_path)
         return manifest
     except BaseException as exc:
-        rolled_back = False
-        if live_trials_replaced and trials_backup is not None and trials_backup.exists():
-            _atomic_restore(trials_backup, db_path)
-            rolled_back = True
+        rollback_errors: list[str] = []
+        rolled_back_trials = _rollback_live_db(
+            live_trials_replaced,
+            trials_existed_before,
+            trials_backup,
+            db_path,
+            "trials",
+            rollback_errors,
+        )
+        rolled_back_mcts = _rollback_live_db(
+            live_mcts_replaced,
+            mcts_existed_before,
+            mcts_backup,
+            mcts_db_path,
+            "mcts",
+            rollback_errors,
+        )
         fail_payload = {
             "status": "failed",
             "timestamp": stamp,
@@ -912,7 +958,9 @@ def refresh_trials(
             "errorMessage": str(exc),
             "mode": "incremental" if norm_tickers else "full",
             "tickers": norm_tickers or None,
-            "rolledBackTrials": rolled_back,
+            "rolledBackTrials": rolled_back_trials,
+            "rolledBackMcts": rolled_back_mcts,
+            "rollbackErrors": rollback_errors,
             "backups": {
                 "trials": str(trials_backup) if trials_backup else None,
                 "mcts": str(mcts_backup) if mcts_backup else None,
@@ -922,7 +970,14 @@ def refresh_trials(
                 "mctsSha256": _sha256(mcts_db_path),
             },
         }
-        _write_manifest(log_dir, "refresh_failure", fail_payload)
+        try:
+            _write_manifest(log_dir, "refresh_failure", fail_payload)
+        except Exception as log_err:
+            print(
+                f"Warning: failed to write refresh failure manifest: {log_err}",
+                file=sys.stderr,
+                flush=True,
+            )
         raise
     finally:
         for tmp in (staging_trials, staging_mcts):

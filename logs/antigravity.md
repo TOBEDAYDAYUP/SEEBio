@@ -434,3 +434,17 @@
   4. **R4.3-04 (`BMY`/`MRK` 模型诊断 · 未改模型)**：两者均为 1 个已验证 NSCLC 3 期 `Oncology` 原型项目、`PoS=49.28%`、`0.5/0.5` 分成、非受限研发预算（`$4,308.3M` vs `$4,297.5M` vs 最大花费 `$245.5M`）及固定种子 `42`，故输出完全一致（`$944,515,041.99`）；观察到跨情景树搜索与评估共享 `rng` 导致抽样波动，列为 Backlog，不修改参数。
 - **验证结果**：`npx next typegen && npm run check` `0` 错误；TS 测试 **`89/89`** PASS；`.venv/bin/python -m pytest -q tests/` **`59/59`** PASS（含新增 13 项 R4.3 回归测试）；`verify_ledger_parity.py` **`5/5`** PASS；`verify_ownership_parity.py` **`2,149/2,149`（`0` 差异）** PASS；`npm run build` PASS；`git diff --check` PASS。
 - **报告产物**：`reports/SEEBIO_Round_4_3_Refresh_Report.md`、`reports/refresh_regression_summary.json`、`reports/SEEBIO_Round_4_Release_Readiness.md`（结论：**GO — Round 4 CLOSED，待用户批准合并上线**）。
+
+
+## 2026-12-29 America/Toronto · 定点 Release Hotfix（GitHub Codex Review `#5084449807`）
+
+- **工作分支 / PR**：`fix/second-review-r01-r12` @ `/Users/tommy123/Documents/ChatGPT/SEEBio-r2-review`（PR #1；严格零范围扩展，不改模型假设、不降权益标准、不启动 Round 5 UI）。
+- **核心修复**（[refresh-trials.py](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r2-review/scripts/refresh-trials.py)）：
+  - 新增 `_rollback_live_db` 独立跟踪 `trials.sqlite`（`live_trials_replaced` / `trials_existed_before`）与 `mcts.sqlite`（`live_mcts_replaced` / `mcts_existed_before`）替换与回滚状态。
+  - 若 `after_publish` 或 `write_manifest`（含成功日志写入失败）在双库替换后异常，同时恢复两库至原备份 SHA256；首次建库无历史备份时删除新建库以恢复缺失状态；`refresh_failure` 写入包裹 `try/except`，不阻断双库回滚且不掩盖原始异常。
+  - 失败清单记录 `rolledBackTrials`、`rolledBackMcts`、`rollbackErrors` 及双库回滚后 `liveChecksums`。
+- **新增回归测试**（[test_r43_refresh_reliability.py](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r2-review/tests/test_r43_refresh_reliability.py)）：
+  - #14 `test_post_publish_success_manifest_failure_rolls_back_both_databases`（子用例 A：注入 `refresh_ok` 写入失败并核验双库 SHA256 与失败清单；子用例 B：真实不可写 `log_dir` 文件阻断双日志仍完成双库 SHA256 回滚）
+  - #15 `test_first_time_creation_post_publish_failure_removes_both_new_databases`
+  - #16 `test_mixed_existing_trials_first_time_mcts_post_publish_failure_rollback`
+- **验证结果**：`npx next typegen && npm run check` `0` 错误；TS 测试 **`89/89`** PASS；`.venv/bin/python -m pytest -q tests/` **`62/62`** PASS；`verify_ledger_parity.py` **`5/5`** PASS；`verify_ownership_parity.py` **`2,149/2,149`（`0` 差异）** PASS；`npm run build` PASS；`git diff --check` PASS；`database/*.sqlite` 零改动。

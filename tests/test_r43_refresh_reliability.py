@@ -555,3 +555,161 @@ def test_repeated_refresh_idempotency_zero_diff_and_zero_refetch(tmp_path: Path)
     assert m2["diff"] == {"added": 0, "updated": 0, "unchanged": 1, "deleted": 0, "duplicatesDropped": 0}
     assert missing_calls == [0, 0]
     assert m1["checksumsAfter"]["trialsSha256"] == m2["checksumsAfter"]["trialsSha256"]
+
+
+# 14. Post-publish success manifest write failure rolls back BOTH trials.sqlite and mcts.sqlite (#5084449807)
+def test_post_publish_success_manifest_failure_rolls_back_both_databases(tmp_path: Path, monkeypatch):
+    tri = tmp_path / "trials.sqlite"
+    mcts = tmp_path / "mcts.sqlite"
+    pub = tmp_path / "public.sqlite"
+    _make_mini_pub_db(pub)
+    _create_17col_db(tri, [_make_row("NCT00000001")])
+
+    # Baseline valid pair of DBs
+    rt.refresh_trials(
+        tickers=["teva"],
+        db_path=tri,
+        mcts_db_path=mcts,
+        pub_db_path=pub,
+        backup_dir=tmp_path / "backups0",
+        log_dir=tmp_path / "logs0",
+        fetch_fn=lambda tk, sp, limit=30: [_make_row("NCT00000001")],
+        enrich_fn=_mock_enrich_fill_nulls,
+    )
+    tri_sha_before = _sha(tri)
+    mcts_sha_before = _sha(mcts)
+
+    # Sub-case A: inject failure strictly on refresh_ok manifest write; refresh_failure succeeds
+    orig_write_manifest = rt._write_manifest
+
+    def fail_ok_manifest(log_dir: Path, prefix: str, payload: dict) -> Path:
+        if prefix == "refresh_ok":
+            raise OSError("simulated success manifest write failure")
+        return orig_write_manifest(log_dir, prefix, payload)
+
+    monkeypatch.setattr(rt, "_write_manifest", fail_ok_manifest)
+    with pytest.raises(OSError, match="simulated success manifest write failure"):
+        rt.refresh_trials(
+            tickers=["teva"],
+            db_path=tri,
+            mcts_db_path=mcts,
+            pub_db_path=pub,
+            backup_dir=tmp_path / "backups_a",
+            log_dir=tmp_path / "logs_a",
+            fetch_fn=lambda tk, sp, limit=30: [_make_row("NCT00000004", title="New Trial A")],
+            enrich_fn=_mock_enrich_fill_nulls,
+        )
+
+    assert _sha(tri) == tri_sha_before
+    assert _sha(mcts) == mcts_sha_before
+    fail_logs = sorted((tmp_path / "logs_a").glob("refresh_failure_*.json"))
+    assert len(fail_logs) == 1
+    fail_data = json.loads(fail_logs[0].read_text())
+    assert fail_data["stage"] == "write_manifest"
+    assert fail_data["rolledBackTrials"] is True
+    assert fail_data["rolledBackMcts"] is True
+    assert fail_data["rollbackErrors"] == []
+    assert fail_data["liveChecksums"] == {
+        "trialsSha256": tri_sha_before,
+        "mctsSha256": mcts_sha_before,
+    }
+
+    # Sub-case B: real unwritable log_dir (regular file blocking mkdir for both ok & failure manifests)
+    monkeypatch.undo()
+    blocked_log = tmp_path / "blocked_log_dir"
+    blocked_log.write_text("blocker")
+    with pytest.raises(OSError):
+        rt.refresh_trials(
+            tickers=["teva"],
+            db_path=tri,
+            mcts_db_path=mcts,
+            pub_db_path=pub,
+            backup_dir=tmp_path / "backups_b",
+            log_dir=blocked_log,
+            fetch_fn=lambda tk, sp, limit=30: [_make_row("NCT00000005", title="New Trial B")],
+            enrich_fn=_mock_enrich_fill_nulls,
+        )
+
+    assert _sha(tri) == tri_sha_before
+    assert _sha(mcts) == mcts_sha_before
+
+
+# 15. First-time DB creation with no backups removes both newly created DBs on post-publish failure
+def test_first_time_creation_post_publish_failure_removes_both_new_databases(tmp_path: Path, monkeypatch):
+    tri = tmp_path / "trials.sqlite"
+    mcts = tmp_path / "mcts.sqlite"
+    pub = tmp_path / "public.sqlite"
+    _make_mini_pub_db(pub)
+    assert not tri.exists()
+    assert not mcts.exists()
+
+    orig_write_manifest = rt._write_manifest
+
+    def fail_ok_manifest(log_dir: Path, prefix: str, payload: dict) -> Path:
+        if prefix == "refresh_ok":
+            raise OSError("simulated first-time manifest write failure")
+        return orig_write_manifest(log_dir, prefix, payload)
+
+    monkeypatch.setattr(rt, "_write_manifest", fail_ok_manifest)
+    with pytest.raises(OSError, match="simulated first-time manifest write failure"):
+        rt.refresh_trials(
+            tickers=["teva"],
+            db_path=tri,
+            mcts_db_path=mcts,
+            pub_db_path=pub,
+            backup_dir=tmp_path / "backups_first",
+            log_dir=tmp_path / "logs_first",
+            fetch_fn=lambda tk, sp, limit=30: [_make_row("NCT00000006", title="First Creation")],
+            enrich_fn=_mock_enrich_fill_nulls,
+        )
+
+    assert not tri.exists()
+    assert not mcts.exists()
+    fail_logs = sorted((tmp_path / "logs_first").glob("refresh_failure_*.json"))
+    assert len(fail_logs) == 1
+    fail_data = json.loads(fail_logs[0].read_text())
+    assert fail_data["stage"] == "write_manifest"
+    assert fail_data["rolledBackTrials"] is True
+    assert fail_data["rolledBackMcts"] is True
+    assert fail_data["rollbackErrors"] == []
+    assert fail_data["backups"] == {"trials": None, "mcts": None}
+    assert fail_data["liveChecksums"] == {"trialsSha256": None, "mctsSha256": None}
+
+
+# 16. Mixed case: existing trials.sqlite restored + first-time mcts.sqlite removed on post-publish failure
+def test_mixed_existing_trials_first_time_mcts_post_publish_failure_rollback(tmp_path: Path):
+    tri = tmp_path / "trials.sqlite"
+    mcts = tmp_path / "mcts.sqlite"
+    pub = tmp_path / "public.sqlite"
+    _make_mini_pub_db(pub)
+    _create_17col_db(tri, [_make_row("NCT00000001")])
+    tri_sha_before = _sha(tri)
+    assert not mcts.exists()
+
+    def after_publish_boom(phase: str):
+        if phase == "after_publish":
+            raise RuntimeError("post-publish check failed")
+
+    with pytest.raises(RuntimeError, match="post-publish check failed"):
+        rt.refresh_trials(
+            tickers=["teva"],
+            db_path=tri,
+            mcts_db_path=mcts,
+            pub_db_path=pub,
+            backup_dir=tmp_path / "backups_mixed",
+            log_dir=tmp_path / "logs_mixed",
+            fetch_fn=lambda tk, sp, limit=30: [_make_row("NCT00000007", title="Mixed Case")],
+            enrich_fn=_mock_enrich_fill_nulls,
+            publish_hook=after_publish_boom,
+        )
+
+    assert _sha(tri) == tri_sha_before
+    assert not mcts.exists()
+    fail_logs = sorted((tmp_path / "logs_mixed").glob("refresh_failure_*.json"))
+    assert len(fail_logs) == 1
+    fail_data = json.loads(fail_logs[0].read_text())
+    assert fail_data["stage"] == "post_publish"
+    assert fail_data["rolledBackTrials"] is True
+    assert fail_data["rolledBackMcts"] is True
+    assert fail_data["rollbackErrors"] == []
+    assert fail_data["liveChecksums"] == {"trialsSha256": tri_sha_before, "mctsSha256": None}
