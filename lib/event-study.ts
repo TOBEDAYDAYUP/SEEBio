@@ -259,18 +259,23 @@ function extendTradingCalendarForOverlap(
   t0Idx: number,
   radius = 20,
 ): { overlapDates: string[]; t0OverlapIdx: number; extended: boolean } {
-  const needBefore = Math.max(0, radius - t0Idx);
-  const needAfter = Math.max(0, t0Idx + radius - (baseDates.length - 1));
-  if (needBefore === 0 && needAfter === 0) {
-    return { overlapDates: baseDates, t0OverlapIdx: t0Idx, extended: false };
+  // Coverage check strictly tests whether the verified calendar spans [t0 - radius, t0 + radius]
+  const extended = t0Idx < radius || t0Idx + radius > baseDates.length - 1;
+  // Pad by radius + 2 sessions so weekends/holidays right before t0 - 20 and after-hours events
+  // on t0 - 21 (which align forward to t0 - 20) are never falsely rejected as before_window.
+  const padRadius = radius + 2;
+  const needBeforePad = Math.max(0, padRadius - t0Idx);
+  const needAfterPad = Math.max(0, t0Idx + padRadius - (baseDates.length - 1));
+  if (needBeforePad === 0 && needAfterPad === 0) {
+    return { overlapDates: baseDates, t0OverlapIdx: t0Idx, extended };
   }
-  const before = needBefore > 0 ? stepTradingDays(baseDates[0], -needBefore) : [];
+  const before = needBeforePad > 0 ? stepTradingDays(baseDates[0], -needBeforePad) : [];
   const after =
-    needAfter > 0 ? stepTradingDays(baseDates[baseDates.length - 1], needAfter) : [];
+    needAfterPad > 0 ? stepTradingDays(baseDates[baseDates.length - 1], needAfterPad) : [];
   return {
     overlapDates: [...before, ...baseDates, ...after],
     t0OverlapIdx: t0Idx + before.length,
-    extended: true,
+    extended,
   };
 }
 

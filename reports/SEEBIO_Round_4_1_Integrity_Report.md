@@ -139,7 +139,7 @@ Two issuers with unverifiable cash basis (`EPRX`, `RMTX`) are explicitly marked 
 ## 6. Verification & SQLite Redlines
 
 - `npx next typegen && npm run check` (`tsc --noEmit`): **`0` errors**
-- `node --test --experimental-strip-types tests/*.test.ts`: **`84 passed / 0 failed / 0 skipped`** (`+8` new Round 4.1 tests)
+- `node --test --experimental-strip-types tests/*.test.ts`: **`85 passed / 0 failed / 0 skipped`** (`+9` new Round 4.1 tests)
 - `.venv/bin/python -m pytest -q`: **`41 passed / 0 failed`** (`+17` new Round 4.1 tests; 1 pre-existing Starlette/httpx deprecation warning)
 - `.venv/bin/python scripts/verify_ledger_parity.py`: **`5 / 5 passed`**
 - `npm run build` (Next.js 16.4.6 webpack): **`PASS` (`1.7s`)**

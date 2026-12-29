@@ -320,3 +320,32 @@ test("R4.1 Event Boundary: full ±20 verified calendar has full_verified coverag
   assert.deepEqual(study.overlappingEventIds, ["near"]);
   assert.equal(study.overlapUncertainty, null);
 });
+
+test("R4.1 Event Boundary: weekend before t0-20 and after-hours on t0-21 align to t0-20 and overlap; t0-21 intraday excluded", () => {
+  // Build 41 weekday trading days starting Monday 2026-11-02 (indices 0..40, t0 at 20 = 2026-11-30)
+  // t0 - 20 = index 0 = 2026-11-02 (Monday); prior weekend = Sat 2026-10-31 / Sun 2026-11-01; t0 - 21 = Fri 2026-10-30
+  const cal: string[] = [];
+  const cur = new Date(Date.UTC(2026, 10, 2)); // 2026-11-02 (Monday)
+  while (cal.length < 41) {
+    const dow = cur.getUTCDay();
+    if (dow !== 0 && dow !== 6) cal.push(cur.toISOString().slice(0, 10));
+    cur.setUTCDate(cur.getUTCDate() + 1);
+  }
+  const focalDate = cal[20];
+  const study = computeEventWindowStudy(makeBars(cal), focalDate, {
+    eventId: "focal",
+    tradingCalendarDates: cal,
+    calendarVerified: true,
+    otherEvents: [
+      { id: "sunday_before_t0_minus_20", date: "2026-11-01" }, // aligns forward -> Mon 2026-11-02 (t0-20, distance 20)
+      { id: "fri_after_hours_t0_minus_21", date: "2026-10-30", afterHours: true }, // aligns forward -> Mon 2026-11-02 (t0-20, distance 20)
+      { id: "fri_intraday_t0_minus_21", date: "2026-10-30", afterHours: false }, // stays at Fri 2026-10-30 (t0-21, distance 21)
+    ],
+  });
+  assert.equal(study.overlapCalendarCoverage, "full_verified");
+  assert.deepEqual(
+    study.overlappingEventIds.slice().sort(),
+    ["fri_after_hours_t0_minus_21", "sunday_before_t0_minus_20"],
+  );
+  assert.equal(study.overlappingEvents, 2);
+});
