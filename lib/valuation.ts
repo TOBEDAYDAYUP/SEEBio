@@ -559,17 +559,340 @@ export function modelCompanyProducts(
 
 export type ScenarioMode = "baseline" | "cost" | "delay" | "tight";
 
+export type RightsEvidenceTier =
+  | "verified_economic_rights"
+  | "verified_asset_association"
+  | "inferred_sponsor_association"
+  | "unknown_economic_rights"
+  | "user_assumption"
+  | "excluded_non_sponsor";
+
+export const VERIFIED_OWNERSHIP_STATUSES = new Set([
+  "co_developed_verified",
+  "co_commercialized_verified",
+  "licensed_verified",
+  "verified_wholly_owned",
+]);
+
+export const NON_ZERO_VALUE_DISCLOSURE =
+  "Excluded assets lack verified economic-rights evidence; exclusion does not imply zero asset value.";
+
+export type HypotheticalRightsOverride = {
+  economicShare: number;
+  costShare: number;
+  basis?: string;
+  territory?: string | null;
+};
+
+export type OwnershipEligibilityCategory =
+  | "eligible"
+  | "comparator_or_background"
+  | "third_party_owned"
+  | "verified_asset_association"
+  | "inferred_sponsor_association"
+  | "partnered_unverified_split"
+  | "unverified_ownership";
+
+export type OwnershipEligibilityResult =
+  | {
+      eligible: true;
+      category: "eligible";
+      reason: null;
+      name: string;
+      canonicalAsset: string;
+      ownershipStatus: string;
+      rightsEvidenceTier: RightsEvidenceTier;
+      evidenceStatus: string;
+      economicShare: number;
+      costShare: number;
+      territory: string | null;
+      partner: string | null;
+      basis: string | null;
+      sourceUrl: string | null;
+      accessionNumber: string | null;
+      disclosureDate: string | null;
+      relevantSection: string | null;
+      isHypotheticalAssumption: boolean;
+    }
+  | {
+      eligible: false;
+      category: Exclude<OwnershipEligibilityCategory, "eligible">;
+      reason: string;
+    };
+
+export function isValidSpecificSourceUrl(url: unknown): url is string {
+  if (typeof url !== "string") return false;
+  const u = url.trim();
+  if (!u.startsWith("https://") && !u.startsWith("http://")) return false;
+  const low = u.toLowerCase();
+  if (low.includes("sec.gov/edgar/browse/") && low.includes("cik=")) return false;
+  if (low.includes("sec.gov/cgi-bin/browse-edgar")) return false;
+  return true;
+}
+
+function isValidShareValue(val: unknown, strictlyPositive: boolean): val is number {
+  if (typeof val !== "number" || !Number.isFinite(val)) return false;
+  return strictlyPositive ? val > 0 && val <= 1 : val >= 0 && val <= 1;
+}
+
+/**
+ * Shared fail-closed ownership eligibility validator (exact parity with
+ * scripts/precompute-mcts.py:evaluate_trial_ownership_eligibility).
+ */
+export function evaluateTrialOwnershipEligibility(
+  trial: Pick<RegistryTrial, "id" | "ownershipAudit">,
+  hypotheticalRightsOverrides?: Record<string, HypotheticalRightsOverride>,
+): OwnershipEligibilityResult {
+  const oa = trial.ownershipAudit;
+  if (!oa || typeof oa !== "object") {
+    return {
+      eligible: false,
+      category: "unverified_ownership",
+      reason: "ownership:missing_audit",
+    };
+  }
+
+  // Optional strictly separated user-supplied hypothetical assumption (never default / never precomputed)
+  if (hypotheticalRightsOverrides && typeof hypotheticalRightsOverrides === "object") {
+    const exclR = oa.exclusionReason || "";
+    const isNonSponsorOnly =
+      exclR === "comparator_or_background_only" ||
+      exclR === "no_drug_biological_interventions" ||
+      exclR === "third_party_owned" ||
+      oa.trialRightsTier === "excluded_non_sponsor";
+    if (!isNonSponsorOnly) {
+      const assocIv = (oa.interventions || []).find(
+        (iv) =>
+          iv &&
+          iv.armRole === "experimental" &&
+          iv.rightsEvidenceTier !== "excluded_non_sponsor",
+      );
+      const ovKey =
+        (trial.id && Object.prototype.hasOwnProperty.call(hypotheticalRightsOverrides, trial.id)
+          ? trial.id
+          : null) ??
+        (assocIv?.canonicalAsset &&
+        Object.prototype.hasOwnProperty.call(
+          hypotheticalRightsOverrides,
+          assocIv.canonicalAsset,
+        )
+          ? assocIv.canonicalAsset
+          : null);
+      if (ovKey !== null) {
+        const ov = hypotheticalRightsOverrides[ovKey];
+        if (
+          ov &&
+          isValidShareValue(ov.economicShare, true) &&
+          isValidShareValue(ov.costShare, false) &&
+          assocIv &&
+          typeof assocIv.name === "string" &&
+          assocIv.name.trim() &&
+          typeof assocIv.canonicalAsset === "string" &&
+          assocIv.canonicalAsset.trim()
+        ) {
+          return {
+            eligible: true,
+            category: "eligible",
+            reason: null,
+            name: assocIv.name.trim(),
+            canonicalAsset: assocIv.canonicalAsset.trim(),
+            ownershipStatus: "user_assumption_override",
+            rightsEvidenceTier: "user_assumption",
+            evidenceStatus: "user_assumption",
+            economicShare: ov.economicShare,
+            costShare: ov.costShare,
+            territory: ov.territory ?? assocIv.territory ?? null,
+            partner: assocIv.partner ?? null,
+            basis: ov.basis || "Hypothetical user-supplied economic rights assumption.",
+            sourceUrl: null,
+            accessionNumber: null,
+            disclosureDate: null,
+            relevantSection: null,
+            isHypotheticalAssumption: true,
+          };
+        }
+      }
+    }
+  }
+
+  if (oa.eligibleForValuation !== true) {
+    const reason = oa.exclusionReason || "unverified_ownership";
+    if (
+      reason === "comparator_or_background_only" ||
+      reason === "no_drug_biological_interventions"
+    ) {
+      return {
+        eligible: false,
+        category: "comparator_or_background",
+        reason: `ownership:${reason}`,
+      };
+    }
+    if (reason === "third_party_owned") {
+      return {
+        eligible: false,
+        category: "third_party_owned",
+        reason: `ownership:${reason}`,
+      };
+    }
+    if (
+      reason === "verified_asset_association_only" ||
+      oa.trialRightsTier === "verified_asset_association"
+    ) {
+      return {
+        eligible: false,
+        category: "verified_asset_association",
+        reason: `ownership:${reason}`,
+      };
+    }
+    if (
+      reason === "inferred_sponsor_association_only" ||
+      oa.trialRightsTier === "inferred_sponsor_association"
+    ) {
+      return {
+        eligible: false,
+        category: "inferred_sponsor_association",
+        reason: `ownership:${reason}`,
+      };
+    }
+    if (reason === "partnered_unverified_split") {
+      return {
+        eligible: false,
+        category: "partnered_unverified_split",
+        reason: `ownership:${reason}`,
+      };
+    }
+    return {
+      eligible: false,
+      category: "unverified_ownership",
+      reason: `ownership:${reason}`,
+    };
+  }
+
+  const sel = oa.selected;
+  if (
+    !sel ||
+    typeof sel !== "object" ||
+    sel.eligibleForValuation !== true ||
+    typeof sel.name !== "string" ||
+    !sel.name.trim() ||
+    typeof sel.canonicalAsset !== "string" ||
+    !sel.canonicalAsset.trim()
+  ) {
+    return {
+      eligible: false,
+      category: "unverified_ownership",
+      reason: "ownership:missing_or_invalid_selected",
+    };
+  }
+
+  if (sel.rightsEvidenceTier !== "verified_economic_rights") {
+    const tier = sel.rightsEvidenceTier || "missing";
+    const category: Exclude<OwnershipEligibilityCategory, "eligible"> =
+      tier === "verified_asset_association"
+        ? "verified_asset_association"
+        : tier === "inferred_sponsor_association"
+          ? "inferred_sponsor_association"
+          : "unverified_ownership";
+    return {
+      eligible: false,
+      category,
+      reason: `ownership:unverified_evidence_tier:${tier}`,
+    };
+  }
+
+  if (sel.evidenceStatus !== "verified") {
+    return {
+      eligible: false,
+      category: "unverified_ownership",
+      reason: "ownership:unverified_evidence_status",
+    };
+  }
+
+  if (!sel.ownershipStatus || !VERIFIED_OWNERSHIP_STATUSES.has(sel.ownershipStatus)) {
+    return {
+      eligible: false,
+      category: "unverified_ownership",
+      reason: `ownership:unverified_status:${sel.ownershipStatus || "missing"}`,
+    };
+  }
+
+  if (!isValidSpecificSourceUrl(sel.sourceUrl)) {
+    return {
+      eligible: false,
+      category: "unverified_ownership",
+      reason: "ownership:invalid_source_url",
+    };
+  }
+
+  if (!isValidShareValue(sel.economicShare, true)) {
+    return {
+      eligible: false,
+      category: "unverified_ownership",
+      reason: "ownership:invalid_economic_share",
+    };
+  }
+
+  if (!isValidShareValue(sel.costShare, false)) {
+    return {
+      eligible: false,
+      category: "unverified_ownership",
+      reason: "ownership:invalid_cost_share",
+    };
+  }
+
+  return {
+    eligible: true,
+    category: "eligible",
+    reason: null,
+    name: sel.name.trim(),
+    canonicalAsset: sel.canonicalAsset.trim(),
+    ownershipStatus: sel.ownershipStatus,
+    rightsEvidenceTier: "verified_economic_rights",
+    evidenceStatus: "verified",
+    economicShare: sel.economicShare,
+    costShare: sel.costShare,
+    territory: sel.territory ?? null,
+    partner: sel.partner ?? null,
+    basis: sel.basis ?? null,
+    sourceUrl: sel.sourceUrl.trim(),
+    accessionNumber: sel.accessionNumber ?? null,
+    disclosureDate: sel.disclosureDate ?? null,
+    relevantSection: sel.relevantSection ?? null,
+    isHypotheticalAssumption: false,
+  };
+}
+
+export type RightsCoverageSummary = {
+  totalActiveNonPkTrials: number;
+  verifiedEconomicRightsTrials: number;
+  verifiedAssetAssociationTrials: number;
+  inferredSponsorAssociationTrials: number;
+  unknownEconomicRightsTrials: number;
+  excludedComparatorOrThirdPartyTrials: number;
+  includedUniquePrograms: number;
+  valuationCoveragePct: number | null;
+  sponsorAssociatedUnverifiedTrials: number;
+  exclusionDisclosure: string;
+};
+
 export type PipelineProgramModel = {
   id: string;
   label: string;
   trialId: string;
   canonicalAsset?: string | null;
   ownershipStatus?: string | null;
+  rightsEvidenceTier?: RightsEvidenceTier | null;
+  evidenceStatus?: string | null;
   economicShare?: number | null;
   costShare?: number | null;
+  territory?: string | null;
   partner?: string | null;
   ownershipBasis?: string | null;
   ownershipSourceUrl?: string | null;
+  accessionNumber?: string | null;
+  disclosureDate?: string | null;
+  relevantSection?: string | null;
+  isHypotheticalAssumption?: boolean;
   archetype: ArchetypeSpec;
   stage: number; // 0: Ph1, 1: Ph2, 2: Ph3, 3: Reg/Approval
   stageLabel: string;
@@ -588,13 +911,14 @@ export type PipelineProgramModel = {
 export type ModelStatus =
   | "completed"
   | "no_active_programs"
+  | "unverified_pipeline_rights"
   | "unavailable_cash"
   | "stale_cash"
   | "uncertain_cash_basis"
   | "data_anomaly"
   | "not_covered";
 
-export const MODEL_VERSION = "p0-v3";
+export const MODEL_VERSION = "p0-v4";
 export const DEFAULT_RD_ALLOCATION_RATIO = 0.45;
 export const CASH_STALE_THRESHOLD_DAYS = 180;
 
@@ -624,11 +948,14 @@ export type ExcludedProgramsSummary = {
   excludedHealthyPk: number;
   excludedComparatorOrBackground?: number;
   excludedThirdPartyOwned?: number;
+  excludedVerifiedAssetAssociation?: number;
+  excludedInferredSponsorAssociation?: number;
   excludedPartneredUnverifiedSplit?: number;
   excludedUnverifiedOwnership?: number;
   excludedDuplicateStem: number;
   excludedTruncatedOverCap: number;
   includedPrograms: number;
+  rightsCoverage?: RightsCoverageSummary;
   samples: { id: string; reason: string }[];
 };
 
@@ -863,6 +1190,9 @@ export type CompanyValuationSummary = {
   policyDiffSeUsd: number | null;
   budgetBreakdown: RdBudgetBreakdown;
   excludedPrograms: ExcludedProgramsSummary;
+  rightsCoverage?: RightsCoverageSummary;
+  containsHypotheticalAssumptions?: boolean;
+  hypotheticalProgramCount?: number;
   mctsOptimalAction: string;
   programs: PipelineProgramModel[];
 };
@@ -1018,6 +1348,8 @@ export function runCompanyMcts(
     costIncreasePct?: number;
     /** Explicit trial delay in months; rounded to nearest quarter for discrete MCTS (no double-stressing). */
     delayMonths?: number;
+    /** Optional strictly separated user-supplied hypothetical rights overrides (never default). */
+    hypotheticalRightsOverrides?: Record<string, HypotheticalRightsOverride>;
   } = {},
 ): CompanyValuationSummary {
   const scenario = opts.scenario ?? "baseline";
@@ -1104,11 +1436,13 @@ export function runCompanyMcts(
     Math.pow(1 + rate, -q / 4),
   );
 
-  // Strictly filter to ACTIVE interventional trials with ownership verification (Round 4.1 P0)
+  // Strictly filter to ACTIVE interventional trials with fail-closed ownership verification (Round 4.2 P0)
   let excludedInactive = 0;
   let excludedHealthyPk = 0;
   let excludedComparatorOrBackground = 0;
   let excludedThirdPartyOwned = 0;
+  let excludedVerifiedAssetAssociation = 0;
+  let excludedInferredSponsorAssociation = 0;
   let excludedPartneredUnverifiedSplit = 0;
   let excludedUnverifiedOwnership = 0;
   const excludedSamples: { id: string; reason: string }[] = [];
@@ -1116,7 +1450,10 @@ export function runCompanyMcts(
     if (excludedSamples.length < 40) excludedSamples.push({ id, reason });
   };
 
-  const eligibleTrials: RegistryTrial[] = [];
+  const eligibleEntries: {
+    trial: RegistryTrial;
+    check: Extract<OwnershipEligibilityResult, { eligible: true }>;
+  }[] = [];
   for (const t of trials) {
     if (!ACTIVE_STATUSES.has(t.status)) {
       excludedInactive++;
@@ -1128,32 +1465,34 @@ export function runCompanyMcts(
       pushExcluded(t.id, "healthy_volunteer_pk");
       continue;
     }
-    if (t.ownershipAudit) {
-      if (!t.ownershipAudit.eligibleForValuation) {
-        const reason = t.ownershipAudit.exclusionReason || "unverified_ownership";
-        if (
-          reason === "comparator_or_background_only" ||
-          reason === "no_drug_biological_interventions"
-        ) {
-          excludedComparatorOrBackground++;
-        } else if (reason === "third_party_owned") {
-          excludedThirdPartyOwned++;
-        } else if (reason === "partnered_unverified_split") {
-          excludedPartneredUnverifiedSplit++;
-        } else {
-          excludedUnverifiedOwnership++;
-        }
-        pushExcluded(t.id, `ownership:${reason}`);
-        continue;
+    const check = evaluateTrialOwnershipEligibility(
+      t,
+      opts.hypotheticalRightsOverrides,
+    );
+    if (!check.eligible) {
+      if (check.category === "comparator_or_background") {
+        excludedComparatorOrBackground++;
+      } else if (check.category === "third_party_owned") {
+        excludedThirdPartyOwned++;
+      } else if (check.category === "verified_asset_association") {
+        excludedVerifiedAssetAssociation++;
+      } else if (check.category === "inferred_sponsor_association") {
+        excludedInferredSponsorAssociation++;
+      } else if (check.category === "partnered_unverified_split") {
+        excludedPartneredUnverifiedSplit++;
+      } else {
+        excludedUnverifiedOwnership++;
       }
+      pushExcluded(t.id, check.reason);
+      continue;
     }
-    eligibleTrials.push(t);
+    eligibleEntries.push({ trial: t, check });
   }
-  const sortedTrials = eligibleTrials.slice().sort((a, b) => {
-    const stB = parseStage(b.phase, b.status);
-    const stA = parseStage(a.phase, a.status);
+  const sortedEntries = eligibleEntries.slice().sort((a, b) => {
+    const stB = parseStage(b.trial.phase, b.trial.status);
+    const stA = parseStage(a.trial.phase, a.trial.status);
     if (stB !== stA) return stB - stA;
-    return b.date.localeCompare(a.date);
+    return b.trial.date.localeCompare(a.trial.date);
   });
 
   const seenIntervention = new Set<string>();
@@ -1164,23 +1503,28 @@ export function runCompanyMcts(
     label: string;
     trialId: string;
     canonicalAsset: string;
-    ownershipStatus: string | null;
+    ownershipStatus: string;
+    rightsEvidenceTier: RightsEvidenceTier;
+    evidenceStatus: string;
     economicShare: number;
     costShare: number;
+    territory: string | null;
     partner: string | null;
     ownershipBasis: string | null;
     ownershipSourceUrl: string | null;
+    accessionNumber: string | null;
+    disclosureDate: string | null;
+    relevantSection: string | null;
+    isHypotheticalAssumption: boolean;
     arch: ArchetypeSpec;
     stage: number;
     payout: number;
     peakSales: number;
   }[] = [];
 
-  for (const t of sortedTrials) {
-    const sel = t.ownershipAudit?.selected ?? null;
-    const iv = sel ? sel.name : selectLeadIntervention(t);
-    const key =
-      sel?.canonicalAsset || normalizeProgramStem(iv) || iv.toLowerCase();
+  for (const { trial: t, check } of sortedEntries) {
+    const iv = check.name;
+    const key = check.canonicalAsset;
     if (seenIntervention.has(key)) {
       excludedDuplicateStem++;
       pushExcluded(t.id, `duplicate_canonical:${key}`);
@@ -1196,14 +1540,8 @@ export function runCompanyMcts(
       `${t.title} ${t.conditions.join(" ")} ${iv}`,
       "NDA",
     );
-    const econShare =
-      sel && sel.economicShare !== null && Number.isFinite(sel.economicShare)
-        ? Math.max(0, Math.min(1, sel.economicShare))
-        : 1;
-    const costShare =
-      sel && sel.costShare !== null && Number.isFinite(sel.costShare)
-        ? Math.max(0, Math.min(1, sel.costShare))
-        : 1;
+    const econShare = check.economicShare;
+    const costShare = check.costShare;
     const arch: ArchetypeSpec = {
       ...baseArch,
       stageCostUsd: baseArch.stageCostUsd.map((c) => c * costShare) as [
@@ -1231,12 +1569,19 @@ export function runCompanyMcts(
       label: `${iv} (${t.conditions[0] || t.id})`,
       trialId: t.id,
       canonicalAsset: key,
-      ownershipStatus: sel?.ownershipStatus ?? null,
+      ownershipStatus: check.ownershipStatus,
+      rightsEvidenceTier: check.rightsEvidenceTier,
+      evidenceStatus: check.evidenceStatus,
       economicShare: econShare,
       costShare,
-      partner: sel?.partner ?? null,
-      ownershipBasis: sel?.basis ?? null,
-      ownershipSourceUrl: sel?.sourceUrl ?? null,
+      territory: check.territory,
+      partner: check.partner,
+      ownershipBasis: check.basis,
+      ownershipSourceUrl: check.sourceUrl,
+      accessionNumber: check.accessionNumber,
+      disclosureDate: check.disclosureDate,
+      relevantSection: check.relevantSection,
+      isHypotheticalAssumption: check.isHypotheticalAssumption,
       arch,
       stage,
       payout,
@@ -1244,17 +1589,56 @@ export function runCompanyMcts(
     });
   }
 
+  const verifiedEligibleTrialsCount = eligibleEntries.filter(
+    (e) => !e.check.isHypotheticalAssumption,
+  ).length;
+  const hypotheticalProgramCount = rawPrograms.filter(
+    (p) => p.isHypotheticalAssumption,
+  ).length;
+  const containsHypotheticalAssumptions = hypotheticalProgramCount > 0;
+  const unknownEconomicRightsTrials =
+    excludedPartneredUnverifiedSplit + excludedUnverifiedOwnership;
+  const sponsorAssociatedUnverifiedTrials =
+    excludedVerifiedAssetAssociation + excludedInferredSponsorAssociation;
+  const totalActiveNonPkTrials =
+    eligibleEntries.length +
+    excludedComparatorOrBackground +
+    excludedThirdPartyOwned +
+    sponsorAssociatedUnverifiedTrials +
+    unknownEconomicRightsTrials;
+  const rightsCoverage: RightsCoverageSummary = {
+    totalActiveNonPkTrials,
+    verifiedEconomicRightsTrials: verifiedEligibleTrialsCount,
+    verifiedAssetAssociationTrials: excludedVerifiedAssetAssociation,
+    inferredSponsorAssociationTrials: excludedInferredSponsorAssociation,
+    unknownEconomicRightsTrials,
+    excludedComparatorOrThirdPartyTrials:
+      excludedComparatorOrBackground + excludedThirdPartyOwned,
+    includedUniquePrograms: rawPrograms.length,
+    valuationCoveragePct:
+      totalActiveNonPkTrials > 0
+        ? Number(
+            ((verifiedEligibleTrialsCount / totalActiveNonPkTrials) * 100).toFixed(1),
+          )
+        : null,
+    sponsorAssociatedUnverifiedTrials,
+    exclusionDisclosure: NON_ZERO_VALUE_DISCLOSURE,
+  };
+
   const excludedPrograms: ExcludedProgramsSummary = {
     totalTrials: trials.length,
     excludedInactive,
     excludedHealthyPk,
     excludedComparatorOrBackground,
     excludedThirdPartyOwned,
+    excludedVerifiedAssetAssociation,
+    excludedInferredSponsorAssociation,
     excludedPartneredUnverifiedSplit,
     excludedUnverifiedOwnership,
     excludedDuplicateStem,
     excludedTruncatedOverCap,
     includedPrograms: rawPrograms.length,
+    rightsCoverage,
     samples: excludedSamples,
   };
 
@@ -1287,6 +1671,9 @@ export function runCompanyMcts(
     policyDiffSeUsd: null,
     budgetBreakdown,
     excludedPrograms,
+    rightsCoverage,
+    containsHypotheticalAssumptions: false,
+    hypotheticalProgramCount: 0,
     mctsOptimalAction: optimalAction,
     programs: [],
   });
@@ -1324,6 +1711,16 @@ export function runCompanyMcts(
     );
   }
   if (!rawPrograms.length) {
+    const unverifiedRightsCount =
+      sponsorAssociatedUnverifiedTrials + unknownEconomicRightsTrials;
+    if (unverifiedRightsCount > 0) {
+      return makeNonCompleted(
+        "unverified_pipeline_rights",
+        `${unverifiedRightsCount} active non-PK clinical trial(s) excluded pending verified economic rights; exclusion does not imply zero asset value.`,
+        null,
+        "Simulation paused — unverified pipeline economic rights",
+      );
+    }
     return makeNonCompleted(
       "no_active_programs",
       "No active deduplicated interventional trials after filtering.",
@@ -1708,6 +2105,9 @@ export function runCompanyMcts(
     policyDiffSeUsd: diffSe,
     budgetBreakdown,
     excludedPrograms,
+    rightsCoverage,
+    containsHypotheticalAssumptions,
+    hypotheticalProgramCount,
     mctsOptimalAction,
     programs: rawPrograms.map((p, i) => {
       const visits = rootSearch.visits[i] ?? 0;
@@ -1717,11 +2117,18 @@ export function runCompanyMcts(
         trialId: p.trialId,
         canonicalAsset: p.canonicalAsset,
         ownershipStatus: p.ownershipStatus,
+        rightsEvidenceTier: p.rightsEvidenceTier,
+        evidenceStatus: p.evidenceStatus,
         economicShare: p.economicShare,
         costShare: p.costShare,
+        territory: p.territory,
         partner: p.partner,
         ownershipBasis: p.ownershipBasis,
         ownershipSourceUrl: p.ownershipSourceUrl,
+        accessionNumber: p.accessionNumber,
+        disclosureDate: p.disclosureDate,
+        relevantSection: p.relevantSection,
+        isHypotheticalAssumption: p.isHypotheticalAssumption,
         archetype: p.arch,
         stage: p.stage,
         stageLabel: STAGE_NAMES[p.stage],

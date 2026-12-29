@@ -216,9 +216,122 @@ def parse_stage(phase: str, status: str) -> int:
     return 2 if "COMPLETED" in status.upper() else 1
 
 
-MODEL_VERSION = "p0-v3"
+MODEL_VERSION = "p0-v4"
 DEFAULT_RD_ALLOCATION_RATIO = 0.45
 CASH_STALE_THRESHOLD_DAYS = 180
+VERIFIED_OWNERSHIP_STATUSES = {
+    "co_developed_verified",
+    "co_commercialized_verified",
+    "licensed_verified",
+    "verified_wholly_owned",
+}
+NON_ZERO_VALUE_DISCLOSURE = (
+    "Excluded assets lack verified economic-rights evidence; exclusion does not imply zero asset value."
+)
+
+
+def is_valid_specific_source_url(url: object) -> bool:
+    if not isinstance(url, str):
+        return False
+    u = url.strip()
+    if not u.startswith(("https://", "http://")):
+        return False
+    low = u.lower()
+    if "sec.gov/edgar/browse/" in low and "cik=" in low:
+        return False
+    if "sec.gov/cgi-bin/browse-edgar" in low:
+        return False
+    return True
+
+
+def _is_valid_share(val: object, *, strictly_positive: bool) -> bool:
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        return False
+    f = float(val)
+    if not math.isfinite(f):
+        return False
+    return (0.0 < f <= 1.0) if strictly_positive else (0.0 <= f <= 1.0)
+
+
+def evaluate_trial_ownership_eligibility(trial: dict) -> dict:
+    """Shared fail-closed ownership eligibility validator (exact parity with
+    lib/valuation.ts:evaluateTrialOwnershipEligibility)."""
+    oa = trial.get("ownership_audit") if "ownership_audit" in trial else trial.get("ownershipAudit")
+    if not isinstance(oa, dict):
+        return dict(eligible=False, category="unverified_ownership", reason="ownership:missing_audit")
+
+    if oa.get("eligibleForValuation") is not True:
+        reason = oa.get("exclusionReason") or "unverified_ownership"
+        trial_tier = oa.get("trialRightsTier")
+        if reason in ("comparator_or_background_only", "no_drug_biological_interventions"):
+            return dict(eligible=False, category="comparator_or_background", reason=f"ownership:{reason}")
+        if reason == "third_party_owned":
+            return dict(eligible=False, category="third_party_owned", reason=f"ownership:{reason}")
+        if reason == "verified_asset_association_only" or trial_tier == "verified_asset_association":
+            return dict(eligible=False, category="verified_asset_association", reason=f"ownership:{reason}")
+        if reason == "inferred_sponsor_association_only" or trial_tier == "inferred_sponsor_association":
+            return dict(eligible=False, category="inferred_sponsor_association", reason=f"ownership:{reason}")
+        if reason == "partnered_unverified_split":
+            return dict(eligible=False, category="partnered_unverified_split", reason=f"ownership:{reason}")
+        return dict(eligible=False, category="unverified_ownership", reason=f"ownership:{reason}")
+
+    sel = oa.get("selected")
+    if (
+        not isinstance(sel, dict)
+        or sel.get("eligibleForValuation") is not True
+        or not isinstance(sel.get("name"), str)
+        or not sel["name"].strip()
+        or not isinstance(sel.get("canonicalAsset"), str)
+        or not sel["canonicalAsset"].strip()
+    ):
+        return dict(eligible=False, category="unverified_ownership", reason="ownership:missing_or_invalid_selected")
+
+    if sel.get("rightsEvidenceTier") != "verified_economic_rights":
+        tier = sel.get("rightsEvidenceTier") or "missing"
+        if tier == "verified_asset_association":
+            cat = "verified_asset_association"
+        elif tier == "inferred_sponsor_association":
+            cat = "inferred_sponsor_association"
+        else:
+            cat = "unverified_ownership"
+        return dict(eligible=False, category=cat, reason=f"ownership:unverified_evidence_tier:{tier}")
+
+    if sel.get("evidenceStatus") != "verified":
+        return dict(eligible=False, category="unverified_ownership", reason="ownership:unverified_evidence_status")
+
+    status = sel.get("ownershipStatus")
+    if not status or status not in VERIFIED_OWNERSHIP_STATUSES:
+        return dict(eligible=False, category="unverified_ownership", reason=f"ownership:unverified_status:{status or 'missing'}")
+
+    if not is_valid_specific_source_url(sel.get("sourceUrl")):
+        return dict(eligible=False, category="unverified_ownership", reason="ownership:invalid_source_url")
+
+    if not _is_valid_share(sel.get("economicShare"), strictly_positive=True):
+        return dict(eligible=False, category="unverified_ownership", reason="ownership:invalid_economic_share")
+
+    if not _is_valid_share(sel.get("costShare"), strictly_positive=False):
+        return dict(eligible=False, category="unverified_ownership", reason="ownership:invalid_cost_share")
+
+    return dict(
+        eligible=True,
+        category="eligible",
+        reason=None,
+        name=sel["name"].strip(),
+        canonicalAsset=sel["canonicalAsset"].strip(),
+        ownershipStatus=status,
+        rightsEvidenceTier="verified_economic_rights",
+        evidenceStatus="verified",
+        economicShare=float(sel["economicShare"]),
+        costShare=float(sel["costShare"]),
+        territory=sel.get("territory"),
+        partner=sel.get("partner"),
+        basis=sel.get("basis"),
+        sourceUrl=sel["sourceUrl"].strip(),
+        accessionNumber=sel.get("accessionNumber"),
+        disclosureDate=sel.get("disclosureDate"),
+        relevantSection=sel.get("relevantSection"),
+        isHypotheticalAssumption=False,
+    )
 
 
 def assess_cash_freshness(cash_date: str | None, as_of: str, threshold_days: int = CASH_STALE_THRESHOLD_DAYS) -> dict:
@@ -387,11 +500,13 @@ def solve_company_scenario(task):
         ),
     )
 
-    # Strictly include ACTIVE interventional trials with VERIFIED sponsor ownership (Round 4.1 P0)
+    # Strictly include ACTIVE interventional trials with fail-closed ownership verification (Round 4.2 P0)
     excluded_inactive = 0
     excluded_healthy = 0
     excluded_comp_bg = 0
     excluded_third_party = 0
+    excluded_verified_assoc = 0
+    excluded_inferred_assoc = 0
     excluded_partnered_unv = 0
     excluded_unverified_own = 0
     excluded_samples: list[dict] = []
@@ -400,7 +515,7 @@ def solve_company_scenario(task):
         if len(excluded_samples) < 40:
             excluded_samples.append(dict(id=tid_nct, reason=reason))
 
-    eligible = []
+    eligible_entries = []
     for t in trials:
         if t["status"] not in ACTIVE_STATUSES:
             excluded_inactive += 1
@@ -410,32 +525,30 @@ def solve_company_scenario(task):
             excluded_healthy += 1
             add_excl(t["nct"], "healthy_volunteer_pk")
             continue
-        oa = t.get("ownership_audit")
-        if oa is not None:
-            if not oa.get("eligibleForValuation"):
-                reason = oa.get("exclusionReason") or "unverified_ownership"
-                if reason in ("comparator_or_background_only", "no_drug_biological_interventions"):
-                    excluded_comp_bg += 1
-                elif reason == "third_party_owned":
-                    excluded_third_party += 1
-                elif reason == "partnered_unverified_split":
-                    excluded_partnered_unv += 1
-                else:
-                    excluded_unverified_own += 1
-                add_excl(t["nct"], f"ownership:{reason}")
-                continue
-        else:
-            # No ownership audit metadata -> never assume 100% ownership!
-            excluded_unverified_own += 1
-            add_excl(t["nct"], "ownership:missing_audit")
+        check = evaluate_trial_ownership_eligibility(t)
+        if not check["eligible"]:
+            cat = check["category"]
+            if cat == "comparator_or_background":
+                excluded_comp_bg += 1
+            elif cat == "third_party_owned":
+                excluded_third_party += 1
+            elif cat == "verified_asset_association":
+                excluded_verified_assoc += 1
+            elif cat == "inferred_sponsor_association":
+                excluded_inferred_assoc += 1
+            elif cat == "partnered_unverified_split":
+                excluded_partnered_unv += 1
+            else:
+                excluded_unverified_own += 1
+            add_excl(t["nct"], check["reason"])
             continue
-        eligible.append(t)
+        eligible_entries.append((t, check))
 
-    sorted_trials = sorted(
-        eligible,
-        key=lambda t: (
-            parse_stage(t["phase"], t["status"]),
-            t["updated"],
+    sorted_entries = sorted(
+        eligible_entries,
+        key=lambda item: (
+            parse_stage(item[0]["phase"], item[0]["status"]),
+            item[0]["updated"],
         ),
         reverse=True,
     )
@@ -444,11 +557,9 @@ def solve_company_scenario(task):
     excluded_dup = 0
     excluded_cap = 0
     programs = []
-    for t in sorted_trials:
-        oa = t["ownership_audit"]
-        sel = oa["selected"]
-        lead = sel["name"]
-        canon_key = sel.get("canonicalAsset") or normalize_program_stem(lead) or lead.lower()
+    for t, check in sorted_entries:
+        lead = check["name"]
+        canon_key = check["canonicalAsset"]
         if canon_key in seen_iv:
             excluded_dup += 1
             add_excl(t["nct"], f"duplicate_canonical:{canon_key}")
@@ -460,8 +571,8 @@ def solve_company_scenario(task):
             continue
         conds = t["conditions"] or []
         base_arch = classify_archetype(f"{t['title']} {' '.join(conds)} {lead}", "NDA")
-        econ_share = float(sel["economicShare"]) if sel.get("economicShare") is not None else 0.0
-        cost_share = float(sel["costShare"]) if sel.get("costShare") is not None else 1.0
+        econ_share = check["economicShare"]
+        cost_share = check["costShare"]
         arch = {
             **base_arch,
             "stageCostUsd": tuple(c * cost_share for c in base_arch["stageCostUsd"]),
@@ -476,12 +587,19 @@ def solve_company_scenario(task):
                 trialId=t["nct"],
                 label=f"{lead} ({conds[0] if conds else t['nct']})",
                 canonicalAsset=canon_key,
-                ownershipStatus=sel.get("ownershipStatus"),
+                ownershipStatus=check["ownershipStatus"],
+                rightsEvidenceTier=check["rightsEvidenceTier"],
+                evidenceStatus=check["evidenceStatus"],
                 economicShare=econ_share,
                 costShare=cost_share,
-                partner=sel.get("partner"),
-                ownershipBasis=sel.get("basis"),
-                ownershipSourceUrl=sel.get("sourceUrl"),
+                territory=check["territory"],
+                partner=check["partner"],
+                ownershipBasis=check["basis"],
+                ownershipSourceUrl=check["sourceUrl"],
+                accessionNumber=check["accessionNumber"],
+                disclosureDate=check["disclosureDate"],
+                relevantSection=check["relevantSection"],
+                isHypotheticalAssumption=False,
                 arch=arch,
                 stage=st,
                 peakSales=peak_sales,
@@ -489,17 +607,46 @@ def solve_company_scenario(task):
             )
         )
 
+    unknown_econ_trials = excluded_partnered_unv + excluded_unverified_own
+    sponsor_assoc_unv_trials = excluded_verified_assoc + excluded_inferred_assoc
+    total_active_non_pk = (
+        len(eligible_entries)
+        + excluded_comp_bg
+        + excluded_third_party
+        + sponsor_assoc_unv_trials
+        + unknown_econ_trials
+    )
+    rights_coverage = dict(
+        totalActiveNonPkTrials=total_active_non_pk,
+        verifiedEconomicRightsTrials=len(eligible_entries),
+        verifiedAssetAssociationTrials=excluded_verified_assoc,
+        inferredSponsorAssociationTrials=excluded_inferred_assoc,
+        unknownEconomicRightsTrials=unknown_econ_trials,
+        excludedComparatorOrThirdPartyTrials=excluded_comp_bg + excluded_third_party,
+        includedUniquePrograms=len(programs),
+        valuationCoveragePct=(
+            round((len(eligible_entries) / total_active_non_pk) * 100.0, 1)
+            if total_active_non_pk > 0
+            else None
+        ),
+        sponsorAssociatedUnverifiedTrials=sponsor_assoc_unv_trials,
+        exclusionDisclosure=NON_ZERO_VALUE_DISCLOSURE,
+    )
+
     excluded_summary = dict(
         totalTrials=len(trials),
         excludedInactive=excluded_inactive,
         excludedHealthyPk=excluded_healthy,
         excludedComparatorOrBackground=excluded_comp_bg,
         excludedThirdPartyOwned=excluded_third_party,
+        excludedVerifiedAssetAssociation=excluded_verified_assoc,
+        excludedInferredSponsorAssociation=excluded_inferred_assoc,
         excludedPartneredUnverifiedSplit=excluded_partnered_unv,
         excludedUnverifiedOwnership=excluded_unverified_own,
         excludedDuplicateStem=excluded_dup,
         excludedTruncatedOverCap=excluded_cap,
         includedPrograms=len(programs),
+        rightsCoverage=rights_coverage,
         samples=excluded_samples,
     )
 
@@ -528,6 +675,7 @@ def solve_company_scenario(task):
             json.dumps([]),
             json.dumps(excluded_summary),
             json.dumps(budget_breakdown),
+            json.dumps(rights_coverage),
         )
 
     if not in_universe:
@@ -574,6 +722,13 @@ def solve_company_scenario(task):
     cash_budget = float(bcalc["budgetUsd"])
     n_prog = len(programs)
     if n_prog == 0:
+        unverified_rights_count = sponsor_assoc_unv_trials + unknown_econ_trials
+        if unverified_rights_count > 0:
+            return make_non_completed(
+                "unverified_pipeline_rights",
+                f"{unverified_rights_count} active non-PK clinical trial(s) excluded pending verified economic rights; exclusion does not imply zero asset value.",
+                "Simulation paused — unverified pipeline economic rights",
+            )
         return make_non_completed(
             "no_active_programs",
             "No active deduplicated interventional trials after filtering.",
@@ -788,11 +943,18 @@ def solve_company_scenario(task):
                 trialId=p["trialId"],
                 canonicalAsset=p.get("canonicalAsset"),
                 ownershipStatus=p.get("ownershipStatus"),
+                rightsEvidenceTier=p.get("rightsEvidenceTier"),
+                evidenceStatus=p.get("evidenceStatus"),
                 economicShare=p.get("economicShare"),
                 costShare=p.get("costShare"),
+                territory=p.get("territory"),
                 partner=p.get("partner"),
                 ownershipBasis=p.get("ownershipBasis"),
                 ownershipSourceUrl=p.get("ownershipSourceUrl"),
+                accessionNumber=p.get("accessionNumber"),
+                disclosureDate=p.get("disclosureDate"),
+                relevantSection=p.get("relevantSection"),
+                isHypotheticalAssumption=False,
                 archetype=a,
                 stage=p["stage"],
                 stageLabel=STAGE_NAMES[p["stage"]],
@@ -844,6 +1006,7 @@ def solve_company_scenario(task):
         json.dumps(out_programs),
         json.dumps(excluded_summary),
         json.dumps(budget_breakdown),
+        json.dumps(rights_coverage),
     )
 
 
@@ -958,8 +1121,11 @@ def main():
             import shutil
             shutil.copy2(OUT_DB, path)
             with sqlite3.connect(path) as db:
+                cols = {r[1] for r in db.execute("PRAGMA table_info(company_mcts)")}
+                if "rights_coverage_json" not in cols:
+                    db.execute("ALTER TABLE company_mcts ADD COLUMN rights_coverage_json TEXT")
                 db.executemany(
-                    "INSERT OR REPLACE INTO company_mcts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    "INSERT OR REPLACE INTO company_mcts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     results,
                 )
         else:
@@ -1001,12 +1167,13 @@ def main():
                         programs_json TEXT NOT NULL,
                         excluded_json TEXT NOT NULL,
                         budget_json TEXT NOT NULL,
+                        rights_coverage_json TEXT,
                         PRIMARY KEY (ticker, scenario)
                     );
                     """
                 )
                 db.executemany(
-                    "INSERT INTO company_mcts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    "INSERT INTO company_mcts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     results,
                 )
         os.replace(path, OUT_DB)

@@ -26,6 +26,9 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
         const excludedRaw = r.excluded_json
           ? JSON.parse(String(r.excluded_json))
           : null;
+        const rightsCoverageRaw = r.rights_coverage_json
+          ? JSON.parse(String(r.rights_coverage_json))
+          : (excludedRaw?.rightsCoverage ?? null);
         scenarios[String(r.scenario)] = {
           modelVersion: r.model_version ? String(r.model_version) : "legacy-v1",
           modelStatus: status,
@@ -73,6 +76,8 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
             excludedHealthyPk: 0,
             excludedComparatorOrBackground: 0,
             excludedThirdPartyOwned: 0,
+            excludedVerifiedAssetAssociation: 0,
+            excludedInferredSponsorAssociation: 0,
             excludedPartneredUnverifiedSplit: 0,
             excludedUnverifiedOwnership: 0,
             excludedDuplicateStem: 0,
@@ -80,6 +85,9 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
             includedPrograms: 0,
             samples: [],
           },
+          rightsCoverage: rightsCoverageRaw,
+          containsHypotheticalAssumptions: false,
+          hypotheticalProgramCount: 0,
           mctsOptimalAction: String(r.optimal_action),
           programs: JSON.parse(String(r.programs_json)),
         };

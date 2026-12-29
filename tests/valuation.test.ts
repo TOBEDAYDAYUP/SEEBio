@@ -49,6 +49,41 @@ test("matchesHorizon filters patent expiry windows accurately", () => {
   assert.equal(matchesHorizon(expiredDrug, "protected", asOf), false);
 });
 
+function makeVerifiedFixtureAudit(
+  name: string,
+  canonicalAsset: string,
+  economicShare = 1,
+  costShare = 1,
+) {
+  const sel = {
+    name,
+    armRole: "experimental",
+    canonicalAsset,
+    ownershipStatus:
+      economicShare === 1 ? "verified_wholly_owned" : "co_developed_verified",
+    rightsEvidenceTier: "verified_economic_rights" as const,
+    evidenceStatus: "verified",
+    economicShare,
+    costShare,
+    territory: "Worldwide",
+    eligibleForValuation: true,
+    basis: "Synthetic verified test fixture.",
+    sourceUrl:
+      "https://www.sec.gov/Archives/edgar/data/1/000000000126000001/fixture-20260930.htm",
+    accessionNumber: "0000000001-26-000001",
+    disclosureDate: "2026-11-01",
+    relevantSection: "Note 3 (Collaborations)",
+  };
+  return {
+    eligibleForValuation: true,
+    selected: sel,
+    trialRightsTier: "verified_economic_rights" as const,
+    exclusionReason: null,
+    exclusionNote: null,
+    interventions: [sel],
+  };
+}
+
 test("modelCompanyProducts and runCompanyMcts are finite and deterministic", () => {
   const company: PublicCompany = {
     id: "testbio",
@@ -107,6 +142,7 @@ test("modelCompanyProducts and runCompanyMcts are finite and deterministic", () 
       interventions: ["TB-101"],
       completion: "2028-06-01",
       certainty: "ESTIMATED",
+      ownershipAudit: makeVerifiedFixtureAudit("TB-101", "tb-101"),
     },
   ];
 
@@ -222,31 +258,33 @@ test("runCompanyMcts filters to active trials only and deduplicates sponsor comp
   const trials: RegistryTrial[] = [
     {
       id: "NCT1",
-      ticker: "teva",
-      sponsor: "Teva",
-      title: "Active Vitiligo Study of TEV-53408",
+      ticker: "syn",
+      sponsor: "Synthetic Bio",
+      title: "Active Vitiligo Study of SYN-1001",
       date: "2026-12-01",
       status: "RECRUITING",
       phase: "PHASE2",
       source: "https://example.com",
       conditions: ["Vitiligo"],
-      interventions: ["TEV-53408 Dose A"],
+      interventions: ["SYN-1001 Dose A"],
       completion: "2028-01-01",
       certainty: "ESTIMATED",
+      ownershipAudit: makeVerifiedFixtureAudit("SYN-1001 Dose A", "syn-1001"),
     },
     {
       id: "NCT2",
-      ticker: "teva",
-      sponsor: "Teva",
-      title: "Another TEV-53408 Dose B Study",
+      ticker: "syn",
+      sponsor: "Synthetic Bio",
+      title: "Another SYN-1001 Dose B Study",
       date: "2026-11-01",
       status: "ACTIVE_NOT_RECRUITING",
       phase: "PHASE2",
       source: "https://example.com",
       conditions: ["Celiac Disease"],
-      interventions: ["TEV-53408"],
+      interventions: ["SYN-1001"],
       completion: "2027-06-01",
       certainty: "ESTIMATED",
+      ownershipAudit: makeVerifiedFixtureAudit("SYN-1001", "syn-1001"),
     },
     {
       id: "NCT3",
@@ -285,8 +323,34 @@ test("runCompanyMcts filters to active trials only and deduplicates sponsor comp
   });
   assert.equal(res.modelStatus, "completed");
   assert.equal(res.programs.length, 1);
-  assert.match(res.programs[0].label, /TEV-53408/);
+  assert.match(res.programs[0].label, /SYN-1001/);
   assert.equal(res.excludedPrograms.excludedInactive, 1);
   assert.equal(res.excludedPrograms.excludedHealthyPk, 1);
   assert.equal(res.excludedPrograms.excludedDuplicateStem, 1);
+
+  // ChatGPT reproduction check: raw unverified TEV-53408 without ownershipAudit MUST be excluded
+  const unverifiedRes = runCompanyMcts(
+    company,
+    [
+      {
+        id: "NCT06807463",
+        ticker: "teva",
+        sponsor: "Teva",
+        title: "TEV-53408 Study",
+        date: "2026-12-01",
+        status: "RECRUITING",
+        phase: "PHASE2",
+        source: "https://clinicaltrials.gov/study/NCT06807463",
+        conditions: ["Vitiligo"],
+        interventions: ["TEV-53408"],
+        completion: "2028-01-01",
+        certainty: "ESTIMATED",
+      },
+    ],
+    [],
+    { budget: 128, paths: 30, seed: 11, asOf: "2026-12-22" },
+  );
+  assert.equal(unverifiedRes.modelStatus, "unverified_pipeline_rights");
+  assert.equal(unverifiedRes.programs.length, 0);
+  assert.equal(unverifiedRes.pipelineMctsMeanUsd, null);
 });

@@ -379,6 +379,7 @@ function ValuationResults({
     unavailable_cash: "Unavailable Cash",
     stale_cash: "Stale Cash (>180d)",
     uncertain_cash_basis: "Uncertain Cash Basis",
+    unverified_pipeline_rights: "Unverified Pipeline Rights",
     data_anomaly: "Data Anomaly",
     no_active_programs: "No Active Programs",
     not_covered: "Not Covered",
@@ -780,6 +781,18 @@ function ValuationResults({
                   <strong>{excl.excludedThirdPartyOwned}</strong>
                 </>
               )}
+              {excl.excludedVerifiedAssetAssociation !== undefined && (
+                <>
+                  {" "}· Asset association only (unverified rights):{" "}
+                  <strong>{excl.excludedVerifiedAssetAssociation}</strong>
+                </>
+              )}
+              {excl.excludedInferredSponsorAssociation !== undefined && (
+                <>
+                  {" "}· Inferred sponsor association (orgStudyId only):{" "}
+                  <strong>{excl.excludedInferredSponsorAssociation}</strong>
+                </>
+              )}
               {excl.excludedPartneredUnverifiedSplit !== undefined && (
                 <>
                   {" "}· Partnered (unverified split):{" "}
@@ -796,6 +809,17 @@ function ValuationResults({
               <strong>{excl.excludedDuplicateStem}</strong> · Truncated above
               16-program cap: <strong>{excl.excludedTruncatedOverCap}</strong>
             </p>
+            {(mcts.rightsCoverage ?? excl.rightsCoverage) && (() => {
+              const rc = (mcts.rightsCoverage ?? excl.rightsCoverage)!;
+              return (
+                <p className="muted" style={{ fontSize: "12.5px", margin: "4px 0 8px" }}>
+                  <strong>Rights Coverage:</strong>{" "}
+                  {rc.verifiedEconomicRightsTrials}/{rc.totalActiveNonPkTrials} active non-PK trials verified
+                  {rc.valuationCoveragePct !== null ? ` (${rc.valuationCoveragePct.toFixed(1)}%)` : ""}
+                  {" "}· {rc.exclusionDisclosure}
+                </p>
+              );
+            })()}
             {excl.samples.length > 0 && (
               <div style={{ fontSize: "12px", maxHeight: "140px", overflow: "auto" }}>
                 {excl.samples.slice(0, 20).map((s, idx) => (

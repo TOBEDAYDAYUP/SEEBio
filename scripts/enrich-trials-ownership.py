@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import json
+import math
 import re
 import sqlite3
 import subprocess
@@ -18,6 +19,59 @@ PUB_DB = ROOT / "database" / "public.sqlite"
 RIGHTS_PATH = ROOT / "data" / "verified_asset_rights.json"
 
 VALID_DRUG_TYPES = {"DRUG", "BIOLOGICAL", "COMBINATION_PRODUCT", "GENETIC"}
+VERIFIED_OWNERSHIP_STATUSES = {
+    "co_developed_verified",
+    "co_commercialized_verified",
+    "licensed_verified",
+    "verified_wholly_owned",
+}
+NON_ZERO_VALUE_DISCLOSURE = (
+    "Excluded from default verified valuation pending verified economic rights; "
+    "exclusion does not imply zero asset value."
+)
+
+
+def is_valid_specific_source_url(url: object) -> bool:
+    if not isinstance(url, str):
+        return False
+    u = url.strip()
+    if not u.startswith(("https://", "http://")):
+        return False
+    low = u.lower()
+    if "sec.gov/edgar/browse/" in low and "cik=" in low:
+        return False
+    if "sec.gov/cgi-bin/browse-edgar" in low:
+        return False
+    return True
+
+
+def _is_valid_share(val: object, *, strictly_positive: bool) -> bool:
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        return False
+    f = float(val)
+    if not math.isfinite(f):
+        return False
+    return (0.0 < f <= 1.0) if strictly_positive else (0.0 <= f <= 1.0)
+
+
+def is_valid_verified_registry_entry(entry: dict) -> bool:
+    if entry.get("evidenceStatus") != "verified":
+        return False
+    if entry.get("rightsEvidenceTier") != "verified_economic_rights":
+        return False
+    if entry.get("ownershipStatus") not in VERIFIED_OWNERSHIP_STATUSES:
+        return False
+    if not _is_valid_share(entry.get("economicShare"), strictly_positive=True):
+        return False
+    if not _is_valid_share(entry.get("costShare"), strictly_positive=False):
+        return False
+    if not is_valid_specific_source_url(entry.get("sourceUrl")):
+        return False
+    for req_field in ("accessionNumber", "disclosureDate", "relevantSection", "territory"):
+        v = entry.get(req_field)
+        if not isinstance(v, str) or not v.strip():
+            return False
+    return True
 
 CT_FIELDS = (
     "NCTId,BriefTitle,OfficialTitle,OrgStudyIdInfo,SecondaryIdInfo,"
@@ -135,7 +189,8 @@ def strip_dose_and_route(name: str) -> str:
     s = re.sub(r"\([^)]*(subsequent|cohort|optional|bridging|rescue|arm\s*[a-z0-9]|part\s*[a-z0-9]|only|matching|comparator|control|placebo)[^)]*\)", " ", s)
     s = re.sub(r"\b(dose\s*regimen\s*[a-z0-9]+|dose\s*level\s*[a-z0-9]+|dose\s*[a-z0-9]+|low\s*dose|high\s*dose|regimen\s*[a-z0-9]+|cohort\s*[a-z0-9]+|monotherapy|combination|subcutaneous|intravenous|oral|topical|intramuscular|intrathecal|intravesical|injection|infusion|tablet|capsule|powder|solution|suspension|extended[- ]release|film[- ]coated|autoinjector|prefilled|pen|sodium|hydrochloride|succinate|fumarate|mesylate|tartrate|acetate|sc|iv|po|im|odt|xr|er|ir|sr)\b", " ", s)
     s = re.sub(r"\b\d+(\.\d+)?\s*(mg/kg|mg/m2|mcg/kg|mg|mcg|ug|g|ml|iu|units?|%)\b", " ", s)
-    s = re.sub(r"\b\d+(\.\d+)?\b(?=\s|$)", " ", s) if re.search(r"[a-z]{4,}", s) else s
+    # Never strip digits from hyphenated or short-prefix investigational codes (e.g. mRNA-4157, ABBV-123, CNTO 1959)
+    s = re.sub(r"(?<![a-z0-9-])\d+(\.\d+)?(?=\s|$)", " ", s) if re.search(r"[a-z]{6,}", s) else s
     s = re.sub(r"[^a-z0-9-]+", " ", s)
     s = re.sub(r"\s+", " ", s).strip(" -")
     return s
@@ -354,12 +409,18 @@ def evaluate_trial_ownership(
                 "armLabels": arm_labels,
                 "canonicalAsset": stem,
                 "ownershipStatus": f"excluded_{arm_role}",
+                "rightsEvidenceTier": "excluded_non_sponsor",
+                "evidenceStatus": "not_applicable",
                 "economicShare": 0.0,
                 "costShare": 0.0,
+                "territory": None,
                 "eligibleForValuation": False,
                 "basis": f"Structural CT.gov v2 arm role: {arm_role}",
                 "partner": None,
                 "sourceUrl": None,
+                "accessionNumber": None,
+                "disclosureDate": None,
+                "relevantSection": None,
             })
             continue
 
@@ -372,36 +433,72 @@ def evaluate_trial_ownership(
                 "armLabels": arm_labels,
                 "canonicalAsset": stem,
                 "ownershipStatus": "excluded_placeholder_class",
+                "rightsEvidenceTier": "excluded_non_sponsor",
+                "evidenceStatus": "not_applicable",
                 "economicShare": 0.0,
                 "costShare": 0.0,
+                "territory": None,
                 "eligibleForValuation": False,
                 "basis": "Non-investigational placeholder or generic therapy class descriptor.",
                 "partner": None,
                 "sourceUrl": None,
+                "accessionNumber": None,
+                "disclosureDate": None,
+                "relevantSection": None,
             })
             continue
 
-        # 1. Verified Rights Registry (authoritative, handles co-dev / licensed / wholly-owned + canonical alias!)
+        # 1. Verified Rights Registry (authoritative, handles verified economic rights AND explicitly downgraded/encumbered assets)
         reg_hit = None
         for k in (*all_stems, *all_ntoks):
             if k in rights_lookup:
                 reg_hit = rights_lookup[k]
                 break
         if reg_hit is not None:
-            evaluated.append({
-                "name": raw_name,
-                "otherNames": other_names,
-                "armRole": arm_role,
-                "armLabels": arm_labels,
-                "canonicalAsset": reg_hit["canonicalAsset"],
-                "ownershipStatus": reg_hit["ownershipStatus"],
-                "economicShare": reg_hit["economicShare"],
-                "costShare": reg_hit.get("costShare", 1.0),
-                "eligibleForValuation": True,
-                "basis": reg_hit["rationale"],
-                "partner": reg_hit.get("partner"),
-                "sourceUrl": reg_hit.get("sourceUrl"),
-            })
+            src_url = reg_hit.get("sourceUrl")
+            clean_src = src_url if is_valid_specific_source_url(src_url) else None
+            if is_valid_verified_registry_entry(reg_hit):
+                evaluated.append({
+                    "name": raw_name,
+                    "otherNames": other_names,
+                    "armRole": arm_role,
+                    "armLabels": arm_labels,
+                    "canonicalAsset": reg_hit["canonicalAsset"],
+                    "ownershipStatus": reg_hit["ownershipStatus"],
+                    "rightsEvidenceTier": "verified_economic_rights",
+                    "evidenceStatus": "verified",
+                    "economicShare": float(reg_hit["economicShare"]),
+                    "costShare": float(reg_hit["costShare"]),
+                    "territory": reg_hit.get("territory"),
+                    "eligibleForValuation": True,
+                    "basis": reg_hit["rationale"],
+                    "partner": reg_hit.get("partner"),
+                    "sourceUrl": clean_src,
+                    "accessionNumber": reg_hit.get("accessionNumber"),
+                    "disclosureDate": reg_hit.get("disclosureDate"),
+                    "relevantSection": reg_hit.get("relevantSection"),
+                })
+            else:
+                evaluated.append({
+                    "name": raw_name,
+                    "otherNames": other_names,
+                    "armRole": arm_role,
+                    "armLabels": arm_labels,
+                    "canonicalAsset": reg_hit["canonicalAsset"],
+                    "ownershipStatus": reg_hit.get("ownershipStatus") or "unverified_economic_rights",
+                    "rightsEvidenceTier": "verified_asset_association",
+                    "evidenceStatus": "unverified",
+                    "economicShare": None,
+                    "costShare": None,
+                    "territory": reg_hit.get("territory"),
+                    "eligibleForValuation": False,
+                    "basis": reg_hit.get("rationale") or "Registry entry lacks verified filing-level economic/cost rights terms.",
+                    "partner": reg_hit.get("partner"),
+                    "sourceUrl": clean_src,
+                    "accessionNumber": reg_hit.get("accessionNumber"),
+                    "disclosureDate": reg_hit.get("disclosureDate"),
+                    "relevantSection": reg_hit.get("relevantSection"),
+                })
             continue
 
         # 2. Cross-company third-party innovator ownership (FDA NDA/BLA owned solely by another issuer OR external owner table)
@@ -430,12 +527,18 @@ def evaluate_trial_ownership(
                 "armLabels": arm_labels,
                 "canonicalAsset": stem,
                 "ownershipStatus": "third_party_owned",
+                "rightsEvidenceTier": "excluded_non_sponsor",
+                "evidenceStatus": "verified",
                 "economicShare": 0.0,
                 "costShare": 0.0,
+                "territory": None,
                 "eligibleForValuation": False,
                 "basis": f"Innovator drug owned by third party ({owner_lbl}); excluded from sponsor pipeline valuation.",
                 "partner": owner_lbl,
                 "sourceUrl": None,
+                "accessionNumber": None,
+                "disclosureDate": None,
+                "relevantSection": None,
             })
             continue
 
@@ -448,16 +551,22 @@ def evaluate_trial_ownership(
                 "armLabels": arm_labels,
                 "canonicalAsset": stem,
                 "ownershipStatus": "partnered_unverified_split",
+                "rightsEvidenceTier": "unknown_economic_rights",
+                "evidenceStatus": "unverified",
                 "economicShare": None,
                 "costShare": None,
+                "territory": None,
                 "eligibleForValuation": False,
                 "basis": f"External industry collaborator(s) ({', '.join(ext_collabs[:3])}) without verified economic split in registry.",
                 "partner": ", ".join(ext_collabs[:3]),
                 "sourceUrl": None,
+                "accessionNumber": None,
+                "disclosureDate": None,
+                "relevantSection": None,
             })
             continue
 
-        # 4. Sponsor's own innovator FDA NDA/BLA with no external industry collaborator
+        # 4. Sponsor's own innovator FDA NDA/BLA applicant -> proves regulatory association only, NOT 100% economic rights!
         if is_own_fda:
             evaluated.append({
                 "name": raw_name,
@@ -465,24 +574,29 @@ def evaluate_trial_ownership(
                 "armRole": arm_role,
                 "armLabels": arm_labels,
                 "canonicalAsset": stem,
-                "ownershipStatus": "verified_sponsor_fda_asset",
-                "economicShare": 1.0,
-                "costShare": 1.0,
-                "eligibleForValuation": True,
-                "basis": f"Matches sponsor {t.upper()} innovator FDA NDA/BLA record with no external industry collaborators.",
+                "ownershipStatus": "asset_association_fda_applicant",
+                "rightsEvidenceTier": "verified_asset_association",
+                "evidenceStatus": "unverified",
+                "economicShare": None,
+                "costShare": None,
+                "territory": None,
+                "eligibleForValuation": False,
+                "basis": f"Sponsor {t.upper()} is FDA NDA/BLA applicant (proves regulatory association, not 100% unencumbered economic or cost rights).",
                 "partner": None,
                 "sourceUrl": None,
+                "accessionNumber": None,
+                "disclosureDate": None,
+                "relevantSection": None,
             })
             continue
 
-        # 5. Unambiguous sponsor investigational code prefix (checking name, otherNames, AND orgStudyId)
-        code_hit = matches_sponsor_code(t, [*all_forms, org_study_id or ""])
-        if code_hit:
-            # Prefer explicit sponsor code as canonical stem if present in name/otherNames
+        # 5a. Sponsor investigational code prefix in intervention name/otherNames -> verified_asset_association ONLY (never 100% economic rights!)
+        code_hit_form = matches_sponsor_code(t, all_forms)
+        if code_hit_form:
             code_stem = None
             for cand in all_forms:
-                if cand.upper().startswith(code_hit.upper()) or re.search(rf"(?<![A-Z0-9]){re.escape(code_hit.upper())}\d{{2,10}}", cand.upper()):
-                    m = re.search(rf"({re.escape(code_hit.upper())}\d{{2,10}}[A-Z]?)", cand.upper())
+                if cand.upper().startswith(code_hit_form.upper()) or re.search(rf"(?<![A-Z0-9]){re.escape(code_hit_form.upper())}\d{{2,10}}", cand.upper()):
+                    m = re.search(rf"({re.escape(code_hit_form.upper())}\d{{2,10}}[A-Z]?)", cand.upper())
                     if m:
                         code_stem = re.sub(r"\s+", "-", m.group(1).lower())
                         break
@@ -492,17 +606,48 @@ def evaluate_trial_ownership(
                 "armRole": arm_role,
                 "armLabels": arm_labels,
                 "canonicalAsset": code_stem or stem,
-                "ownershipStatus": "verified_sponsor_code",
-                "economicShare": 1.0,
-                "costShare": 1.0,
-                "eligibleForValuation": True,
-                "basis": f"Verified sponsor investigational code prefix ({code_hit}) with no external industry collaborators.",
+                "ownershipStatus": "asset_association_sponsor_code",
+                "rightsEvidenceTier": "verified_asset_association",
+                "evidenceStatus": "unverified",
+                "economicShare": None,
+                "costShare": None,
+                "territory": None,
+                "eligibleForValuation": False,
+                "basis": f"Intervention matches sponsor code prefix ({code_hit_form}); proves asset association but does not verify economic rights, royalties, or cost-sharing terms.",
                 "partner": None,
                 "sourceUrl": None,
+                "accessionNumber": None,
+                "disclosureDate": None,
+                "relevantSection": None,
             })
             continue
 
-        # 6. Fallback: lack of verifiable ownership -> exclude from default valuation (NEVER default 100%!)
+        # 5b. Sponsor code ONLY in orgStudyId -> inferred_sponsor_association ONLY (orgStudyId cannot prove economic rights!)
+        code_hit_org = matches_sponsor_code(t, [org_study_id or ""])
+        if code_hit_org:
+            evaluated.append({
+                "name": raw_name,
+                "otherNames": other_names,
+                "armRole": arm_role,
+                "armLabels": arm_labels,
+                "canonicalAsset": stem,
+                "ownershipStatus": "inferred_org_study_id",
+                "rightsEvidenceTier": "inferred_sponsor_association",
+                "evidenceStatus": "unverified",
+                "economicShare": None,
+                "costShare": None,
+                "territory": None,
+                "eligibleForValuation": False,
+                "basis": f"Association inferred only from trial orgStudyId ({org_study_id}); orgStudyId cannot prove economic rights.",
+                "partner": None,
+                "sourceUrl": None,
+                "accessionNumber": None,
+                "disclosureDate": None,
+                "relevantSection": None,
+            })
+            continue
+
+        # 6. Fallback: lack of verifiable ownership or economic rights -> exclude from default valuation (NEVER default 100%!)
         evaluated.append({
             "name": raw_name,
             "otherNames": other_names,
@@ -510,55 +655,88 @@ def evaluate_trial_ownership(
             "armLabels": arm_labels,
             "canonicalAsset": stem,
             "ownershipStatus": "unverified_ownership",
+            "rightsEvidenceTier": "unknown_economic_rights",
+            "evidenceStatus": "unverified",
             "economicShare": None,
             "costShare": None,
+            "territory": None,
             "eligibleForValuation": False,
-            "basis": "Ownership could not be verified from SEC rights registry, sponsor FDA NDA/BLA, or sponsor compound code.",
+            "basis": "Economic rights could not be verified from primary SEC filing registry.",
             "partner": None,
             "sourceUrl": None,
+            "accessionNumber": None,
+            "disclosureDate": None,
+            "relevantSection": None,
         })
 
-    # Choose the best eligible sponsor-owned experimental intervention (prefer verified rights > sponsor FDA > sponsor code)
-    rank = {
-        "co_developed_verified": 4,
-        "co_commercialized_verified": 4,
-        "licensed_verified": 4,
-        "verified_wholly_owned": 4,
-        "verified_sponsor_fda_asset": 3,
-        "verified_sponsor_code": 2,
-    }
-    eligible = [e for e in evaluated if e["eligibleForValuation"]]
+    # Choose the best eligible intervention strictly from verified_economic_rights tier
+    eligible = [
+        e for e in evaluated
+        if e["eligibleForValuation"] is True
+        and e.get("rightsEvidenceTier") == "verified_economic_rights"
+        and e.get("evidenceStatus") == "verified"
+    ]
     eligible.sort(
         key=lambda e: (
             1 if e["armRole"] == "experimental" else 0,
-            rank.get(e["ownershipStatus"], 0),
             e.get("economicShare") or 0.0,
         ),
         reverse=True,
     )
     selected = eligible[0] if eligible else None
 
-    # Determine trial-level exclusion reason when no eligible intervention remains
-    exclusion_reason = None
-    if selected is None:
+    # Determine trial-level rights evidence tier and exclusion reason
+    tier_priority = {
+        "verified_economic_rights": 4,
+        "verified_asset_association": 3,
+        "inferred_sponsor_association": 2,
+        "unknown_economic_rights": 1,
+        "excluded_non_sponsor": 0,
+    }
+    if selected is not None:
+        trial_rights_tier = "verified_economic_rights"
+        exclusion_reason = None
+        exclusion_note = None
+    else:
         statuses = {e["ownershipStatus"] for e in evaluated}
         if not evaluated:
+            trial_rights_tier = "excluded_non_sponsor"
             exclusion_reason = "no_drug_biological_interventions"
-        elif "partnered_unverified_split" in statuses:
-            exclusion_reason = "partnered_unverified_split"
-        elif "third_party_owned" in statuses:
-            exclusion_reason = "third_party_owned"
-        elif "unverified_ownership" in statuses:
-            exclusion_reason = "unverified_ownership"
-        elif statuses <= {"excluded_active_comparator", "excluded_placebo_comparator", "excluded_background_therapy", "excluded_placeholder_class"}:
-            exclusion_reason = "comparator_or_background_only"
+            exclusion_note = None
         else:
-            exclusion_reason = "unverified_ownership"
+            trial_rights_tier = max(
+                (e.get("rightsEvidenceTier") or "excluded_non_sponsor" for e in evaluated),
+                key=lambda tr: tier_priority.get(tr, 0),
+            )
+            if trial_rights_tier == "verified_asset_association":
+                exclusion_reason = "verified_asset_association_only"
+                exclusion_note = NON_ZERO_VALUE_DISCLOSURE
+            elif trial_rights_tier == "inferred_sponsor_association":
+                exclusion_reason = "inferred_sponsor_association_only"
+                exclusion_note = NON_ZERO_VALUE_DISCLOSURE
+            elif trial_rights_tier == "unknown_economic_rights":
+                if "partnered_unverified_split" in statuses:
+                    exclusion_reason = "partnered_unverified_split"
+                else:
+                    exclusion_reason = "unverified_ownership"
+                exclusion_note = NON_ZERO_VALUE_DISCLOSURE
+            elif "third_party_owned" in statuses:
+                exclusion_reason = "third_party_owned"
+                exclusion_note = None
+            elif statuses <= {"excluded_active_comparator", "excluded_placebo_comparator", "excluded_background_therapy", "excluded_placeholder_class"}:
+                exclusion_reason = "comparator_or_background_only"
+                exclusion_note = None
+            else:
+                trial_rights_tier = "unknown_economic_rights"
+                exclusion_reason = "unverified_ownership"
+                exclusion_note = NON_ZERO_VALUE_DISCLOSURE
 
     return {
         "eligibleForValuation": selected is not None,
         "selected": selected,
+        "trialRightsTier": trial_rights_tier,
         "exclusionReason": exclusion_reason,
+        "exclusionNote": exclusion_note,
         "externalCollaborators": ext_collabs,
         "interventions": evaluated,
     }

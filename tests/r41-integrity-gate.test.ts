@@ -126,7 +126,7 @@ test("R4.1 Cash: uncertain_cash_basis pauses runCompanyMcts", () => {
   };
   const mcts = runCompanyMcts(company, [], [], { asOf: "2026-12-22", paths: 20, budget: 32 });
   assert.equal(mcts.modelVersion, MODEL_VERSION);
-  assert.equal(MODEL_VERSION, "p0-v3");
+  assert.equal(MODEL_VERSION, "p0-v4");
   assert.equal(mcts.modelStatus, "uncertain_cash_basis");
   assert.equal(mcts.cashBudgetUsd, null);
   assert.equal(mcts.cashDepletionRatePct, null);
@@ -199,11 +199,19 @@ test("R4.1 Ownership: excludes comparator/third-party/unverified trials and appl
           armRole: "experimental",
           canonicalAsset: "cilta-cel",
           ownershipStatus: "co_developed_verified",
+          rightsEvidenceTier: "verified_economic_rights",
+          evidenceStatus: "verified",
           economicShare: 0.5,
           costShare: 0.5,
+          territory: "Worldwide ex-Greater China",
           eligibleForValuation: true,
           basis: "50/50 split with Legend Biotech",
           partner: "Legend Biotech",
+          sourceUrl:
+            "https://www.sec.gov/Archives/edgar/data/1801198/000180119826000008/legn-20251231.htm",
+          accessionNumber: "0001801198-26-000008",
+          disclosureDate: "2026-03-10",
+          relevantSection: "Item 4.B (Janssen Collaboration)",
         },
         exclusionReason: null,
         interventions: [],
@@ -229,10 +237,18 @@ test("R4.1 Ownership: excludes comparator/third-party/unverified trials and appl
           armRole: "experimental",
           canonicalAsset: "cilta-cel",
           ownershipStatus: "co_developed_verified",
+          rightsEvidenceTier: "verified_economic_rights",
+          evidenceStatus: "verified",
           economicShare: 0.5,
           costShare: 0.5,
+          territory: "Worldwide ex-Greater China",
           eligibleForValuation: true,
           basis: "50/50 split with Legend Biotech",
+          sourceUrl:
+            "https://www.sec.gov/Archives/edgar/data/1801198/000180119826000008/legn-20251231.htm",
+          accessionNumber: "0001801198-26-000008",
+          disclosureDate: "2026-03-10",
+          relevantSection: "Item 4.B (Janssen Collaboration)",
         },
         exclusionReason: null,
         interventions: [],

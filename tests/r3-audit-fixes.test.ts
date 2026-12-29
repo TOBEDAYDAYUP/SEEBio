@@ -40,6 +40,24 @@ function makeTestCompany(cashUsd: number, cashDate = "2026-09-30"): PublicCompan
 }
 
 function makePh1Trial(): RegistryTrial {
+  const sel = {
+    name: "PH-101",
+    armRole: "experimental",
+    canonicalAsset: "ph-101",
+    ownershipStatus: "verified_wholly_owned",
+    rightsEvidenceTier: "verified_economic_rights" as const,
+    evidenceStatus: "verified",
+    economicShare: 1,
+    costShare: 1,
+    territory: "Worldwide",
+    eligibleForValuation: true,
+    basis: "Synthetic verified SEC filing test fixture.",
+    sourceUrl:
+      "https://www.sec.gov/Archives/edgar/data/999999/000099999926000001/ph1co-20260930.htm",
+    accessionNumber: "0000999999-26-000001",
+    disclosureDate: "2026-11-01",
+    relevantSection: "Note 3 (Collaborations)",
+  };
   return {
     id: "NCT08880001",
     ticker: "ph1co",
@@ -53,6 +71,14 @@ function makePh1Trial(): RegistryTrial {
     certainty: "ESTIMATED",
     conditions: ["Cystic Fibrosis"],
     interventions: ["PH-101"],
+    ownershipAudit: {
+      eligibleForValuation: true,
+      selected: sel,
+      trialRightsTier: "verified_economic_rights",
+      exclusionReason: null,
+      exclusionNote: null,
+      interventions: [sel],
+    },
   };
 }
 

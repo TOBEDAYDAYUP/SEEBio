@@ -202,9 +202,14 @@ def test_structural_arm_roles_separate_experimental_comparator_placebo_backgroun
         {"type": "DRUG", "name": "Placebo", "otherNames": [], "armGroupLabels": ["Arm C: Placebo"]},
     ]
     audit = own_mod.evaluate_trial_ownership("jnj", "Janssen Research & Development, LLC", "CR1", [], arms, ivs, ref_data)
-    assert audit["eligibleForValuation"] is True
-    assert audit["selected"]["canonicalAsset"] == "amivantamab"
+    # R4.2: amivantamab is structurally experimental, but downgraded to verified_asset_association (Genmab DuoBody royalties)
+    assert audit["eligibleForValuation"] is False
+    assert audit["trialRightsTier"] == "verified_asset_association"
     by_name = {x["name"]: x for x in audit["interventions"]}
+    assert by_name["Amivantamab"]["armRole"] == "experimental"
+    assert by_name["Amivantamab"]["canonicalAsset"] == "amivantamab"
+    assert by_name["Amivantamab"]["rightsEvidenceTier"] == "verified_asset_association"
+    assert by_name["Amivantamab"]["economicShare"] is None
     assert by_name["Pembrolizumab"]["armRole"] == "background_therapy"
     assert by_name["Carboplatin"]["armRole"] == "background_therapy"
     assert by_name["5-FU"]["armRole"] == "active_comparator"
@@ -240,14 +245,30 @@ def test_verified_codev_split_and_canonical_alias_dedup():
     assert audit["selected"]["economicShare"] == 0.5
     assert audit["selected"]["costShare"] == 0.5
 
-    # RVMD alias dedup: RMC-6236 and daraxonrasib map to same canonicalAsset
+    # RVMD alias dedup: RMC-6236 and daraxonrasib still map to same canonicalAsset,
+    # while R4.2 correctly excludes them pending verified economic terms (Royalty Pharma + BeOne).
     arms_r = [{"label": "Arm A", "type": "EXPERIMENTAL", "interventionNames": ["Drug: RMC-6236"]}]
     ivs_r = [{"type": "DRUG", "name": "RMC-6236", "otherNames": ["daraxonrasib"], "armGroupLabels": ["Arm A"]}]
     a1 = own_mod.evaluate_trial_ownership("rvmd", "Revolution Medicines, Inc.", "R1", [], arms_r, ivs_r, ref_data)
     arms_r2 = [{"label": "Arm A", "type": "EXPERIMENTAL", "interventionNames": ["Drug: Daraxonrasib"]}]
     ivs_r2 = [{"type": "DRUG", "name": "Daraxonrasib", "otherNames": [], "armGroupLabels": ["Arm A"]}]
     a2 = own_mod.evaluate_trial_ownership("rvmd", "Revolution Medicines, Inc.", "R2", [], arms_r2, ivs_r2, ref_data)
-    assert a1["selected"]["canonicalAsset"] == a2["selected"]["canonicalAsset"] == "daraxonrasib"
+    assert a1["eligibleForValuation"] is False
+    assert a2["eligibleForValuation"] is False
+    assert a1["interventions"][0]["canonicalAsset"] == a2["interventions"][0]["canonicalAsset"] == "daraxonrasib"
+    assert a1["interventions"][0]["rightsEvidenceTier"] == "verified_asset_association"
+    assert a1["interventions"][0]["economicShare"] is None
+
+    # Verified co-dev alias dedup: Pumitamig and BNT327 map to same verified canonicalAsset
+    arms_b1 = [{"label": "Arm A", "type": "EXPERIMENTAL", "interventionNames": ["Biological: Pumitamig"]}]
+    ivs_b1 = [{"type": "BIOLOGICAL", "name": "Pumitamig", "otherNames": [], "armGroupLabels": ["Arm A"]}]
+    b1 = own_mod.evaluate_trial_ownership("bmy", "Bristol-Myers Squibb", "B1", [], arms_b1, ivs_b1, ref_data)
+    arms_b2 = [{"label": "Arm A", "type": "EXPERIMENTAL", "interventionNames": ["Biological: BNT327"]}]
+    ivs_b2 = [{"type": "BIOLOGICAL", "name": "BNT327", "otherNames": ["BMS-986545"], "armGroupLabels": ["Arm A"]}]
+    b2 = own_mod.evaluate_trial_ownership("bmy", "Bristol-Myers Squibb", "B2", [], arms_b2, ivs_b2, ref_data)
+    assert b1["eligibleForValuation"] is True and b2["eligibleForValuation"] is True
+    assert b1["selected"]["canonicalAsset"] == b2["selected"]["canonicalAsset"] == "pumitamig"
+    assert b1["selected"]["accessionNumber"] == "0000014272-26-000024"
 
 
 def test_external_industry_collaborator_without_verified_split_excluded():
@@ -273,7 +294,7 @@ def test_live_sqlite_r41_invariants():
 
     mcts = sqlite3.connect(ROOT / "database" / "mcts.sqlite")
     versions = {r[0] for r in mcts.execute("SELECT DISTINCT model_version FROM company_mcts")}
-    assert versions == {"p0-v3"}, f"Unexpected model versions: {versions}"
+    assert versions == {"p0-v4"}, f"Unexpected model versions: {versions}"
     assert mcts.execute("SELECT COUNT(*) FROM company_mcts WHERE cash_budget_usd > cash_available_usd + 1e-6").fetchone()[0] == 0
     assert mcts.execute("SELECT COUNT(*) FROM company_mcts WHERE model_status != 'completed' AND ruin_pct IS NOT NULL").fetchone()[0] == 0
     assert mcts.execute("SELECT COUNT(*) FROM company_mcts WHERE asset_sale_pct != 0").fetchone()[0] == 0
