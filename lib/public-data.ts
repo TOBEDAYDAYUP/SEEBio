@@ -97,12 +97,47 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
             ? {
                 cashPeriod: strOrNull(f.cash_period),
                 cashFiledDate: strOrNull(f.cash_filed_date),
+                cashBasis: finCols.has("cash_basis")
+                  ? strOrNull(f.cash_basis)
+                  : null,
+                cashBasisTag: finCols.has("cash_basis_tag")
+                  ? strOrNull(f.cash_basis_tag)
+                  : null,
+                cashAvailableUsd: finCols.has("cash_available_usd")
+                  ? numOrNull(f.cash_available_usd)
+                  : null,
+                cashBasisUncertain: finCols.has("cash_basis_uncertain")
+                  ? f.cash_basis_uncertain === 1
+                    ? true
+                    : f.cash_basis_uncertain === 0
+                      ? false
+                      : null
+                  : null,
+                cashFilingAccn: finCols.has("cash_filing_accn")
+                  ? strOrNull(f.cash_filing_accn)
+                  : null,
+                cashFilingForm: finCols.has("cash_filing_form")
+                  ? strOrNull(f.cash_filing_form)
+                  : null,
                 currency: strOrNull(f.currency),
                 fetchedAt: strOrNull(f.fetched_at),
                 shortTermInvUsd: numOrNull(f.short_term_inv_usd),
                 shortTermInvDate: strOrNull(f.short_term_inv_date),
                 restrictedCashUsd: finCols.has("restricted_cash_usd")
                   ? numOrNull(f.restricted_cash_usd)
+                  : null,
+                restrictedCashDate: finCols.has("restricted_cash_date")
+                  ? strOrNull(f.restricted_cash_date)
+                  : null,
+                restrictedCashMethod: finCols.has("restricted_cash_method")
+                  ? strOrNull(f.restricted_cash_method)
+                  : null,
+                restrictedCashDeducted: finCols.has("restricted_cash_deducted")
+                  ? f.restricted_cash_deducted === 1
+                    ? true
+                    : f.restricted_cash_deducted === 0
+                      ? false
+                      : null
                   : null,
                 totalDebtUsd: finCols.has("total_debt_usd")
                   ? numOrNull(f.total_debt_usd)
@@ -128,6 +163,12 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
                     : f.debt_is_stale === 0
                       ? false
                       : null
+                  : null,
+                debtFilingAccn: finCols.has("debt_filing_accn")
+                  ? strOrNull(f.debt_filing_accn)
+                  : null,
+                debtFilingForm: finCols.has("debt_filing_form")
+                  ? strOrNull(f.debt_filing_form)
                   : null,
                 ocfQUsd: numOrNull(f.ocf_q_usd),
                 ocfQPeriod: strOrNull(f.ocf_q_period),

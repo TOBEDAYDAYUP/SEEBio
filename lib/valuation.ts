@@ -563,6 +563,13 @@ export type PipelineProgramModel = {
   id: string;
   label: string;
   trialId: string;
+  canonicalAsset?: string | null;
+  ownershipStatus?: string | null;
+  economicShare?: number | null;
+  costShare?: number | null;
+  partner?: string | null;
+  ownershipBasis?: string | null;
+  ownershipSourceUrl?: string | null;
   archetype: ArchetypeSpec;
   stage: number; // 0: Ph1, 1: Ph2, 2: Ph3, 3: Reg/Approval
   stageLabel: string;
@@ -583,16 +590,20 @@ export type ModelStatus =
   | "no_active_programs"
   | "unavailable_cash"
   | "stale_cash"
+  | "uncertain_cash_basis"
   | "data_anomaly"
   | "not_covered";
 
-export const MODEL_VERSION = "p0-v2";
+export const MODEL_VERSION = "p0-v3";
 export const DEFAULT_RD_ALLOCATION_RATIO = 0.45;
 export const CASH_STALE_THRESHOLD_DAYS = 180;
 
 export type RdBudgetBreakdown = {
-  status: "ok" | "unavailable_cash" | "data_anomaly";
+  status: "ok" | "unavailable_cash" | "uncertain_cash_basis" | "data_anomaly";
   cashAvailableUsd: number | null;
+  cashReportedUsd?: number | null;
+  cashBasis?: string | null;
+  cashBasisUncertain?: boolean;
   cashDate: string | null;
   cashPeriod: string | null;
   cashAgeDays: number | null;
@@ -611,6 +622,10 @@ export type ExcludedProgramsSummary = {
   totalTrials: number;
   excludedInactive: number;
   excludedHealthyPk: number;
+  excludedComparatorOrBackground?: number;
+  excludedThirdPartyOwned?: number;
+  excludedPartneredUnverifiedSplit?: number;
+  excludedUnverifiedOwnership?: number;
   excludedDuplicateStem: number;
   excludedTruncatedOverCap: number;
   includedPrograms: number;
@@ -1040,19 +1055,29 @@ export function runCompanyMcts(
   const delayAddQ = Math.round(effectiveDelayMonths / 3);
   const tightMult = scenario === "tight" ? 0.5 : 1.0;
 
+  const cashBasisUncertain = company.financials?.cashBasisUncertain === true;
+  const cashForBudget = cashBasisUncertain
+    ? null
+    : company.financials?.cashAvailableUsd !== undefined &&
+        company.financials?.cashAvailableUsd !== null
+      ? company.financials.cashAvailableUsd
+      : (company.financials?.cashUsd ?? null);
   const freshness = assessCashFreshness(
     company.financials?.cashDate ?? null,
     asOf,
     CASH_STALE_THRESHOLD_DAYS,
   );
-  const budgetCalc = computeRdBudget(company.financials?.cashUsd ?? null, {
+  const budgetCalc = computeRdBudget(cashForBudget, {
     allocationRatio: opts.allocationRatio ?? DEFAULT_RD_ALLOCATION_RATIO,
     externalFinancingUsd: opts.externalFinancingUsd ?? 0,
     tightMultiplier: tightMult,
   });
   const budgetBreakdown: RdBudgetBreakdown = {
-    status: budgetCalc.status,
-    cashAvailableUsd: budgetCalc.cashAvailableUsd,
+    status: cashBasisUncertain ? "uncertain_cash_basis" : budgetCalc.status,
+    cashAvailableUsd: cashBasisUncertain ? null : budgetCalc.cashAvailableUsd,
+    cashReportedUsd: company.financials?.cashUsd ?? null,
+    cashBasis: company.financials?.cashBasis ?? null,
+    cashBasisUncertain,
     cashDate: company.financials?.cashDate ?? null,
     cashPeriod: company.financials?.cashPeriod ?? company.financials?.period ?? null,
     cashAgeDays: freshness.ageDays,
@@ -1064,11 +1089,13 @@ export function runCompanyMcts(
     baseBudgetUsd: budgetCalc.baseBudgetUsd,
     budgetUsd: budgetCalc.budgetUsd,
     assetSalePct,
-    note: freshness.futureDisclosure
-      ? `Cash report date (${freshness.cashDate}) is after as-of (${asOf}); rejected.`
-      : freshness.isStale && freshness.ageDays !== null
-        ? `Cash report is ${freshness.ageDays} days old (> ${CASH_STALE_THRESHOLD_DAYS}d threshold).`
-        : budgetCalc.note,
+    note: cashBasisUncertain
+      ? "Cash reporting basis (unrestricted vs restricted) could not be verified for this period; simulation paused."
+      : freshness.futureDisclosure
+        ? `Cash report date (${freshness.cashDate}) is after as-of (${asOf}); rejected.`
+        : freshness.isStale && freshness.ageDays !== null
+          ? `Cash report is ${freshness.ageDays} days old (> ${CASH_STALE_THRESHOLD_DAYS}d threshold).`
+          : budgetCalc.note,
   };
 
   const horizon = 32;
@@ -1077,9 +1104,13 @@ export function runCompanyMcts(
     Math.pow(1 + rate, -q / 4),
   );
 
-  // Strictly filter to ACTIVE interventional trials (no COMPLETED / TERMINATED / WITHDRAWN / SUSPENDED / healthy PK)
+  // Strictly filter to ACTIVE interventional trials with ownership verification (Round 4.1 P0)
   let excludedInactive = 0;
   let excludedHealthyPk = 0;
+  let excludedComparatorOrBackground = 0;
+  let excludedThirdPartyOwned = 0;
+  let excludedPartneredUnverifiedSplit = 0;
+  let excludedUnverifiedOwnership = 0;
   const excludedSamples: { id: string; reason: string }[] = [];
   const pushExcluded = (id: string, reason: string) => {
     if (excludedSamples.length < 40) excludedSamples.push({ id, reason });
@@ -1097,6 +1128,25 @@ export function runCompanyMcts(
       pushExcluded(t.id, "healthy_volunteer_pk");
       continue;
     }
+    if (t.ownershipAudit) {
+      if (!t.ownershipAudit.eligibleForValuation) {
+        const reason = t.ownershipAudit.exclusionReason || "unverified_ownership";
+        if (
+          reason === "comparator_or_background_only" ||
+          reason === "no_drug_biological_interventions"
+        ) {
+          excludedComparatorOrBackground++;
+        } else if (reason === "third_party_owned") {
+          excludedThirdPartyOwned++;
+        } else if (reason === "partnered_unverified_split") {
+          excludedPartneredUnverifiedSplit++;
+        } else {
+          excludedUnverifiedOwnership++;
+        }
+        pushExcluded(t.id, `ownership:${reason}`);
+        continue;
+      }
+    }
     eligibleTrials.push(t);
   }
   const sortedTrials = eligibleTrials.slice().sort((a, b) => {
@@ -1113,6 +1163,13 @@ export function runCompanyMcts(
     id: string;
     label: string;
     trialId: string;
+    canonicalAsset: string;
+    ownershipStatus: string | null;
+    economicShare: number;
+    costShare: number;
+    partner: string | null;
+    ownershipBasis: string | null;
+    ownershipSourceUrl: string | null;
     arch: ArchetypeSpec;
     stage: number;
     payout: number;
@@ -1120,11 +1177,13 @@ export function runCompanyMcts(
   }[] = [];
 
   for (const t of sortedTrials) {
-    const iv = selectLeadIntervention(t);
-    const key = normalizeProgramStem(iv) || iv.toLowerCase();
+    const sel = t.ownershipAudit?.selected ?? null;
+    const iv = sel ? sel.name : selectLeadIntervention(t);
+    const key =
+      sel?.canonicalAsset || normalizeProgramStem(iv) || iv.toLowerCase();
     if (seenIntervention.has(key)) {
       excludedDuplicateStem++;
-      pushExcluded(t.id, `duplicate_stem:${key}`);
+      pushExcluded(t.id, `duplicate_canonical:${key}`);
       continue;
     }
     seenIntervention.add(key);
@@ -1133,15 +1192,33 @@ export function runCompanyMcts(
       pushExcluded(t.id, "truncated_over_cap_16");
       continue;
     }
-    const arch = classifyArchetype(
+    const baseArch = classifyArchetype(
       `${t.title} ${t.conditions.join(" ")} ${iv}`,
       "NDA",
     );
+    const econShare =
+      sel && sel.economicShare !== null && Number.isFinite(sel.economicShare)
+        ? Math.max(0, Math.min(1, sel.economicShare))
+        : 1;
+    const costShare =
+      sel && sel.costShare !== null && Number.isFinite(sel.costShare)
+        ? Math.max(0, Math.min(1, sel.costShare))
+        : 1;
+    const arch: ArchetypeSpec = {
+      ...baseArch,
+      stageCostUsd: baseArch.stageCostUsd.map((c) => c * costShare) as [
+        number,
+        number,
+        number,
+        number,
+      ],
+    };
     const stage = parseStage(t.phase, t.status);
     const peakSales =
       arch.eligiblePatients *
       (arch.treatedSharePct / 100) *
-      arch.annualPriceUsd;
+      arch.annualPriceUsd *
+      econShare;
     const payout = tenYearDcf(
       peakSales,
       arch.marginPct,
@@ -1153,6 +1230,13 @@ export function runCompanyMcts(
       id: t.id,
       label: `${iv} (${t.conditions[0] || t.id})`,
       trialId: t.id,
+      canonicalAsset: key,
+      ownershipStatus: sel?.ownershipStatus ?? null,
+      economicShare: econShare,
+      costShare,
+      partner: sel?.partner ?? null,
+      ownershipBasis: sel?.basis ?? null,
+      ownershipSourceUrl: sel?.sourceUrl ?? null,
       arch,
       stage,
       payout,
@@ -1164,6 +1248,10 @@ export function runCompanyMcts(
     totalTrials: trials.length,
     excludedInactive,
     excludedHealthyPk,
+    excludedComparatorOrBackground,
+    excludedThirdPartyOwned,
+    excludedPartneredUnverifiedSplit,
+    excludedUnverifiedOwnership,
     excludedDuplicateStem,
     excludedTruncatedOverCap,
     includedPrograms: rawPrograms.length,
@@ -1203,6 +1291,12 @@ export function runCompanyMcts(
     programs: [],
   });
 
+  if (cashBasisUncertain) {
+    return makeNonCompleted(
+      "uncertain_cash_basis",
+      "Cash reporting basis (unrestricted vs restricted cash) could not be verified for this period.",
+    );
+  }
   if (budgetCalc.status === "data_anomaly") {
     return makeNonCompleted(
       "data_anomaly",
@@ -1621,6 +1715,13 @@ export function runCompanyMcts(
         id: p.id,
         label: p.label,
         trialId: p.trialId,
+        canonicalAsset: p.canonicalAsset,
+        ownershipStatus: p.ownershipStatus,
+        economicShare: p.economicShare,
+        costShare: p.costShare,
+        partner: p.partner,
+        ownershipBasis: p.ownershipBasis,
+        ownershipSourceUrl: p.ownershipSourceUrl,
         archetype: p.arch,
         stage: p.stage,
         stageLabel: STAGE_NAMES[p.stage],

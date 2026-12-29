@@ -216,7 +216,7 @@ def parse_stage(phase: str, status: str) -> int:
     return 2 if "COMPLETED" in status.upper() else 1
 
 
-MODEL_VERSION = "p0-v2"
+MODEL_VERSION = "p0-v3"
 DEFAULT_RD_ALLOCATION_RATIO = 0.45
 CASH_STALE_THRESHOLD_DAYS = 180
 
@@ -342,14 +342,25 @@ def solve_company_scenario(task):
     delay_add = 2 if scenario == "delay" else 0
     tight_mult = 0.5 if scenario == "tight" else 1.0
 
-    cash_raw = fin.get("cash_usd") if fin else None
+    cash_raw = fin.get("cash_available_usd") if (fin and fin.get("cash_available_usd") is not None) else (fin.get("cash_usd") if fin else None)
+    cash_reported = fin.get("cash_usd") if fin else None
+    cash_basis = fin.get("cash_basis") if fin else None
+    cash_basis_uncertain = bool(fin.get("cash_basis_uncertain")) if fin else False
     cash_date = fin.get("cash_date") if fin else None
     cash_period = fin.get("cash_period") if fin else None
     freshness = assess_cash_freshness(cash_date, as_of, CASH_STALE_THRESHOLD_DAYS)
-    bcalc = compute_rd_budget(cash_raw, DEFAULT_RD_ALLOCATION_RATIO, 0.0, tight_mult)
+    bcalc = compute_rd_budget(
+        None if cash_basis_uncertain else cash_raw,
+        DEFAULT_RD_ALLOCATION_RATIO,
+        0.0,
+        tight_mult,
+    )
     budget_breakdown = dict(
-        status=bcalc["status"],
-        cashAvailableUsd=bcalc["cashAvailableUsd"],
+        status="uncertain_cash_basis" if cash_basis_uncertain else bcalc["status"],
+        cashAvailableUsd=None if cash_basis_uncertain else bcalc["cashAvailableUsd"],
+        cashReportedUsd=cash_reported,
+        cashBasis=cash_basis,
+        cashBasisUncertain=cash_basis_uncertain,
         cashDate=cash_date,
         cashPeriod=cash_period,
         cashAgeDays=freshness["age_days"],
@@ -362,19 +373,27 @@ def solve_company_scenario(task):
         budgetUsd=bcalc["budgetUsd"],
         assetSalePct=asset_sale_pct,
         note=(
-            f"Cash report date ({cash_date}) is after as-of ({as_of}); rejected."
-            if freshness["future_disclosure"]
+            "Cash reporting basis (unrestricted vs restricted) could not be verified for this period; simulation paused."
+            if cash_basis_uncertain
             else (
-                f"Cash report is {freshness['age_days']} days old (> {CASH_STALE_THRESHOLD_DAYS}d threshold)."
-                if freshness["is_stale"] and freshness["age_days"] is not None
-                else bcalc["note"]
+                f"Cash report date ({cash_date}) is after as-of ({as_of}); rejected."
+                if freshness["future_disclosure"]
+                else (
+                    f"Cash report is {freshness['age_days']} days old (> {CASH_STALE_THRESHOLD_DAYS}d threshold)."
+                    if freshness["is_stale"] and freshness["age_days"] is not None
+                    else bcalc["note"]
+                )
             )
         ),
     )
 
-    # Strictly include ACTIVE interventional trials only (no COMPLETED / TERMINATED / WITHDRAWN / SUSPENDED / healthy PK)
+    # Strictly include ACTIVE interventional trials with VERIFIED sponsor ownership (Round 4.1 P0)
     excluded_inactive = 0
     excluded_healthy = 0
+    excluded_comp_bg = 0
+    excluded_third_party = 0
+    excluded_partnered_unv = 0
+    excluded_unverified_own = 0
     excluded_samples: list[dict] = []
 
     def add_excl(tid_nct: str, reason: str):
@@ -390,6 +409,25 @@ def solve_company_scenario(task):
         if is_healthy_volunteer(t):
             excluded_healthy += 1
             add_excl(t["nct"], "healthy_volunteer_pk")
+            continue
+        oa = t.get("ownership_audit")
+        if oa is not None:
+            if not oa.get("eligibleForValuation"):
+                reason = oa.get("exclusionReason") or "unverified_ownership"
+                if reason in ("comparator_or_background_only", "no_drug_biological_interventions"):
+                    excluded_comp_bg += 1
+                elif reason == "third_party_owned":
+                    excluded_third_party += 1
+                elif reason == "partnered_unverified_split":
+                    excluded_partnered_unv += 1
+                else:
+                    excluded_unverified_own += 1
+                add_excl(t["nct"], f"ownership:{reason}")
+                continue
+        else:
+            # No ownership audit metadata -> never assume 100% ownership!
+            excluded_unverified_own += 1
+            add_excl(t["nct"], "ownership:missing_audit")
             continue
         eligible.append(t)
 
@@ -407,27 +445,43 @@ def solve_company_scenario(task):
     excluded_cap = 0
     programs = []
     for t in sorted_trials:
-        lead = select_lead_intervention(t)
-        key = normalize_program_stem(lead) or lead.lower()
-        if key in seen_iv:
+        oa = t["ownership_audit"]
+        sel = oa["selected"]
+        lead = sel["name"]
+        canon_key = sel.get("canonicalAsset") or normalize_program_stem(lead) or lead.lower()
+        if canon_key in seen_iv:
             excluded_dup += 1
-            add_excl(t["nct"], f"duplicate_stem:{key}")
+            add_excl(t["nct"], f"duplicate_canonical:{canon_key}")
             continue
-        seen_iv.add(key)
+        seen_iv.add(canon_key)
         if len(programs) >= 16:
             excluded_cap += 1
             add_excl(t["nct"], "truncated_over_cap_16")
             continue
         conds = t["conditions"] or []
-        arch = classify_archetype(f"{t['title']} {' '.join(conds)} {lead}", "NDA")
+        base_arch = classify_archetype(f"{t['title']} {' '.join(conds)} {lead}", "NDA")
+        econ_share = float(sel["economicShare"]) if sel.get("economicShare") is not None else 0.0
+        cost_share = float(sel["costShare"]) if sel.get("costShare") is not None else 1.0
+        arch = {
+            **base_arch,
+            "stageCostUsd": tuple(c * cost_share for c in base_arch["stageCostUsd"]),
+        }
         st = parse_stage(t["phase"], t["status"])
-        peak_sales = arch["eligiblePatients"] * (arch["treatedSharePct"] / 100.0) * arch["annualPriceUsd"]
+        full_peak_sales = arch["eligiblePatients"] * (arch["treatedSharePct"] / 100.0) * arch["annualPriceUsd"]
+        peak_sales = full_peak_sales * econ_share
         payout = ten_year_dcf(peak_sales, arch["marginPct"], 9.0, arch["decayAfterCliff"], rate)
         programs.append(
             dict(
                 id=t["nct"],
                 trialId=t["nct"],
                 label=f"{lead} ({conds[0] if conds else t['nct']})",
+                canonicalAsset=canon_key,
+                ownershipStatus=sel.get("ownershipStatus"),
+                economicShare=econ_share,
+                costShare=cost_share,
+                partner=sel.get("partner"),
+                ownershipBasis=sel.get("basis"),
+                ownershipSourceUrl=sel.get("sourceUrl"),
                 arch=arch,
                 stage=st,
                 peakSales=peak_sales,
@@ -439,6 +493,10 @@ def solve_company_scenario(task):
         totalTrials=len(trials),
         excludedInactive=excluded_inactive,
         excludedHealthyPk=excluded_healthy,
+        excludedComparatorOrBackground=excluded_comp_bg,
+        excludedThirdPartyOwned=excluded_third_party,
+        excludedPartneredUnverifiedSplit=excluded_partnered_unv,
+        excludedUnverifiedOwnership=excluded_unverified_own,
         excludedDuplicateStem=excluded_dup,
         excludedTruncatedOverCap=excluded_cap,
         includedPrograms=len(programs),
@@ -477,6 +535,12 @@ def solve_company_scenario(task):
             "not_covered",
             "Ticker exists in clinical trials database but is absent from public.companies SEC universe.",
             "Not covered in SEC public universe",
+        )
+    if cash_basis_uncertain:
+        return make_non_completed(
+            "uncertain_cash_basis",
+            "Cash reporting basis (unrestricted vs restricted cash) could not be verified for this period.",
+            "Simulation paused — uncertain cash basis",
         )
     if bcalc["status"] == "data_anomaly":
         return make_non_completed(
@@ -722,6 +786,13 @@ def solve_company_scenario(task):
                 id=p["id"],
                 label=p["label"],
                 trialId=p["trialId"],
+                canonicalAsset=p.get("canonicalAsset"),
+                ownershipStatus=p.get("ownershipStatus"),
+                economicShare=p.get("economicShare"),
+                costShare=p.get("costShare"),
+                partner=p.get("partner"),
+                ownershipBasis=p.get("ownershipBasis"),
+                ownershipSourceUrl=p.get("ownershipSourceUrl"),
                 archetype=a,
                 stage=p["stage"],
                 stageLabel=STAGE_NAMES[p["stage"]],
@@ -821,25 +892,41 @@ def main():
     for r in pub.execute("SELECT ticker FROM companies"):
         universe_tickers.add(str(r[0]).lower())
 
+    fin_cols = {r[1] for r in pub.execute("PRAGMA table_info(company_financials)")}
+    has_cash_basis = "cash_basis" in fin_cols and "cash_available_usd" in fin_cols and "cash_basis_uncertain" in fin_cols
     fin_by_t: dict[str, dict] = {}
-    for r in pub.execute(
-        "SELECT ticker, revenue_usd, operating_income_usd, cash_usd, cash_date, cash_period FROM company_financials"
-    ):
+    sel_sql = (
+        "SELECT ticker, revenue_usd, operating_income_usd, cash_usd, cash_date, cash_period, cash_basis, cash_available_usd, cash_basis_uncertain FROM company_financials"
+        if has_cash_basis
+        else "SELECT ticker, revenue_usd, operating_income_usd, cash_usd, cash_date, cash_period, NULL, NULL, 0 FROM company_financials"
+    )
+    for r in pub.execute(sel_sql):
         fin_by_t[str(r[0]).lower()] = dict(
             revenue_usd=r[1],
             operating_income_usd=r[2],
             cash_usd=r[3],
             cash_date=r[4],
             cash_period=r[5],
+            cash_basis=r[6],
+            cash_available_usd=r[7],
+            cash_basis_uncertain=r[8],
         )
 
+    tri_cols = {r[1] for r in tri.execute("PRAGMA table_info(trials)")}
+    has_audit = "ownership_audit_json" in tri_cols
+    tri_sql = (
+        "SELECT nct, ticker, title, updated, status, phase, conditions, interventions, ownership_audit_json FROM trials"
+        if has_audit
+        else "SELECT nct, ticker, title, updated, status, phase, conditions, interventions, NULL FROM trials"
+    )
     trials_by_t: dict[str, list[dict]] = {}
-    for r in tri.execute("SELECT nct, ticker, title, updated, status, phase, conditions, interventions FROM trials"):
+    for r in tri.execute(tri_sql):
         tid = str(r[1]).lower()
         trials_by_t.setdefault(tid, []).append(
             dict(
                 nct=r[0], title=r[2], updated=r[3], status=r[4], phase=r[5],
                 conditions=json.loads(r[6]), interventions=json.loads(r[7]),
+                ownership_audit=json.loads(r[8]) if r[8] else None,
             )
         )
 

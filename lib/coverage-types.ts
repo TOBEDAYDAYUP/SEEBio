@@ -14,6 +14,29 @@ export type MomentumStat = {
   return6m: number | null;
   bars6m: number;
 };
+export type TrialOwnershipSelection = {
+  name: string;
+  otherNames?: string[];
+  armRole: string;
+  armLabels?: string[];
+  canonicalAsset: string;
+  ownershipStatus: string;
+  economicShare: number | null;
+  costShare: number | null;
+  eligibleForValuation: boolean;
+  basis: string;
+  partner?: string | null;
+  sourceUrl?: string | null;
+};
+
+export type TrialOwnershipAudit = {
+  eligibleForValuation: boolean;
+  selected: TrialOwnershipSelection | null;
+  exclusionReason: string | null;
+  externalCollaborators?: string[];
+  interventions: TrialOwnershipSelection[];
+};
+
 export type RegistryTrial = {
   id: string;
   ticker: string;
@@ -27,6 +50,7 @@ export type RegistryTrial = {
   interventions: string[];
   completion: string | null;
   certainty: string | null;
+  ownershipAudit?: TrialOwnershipAudit | null;
 };
 export type FinancialObservation = {
   value: number;

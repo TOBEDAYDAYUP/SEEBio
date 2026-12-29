@@ -378,6 +378,7 @@ function ValuationResults({
     completed: `${mcts.paths.toLocaleString("en-US")} Scenarios`,
     unavailable_cash: "Unavailable Cash",
     stale_cash: "Stale Cash (>180d)",
+    uncertain_cash_basis: "Uncertain Cash Basis",
     data_anomaly: "Data Anomaly",
     no_active_programs: "No Active Programs",
     not_covered: "Not Covered",
@@ -766,7 +767,32 @@ function ValuationResults({
             <p className="muted" style={{ fontSize: "12.5px", margin: "8px 0" }}>
               Inactive/terminated/withdrawn/suspended:{" "}
               <strong>{excl.excludedInactive}</strong> · Healthy volunteer PK:{" "}
-              <strong>{excl.excludedHealthyPk}</strong> · Duplicate drug stems:{" "}
+              <strong>{excl.excludedHealthyPk}</strong>
+              {excl.excludedComparatorOrBackground !== undefined && (
+                <>
+                  {" "}· Comparator/background only:{" "}
+                  <strong>{excl.excludedComparatorOrBackground}</strong>
+                </>
+              )}
+              {excl.excludedThirdPartyOwned !== undefined && (
+                <>
+                  {" "}· Third-party owned:{" "}
+                  <strong>{excl.excludedThirdPartyOwned}</strong>
+                </>
+              )}
+              {excl.excludedPartneredUnverifiedSplit !== undefined && (
+                <>
+                  {" "}· Partnered (unverified split):{" "}
+                  <strong>{excl.excludedPartneredUnverifiedSplit}</strong>
+                </>
+              )}
+              {excl.excludedUnverifiedOwnership !== undefined && (
+                <>
+                  {" "}· Unverified ownership:{" "}
+                  <strong>{excl.excludedUnverifiedOwnership}</strong>
+                </>
+              )}
+              {" "}· Duplicate canonical assets:{" "}
               <strong>{excl.excludedDuplicateStem}</strong> · Truncated above
               16-program cap: <strong>{excl.excludedTruncatedOverCap}</strong>
             </p>

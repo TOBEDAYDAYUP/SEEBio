@@ -120,10 +120,7 @@ export function ValuationBrief({
   const [rightsUnverified, setRightsUnverified] = useState(false);
   const [allowBasicSharesAsProxy, setAllowBasicSharesAsProxy] = useState(false);
 
-  const restrictedRes = resolveProvenancedUsd(
-    fin?.restrictedCashUsd,
-    restrictedOverrideStr,
-  );
+  const restrictedOverrideActive = restrictedOverrideStr.trim() !== "";
   const financingRes = resolveProvenancedUsd(0, completedFinancingStr);
   const debtRes = useMemo(
     () =>
@@ -221,7 +218,11 @@ export function ValuationBrief({
         cashUsd: fin?.cashUsd ?? null,
         shortTermInvUsd: fin?.shortTermInvUsd ?? null,
         includeShortTermInv: includeSti,
-        restrictedCashUsd: restrictedRes.value ?? 0,
+        restrictedCashUsd: fin?.restrictedCashUsd ?? null,
+        restrictedCashDate: fin?.restrictedCashDate ?? null,
+        cashBasis: fin?.cashBasis ?? null,
+        cashBasisUncertain: fin?.cashBasisUncertain ?? null,
+        restrictedOverrideMillionsStr: restrictedOverrideStr,
         completedFinancingUsd:
           completedFinancingStr.trim() !== "" ? (financingRes.value ?? 0) : 0,
         ocfLatestQUsd: verifiedStandaloneOcf,
@@ -241,7 +242,7 @@ export function ValuationBrief({
       fin,
       asOf,
       includeSti,
-      restrictedRes.value,
+      restrictedOverrideStr,
       completedFinancingStr,
       financingRes.value,
       verifiedStandaloneOcf,
@@ -290,12 +291,15 @@ export function ValuationBrief({
       : mcts.modelStatus === "no_active_programs"
         ? "not_applicable"
         : "unavailable";
-  const cashProv: ValueProvenance =
-    fin?.cashUsd === null || fin?.cashUsd === undefined
+  const cashProv: ValueProvenance = restrictedOverrideActive && !runway.cashBasisUncertain
+    ? "user_assumption"
+    : runway.cashBasisUncertain
       ? "unavailable"
-      : fin.cashUsd === 0
-        ? "verified_zero"
-        : "verified";
+      : fin?.cashUsd === null || fin?.cashUsd === undefined
+        ? "unavailable"
+        : runway.effectiveLiquidityUsd === 0
+          ? "verified_zero"
+          : "verified";
   const stressAllowed = mcts.modelStatus === "completed";
 
   const bridgeBase = useMemo(
@@ -321,6 +325,8 @@ export function ValuationBrief({
         allowBasicSharesAsProxy,
         staleCash: isCashStale,
         staleCashOverridden: allowStaleCash && isCashStale,
+        cashBasisUncertain: runway.cashBasisUncertain,
+        cashUncertaintyReason: runway.cashBasisUncertain ? runway.note : null,
         currencyMismatch,
         rightsUnverified,
       }),
@@ -332,6 +338,8 @@ export function ValuationBrief({
       marketedProv,
       pipelineProv,
       runway.effectiveLiquidityUsd,
+      runway.cashBasisUncertain,
+      runway.note,
       cashProv,
       debtRes.valuationDebtUsd,
       debtRes.provenance,
@@ -383,6 +391,8 @@ export function ValuationBrief({
         allowBasicSharesAsProxy,
         staleCash: isCashStale,
         staleCashOverridden: allowStaleCash && isCashStale,
+        cashBasisUncertain: runway.cashBasisUncertain,
+        cashUncertaintyReason: runway.cashBasisUncertain ? runway.note : null,
         currencyMismatch,
         rightsUnverified,
       }),
@@ -394,6 +404,8 @@ export function ValuationBrief({
       marketedProv,
       pipelineProv,
       runway.effectiveLiquidityUsd,
+      runway.cashBasisUncertain,
+      runway.note,
       dilution,
       cashProv,
       debtRes.valuationDebtUsd,
@@ -438,6 +450,8 @@ export function ValuationBrief({
       allowBasicSharesAsProxy,
       staleCash: isCashStale,
       staleCashOverridden: allowStaleCash && isCashStale,
+      cashBasisUncertain: runway.cashBasisUncertain,
+      cashUncertaintyReason: runway.cashBasisUncertain ? runway.note : null,
       currencyMismatch,
       rightsUnverified,
     });
@@ -450,6 +464,8 @@ export function ValuationBrief({
     marketedProv,
     pipelineProv,
     runway.effectiveLiquidityUsd,
+    runway.cashBasisUncertain,
+    runway.note,
     cashProv,
     debtRes.valuationDebtUsd,
     debtRes.provenance,
@@ -471,13 +487,16 @@ export function ValuationBrief({
     unknown: "badge badge-neutral",
     stale_cash: "badge badge-down",
     stale_ocf: "badge badge-down",
+    uncertain_cash_basis: "badge badge-down",
     unavailable_cash: "badge badge-neutral",
   }[runway.status];
 
   const runwayLabel =
     runway.status === "net_inflow"
       ? "Cash-Generating (Net Inflow)"
-      : runway.status === "stale_ocf"
+      : runway.status === "uncertain_cash_basis"
+        ? "Paused (Uncertain Cash Basis)"
+        : runway.status === "stale_ocf"
         ? "Paused (Stale OCF >180d)"
         : runway.status === "unknown"
           ? "Unknown (No Verified Q OCF)"
@@ -581,10 +600,19 @@ export function ValuationBrief({
             <strong>{usd(runway.effectiveLiquidityUsd)}</strong>
             <small>
               Cash {usd(fin?.cashUsd)}
+              {fin?.cashBasis === "unrestricted_reported"
+                ? " (unrestricted)"
+                : fin?.cashBasis === "includes_restricted"
+                  ? " (incl. restricted)"
+                  : ""}
               {includeSti && fin?.shortTermInvUsd
                 ? ` + STI ${usd(fin.shortTermInvUsd)}`
                 : ""}
-              {restrictedRes.value ? ` − Restr. ${usd(restrictedRes.value)}` : ""}
+              {runway.restrictedDeductedUsd > 0
+                ? ` − Restr. ${usd(runway.restrictedDeductedUsd)}`
+                : fin?.restrictedCashUsd && fin.restrictedCashUsd > 0 && fin?.cashBasis === "unrestricted_reported"
+                  ? ` (sep. restr. ${usd(fin.restrictedCashUsd)} not deducted)`
+                  : ""}
               {completedFinancingStr.trim() !== "" && financingRes.value
                 ? ` + Fin. ${usd(financingRes.value)}`
                 : ""}
@@ -661,9 +689,11 @@ export function ValuationBrief({
               step="1"
               style={{ width: "90px" }}
               placeholder={
-                fin?.restrictedCashUsd !== null && fin?.restrictedCashUsd !== undefined
-                  ? String((fin.restrictedCashUsd / 1e6).toFixed(1))
-                  : "Unknown"
+                fin?.cashBasis === "unrestricted_reported"
+                  ? "0 (excl.)"
+                  : fin?.restrictedCashUsd !== null && fin?.restrictedCashUsd !== undefined
+                    ? String((fin.restrictedCashUsd / 1e6).toFixed(1))
+                    : "Unknown"
               }
               value={restrictedOverrideStr}
               onChange={(e) => setRestrictedOverrideStr(e.target.value)}
@@ -1105,7 +1135,11 @@ export function ValuationBrief({
             <p className="muted" style={{ fontSize: "12px", margin: "0 0 8px" }}>
               Partial SEC debt ({fin.debtDate || "period N/A"}): LT{" "}
               <strong>{usd(fin.debtLtUsd)}</strong> / ST{" "}
-              <strong>{usd(fin.debtStUsd)}</strong> ({fin.debtCompleteness} — missing side is NOT defaulted to $0).
+              <strong>{usd(fin.debtStUsd)}</strong> (
+              {fin.debtCompleteness === "partial_component_only"
+                ? "partial_component_only — narrow components only, no verified total; excluded from default valuation"
+                : `${fin.debtCompleteness} — missing side is NOT defaulted to $0`}
+              ).
             </p>
           )}
         <div className="toolbar" style={{ marginBottom: 0, fontSize: "12px" }}>

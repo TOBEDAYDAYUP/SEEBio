@@ -19,18 +19,22 @@ VALID_FORMS = ("10-Q", "10-K", "20-F", "10-Q/A", "10-K/A", "6-K", "")
 
 def fetch_companyfacts(cik: int) -> dict | None:
     url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json"
-    try:
-        proc = subprocess.run(
-            ["curl", "-sS", "--max-time", "15", "-H", f"User-Agent: {UA}", url],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        if not proc.stdout.strip().startswith("{"):
-            return None
-        return json.loads(proc.stdout)
-    except Exception:
-        return None
+    for attempt in range(4):
+        try:
+            proc = subprocess.run(
+                ["curl", "-sS", "--max-time", "20", "-H", f"User-Agent: {UA}", url],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            txt = proc.stdout.strip()
+            if txt.startswith("{"):
+                return json.loads(txt)
+            # Back off politely on SEC 429 / transient HTML responses
+            time.sleep(1.5 * (attempt + 1))
+        except Exception:
+            time.sleep(1.5 * (attempt + 1))
+    return None
 
 
 def days_between(start: str, end: str) -> int | None:
@@ -71,73 +75,97 @@ OCF_STALE_THRESHOLD_DAYS = 180
 OCF_CASH_LAG_THRESHOLD_DAYS = 110
 DEBT_STALE_THRESHOLD_DAYS = 180
 
-NONCURRENT_DEBT_AGG_TAGS = (
+COMBINED_ALL_DEBT_TAGS = ("DebtAndCapitalLeaseObligations",)
+BROAD_NONCURRENT_DEBT_AGG_TAGS = (
     "LongTermDebtAndCapitalLeaseObligations",
     "LongTermDebtNoncurrent",
     "LongTermNotesAndLoans",
-    "LongTermLoansPayable",
-    "LongTermNotesPayable",
+)
+# Backwards-compat alias for callers/tests inspecting previous constant name
+NONCURRENT_DEBT_AGG_TAGS = BROAD_NONCURRENT_DEBT_AGG_TAGS
+BROAD_CURRENT_DEBT_AGG_TAGS = ("DebtCurrent",)
+BROAD_CURR_MATURITIES_TAGS = (
+    "LongTermDebtAndCapitalLeaseObligationsCurrent",
+    "LongTermDebtCurrent",
+)
+CURRENT_MATURITIES_TAGS = BROAD_CURR_MATURITIES_TAGS
+COMBINED_LT_INCL_CURRENT_TAGS = (
+    "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities",
+    "LongTermDebt",
 )
 NONCURRENT_DEBT_COMPONENT_TAGS = (
+    "ConvertibleDebtNoncurrent",
     "ConvertibleLongTermNotesPayable",
     "LongTermLineOfCredit",
     "SeniorLongTermNotes",
     "SecuredLongTermDebt",
     "UnsecuredLongTermDebt",
+    "LongTermNotesPayable",
+    "LongTermLoansPayable",
     "OtherLongTermDebtNoncurrent",
 )
-CURRENT_MATURITIES_TAGS = (
-    "LongTermDebtAndCapitalLeaseObligationsCurrent",
-    "LongTermDebtCurrent",
-    "NotesPayableCurrent",
+CURRENT_DEBT_COMPONENT_TAGS = (
     "ConvertibleDebtCurrent",
+    "NotesPayableCurrent",
     "SeniorNotesCurrent",
+    "LinesOfCreditCurrent",
+    "LoansPayableToBankCurrent",
+    "CommercialPaper",
+    "ShortTermBorrowings",
+    "OtherShortTermBorrowings",
 )
 SHORT_TERM_BORROWING_TAGS = (
     "ShortTermBorrowings",
     "CommercialPaper",
     "OtherShortTermBorrowings",
     "LinesOfCreditCurrent",
-)
-COMBINED_ALL_DEBT_TAGS = ("DebtAndCapitalLeaseObligations",)
-COMBINED_LT_INCL_CURRENT_TAGS = (
-    "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities",
-    "LongTermDebt",
+    "LoansPayableToBankCurrent",
 )
 ANCHOR_PERIOD_TAGS = (
     "CashAndCashEquivalentsAtCarryingValue",
     "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
     "Assets",
     "Liabilities",
-    *NONCURRENT_DEBT_AGG_TAGS,
+    *BROAD_NONCURRENT_DEBT_AGG_TAGS,
     *COMBINED_LT_INCL_CURRENT_TAGS,
     "DebtCurrent",
 )
 
 
-def instant_at_period(
+def instant_at_period_meta(
     gaap: dict, tag: str, target_period: str, as_of: str
-) -> float | None:
-    """Return latest amended instant USD fact matching EXACTLY `target_period` and filed <= as_of."""
+) -> tuple[float, str, str, str] | None:
+    """Return (val, filed, form, accn) for the latest amended instant USD fact matching EXACTLY `target_period` and filed <= as_of."""
     units = gaap.get(tag, {}).get("units", {}).get("USD", [])
-    best: tuple[str, float] | None = None
+    best: tuple[str, float, str, str] | None = None
     for u in units:
         if u.get("start"):
             continue
         end = u.get("end")
-        filed = u.get("filed") or ""
+        filed = str(u.get("filed") or "")
         val = u.get("val")
         form = str(u.get("form") or "")
+        accn = str(u.get("accn") or "")
         if end != target_period or val is None:
             continue
         if filed and filed > as_of:
             continue
         if form not in VALID_FORMS:
             continue
-        cand = (filed, float(val))
+        cand = (filed, float(val), form, accn)
         if best is None or cand[0] >= best[0]:
             best = cand
-    return best[1] if best is not None else None
+    if best is None:
+        return None
+    return best[1], best[0], best[2], best[3]
+
+
+def instant_at_period(
+    gaap: dict, tag: str, target_period: str, as_of: str
+) -> float | None:
+    """Return latest amended instant USD fact matching EXACTLY `target_period` and filed <= as_of."""
+    meta = instant_at_period_meta(gaap, tag, target_period, as_of)
+    return meta[0] if meta is not None else None
 
 
 def resolve_latest_anchor_period(gaap: dict, as_of: str) -> str | None:
@@ -150,17 +178,85 @@ def resolve_latest_anchor_period(gaap: dict, as_of: str) -> str | None:
     return best_end
 
 
+def _dedupe_noncurrent_components(comp_lt: list[tuple[str, float]]) -> list[tuple[str, float]]:
+    """Collapse exact known aliases among noncurrent debt components so totals never double-count."""
+    by_tag = dict(comp_lt)
+    skip: set[str] = set()
+    # ConvertibleDebtNoncurrent and ConvertibleLongTermNotesPayable are frequent exact aliases
+    if (
+        "ConvertibleDebtNoncurrent" in by_tag
+        and "ConvertibleLongTermNotesPayable" in by_tag
+        and by_tag["ConvertibleDebtNoncurrent"] == by_tag["ConvertibleLongTermNotesPayable"]
+    ):
+        skip.add("ConvertibleLongTermNotesPayable")
+    return [(t, v) for t, v in comp_lt if t not in skip]
+
+
+def _dedupe_current_components(
+    comp_st: list[tuple[str, float]],
+    curr_mat: float | None = None,
+) -> list[tuple[str, float]]:
+    """Collapse exact known aliases among current debt components."""
+    by_tag = dict(comp_st)
+    skip: set[str] = set()
+    if (
+        curr_mat is not None
+        and "ShortTermBorrowings" in by_tag
+        and by_tag["ShortTermBorrowings"] > 0
+        and by_tag["ShortTermBorrowings"] == curr_mat
+    ):
+        skip.add("ShortTermBorrowings")
+    if (
+        curr_mat is not None
+        and "LoansPayableToBankCurrent" in by_tag
+        and "LinesOfCreditCurrent" in by_tag
+        and abs(by_tag["LoansPayableToBankCurrent"] - (curr_mat + by_tag["LinesOfCreditCurrent"])) <= 1e3
+    ):
+        skip.add("LinesOfCreditCurrent")
+    if (
+        "ShortTermBorrowings" in by_tag
+        and "LoansPayableToBankCurrent" in by_tag
+        and by_tag["ShortTermBorrowings"] > 0
+        and by_tag["ShortTermBorrowings"] == by_tag["LoansPayableToBankCurrent"]
+    ):
+        skip.add("LoansPayableToBankCurrent")
+    if (
+        "ShortTermBorrowings" in by_tag
+        and "LinesOfCreditCurrent" in by_tag
+        and by_tag["ShortTermBorrowings"] > 0
+        and by_tag["ShortTermBorrowings"] == by_tag["LinesOfCreditCurrent"]
+    ):
+        skip.add("LinesOfCreditCurrent")
+    if (
+        "NotesPayableCurrent" in by_tag
+        and "LoansPayableToBankCurrent" in by_tag
+        and by_tag["NotesPayableCurrent"] > 0
+        and by_tag["NotesPayableCurrent"] == by_tag["LoansPayableToBankCurrent"]
+    ):
+        skip.add("LoansPayableToBankCurrent")
+    return [(t, v) for t, v in comp_st if t not in skip]
+
+
 def extract_debt_same_period(
     gaap: dict, as_of: str, target_period: str | None = None
 ) -> dict:
-    """Extract balance-sheet financial debt strictly from a SINGLE reporting period.
+    """Extract balance-sheet financial debt strictly from a SINGLE reporting period (Round 4.1 P0).
 
-    Rules (Round 3 Task 4):
-    - Never mix current and noncurrent debt tags from different `end` dates.
-    - Never add current maturities on top of `DebtCurrent` or combined `LongTermDebt`.
-    - Deduplicate aliasing when `ShortTermBorrowings == LongTermDebtCurrent` at same date.
-    - Never default missing current or noncurrent components to 0; mark partial debt with
-      `total_debt_usd = None` and explicit `debt_completeness` (`partial_lt_only` / `partial_st_only`).
+    Priority & completeness rules:
+    1. Prefer comprehensive reported total (`DebtAndCapitalLeaseObligations`) over component sums,
+       unless contradicted by strictly larger non-overlapping balance-sheet debt components.
+    2. Next accept a broad noncurrent + broad current aggregate pair (`LongTermDebtNoncurrent` /
+       `LongTermDebtAndCapitalLeaseObligations` / `LongTermNotesAndLoans` + `DebtCurrent` or
+       `LongTermDebtCurrent` + non-aliased ST borrowings), guarded against sibling-component
+       contradictions (e.g., OPK where `LongTermDebtNoncurrent` only captures `OtherLongTermDebtNoncurrent`
+       while `SeniorLongTermNotes` and `ConvertibleLongTermNotesPayable` sit outside it).
+    3. Next accept combined `LongTermDebt` / `LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities`
+       paired with strictly separate `ShortTermBorrowings` / `CommercialPaper` (e.g., NUVB) or explicit
+       `DebtCurrent == 0`.
+    4. Narrow debt components ONLY (without a broad balance-sheet aggregate proving completeness)
+       are NEVER marked `complete`; they return `debt_completeness = "partial_component_only"` and
+       `total_debt_usd = None` while preserving component sums in `debt_lt_usd` / `debt_st_usd`.
+    5. Missing sides are NEVER defaulted to 0; freshness (`debt_is_stale`) stays independent.
     """
     period = target_period[:10] if target_period else resolve_latest_anchor_period(gaap, as_of)
     if not period:
@@ -172,149 +268,495 @@ def extract_debt_same_period(
             "debt_completeness": "unavailable",
             "debt_method": None,
             "debt_is_stale": 1,
+            "debt_filing_accn": None,
+            "debt_filing_form": None,
         }
 
     age_days = days_between(period, as_of)
     is_stale = 1 if (age_days is None or age_days < 0 or age_days > DEBT_STALE_THRESHOLD_DAYS) else 0
 
-    # Noncurrent debt at exact `period`
-    debt_lt: float | None = None
-    lt_tag_used: str | None = None
-    for tag in NONCURRENT_DEBT_AGG_TAGS:
-        v = instant_at_period(gaap, tag, period, as_of)
-        if v is not None:
-            debt_lt = v
-            lt_tag_used = tag
-            break
-    if debt_lt is None:
-        parts: list[tuple[str, float]] = []
-        for tag in NONCURRENT_DEBT_COMPONENT_TAGS:
-            v = instant_at_period(gaap, tag, period, as_of)
-            if v is not None:
-                parts.append((tag, v))
-        if parts:
-            debt_lt = sum(v for _, v in parts)
-            lt_tag_used = "+".join(t for t, _ in parts)
+    def _ret(
+        total: float | None,
+        lt: float | None,
+        st: float | None,
+        completeness: str,
+        method: str | None,
+        meta: tuple[float, str, str, str] | None = None,
+    ) -> dict:
+        return {
+            "total_debt_usd": total,
+            "debt_date": period,
+            "debt_lt_usd": lt,
+            "debt_st_usd": st,
+            "debt_completeness": completeness,
+            "debt_method": method,
+            "debt_is_stale": is_stale,
+            "debt_filing_accn": meta[3] if meta else None,
+            "debt_filing_form": meta[2] if meta else None,
+        }
 
-    # Current debt at exact `period`
-    debt_current_agg = instant_at_period(gaap, "DebtCurrent", period, as_of)
-    curr_mat: float | None = None
-    curr_mat_tag: str | None = None
-    st_borrow: float | None = None
-    st_borrow_tag: str | None = None
-
-    for tag in CURRENT_MATURITIES_TAGS:
-        v = instant_at_period(gaap, tag, period, as_of)
-        if v is not None:
-            curr_mat = v
-            curr_mat_tag = tag
-            break
-    for tag in SHORT_TERM_BORROWING_TAGS:
-        v = instant_at_period(gaap, tag, period, as_of)
-        if v is not None:
-            st_borrow = v
-            st_borrow_tag = tag
-            break
-
-    debt_st: float | None = None
-    st_tag_used: str | None = None
-    st_alias_deduped = False
-    if debt_current_agg is not None:
-        debt_st = debt_current_agg
-        st_tag_used = "DebtCurrent"
-    elif curr_mat is not None and st_borrow is not None:
-        if st_borrow > 0 and st_borrow == curr_mat:
-            debt_st = curr_mat
-            st_tag_used = f"{curr_mat_tag}(deduped_alias={st_borrow_tag})"
-            st_alias_deduped = True
-        else:
-            debt_st = curr_mat + st_borrow
-            st_tag_used = f"{curr_mat_tag}+{st_borrow_tag}"
-    elif curr_mat is not None:
-        debt_st = curr_mat
-        st_tag_used = curr_mat_tag
-    elif st_borrow is not None:
-        debt_st = st_borrow
-        st_tag_used = st_borrow_tag
-
-    # Combined tags (already include current maturities — NEVER double-count curr_mat!)
-    combined_all: float | None = None
+    # 1. Comprehensive all-debt aggregate
+    combined_all_meta: tuple[float, str, str, str] | None = None
     combined_all_tag: str | None = None
     for tag in COMBINED_ALL_DEBT_TAGS:
-        v = instant_at_period(gaap, tag, period, as_of)
-        if v is not None:
-            combined_all = v
+        m = instant_at_period_meta(gaap, tag, period, as_of)
+        if m is not None:
+            combined_all_meta = m
             combined_all_tag = tag
             break
 
-    lt_incl_curr: float | None = None
-    lt_incl_curr_tag: str | None = None
+    # 2. Combined LT incl. current maturities
+    lt_incl_meta: tuple[float, str, str, str] | None = None
+    lt_incl_tag: str | None = None
     for tag in COMBINED_LT_INCL_CURRENT_TAGS:
-        v = instant_at_period(gaap, tag, period, as_of)
-        if v is not None:
-            lt_incl_curr = v
-            lt_incl_curr_tag = tag
+        m = instant_at_period_meta(gaap, tag, period, as_of)
+        if m is not None:
+            lt_incl_meta = m
+            lt_incl_tag = tag
             break
 
-    # Completeness decision (NO silent missing -> 0 coercion!)
-    if debt_lt is not None and debt_st is not None:
+    # 3. Broad noncurrent aggregates (NO narrow tags here!)
+    broad_lt_meta: tuple[float, str, str, str] | None = None
+    broad_lt_tag: str | None = None
+    for tag in BROAD_NONCURRENT_DEBT_AGG_TAGS:
+        m = instant_at_period_meta(gaap, tag, period, as_of)
+        if m is not None:
+            broad_lt_meta = m
+            broad_lt_tag = tag
+            break
+    broad_lt = broad_lt_meta[0] if broad_lt_meta is not None else None
+
+    # 4. Collect ALL same-period narrow noncurrent components (NO early break)
+    raw_comp_lt: list[tuple[str, float]] = []
+    comp_lt_metas: dict[str, tuple[float, str, str, str]] = {}
+    for tag in NONCURRENT_DEBT_COMPONENT_TAGS:
+        m = instant_at_period_meta(gaap, tag, period, as_of)
+        if m is not None:
+            raw_comp_lt.append((tag, m[0]))
+            comp_lt_metas[tag] = m
+    comp_lt = _dedupe_noncurrent_components(raw_comp_lt)
+    comp_lt_sum = sum(v for _, v in comp_lt) if comp_lt else None
+    comp_lt_desc = "+".join(t for t, _ in comp_lt) if comp_lt else None
+
+    # 5. Broad current aggregates & current maturities
+    debt_current_meta = instant_at_period_meta(gaap, "DebtCurrent", period, as_of)
+    debt_current_agg = debt_current_meta[0] if debt_current_meta is not None else None
+
+    curr_mat_meta: tuple[float, str, str, str] | None = None
+    curr_mat_tag: str | None = None
+    for tag in BROAD_CURR_MATURITIES_TAGS:
+        m = instant_at_period_meta(gaap, tag, period, as_of)
+        if m is not None:
+            curr_mat_meta = m
+            curr_mat_tag = tag
+            break
+    curr_mat = curr_mat_meta[0] if curr_mat_meta is not None else None
+
+    # 6. Collect ALL same-period narrow current components (NO early break)
+    raw_comp_st: list[tuple[str, float]] = []
+    comp_st_metas: dict[str, tuple[float, str, str, str]] = {}
+    for tag in CURRENT_DEBT_COMPONENT_TAGS:
+        m = instant_at_period_meta(gaap, tag, period, as_of)
+        if m is not None:
+            raw_comp_st.append((tag, m[0]))
+            comp_st_metas[tag] = m
+    comp_st = _dedupe_current_components(raw_comp_st, curr_mat=curr_mat)
+    comp_st_dict = dict(comp_st)
+    comp_st_sum = sum(v for _, v in comp_st) if comp_st else None
+    comp_st_desc = "+".join(t for t, _ in comp_st) if comp_st else None
+
+    # Separate short-term borrowings NOT already inside current maturities
+    st_sep_parts: list[tuple[str, float]] = []
+    st_sep_meta: tuple[float, str, str, str] | None = None
+    for tag in ("ShortTermBorrowings", "CommercialPaper", "OtherShortTermBorrowings", "LinesOfCreditCurrent", "LoansPayableToBankCurrent"):
+        if tag in comp_st_dict:
+            v = comp_st_dict[tag]
+            if curr_mat is not None and v > 0 and v == curr_mat:
+                continue
+            st_sep_parts.append((tag, v))
+            if st_sep_meta is None:
+                st_sep_meta = comp_st_metas[tag]
+            break
+
+    # Resolve broad ST (only from DebtCurrent or broad curr_mat [+ non-aliased ST borrowing])
+    broad_st: float | None = None
+    broad_st_tag: str | None = None
+    broad_st_meta: tuple[float, str, str, str] | None = None
+    if debt_current_agg is not None:
+        broad_st = debt_current_agg
+        broad_st_tag = "DebtCurrent"
+        broad_st_meta = debt_current_meta
+    elif curr_mat is not None:
+        # Check if an additional strictly separate ST borrowing tag exists (skip exact alias of curr_mat)
+        extra_st_tag = None
+        extra_st_val = 0.0
+        for tag in ("ShortTermBorrowings", "CommercialPaper", "OtherShortTermBorrowings", "LinesOfCreditCurrent"):
+            if tag in comp_st_dict:
+                v = comp_st_dict[tag]
+                if v > 0 and v == curr_mat:
+                    broad_st_tag = f"{curr_mat_tag}(deduped_alias={tag})"
+                    break
+                if v > 0:
+                    extra_st_tag = tag
+                    extra_st_val = v
+                    break
+        if extra_st_tag is not None:
+            broad_st = curr_mat + extra_st_val
+            broad_st_tag = f"{curr_mat_tag}+{extra_st_tag}"
+        else:
+            broad_st = curr_mat
+            broad_st_tag = broad_st_tag or curr_mat_tag
+        broad_st_meta = curr_mat_meta
+
+    # Also build combined component sum for contradiction detection (deduping OtherLongTermDebtNoncurrent == broad_lt)
+    def _non_overlapping_comp_total() -> float:
+        lt_items = list(comp_lt)
+        lt_tags = {t for t, _ in lt_items}
+        if broad_lt is not None and "OtherLongTermDebtNoncurrent" not in lt_tags:
+            lt_tot = broad_lt + sum(v for _, v in lt_items)
+        else:
+            lt_tot = sum(v for _, v in lt_items) if lt_items else (broad_lt or 0.0)
+        if debt_current_agg is not None:
+            st_tot = max(debt_current_agg, comp_st_sum or 0.0)
+        elif curr_mat is not None:
+            # Avoid double counting curr_mat when LoansPayableToBankCurrent >= curr_mat
+            other_st = 0.0
+            for t, v in comp_st:
+                if t == "LoansPayableToBankCurrent" and v >= curr_mat and v - curr_mat > 0:
+                    return lt_tot + v
+                if t in ("ShortTermBorrowings", "CommercialPaper", "OtherShortTermBorrowings") and v > 0 and v == curr_mat:
+                    continue
+                other_st += v
+            st_tot = curr_mat + other_st
+        else:
+            st_tot = comp_st_sum or 0.0
+        return lt_tot + st_tot
+
+    # Also check ConvertibleDebt (combined current + noncurrent) strictly for contradiction guard
+    conv_debt_all = instant_at_period(gaap, "ConvertibleDebt", period, as_of)
+
+    # RULE 1: Comprehensive total debt aggregate FIRST (fixes Codex P1 #5081315355!)
+    if combined_all_meta is not None:
+        comb_val = combined_all_meta[0]
+        comp_total_check = _non_overlapping_comp_total()
+        contradicted = comp_total_check > comb_val * 1.05 + 1e6
+        if contradicted:
+            return _ret(
+                None,
+                broad_lt if broad_lt is not None else comp_lt_sum,
+                broad_st if broad_st is not None else comp_st_sum,
+                "partial_component_only",
+                f"contradicted:{combined_all_tag}({comb_val:.0f}<{comp_total_check:.0f})",
+                combined_all_meta,
+            )
+        return _ret(
+            comb_val,
+            broad_lt if broad_lt is not None else comp_lt_sum,
+            broad_st if broad_st is not None else comp_st_sum,
+            "complete",
+            combined_all_tag,
+            combined_all_meta,
+        )
+
+    # RULE 2: Broad noncurrent + broad current aggregate pair (with OPK sibling-component contradiction guard)
+    if broad_lt is not None and broad_st is not None:
+        other_lt_val = dict(raw_comp_lt).get("OtherLongTermDebtNoncurrent")
+        other_lt_only_siblings = [
+            (t, v) for t, v in comp_lt if t != "OtherLongTermDebtNoncurrent" and v > 0
+        ]
+        # Contradiction 1: broad_lt only captures OtherLongTermDebtNoncurrent while other noncurrent debt exists (OPK!)
+        lt_is_other_subbucket = (
+            other_lt_val is not None
+            and broad_lt == other_lt_val
+            and len(other_lt_only_siblings) > 0
+        )
+        # Contradiction 2: an individual major noncurrent debt component exceeds broad_lt
+        major_lt_exceeds = any(
+            v > broad_lt * 1.01 + 1e5
+            for t, v in comp_lt
+            if t in (
+                "ConvertibleDebtNoncurrent",
+                "ConvertibleLongTermNotesPayable",
+                "SeniorLongTermNotes",
+                "SecuredLongTermDebt",
+                "LongTermLineOfCredit",
+            )
+        )
+        # Contradiction 3: an individual current debt component exceeds broad_st
+        major_st_exceeds = any(
+            v > broad_st * 1.01 + 1e5
+            for t, v in comp_st
+            if t in ("ConvertibleDebtCurrent", "SeniorNotesCurrent", "LoansPayableToBankCurrent")
+        )
+        # Contradiction 4: combined ConvertibleDebt exceeds broad_lt + broad_st by >5%+$1M (e.g., hidden conv debt)
+        conv_exceeds = (
+            conv_debt_all is not None
+            and conv_debt_all > (broad_lt + broad_st) * 1.05 + 1e6
+        )
+
+        if lt_is_other_subbucket or major_lt_exceeds or major_st_exceeds or conv_exceeds:
+            # Check if combined lt_incl_curr reconciles the component sum (exact OPK reconciliation: $477.395M!)
+            comp_tot = _non_overlapping_comp_total()
+            if lt_incl_meta is not None:
+                lt_incl_val = lt_incl_meta[0]
+                if comp_tot > 0 and abs(lt_incl_val - comp_tot) <= max(1e5, 0.05 * max(lt_incl_val, comp_tot)):
+                    # Reconciled: report lt_incl_curr as complete total
+                    st_report = max(broad_st, comp_st_sum or 0.0)
+                    lt_report = max(0.0, lt_incl_val - st_report) if st_report <= lt_incl_val else lt_incl_val
+                    return _ret(
+                        lt_incl_val,
+                        lt_report,
+                        st_report,
+                        "complete",
+                        f"{lt_incl_tag}(reconciled_components)",
+                        lt_incl_meta,
+                    )
+            # Otherwise refuse to admit contradicted broad sum as complete!
+            return _ret(
+                None,
+                comp_lt_sum if comp_lt_sum is not None and comp_lt_sum > broad_lt else broad_lt,
+                comp_st_sum if comp_st_sum is not None and comp_st_sum > broad_st else broad_st,
+                "partial_component_only",
+                f"contradicted:{broad_lt_tag}+{broad_st_tag}",
+                broad_lt_meta,
+            )
+
+        return _ret(
+            broad_lt + broad_st,
+            broad_lt,
+            broad_st,
+            "complete",
+            f"{broad_lt_tag}+{broad_st_tag}",
+            broad_lt_meta,
+        )
+
+    # RULE 3: Combined LT incl. current maturities + strictly separate ST borrowings (e.g., NUVB!)
+    if broad_lt is None and lt_incl_meta is not None:
+        lt_incl_val = lt_incl_meta[0]
+        if st_sep_parts:
+            st_tag, st_val = st_sep_parts[0]
+            # Make sure st_val isn't already represented by curr_mat or equal to lt_incl_val
+            if st_val != lt_incl_val and (curr_mat is None or st_val != curr_mat):
+                # Also guard against hidden sibling noncurrent convertible debt outside lt_incl_val
+                if conv_debt_all is not None and conv_debt_all > (lt_incl_val + st_val) * 1.05 + 1e6:
+                    return _ret(
+                        None,
+                        lt_incl_val,
+                        st_val,
+                        "partial_component_only",
+                        f"contradicted:{lt_incl_tag}+{st_tag}",
+                        lt_incl_meta,
+                    )
+                return _ret(
+                    lt_incl_val + st_val,
+                    lt_incl_val,
+                    st_val,
+                    "complete",
+                    f"{lt_incl_tag}+{st_tag}",
+                    lt_incl_meta,
+                )
+        if debt_current_agg is not None and debt_current_agg == 0.0:
+            return _ret(
+                lt_incl_val,
+                lt_incl_val,
+                0.0,
+                "complete",
+                f"{lt_incl_tag}+DebtCurrent(0)",
+                lt_incl_meta,
+            )
+        # Missing separate ST borrowings — never default missing ST to 0
+        return _ret(
+            None,
+            lt_incl_val,
+            None,
+            "partial_lt_only",
+            f"partial:{lt_incl_tag}",
+            lt_incl_meta,
+        )
+
+    # RULE 4: Narrow debt components ONLY — NEVER mark `complete`! (fixes ARWR, CYRX, SNDX, etc.)
+    eff_lt = broad_lt if broad_lt is not None else comp_lt_sum
+    eff_lt_desc = broad_lt_tag if broad_lt is not None else comp_lt_desc
+    eff_lt_meta = broad_lt_meta if broad_lt is not None else (comp_lt_metas.get(comp_lt[0][0]) if comp_lt else None)
+
+    eff_st = broad_st if broad_st is not None else comp_st_sum
+    eff_st_desc = broad_st_tag if broad_st is not None else comp_st_desc
+    eff_st_meta = broad_st_meta if broad_st is not None else (comp_st_metas.get(comp_st[0][0]) if comp_st else None)
+
+    if eff_lt is not None and eff_st is not None:
+        return _ret(
+            None,
+            eff_lt,
+            eff_st,
+            "partial_component_only",
+            f"partial_components:{eff_lt_desc}+{eff_st_desc}",
+            eff_lt_meta or eff_st_meta,
+        )
+    if eff_lt is not None:
+        return _ret(
+            None,
+            eff_lt,
+            None,
+            "partial_lt_only",
+            f"partial:{eff_lt_desc}",
+            eff_lt_meta,
+        )
+    if eff_st is not None:
+        return _ret(
+            None,
+            None,
+            eff_st,
+            "partial_st_only",
+            f"partial:{eff_st_desc}",
+            eff_st_meta,
+        )
+    if conv_debt_all is not None:
+        return _ret(
+            None,
+            None,
+            None,
+            "partial_component_only",
+            "partial_components:ConvertibleDebt",
+            instant_at_period_meta(gaap, "ConvertibleDebt", period, as_of),
+        )
+    return _ret(None, None, None, "unavailable", None, None)
+
+
+def extract_cash_and_restricted_same_period(
+    gaap: dict, cash_usd: float | None, cash_date: str | None, as_of: str
+) -> dict:
+    """Resolve cash basis & restricted cash STRICTLY from the exact same `cash_date` (Round 4.1 P0).
+
+    - NEVER falls back to an older reporting period for restricted cash.
+    - NEVER double-deducts restricted cash from `CashAndCashEquivalentsAtCarryingValue`.
+    - Guards against `RestrictedCashAndCashEquivalentsAtCarryingValue` when mistagged as combined cash+restricted (SRZN).
+    - NEVER silently defaults missing restricted cash to 0 when cash is reported on the combined basis.
+    """
+    if cash_usd is None or not cash_date:
         return {
-            "total_debt_usd": debt_lt + debt_st,
-            "debt_date": period,
-            "debt_lt_usd": debt_lt,
-            "debt_st_usd": debt_st,
-            "debt_completeness": "complete",
-            "debt_method": f"{lt_tag_used}+{st_tag_used}",
-            "debt_is_stale": is_stale,
+            "cash_basis": "unavailable",
+            "cash_basis_tag": None,
+            "cash_available_usd": None,
+            "restricted_cash_usd": None,
+            "restricted_cash_date": None,
+            "restricted_cash_method": None,
+            "restricted_cash_deducted": 0,
+            "cash_basis_uncertain": 0 if cash_usd is None else 1,
+            "cash_filing_accn": None,
+            "cash_filing_form": None,
         }
-    if combined_all is not None:
+
+    period = cash_date[:10]
+    unr_meta = instant_at_period_meta(gaap, "CashAndCashEquivalentsAtCarryingValue", period, as_of)
+    comb_meta = instant_at_period_meta(
+        gaap, "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents", period, as_of
+    )
+
+    rc_curr = instant_at_period(gaap, "RestrictedCashCurrent", period, as_of)
+    rc_noncurr = instant_at_period(gaap, "RestrictedCashNoncurrent", period, as_of)
+    if rc_noncurr is None:
+        rc_noncurr = instant_at_period(gaap, "RestrictedCashAndCashEquivalentsNoncurrent", period, as_of)
+    rc_total = instant_at_period(gaap, "RestrictedCash", period, as_of)
+    rc_carrying = instant_at_period(gaap, "RestrictedCashAndCashEquivalentsAtCarryingValue", period, as_of)
+
+    # Guard against mistagged combined carrying value (e.g., SRZN tags $100.988M total cash+RC here)
+    rc_carrying_valid = rc_carrying is not None and (
+        comb_meta is None or abs(rc_carrying - comb_meta[0]) > max(1e3, 0.005 * max(comb_meta[0], 1.0))
+    )
+
+    same_period_rc: float | None = None
+    rc_method: str | None = None
+    if rc_total is not None:
+        same_period_rc = rc_total
+        rc_method = "RestrictedCash"
+    elif rc_curr is not None or rc_noncurr is not None:
+        same_period_rc = (rc_curr or 0.0) + (rc_noncurr or 0.0)
+        rc_method = (
+            "RestrictedCashCurrent+RestrictedCashNoncurrent"
+            if (rc_curr is not None and rc_noncurr is not None)
+            else ("RestrictedCashCurrent" if rc_curr is not None else "RestrictedCashNoncurrent")
+        )
+    elif rc_carrying_valid and rc_carrying is not None:
+        same_period_rc = rc_carrying
+        rc_method = "RestrictedCashAndCashEquivalentsAtCarryingValue"
+    elif unr_meta is not None and comb_meta is not None and comb_meta[0] >= unr_meta[0] - max(1e3, 0.005 * max(unr_meta[0], 1.0)):
+        diff = max(0.0, comb_meta[0] - unr_meta[0])
+        same_period_rc = diff
+        rc_method = "implied:combined_minus_unrestricted"
+
+    def _matches(val: float, target: float) -> bool:
+        return abs(val - target) <= max(1e3, 0.01 * max(abs(val), abs(target), 1.0))
+
+    # Case 1: Reported `cash_usd` matches `CashAndCashEquivalentsAtCarryingValue` (ALREADY unrestricted!)
+    if unr_meta is not None and _matches(unr_meta[0], cash_usd):
         return {
-            "total_debt_usd": combined_all,
-            "debt_date": period,
-            "debt_lt_usd": debt_lt,
-            "debt_st_usd": debt_st,
-            "debt_completeness": "complete",
-            "debt_method": f"{combined_all_tag}",
-            "debt_is_stale": is_stale,
+            "cash_basis": "unrestricted_reported",
+            "cash_basis_tag": "CashAndCashEquivalentsAtCarryingValue",
+            "cash_available_usd": float(cash_usd),
+            "restricted_cash_usd": same_period_rc,
+            "restricted_cash_date": period if same_period_rc is not None else None,
+            "restricted_cash_method": rc_method,
+            "restricted_cash_deducted": 0,
+            "cash_basis_uncertain": 0,
+            "cash_filing_accn": unr_meta[3] or None,
+            "cash_filing_form": unr_meta[2] or None,
         }
-    if lt_incl_curr is not None and st_borrow is not None and not st_alias_deduped and (curr_mat is None or st_borrow != curr_mat):
+
+    # Case 2: Reported `cash_usd` matches combined cash+restricted cash
+    if comb_meta is not None and _matches(comb_meta[0], cash_usd):
+        if same_period_rc is None:
+            # Missing same-period restricted cash — NEVER default to 0!
+            return {
+                "cash_basis": "includes_restricted",
+                "cash_basis_tag": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+                "cash_available_usd": None,
+                "restricted_cash_usd": None,
+                "restricted_cash_date": None,
+                "restricted_cash_method": None,
+                "restricted_cash_deducted": 0,
+                "cash_basis_uncertain": 1,
+                "cash_filing_accn": comb_meta[3] or None,
+                "cash_filing_form": comb_meta[2] or None,
+            }
+        if same_period_rc > comb_meta[0] * 1.005 + 1e3:
+            # Contradictory restricted > combined total — flag uncertain, never silently zero
+            return {
+                "cash_basis": "includes_restricted",
+                "cash_basis_tag": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+                "cash_available_usd": None,
+                "restricted_cash_usd": same_period_rc,
+                "restricted_cash_date": period,
+                "restricted_cash_method": f"anomaly_exceeds_combined:{rc_method}",
+                "restricted_cash_deducted": 0,
+                "cash_basis_uncertain": 1,
+                "cash_filing_accn": comb_meta[3] or None,
+                "cash_filing_form": comb_meta[2] or None,
+            }
         return {
-            "total_debt_usd": lt_incl_curr + st_borrow,
-            "debt_date": period,
-            "debt_lt_usd": lt_incl_curr,
-            "debt_st_usd": st_borrow,
-            "debt_completeness": "complete",
-            "debt_method": f"{lt_incl_curr_tag}+{st_borrow_tag}",
-            "debt_is_stale": is_stale,
+            "cash_basis": "includes_restricted",
+            "cash_basis_tag": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+            "cash_available_usd": max(0.0, float(cash_usd) - same_period_rc),
+            "restricted_cash_usd": same_period_rc,
+            "restricted_cash_date": period,
+            "restricted_cash_method": rc_method,
+            "restricted_cash_deducted": 1,
+            "cash_basis_uncertain": 0,
+            "cash_filing_accn": comb_meta[3] or None,
+            "cash_filing_form": comb_meta[2] or None,
         }
-    if debt_lt is not None or lt_incl_curr is not None:
-        return {
-            "total_debt_usd": None,
-            "debt_date": period,
-            "debt_lt_usd": debt_lt if debt_lt is not None else lt_incl_curr,
-            "debt_st_usd": None,
-            "debt_completeness": "partial_lt_only",
-            "debt_method": f"partial:{lt_tag_used or lt_incl_curr_tag}",
-            "debt_is_stale": is_stale,
-        }
-    if debt_st is not None:
-        return {
-            "total_debt_usd": None,
-            "debt_date": period,
-            "debt_lt_usd": None,
-            "debt_st_usd": debt_st,
-            "debt_completeness": "partial_st_only",
-            "debt_method": f"partial:{st_tag_used}",
-            "debt_is_stale": is_stale,
-        }
+
+    # Case 3: Cannot verify cash tag basis at `cash_date`
     return {
-        "total_debt_usd": None,
-        "debt_date": period,
-        "debt_lt_usd": None,
-        "debt_st_usd": None,
-        "debt_completeness": "unavailable",
-        "debt_method": None,
-        "debt_is_stale": is_stale,
+        "cash_basis": "unknown",
+        "cash_basis_tag": None,
+        "cash_available_usd": None,
+        "restricted_cash_usd": same_period_rc,
+        "restricted_cash_date": period if same_period_rc is not None else None,
+        "restricted_cash_method": rc_method,
+        "restricted_cash_deducted": 0,
+        "cash_basis_uncertain": 1,
+        "cash_filing_accn": None,
+        "cash_filing_form": None,
     }
 
 
@@ -528,15 +970,19 @@ def extract_standalone_ocf(
     }
 
 
-def process_row(row: tuple[str, int, str | None], as_of: str) -> tuple[str, dict]:
-    ticker, cik, cash_date = row
+def process_row(row: tuple, as_of: str) -> tuple[str, dict]:
+    if len(row) == 4:
+        ticker, cik, cash_date, cash_usd = row
+    else:
+        ticker, cik, cash_date = row
+        cash_usd = None
     data = fetch_companyfacts(cik)
     if not data:
         return ticker, {"fetch_ok": False}
     gaap = data.get("facts", {}).get("us-gaap", {})
     if not gaap:
         return ticker, {"fetch_ok": False}
-    _, cash_end, cash_filed = latest_instant(
+    _, _, cash_filed = latest_instant(
         gaap,
         [
             "CashAndCashEquivalentsAtCarryingValue",
@@ -545,26 +991,15 @@ def process_row(row: tuple[str, int, str | None], as_of: str) -> tuple[str, dict
         as_of,
     )
     debt_anchor = cash_date or resolve_latest_anchor_period(gaap, as_of)
-    anchor_period = cash_date or cash_end or debt_anchor
-    restr_val = (
-        instant_at_period(gaap, "RestrictedCashCurrent", debt_anchor, as_of)
-        or instant_at_period(gaap, "RestrictedCashAndCashEquivalentsAtCarryingValue", debt_anchor, as_of)
-        or instant_at_period(gaap, "RestrictedCash", debt_anchor, as_of)
-        if debt_anchor
-        else None
-    )
-    if restr_val is None:
-        restr_val, _, _ = latest_instant(
-            gaap,
-            ["RestrictedCashCurrent", "RestrictedCashAndCashEquivalentsAtCarryingValue", "RestrictedCash"],
-            as_of,
-        )
+    # Round 4.1 P0: STRICTLY same-period restricted cash & cash basis resolution (NO cross-period fallback!)
+    cash_info = extract_cash_and_restricted_same_period(gaap, cash_usd, cash_date, as_of)
     debt = extract_debt_same_period(gaap, as_of, debt_anchor)
     ocf = extract_standalone_ocf(gaap, as_of, debt_anchor)
     return ticker, {
         "fetch_ok": True,
         "cash_filed": cash_filed,
-        "restr_val": restr_val,
+        "restr_val": cash_info["restricted_cash_usd"],
+        **cash_info,
         **debt,
         **ocf,
     }
@@ -574,6 +1009,15 @@ def ensure_columns(con: sqlite3.Connection) -> None:
     cols = {r[1] for r in con.execute("PRAGMA table_info(company_financials)")}
     for name, typ in [
         ("restricted_cash_usd", "REAL"),
+        ("restricted_cash_date", "TEXT"),
+        ("restricted_cash_method", "TEXT"),
+        ("restricted_cash_deducted", "INTEGER"),
+        ("cash_basis", "TEXT"),
+        ("cash_basis_tag", "TEXT"),
+        ("cash_available_usd", "REAL"),
+        ("cash_basis_uncertain", "INTEGER"),
+        ("cash_filing_accn", "TEXT"),
+        ("cash_filing_form", "TEXT"),
         ("total_debt_usd", "REAL"),
         ("debt_date", "TEXT"),
         ("debt_lt_usd", "REAL"),
@@ -581,6 +1025,8 @@ def ensure_columns(con: sqlite3.Connection) -> None:
         ("debt_completeness", "TEXT"),
         ("debt_method", "TEXT"),
         ("debt_is_stale", "INTEGER"),
+        ("debt_filing_accn", "TEXT"),
+        ("debt_filing_form", "TEXT"),
         ("ocf_method", "TEXT"),
         ("ocf_4q_count", "INTEGER"),
         ("ocf_avail_avg_usd", "REAL"),
@@ -602,7 +1048,7 @@ def apply_enrichment_result(
     con: sqlite3.Connection, ticker: str, res: dict, enriched_at: str
 ) -> None:
     """Persist enrichment result safely:
-    - On fetch_ok=True: overwrite ALL derived OCF & debt columns (clearing stale values to NULL).
+    - On fetch_ok=True: overwrite ALL derived OCF, cash-basis & debt columns (clearing stale values to NULL).
     - On fetch_ok=False: preserve prior values and mark ocf_fetch_status='fetch_failed_stale'.
     """
     if not res.get("fetch_ok"):
@@ -616,6 +1062,15 @@ def apply_enrichment_result(
         """UPDATE company_financials
            SET cash_filed_date = COALESCE(?, cash_filed_date),
                restricted_cash_usd = ?,
+               restricted_cash_date = ?,
+               restricted_cash_method = ?,
+               restricted_cash_deducted = ?,
+               cash_basis = ?,
+               cash_basis_tag = ?,
+               cash_available_usd = ?,
+               cash_basis_uncertain = ?,
+               cash_filing_accn = ?,
+               cash_filing_form = ?,
                total_debt_usd = ?,
                debt_date = ?,
                debt_lt_usd = ?,
@@ -623,6 +1078,8 @@ def apply_enrichment_result(
                debt_completeness = ?,
                debt_method = ?,
                debt_is_stale = ?,
+               debt_filing_accn = ?,
+               debt_filing_form = ?,
                ocf_q_usd = ?,
                ocf_q_period = ?,
                ocf_4q_avg_usd = ?,
@@ -641,7 +1098,16 @@ def apply_enrichment_result(
            WHERE ticker = ?""",
         (
             res.get("cash_filed"),
-            res.get("restr_val"),
+            res.get("restricted_cash_usd") if "restricted_cash_usd" in res else res.get("restr_val"),
+            res.get("restricted_cash_date"),
+            res.get("restricted_cash_method"),
+            res.get("restricted_cash_deducted"),
+            res.get("cash_basis"),
+            res.get("cash_basis_tag"),
+            res.get("cash_available_usd"),
+            res.get("cash_basis_uncertain"),
+            res.get("cash_filing_accn"),
+            res.get("cash_filing_form"),
             res.get("total_debt_usd") if "total_debt_usd" in res else res.get("total_debt"),
             res.get("debt_date"),
             res.get("debt_lt_usd"),
@@ -649,6 +1115,8 @@ def apply_enrichment_result(
             res.get("debt_completeness"),
             res.get("debt_method"),
             res.get("debt_is_stale"),
+            res.get("debt_filing_accn"),
+            res.get("debt_filing_form"),
             res.get("ocf_q_usd"),
             res.get("ocf_q_period"),
             res.get("ocf_4q_avg_usd"),
@@ -686,12 +1154,12 @@ def main() -> int:
         tks = [t.strip().upper() for t in args.tickers.split(",") if t.strip()]
         placeholders = ",".join("?" * len(tks))
         rows = con.execute(
-            f"SELECT ticker, cik, cash_date FROM company_financials WHERE UPPER(ticker) IN ({placeholders}) AND cik IS NOT NULL",
+            f"SELECT ticker, cik, cash_date, cash_usd FROM company_financials WHERE UPPER(ticker) IN ({placeholders}) AND cik IS NOT NULL",
             tks,
         ).fetchall()
     else:
         rows = con.execute(
-            "SELECT ticker, cik, cash_date FROM company_financials WHERE cik IS NOT NULL ORDER BY ticker"
+            "SELECT ticker, cik, cash_date, cash_usd FROM company_financials WHERE cik IS NOT NULL ORDER BY ticker"
         ).fetchall()
         if args.limit > 0:
             rows = rows[: args.limit]

@@ -358,6 +358,10 @@ def main():
                     flush=True,
                 )
         os.replace(path, DB)
+        # Preserve Round 4.1 CT.gov v2 structural arms & ownership audit columns on every refresh
+        enricher = ROOT / "scripts" / "enrich-trials-ownership.py"
+        if enricher.exists():
+            subprocess.run(["python3", str(enricher), "--db", str(DB)], check=False)
     finally:
         if os.path.exists(path):
             os.unlink(path)

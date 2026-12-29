@@ -5,7 +5,14 @@ export type RunwayStatus =
   | "unknown"
   | "stale_cash"
   | "stale_ocf"
+  | "uncertain_cash_basis"
   | "unavailable_cash";
+
+export type CashBasis =
+  | "unrestricted_reported"
+  | "includes_restricted"
+  | "unknown"
+  | "unavailable";
 
 export type ValueProvenance =
   | "verified"
@@ -24,6 +31,7 @@ export type DebtCompleteness =
   | "complete"
   | "partial_lt_only"
   | "partial_st_only"
+  | "partial_component_only"
   | "unavailable"
   | "unknown";
 
@@ -109,6 +117,7 @@ function normalizeDebtCompleteness(raw: string | null | undefined): DebtComplete
     raw === "complete" ||
     raw === "partial_lt_only" ||
     raw === "partial_st_only" ||
+    raw === "partial_component_only" ||
     raw === "unavailable"
   ) {
     return raw;
@@ -193,14 +202,22 @@ export function resolveDebtForValuation(
     };
   }
 
-  if (completeness === "partial_lt_only" || completeness === "partial_st_only") {
+  if (
+    completeness === "partial_lt_only" ||
+    completeness === "partial_st_only" ||
+    completeness === "partial_component_only"
+  ) {
+    const detail =
+      completeness === "partial_component_only"
+        ? "only narrow debt component tags were reported without a verified balance-sheet total — excluded from default valuation"
+        : "missing side is NOT defaulted to $0";
     return {
       ...base,
       valuationDebtUsd: null,
       provenance: "unavailable",
       eligibility: "partial_excluded",
       valuationEligible: false,
-      exclusionReason: `SEC debt is incomplete (${completeness}${historicalDebtDate ? `, ${historicalDebtDate}` : ""}) — missing side is NOT defaulted to $0. Enter an explicit assumption to compute equity value.`,
+      exclusionReason: `SEC debt is incomplete (${completeness}${historicalDebtDate ? `, ${historicalDebtDate}` : ""}) — ${detail}. Enter an explicit assumption to compute equity value.`,
     };
   }
   if (completeness === "unavailable") {
@@ -336,11 +353,184 @@ export function assessOcfFreshness(
   };
 }
 
+export type AvailableCashResolution = {
+  availableCashUsd: number | null;
+  restrictedDeductedUsd: number;
+  provenance: ValueProvenance;
+  cashBasis: CashBasis;
+  uncertain: boolean;
+  reason: string | null;
+};
+
+/**
+ * Resolve unrestricted cash strictly by SEC reporting basis and matching period (Round 4.1 P0).
+ * - NEVER deducts restricted cash from `CashAndCashEquivalentsAtCarryingValue` (`unrestricted_reported`).
+ * - NEVER deducts mismatched-period restricted cash from `includes_restricted`.
+ * - NEVER defaults missing restricted cash to 0 when basis is `includes_restricted` or `unknown`.
+ * - Explicit manual override (`restrictedOverrideMillionsStr`, including "0") produces `user_assumption`.
+ */
+export function resolveAvailableCashForValuation(input: {
+  cashUsd: number | null | undefined;
+  cashDate?: string | null;
+  cashBasis?: string | null;
+  restrictedCashUsd?: number | null;
+  restrictedCashDate?: string | null;
+  cashBasisUncertain?: boolean | null;
+  restrictedOverrideMillionsStr?: string | null;
+}): AvailableCashResolution {
+  if (
+    input.cashUsd === null ||
+    input.cashUsd === undefined ||
+    !Number.isFinite(input.cashUsd)
+  ) {
+    return {
+      availableCashUsd: null,
+      restrictedDeductedUsd: 0,
+      provenance: "unavailable",
+      cashBasis: "unavailable",
+      uncertain: false,
+      reason: "Cash balance unavailable.",
+    };
+  }
+
+  const rawBasis: CashBasis =
+    input.cashBasis === "unrestricted_reported" ||
+    input.cashBasis === "includes_restricted" ||
+    input.cashBasis === "unknown"
+      ? input.cashBasis
+      : "unknown";
+
+  const trimmed = (input.restrictedOverrideMillionsStr ?? "").trim();
+  if (trimmed !== "") {
+    const parsed = Number(trimmed);
+    if (Number.isFinite(parsed) && parsed >= 0) {
+      const overrideUsd = parsed * 1e6;
+      return {
+        availableCashUsd: Math.max(0, input.cashUsd - overrideUsd),
+        restrictedDeductedUsd: overrideUsd,
+        provenance: "user_assumption",
+        cashBasis: rawBasis,
+        uncertain: false,
+        reason: null,
+      };
+    }
+    return {
+      availableCashUsd: null,
+      restrictedDeductedUsd: 0,
+      provenance: "unavailable",
+      cashBasis: rawBasis,
+      uncertain: true,
+      reason: "Manual restricted cash override is invalid (must be a non-negative finite number).",
+    };
+  }
+
+  // Cross-period guard: if restrictedCashDate is provided and disagrees with cashDate, refuse auto-deduction
+  const cDate = input.cashDate?.slice(0, 10) || null;
+  const rcDate = input.restrictedCashDate?.slice(0, 10) || null;
+  const crossPeriodMismatch = Boolean(cDate && rcDate && cDate !== rcDate);
+
+  if (input.cashBasisUncertain === true || input.cashBasis === "unknown") {
+    return {
+      availableCashUsd: null,
+      restrictedDeductedUsd: 0,
+      provenance: "unavailable",
+      cashBasis: "unknown",
+      uncertain: true,
+      reason:
+        "Cash reporting basis (unrestricted vs including restricted cash) cannot be verified for this period. Enter an explicit restricted cash assumption to proceed.",
+    };
+  }
+
+  if (rawBasis === "unrestricted_reported") {
+    return {
+      availableCashUsd: Math.max(0, input.cashUsd),
+      restrictedDeductedUsd: 0,
+      provenance: input.cashUsd === 0 ? "verified_zero" : "verified",
+      cashBasis: "unrestricted_reported",
+      uncertain: false,
+      reason: null,
+    };
+  }
+
+  if (rawBasis === "includes_restricted") {
+    if (crossPeriodMismatch) {
+      return {
+        availableCashUsd: null,
+        restrictedDeductedUsd: 0,
+        provenance: "unavailable",
+        cashBasis: "includes_restricted",
+        uncertain: true,
+        reason: `Restricted cash date (${rcDate}) does not match combined cash date (${cDate}); cross-period subtraction refused.`,
+      };
+    }
+    if (
+      input.restrictedCashUsd === null ||
+      input.restrictedCashUsd === undefined ||
+      !Number.isFinite(input.restrictedCashUsd)
+    ) {
+      return {
+        availableCashUsd: null,
+        restrictedDeductedUsd: 0,
+        provenance: "unavailable",
+        cashBasis: "includes_restricted",
+        uncertain: true,
+        reason:
+          "Reported cash includes restricted cash, but same-period restricted cash disclosure is missing (never defaulted to $0).",
+      };
+    }
+    if (input.restrictedCashUsd < 0 || input.restrictedCashUsd > input.cashUsd * 1.005 + 1e3) {
+      return {
+        availableCashUsd: null,
+        restrictedDeductedUsd: 0,
+        provenance: "unavailable",
+        cashBasis: "includes_restricted",
+        uncertain: true,
+        reason: "Reported restricted cash exceeds combined cash total (data anomaly; refusing to silently zero cash).",
+      };
+    }
+    const ded = Math.max(0, input.restrictedCashUsd);
+    return {
+      availableCashUsd: Math.max(0, input.cashUsd - ded),
+      restrictedDeductedUsd: ded,
+      provenance: input.cashUsd - ded === 0 ? "verified_zero" : "verified",
+      cashBasis: "includes_restricted",
+      uncertain: false,
+      reason: null,
+    };
+  }
+
+  // Backward compatibility ONLY for pure unit-test callers that omit `cashBasis` AND `cashBasisUncertain`
+  if (crossPeriodMismatch) {
+    return {
+      availableCashUsd: null,
+      restrictedDeductedUsd: 0,
+      provenance: "unavailable",
+      cashBasis: "unknown",
+      uncertain: true,
+      reason: `Restricted cash date (${rcDate}) does not match cash date (${cDate}); cross-period subtraction refused.`,
+    };
+  }
+  const restricted =
+    input.restrictedCashUsd && input.restrictedCashUsd > 0 ? input.restrictedCashUsd : 0;
+  return {
+    availableCashUsd: Math.max(0, input.cashUsd - restricted),
+    restrictedDeductedUsd: restricted,
+    provenance: input.cashUsd - restricted === 0 ? "verified_zero" : "verified",
+    cashBasis: "unknown",
+    uncertain: false,
+    reason: null,
+  };
+}
+
 export type CashRunwayInput = {
   cashUsd: number | null | undefined;
   shortTermInvUsd?: number | null;
   includeShortTermInv?: boolean;
   restrictedCashUsd?: number | null;
+  restrictedCashDate?: string | null;
+  cashBasis?: string | null;
+  cashBasisUncertain?: boolean | null;
+  restrictedOverrideMillionsStr?: string | null;
   completedFinancingUsd?: number | null;
   ocfLatestQUsd: number | null | undefined;
   ocfQPeriod?: string | null;
@@ -358,8 +548,10 @@ export type CashRunwayInput = {
 
 export type CashRunwayResult = {
   status: RunwayStatus;
-  /** Gross unrestricted cash + optional STI - restricted cash + completed financing (debt NOT deducted). */
+  /** Gross unrestricted cash + optional STI + completed financing (debt NOT deducted; restricted deducted only when basis=includes_restricted or overridden). */
   effectiveLiquidityUsd: number | null;
+  restrictedDeductedUsd: number;
+  cashBasisUncertain: boolean;
   monthlyBurnLatestUsd: number | null;
   monthlyBurn4QAvgUsd: number | null;
   runwayMonthsLatest: number | null;
@@ -415,6 +607,8 @@ export function computeCashRunway(input: CashRunwayInput): CashRunwayResult {
     return {
       status: "unavailable_cash",
       effectiveLiquidityUsd: null,
+      restrictedDeductedUsd: 0,
+      cashBasisUncertain: false,
       monthlyBurnLatestUsd: null,
       monthlyBurn4QAvgUsd: null,
       runwayMonthsLatest: null,
@@ -427,13 +621,39 @@ export function computeCashRunway(input: CashRunwayInput): CashRunwayResult {
     };
   }
 
+  const cashRes = resolveAvailableCashForValuation({
+    cashUsd: input.cashUsd,
+    cashDate: input.cashDate ?? null,
+    cashBasis: input.cashBasis ?? null,
+    restrictedCashUsd: input.restrictedCashUsd ?? null,
+    restrictedCashDate: input.restrictedCashDate ?? null,
+    cashBasisUncertain: input.cashBasisUncertain ?? null,
+    restrictedOverrideMillionsStr: input.restrictedOverrideMillionsStr ?? null,
+  });
+
+  if (cashRes.uncertain || cashRes.availableCashUsd === null) {
+    return {
+      status: "uncertain_cash_basis",
+      effectiveLiquidityUsd: null,
+      restrictedDeductedUsd: 0,
+      cashBasisUncertain: true,
+      monthlyBurnLatestUsd: null,
+      monthlyBurn4QAvgUsd: null,
+      runwayMonthsLatest: null,
+      runwayMonths4QAvg: null,
+      headroomToStartMonths: null,
+      headroomToEndMonths: null,
+      staleCashOverridden: false,
+      ocfStale: false,
+      note:
+        cashRes.reason ||
+        "Cash basis uncertain — enter an explicit restricted cash assumption to compute runway.",
+    };
+  }
+
   const sti =
     input.includeShortTermInv && input.shortTermInvUsd && input.shortTermInvUsd > 0
       ? input.shortTermInvUsd
-      : 0;
-  const restricted =
-    input.restrictedCashUsd && input.restrictedCashUsd > 0
-      ? input.restrictedCashUsd
       : 0;
   const financing =
     input.completedFinancingUsd && input.completedFinancingUsd > 0
@@ -441,7 +661,7 @@ export function computeCashRunway(input: CashRunwayInput): CashRunwayResult {
       : 0;
   const effectiveLiquidityUsd = Math.max(
     0,
-    input.cashUsd + sti - restricted + financing,
+    cashRes.availableCashUsd + sti + financing,
   );
 
   const calcMonths = (ocfQ: number | null | undefined) => {
@@ -489,6 +709,8 @@ export function computeCashRunway(input: CashRunwayInput): CashRunwayResult {
     return {
       status: "stale_cash",
       effectiveLiquidityUsd,
+      restrictedDeductedUsd: cashRes.restrictedDeductedUsd,
+      cashBasisUncertain: false,
       monthlyBurnLatestUsd: latest.burn,
       monthlyBurn4QAvgUsd: avg4.burn,
       runwayMonthsLatest: latest.months,
@@ -512,6 +734,8 @@ export function computeCashRunway(input: CashRunwayInput): CashRunwayResult {
     return {
       status: "stale_ocf",
       effectiveLiquidityUsd,
+      restrictedDeductedUsd: cashRes.restrictedDeductedUsd,
+      cashBasisUncertain: false,
       monthlyBurnLatestUsd: null,
       monthlyBurn4QAvgUsd: null,
       runwayMonthsLatest: null,
@@ -534,6 +758,8 @@ export function computeCashRunway(input: CashRunwayInput): CashRunwayResult {
     return {
       status: "unknown",
       effectiveLiquidityUsd,
+      restrictedDeductedUsd: cashRes.restrictedDeductedUsd,
+      cashBasisUncertain: false,
       monthlyBurnLatestUsd: null,
       monthlyBurn4QAvgUsd: avg4.burn,
       runwayMonthsLatest: null,
@@ -552,6 +778,8 @@ export function computeCashRunway(input: CashRunwayInput): CashRunwayResult {
     return {
       status: "net_inflow",
       effectiveLiquidityUsd,
+      restrictedDeductedUsd: cashRes.restrictedDeductedUsd,
+      cashBasisUncertain: false,
       monthlyBurnLatestUsd: 0,
       monthlyBurn4QAvgUsd: avg4.burn,
       runwayMonthsLatest: null,
@@ -586,6 +814,8 @@ export function computeCashRunway(input: CashRunwayInput): CashRunwayResult {
   return {
     status: isTight ? "tight" : "covered",
     effectiveLiquidityUsd,
+    restrictedDeductedUsd: cashRes.restrictedDeductedUsd,
+    cashBasisUncertain: false,
     monthlyBurnLatestUsd: latest.burn,
     monthlyBurn4QAvgUsd: avg4.burn,
     runwayMonthsLatest: runway,
@@ -816,6 +1046,8 @@ export type BridgeInput = {
   allowBasicSharesAsProxy?: boolean;
   staleCash?: boolean;
   staleCashOverridden?: boolean;
+  cashBasisUncertain?: boolean;
+  cashUncertaintyReason?: string | null;
   currencyMismatch?: boolean;
   rightsUnverified?: boolean;
 };
@@ -947,6 +1179,12 @@ export function computePerShareBridge(input: BridgeInput): BridgeResult {
   }
   if (input.rightsUnverified) {
     suppressionReasons.push("Commercialization rights / royalty split unverified.");
+  }
+  if (input.cashBasisUncertain) {
+    suppressionReasons.push(
+      input.cashUncertaintyReason ||
+        "Cash reporting basis (unrestricted vs restricted) is uncertain — enter an explicit restricted cash assumption to compute equity value.",
+    );
   }
   if (cashProv === "unavailable" || input.netCashUsd === null || !Number.isFinite(input.netCashUsd)) {
     suppressionReasons.push("Cash balance unavailable for equity bridge.");

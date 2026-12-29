@@ -6,6 +6,13 @@ export async function readCoverage(): Promise<Coverage> {
   const catalog = await readPublicCatalog();
   const db = openResearchDatabase("trials.sqlite");
   try {
+    const triCols = new Set(
+      db
+        .prepare("PRAGMA table_info(trials)")
+        .all()
+        .map((c) => String(c.name)),
+    );
+    const hasOwnership = triCols.has("ownership_audit_json");
     const trials = db
       .prepare("SELECT * FROM trials ORDER BY updated DESC,nct")
       .all()
@@ -24,6 +31,9 @@ export async function readCoverage(): Promise<Coverage> {
             interventions: JSON.parse(String(r.interventions)),
             completion: r.completion as string | null,
             certainty: r.certainty as string | null,
+            ...(hasOwnership && r.ownership_audit_json
+              ? { ownershipAudit: JSON.parse(String(r.ownership_audit_json)) }
+              : {}),
           }) satisfies RegistryTrial,
       );
     const ids = new Set(catalog.companies.map((c) => c.id));

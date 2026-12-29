@@ -50,6 +50,11 @@ export type WindowDistributionStats = {
   maxPct: number | null;
 };
 
+export type OverlapCalendarCoverage =
+  | "full_verified"
+  | "extended_unverified_boundary"
+  | "unverified_calendar";
+
 export type EventWindowStudy = {
   eventId: string | null;
   eventDate: string;
@@ -58,6 +63,7 @@ export type EventWindowStudy = {
   priceBasis: ReturnBasis;
   overlappingEvents: number;
   overlappingEventIds: string[];
+  overlapCalendarCoverage: OverlapCalendarCoverage;
   calendarVerified: boolean;
   calendarUncertainty: string | null;
   overlapUncertainty: string | null;
@@ -223,6 +229,77 @@ function buildExpectedTradingCalendar(
     }
   }
   return [...calSet].sort();
+}
+
+function isStrictIsoDate(raw: string): boolean {
+  const s = raw.slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const ms = Date.parse(s + "T00:00:00Z");
+  return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === s;
+}
+
+function stepTradingDays(startIso: string, delta: number): string[] {
+  const out: string[] = [];
+  const dir = delta >= 0 ? 1 : -1;
+  const count = Math.abs(delta);
+  const cur = new Date(Date.parse(startIso + "T00:00:00Z"));
+  while (out.length < count) {
+    cur.setUTCDate(cur.getUTCDate() + dir);
+    const dow = cur.getUTCDay();
+    const iso = cur.toISOString().slice(0, 10);
+    if (dow !== 0 && dow !== 6 && !isUsMarketHoliday(iso)) {
+      out.push(iso);
+    }
+  }
+  return dir < 0 ? out.reverse() : out;
+}
+
+function extendTradingCalendarForOverlap(
+  baseDates: string[],
+  t0Idx: number,
+  radius = 20,
+): { overlapDates: string[]; t0OverlapIdx: number; extended: boolean } {
+  const needBefore = Math.max(0, radius - t0Idx);
+  const needAfter = Math.max(0, t0Idx + radius - (baseDates.length - 1));
+  if (needBefore === 0 && needAfter === 0) {
+    return { overlapDates: baseDates, t0OverlapIdx: t0Idx, extended: false };
+  }
+  const before = needBefore > 0 ? stepTradingDays(baseDates[0], -needBefore) : [];
+  const after =
+    needAfter > 0 ? stepTradingDays(baseDates[baseDates.length - 1], needAfter) : [];
+  return {
+    overlapDates: [...before, ...baseDates, ...after],
+    t0OverlapIdx: t0Idx + before.length,
+    extended: true,
+  };
+}
+
+function alignOtherEventToOverlapCalendar(
+  overlapDates: string[],
+  rawDate: string,
+  afterHours?: boolean,
+): { idx: number; status: "in_calendar" | "before_window" | "after_window" | "invalid_date" } {
+  if (!rawDate || !isStrictIsoDate(rawDate) || overlapDates.length === 0) {
+    return { idx: -1, status: "invalid_date" };
+  }
+  const ev = rawDate.slice(0, 10);
+  // NEVER clip earlier events to index 0; NEVER silently pretend distant events overlap!
+  if (ev < overlapDates[0]) {
+    return { idx: -1, status: "before_window" };
+  }
+  if (ev > overlapDates[overlapDates.length - 1]) {
+    return { idx: -1, status: "after_window" };
+  }
+  let idx = overlapDates.findIndex((d) => d >= ev);
+  if (idx < 0) return { idx: -1, status: "after_window" };
+  const exactMatch = overlapDates[idx] === ev;
+  if (afterHours && exactMatch) {
+    idx += 1;
+    if (idx >= overlapDates.length) {
+      return { idx: -1, status: "after_window" };
+    }
+  }
+  return { idx, status: "in_calendar" };
 }
 
 function alignCalendarIndex(
@@ -471,6 +548,9 @@ export function computeEventWindowStudy(
     priceBasis: basis,
     overlappingEvents: 0,
     overlappingEventIds: [],
+    overlapCalendarCoverage: calendarVerified
+      ? "full_verified"
+      : "unverified_calendar",
     calendarVerified,
     calendarUncertainty: !calendarVerified ? unverifiedCalendarNote : null,
     overlapUncertainty:
@@ -735,27 +815,54 @@ export function computeEventWindowStudy(
   const t0Vol = t0Bar && t0Bar.halted !== true ? (t0Bar.volume ?? 0) : 0;
   const volumeSpikeRatio = avgVol && avgVol > 0 && t0Vol > 0 ? t0Vol / avgVol : null;
 
-  // R07 / R4-02: Overlap measured strictly on EXPECTED TRADING CALENDAR indices (never compressed)
+  // R07 / R4-02 / Round 4.1 P1: Overlap measured strictly on an unclipped trading calendar
+  // extended across [t0-20, t0+20]. Out-of-calendar earlier events NEVER clip to index 0,
+  // and post-calendar events inside 20 trading days are NOT silently dropped.
+  const { overlapDates, t0OverlapIdx, extended: overlapBoundaryExtended } =
+    extendTradingCalendarForOverlap(expectedDates, t0CalIdx, 20);
+  const overlapCalendarCoverage: OverlapCalendarCoverage = !calendarVerified
+    ? "unverified_calendar"
+    : overlapBoundaryExtended
+      ? "extended_unverified_boundary"
+      : "full_verified";
+
   const seenOtherIds = new Set<string>();
   const overlappingEventIds: string[] = [];
   let hasUncertainTiming = opts.timingKnown === false;
+  let hasOutOfVerifiedRangeEvent = false;
+  const verStart = expectedDates[0];
+  const verEnd = expectedDates[expectedDates.length - 1];
   for (const oe of opts.otherEvents || []) {
     if (!oe.id || oe.id === eventId || seenOtherIds.has(oe.id)) continue;
     seenOtherIds.add(oe.id);
     if (oe.timingKnown === false) hasUncertainTiming = true;
-    const { calIdx: otherCalIdx } = alignCalendarIndex(
-      expectedDates,
+    const evIso = (oe.date || "").slice(0, 10);
+    const alignedOther = alignOtherEventToOverlapCalendar(
+      overlapDates,
       oe.date,
       oe.afterHours,
     );
-    if (otherCalIdx >= 0 && Math.abs(otherCalIdx - t0CalIdx) <= 20) {
+    if (
+      alignedOther.status === "in_calendar" &&
+      Math.abs(alignedOther.idx - t0OverlapIdx) <= 20
+    ) {
       overlappingEventIds.push(oe.id);
+      if (calendarVerified && (evIso < verStart || evIso > verEnd)) {
+        hasOutOfVerifiedRangeEvent = true;
+      }
     }
   }
   void calIdxByDate;
 
   const uncertaintyParts: string[] = [];
   if (!calendarVerified) uncertaintyParts.push(unverifiedCalendarNote);
+  if (calendarVerified && overlapBoundaryExtended) {
+    uncertaintyParts.push(
+      hasOutOfVerifiedRangeEvent
+        ? `Verified calendar (${verStart} to ${verEnd}) does not span the full ±20 trading-day overlap window; one or more comparison events outside verified bounds were aligned using standard US market-holiday extensions.`
+        : `Verified calendar (${verStart} to ${verEnd}) does not span the full ±20 trading-day overlap window; boundary sessions outside verified bounds assume standard US market holidays.`,
+    );
+  }
   if (hasUncertainTiming) {
     uncertaintyParts.push(
       "One or more event announcement timestamps are unknown (intraday vs after-hours).",
@@ -773,6 +880,7 @@ export function computeEventWindowStudy(
     priceBasis,
     overlappingEvents: overlappingEventIds.length,
     overlappingEventIds,
+    overlapCalendarCoverage,
     calendarVerified,
     calendarUncertainty,
     overlapUncertainty,
@@ -902,6 +1010,8 @@ export function serializeEventStudyRow(study: EventWindowStudy): Record<string, 
     verifiedHalt: study.verifiedHalt,
     sampleOngoing: study.sampleOngoing,
     overlappingEvents: study.overlappingEvents,
+    overlapCalendarCoverage: study.overlapCalendarCoverage,
+    overlapUncertainty: study.overlapUncertainty,
     pre1dRetPct: study.pre1dRetPct,
     pre1dStatus: study.windowValidity.pre1d.status,
     pre1dReason: study.windowValidity.pre1d.reason,
