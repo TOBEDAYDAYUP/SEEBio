@@ -72,3 +72,9 @@ https://seebio.vercel.app 生产 dpl_GnFvSAdJaLpamA7g7jJPgwz9d1RA 由本地文�
 2026-12-19 16:06 Toronto · M6 数据已上线 dpl_DwRpu47pakzyQJHj5jjChq82sgzY。GitHub 853811c 的自动发布因作者未关联被拦，改用已授权 Vercel 直接部署，生产 API、390/1440 验证通过。定时刷新工作流加发布状态检查，首次定时推送仍待验证。专属云同步待确认。
 
 2026-12-19 18:23 Toronto · M6 续验。GitHub main f0b7c03 对应生产 READY；正式快照 670 家、FDA 3931、试验 2050。云端价格 50553053469 通过，无新行，SCNI 缺失。FDA 50552978994 云端 404，本机 scripts/refresh-local.py fda 验证通过，默认只检查，--publish 才推送。尚未安装 Mac 定时任务，未创建 Supabase。下一次有新行情须核实机器人发布。
+
+## 2026-12-29 Toronto · Round 5.1 (Home, Navigation & Global Search Redesign — PR Review Pending)
+- **分支 / Worktree**：`feature/round-5-1-home-navigation` @ `/Users/tommy123/Documents/ChatGPT/SEEBio-r5-1`（基于生产基线 `d0cd098972ab40825f3aa05780fca97086b049cf`）。**未合并 `main`、未部署生产、未启动 Round 5.2**。
+- **核心改动**：按已批准视觉参考重构设计令牌（Light `#F8F8F5/#FFFFFF/#20211F/#787974/#E9EAE5/#789C89/#245B45`，Dark 暖石墨 `#161715/#1E201D/#2B2D28`）、Google Fonts（`Newsreader` + `Inter`）、可折叠左侧栏（`244px ↔ 68px`，5 主导航 + 3 底部项 + 账户弹窗保留全部二级研究模块入口 + 移动端抽屉）、全新 `/workspace` Home（动态时间/用户问候与轻量合法化学结构 `MolecularArt`、Hero 全局搜索、`My watchlist` 真实 30 日历史 sparkline 与增删持久化、`Upcoming catalysts` 精度保留时间轴、`Recent updates` 真实动态），以及全站内页紧凑 `⌘K` 搜索弹窗。
+- **保护边界**：`database/`、`scripts/`、`lib/valuation.ts`、`lib/biotech-finance.ts`、`lib/event-study.ts`、`lib/calibration.ts`、`app/api/user/state/` 全部零改动。
+- **待办**：等待用户与 ChatGPT 视觉审阅 PR 与 Vercel Preview 后，再决定合并或进入 Round 5.2。

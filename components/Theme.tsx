@@ -23,6 +23,10 @@ const ThemeContext = createContext<{
   choose: (mode: Mode) => boolean;
 } | null>(null);
 
+export function useThemeMode() {
+  return useContext(ThemeContext);
+}
+
 function storedMode(storage: ReturnType<typeof useWorkspaceStorage>): Mode {
   try {
     const mode = storage.getItem(key);

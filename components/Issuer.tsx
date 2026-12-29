@@ -99,7 +99,12 @@ function Products({
   asOf: string;
   onModelProduct: (drugName: string) => void;
 }) {
-  const [q, setQ] = useState("");
+  const qs = useSearchParams();
+  const initialDrug = qs?.get("drug") || "";
+  const [q, setQ] = useState(initialDrug);
+  useEffect(() => {
+    if (initialDrug) setQ(initialDrug);
+  }, [initialDrug]);
   const [horizon, setHorizon] = useState<HorizonFilter>("all");
   const [sort, setSort] = useState("approved_desc");
   const [page, setPage] = useState(0);
