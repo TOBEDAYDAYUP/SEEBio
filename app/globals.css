@@ -815,8 +815,10 @@ aside .active {
   border: 1px solid var(--line);
 }
 .workbody {
+  width: 100%;
+  min-width: 0;
   max-width: 1440px;
-  margin: auto;
+  margin: 0 auto;
   padding: 24px clamp(18px, 3vw, 48px) 60px;
 }
 .worktitle,
@@ -4463,4 +4465,124 @@ dialog.ws-search-modal::backdrop {
   .ws-watch-remove {
     transition: none !important;
   }
+}
+
+/* ================================================================
+   ValuationBrief Layout Containment & Spacing Hotfix
+   ================================================================ */
+.vb-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.vb-card .section-title,
+.panel > .section-title {
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.vb-head-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.vb-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 12px 14px;
+  align-items: end;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.vb-field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--secondary-text);
+}
+
+.vb-field input,
+.vb-field select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 38px;
+  padding: 7px 10px;
+  font-size: 13.5px;
+  font-weight: 400;
+}
+
+.vb-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+}
+
+.vb-pair input {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 8px;
+}
+
+.vb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 12.5px;
+  color: var(--secondary-text);
+}
+
+.vb-control-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.vb-inline-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.vb-control-inline input[type="number"] {
+  width: 108px;
+  min-width: 0;
+  height: 34px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+.vb-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  color: var(--text);
+  min-width: 0;
+}
+
+.vb-check input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  accent-color: var(--forest);
 }
