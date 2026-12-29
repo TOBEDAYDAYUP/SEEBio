@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { PublicCompany } from "../lib/public-types";
 import type { ClosePoint, RegistryTrial } from "../lib/coverage-types";
 import {
@@ -456,9 +456,27 @@ function Products({
 }
 
 function Pipeline({ trials }: { trials: RegistryTrial[] }) {
-  const [q, setQ] = useState("");
+  const qs = useSearchParams();
+  const initialTrial = (qs?.get("trial") || "").trim();
+  const [q, setQ] = useState(initialTrial);
   const [phase, setPhase] = useState("All phases");
   const [activeStudy, setActiveStudy] = useState<RegistryTrial | null>(null);
+  const autoOpenedRef = useRef<string>("");
+
+  useEffect(() => {
+    if (!initialTrial) return;
+    setQ(initialTrial);
+    if (autoOpenedRef.current !== initialTrial) {
+      const exact = trials.find(
+        (t) => t.id.toLowerCase() === initialTrial.toLowerCase(),
+      );
+      if (exact) {
+        autoOpenedRef.current = initialTrial;
+        setActiveStudy(exact);
+      }
+    }
+  }, [initialTrial, trials]);
+
   const needle = q.trim().toLowerCase();
   const records = trials.filter(
     (t) =>

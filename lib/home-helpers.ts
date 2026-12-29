@@ -299,6 +299,14 @@ export function selectHomeCatalysts(
             : 3;
     const detailLabel = drugName ? `${category} — ${drugName}` : category;
     const tab = e.kind === "company_guided" ? "filings" : "pipeline";
+    const linkParams = new URLSearchParams({
+      view: "companies",
+      id: e.companyId,
+      tab,
+    });
+    if (tab === "pipeline" && e.trial?.id) {
+      linkParams.set("trial", e.trial.id);
+    }
     return {
       row: {
         id: e.id,
@@ -310,9 +318,7 @@ export function selectHomeCatalysts(
         detailLabel,
         ticker: e.ticker,
         companyId: e.companyId,
-        href:
-          "/workspace?" +
-          new URLSearchParams({ view: "companies", id: e.companyId, tab }).toString(),
+        href: "/workspace?" + linkParams.toString(),
         sourceUrl: e.sourceUrl,
         provenance: e.provenance,
         datePrecision: classifyDatePrecision(e),
@@ -436,7 +442,12 @@ export function selectHomeRecentUpdates(
       companyId: t.ticker,
       href:
         "/workspace?" +
-        new URLSearchParams({ view: "companies", id: t.ticker, tab: "pipeline" }).toString(),
+        new URLSearchParams({
+          view: "companies",
+          id: t.ticker,
+          tab: "pipeline",
+          trial: t.id,
+        }).toString(),
       sourceUrl: t.source,
       isWatchlist: watchSet.has(t.ticker.toLowerCase()),
     });
@@ -456,4 +467,19 @@ export function selectHomeRecentUpdates(
     out.push(r);
   }
   return out;
+}
+
+/**
+ * Ensures keyboard Enter/Space row activation only fires when focus is on
+ * the row container itself — never when activating nested child buttons.
+ */
+export function shouldHandleRowKeyActivation(event: {
+  key: string;
+  target: unknown;
+  currentTarget: unknown;
+}): boolean {
+  return (
+    event.target === event.currentTarget &&
+    (event.key === "Enter" || event.key === " ")
+  );
 }

@@ -11,8 +11,9 @@ const {
   formatCatalystDateShort,
   selectHomeCatalysts,
   selectHomeRecentUpdates,
+  shouldHandleRowKeyActivation,
 } = req("../lib/home-helpers.ts") as typeof import("../lib/home-helpers");
-const { searchWorkspace } = req(
+const { isNonspecificIntervention, searchWorkspace, trialResearchUrl } = req(
   "../lib/global-search.ts",
 ) as typeof import("../lib/global-search");
 const { buildCatalystTimeline } = req(
@@ -245,4 +246,242 @@ test("selectHomeRecentUpdates returns deduplicated real items with watchlist fir
   assert.equal(updates[0].ticker, "MRK");
   const urls = updates.map((u) => u.sourceUrl);
   assert.equal(urls.length, new Set(urls).size);
+});
+
+test("Codex P2 #5086873087: excludes comparators/background/nonspecific treatments and uses neutral labels", () => {
+  const data = makeSampleCoverage();
+  data.companies.push({
+    id: "azn",
+    ticker: "AZN",
+    name: "AstraZeneca PLC",
+    exchange: "NASDAQ",
+    source: "https://example.com/azn",
+    drugs: [],
+    filings: [],
+  });
+  data.trials.push(
+    {
+      id: "NCT06989112",
+      ticker: "azn",
+      sponsor: "AstraZeneca",
+      title: "Phase 3 T-DXd + Rilvegostomig vs Pembrolizumab + Chemotherapy",
+      date: "2026-12-21",
+      status: "RECRUITING",
+      phase: "PHASE3",
+      source: "https://clinicaltrials.gov/study/NCT06989112",
+      conditions: ["NSCLC"],
+      interventions: [
+        "Pembrolizumab",
+        "Rilvegostomig",
+        "Carboplatin",
+        "Paclitaxel",
+        "Rescue Medications",
+      ],
+      completion: "2028-06-01",
+      certainty: "ESTIMATED",
+      ownershipAudit: {
+        eligibleForValuation: false,
+        selected: null,
+        trialRightsTier: "unknown_economic_rights",
+        exclusionReason: "partnered_unverified_split",
+        interventions: [
+          {
+            name: "Rilvegostomig",
+            armRole: "experimental",
+            canonicalAsset: "rilvegostomig",
+            ownershipStatus: "partnered_unverified_split",
+            rightsEvidenceTier: "unknown_economic_rights",
+            economicShare: null,
+            costShare: null,
+            eligibleForValuation: false,
+            basis: "External collaborator",
+          },
+          {
+            name: "Pembrolizumab",
+            otherNames: ["Keytruda"],
+            armRole: "background_therapy",
+            canonicalAsset: "pembrolizumab",
+            ownershipStatus: "excluded_background_therapy",
+            rightsEvidenceTier: "excluded_non_sponsor",
+            economicShare: 0,
+            costShare: 0,
+            eligibleForValuation: false,
+            basis: "background_therapy",
+          },
+          {
+            name: "Carboplatin",
+            armRole: "active_comparator",
+            canonicalAsset: "carboplatin",
+            ownershipStatus: "excluded_active_comparator",
+            rightsEvidenceTier: "excluded_non_sponsor",
+            economicShare: 0,
+            costShare: 0,
+            eligibleForValuation: false,
+            basis: "active_comparator",
+          },
+          {
+            name: "Rescue Medications",
+            armRole: "experimental",
+            canonicalAsset: "rescue medications",
+            ownershipStatus: "unverified_ownership",
+            rightsEvidenceTier: "unknown_economic_rights",
+            economicShare: null,
+            costShare: null,
+            eligibleForValuation: false,
+            basis: "Unverified",
+          },
+        ],
+      },
+    },
+    {
+      id: "NCT04181899",
+      ticker: "jnj",
+      sponsor: "Janssen",
+      title: "Verified cilta-cel trial",
+      date: "2026-12-20",
+      status: "ACTIVE_NOT_RECRUITING",
+      phase: "PHASE3",
+      source: "https://clinicaltrials.gov/study/NCT04181899",
+      conditions: ["Multiple Myeloma"],
+      interventions: ["Cilta-cel"],
+      completion: "2027-06-01",
+      certainty: "ESTIMATED",
+      ownershipAudit: {
+        eligibleForValuation: true,
+        selected: {
+          name: "Cilta-cel",
+          armRole: "experimental",
+          canonicalAsset: "cilta-cel",
+          ownershipStatus: "co_developed_verified",
+          rightsEvidenceTier: "verified_economic_rights",
+          economicShare: 0.5,
+          costShare: 0.5,
+          eligibleForValuation: true,
+          basis: "Verified 20-F",
+        },
+        trialRightsTier: "verified_economic_rights",
+        exclusionReason: null,
+        interventions: [
+          {
+            name: "Cilta-cel",
+            armRole: "experimental",
+            canonicalAsset: "cilta-cel",
+            ownershipStatus: "co_developed_verified",
+            rightsEvidenceTier: "verified_economic_rights",
+            economicShare: 0.5,
+            costShare: 0.5,
+            eligibleForValuation: true,
+            basis: "Verified 20-F",
+          },
+        ],
+      },
+    },
+    {
+      id: "NCT00001111",
+      ticker: "bmy",
+      sponsor: "BMS",
+      title: "Unaudited trial with nonspecific entries",
+      date: "2026-12-10",
+      status: "RECRUITING",
+      phase: "PHASE2",
+      source: "https://clinicaltrials.gov/study/NCT00001111",
+      conditions: ["Solid Tumor"],
+      interventions: ["Rescue Medications", "Placebo matching X", "BMS-986001"],
+      completion: "2027-09-01",
+      certainty: "ESTIMATED",
+    },
+  );
+
+  // Nonspecific filter unit checks
+  assert.equal(isNonspecificIntervention("Rescue Medications"), true);
+  assert.equal(isNonspecificIntervention("Placebo matching Dapagliflozin"), true);
+  assert.equal(isNonspecificIntervention("Standard of Care (SOC)"), true);
+  assert.equal(isNonspecificIntervention("FLOT Chemotherapy"), true);
+  assert.equal(isNonspecificIntervention("Rilvegostomig"), false);
+
+  // Background therapy Pembrolizumab must NOT appear under AZN in drugs
+  const pembro = searchWorkspace(data, "Pembrolizumab");
+  assert.ok(!pembro.drugs.some((d) => d.ticker === "AZN"));
+  assert.ok(pembro.drugs.some((d) => d.ticker === "MRK" && d.title === "KEYTRUDA"));
+
+  // Active comparator Carboplatin must NOT appear under drugs
+  const carbo = searchWorkspace(data, "Carboplatin");
+  assert.equal(carbo.drugs.length, 0);
+
+  // Nonspecific Rescue Medications must NOT appear under drugs
+  const rescue = searchWorkspace(data, "Rescue Medications");
+  assert.equal(rescue.drugs.length, 0);
+
+  // Unverified experimental intervention uses neutral label, never "Investigational"
+  const rilve = searchWorkspace(data, "Rilvegostomig");
+  assert.equal(rilve.drugs.length, 1);
+  assert.equal(rilve.drugs[0].subtitle, "Trial intervention (AZN-sponsored · PHASE3)");
+  assert.ok(!/investigational/i.test(rilve.drugs[0].subtitle));
+  assert.equal(rilve.drugs[0].href, trialResearchUrl("azn", "NCT06989112"));
+
+  // Verified economic-rights asset gets distinct verified label
+  const cilta = searchWorkspace(data, "Cilta-cel");
+  const verifiedHit = cilta.drugs.find((d) => d.href.includes("NCT04181899"));
+  assert.ok(verifiedHit);
+  assert.equal(verifiedHit?.subtitle, "JNJ · Verified trial asset (PHASE3)");
+
+  // Unaudited trial filters nonspecific entries and labels remaining intervention neutrally
+  const unaudited = searchWorkspace(data, "BMS-986001");
+  assert.equal(unaudited.drugs.length, 1);
+  assert.equal(unaudited.drugs[0].subtitle, "Trial intervention (BMY-sponsored · PHASE2)");
+  assert.equal(unaudited.drugs[0].href, trialResearchUrl("bmy", "NCT00001111"));
+});
+
+test("Codex P2 #5086873094: preserves exact NCT identifiers in trial search destinations", () => {
+  const data = makeSampleCoverage();
+  data.trials.push(
+    {
+      id: "NCT06627647",
+      ticker: "jnj",
+      sponsor: "Janssen",
+      title: "Study Alpha",
+      date: "2026-12-20",
+      status: "RECRUITING",
+      phase: "PHASE3",
+      source: "https://clinicaltrials.gov/study/NCT06627647",
+      conditions: ["Myeloma"],
+      interventions: ["Asset Alpha"],
+      completion: "2027-08-01",
+      certainty: "ESTIMATED",
+    },
+    {
+      id: "NCT06627648",
+      ticker: "jnj",
+      sponsor: "Janssen",
+      title: "Study Beta",
+      date: "2026-12-20",
+      status: "RECRUITING",
+      phase: "PHASE3",
+      source: "https://clinicaltrials.gov/study/NCT06627648",
+      conditions: ["Myeloma"],
+      interventions: ["Asset Beta"],
+      completion: "2027-09-01",
+      certainty: "ESTIMATED",
+    },
+  );
+
+  const exact = searchWorkspace(data, "NCT06627647");
+  assert.equal(exact.trials[0]?.href, "/workspace?view=companies&id=jnj&tab=pipeline&trial=NCT06627647");
+
+  const multi = searchWorkspace(data, "Myeloma");
+  const jnjHrefs = multi.trials.filter((t) => t.ticker === "JNJ").map((t) => t.href);
+  assert.equal(jnjHrefs.length, new Set(jnjHrefs).size);
+  assert.ok(jnjHrefs.includes("/workspace?view=companies&id=jnj&tab=pipeline&trial=NCT06627647"));
+  assert.ok(jnjHrefs.includes("/workspace?view=companies&id=jnj&tab=pipeline&trial=NCT06627648"));
+});
+
+test("Codex P2 #5086873104: watchlist row keyboard handler ignores nested Remove button events", () => {
+  const row = { id: "row" };
+  const removeBtn = { id: "remove-btn" };
+
+  assert.equal(shouldHandleRowKeyActivation({ key: "Enter", target: row, currentTarget: row }), true);
+  assert.equal(shouldHandleRowKeyActivation({ key: " ", target: row, currentTarget: row }), true);
+  assert.equal(shouldHandleRowKeyActivation({ key: "Enter", target: removeBtn, currentTarget: row }), false);
+  assert.equal(shouldHandleRowKeyActivation({ key: " ", target: removeBtn, currentTarget: row }), false);
+  assert.equal(shouldHandleRowKeyActivation({ key: "Tab", target: row, currentTarget: row }), false);
 });

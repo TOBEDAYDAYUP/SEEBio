@@ -463,3 +463,18 @@
 - **集成与兼容**：重构 [Workspace.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/components/Workspace.tsx)（`/workspace` 默认进入 Home，新增 `HelpView` 与顶部铃铛更新弹窗，保留 `/` 营销页及全部深链），[ClerkShell.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/components/ClerkShell.tsx) 导出 Clerk 安全 `useAccountSummary()`，[Theme.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/components/Theme.tsx) 导出 `useThemeMode()`，[Issuer.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/components/Issuer.tsx) 与 [PublicRecords.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/components/PublicRecords.tsx) 支持 `?drug=` / `?q=` 直达过滤。
 - **验证与保护边界**：新增 [r51-home-search.test.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/tests/r51-home-search.test.ts)（6 项）；实测 6 视口（`1920/1440/1280/768/390/320`）零横向溢出、0 控制台/hydration 错误、11/11 深链通过；`database/`、`scripts/`、`lib/valuation.ts`、`lib/biotech-finance.ts`、`lib/event-study.ts`、`lib/calibration.ts`、`app/api/user/state/` 零改动。
 - **已知限制**：`market.sqlite` 行情截至 `2026-12-21`（已诚实标注 `delayed snapshot`）；内置 `webview_browser` 测试沙箱中 `Escape` 按键未触发关闭状态变化（已加固捕获阶段监听与 `onKeyUp` 兜底，点击外部可正常关闭，待真机 Preview 复核）。
+
+
+## 2026-12-29 America/Toronto · Round 5.1 Pre-Merge Corrections（3 项 Codex P2 闭环 + Escape 焦点恢复 + 截图 ZIP）
+
+- **分支 / PR**：`feature/round-5-1-home-navigation`（PR #2；未合并 `main`、未部署生产、未启动 Round 5.2；主仓库与 Codex 7 个未提交文件全程未动）。
+- **核心修复**：
+  1. **Codex P2 `#5086873087`**（[global-search.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/lib/global-search.ts)）：新增 `isNonspecificIntervention` 过滤安慰剂、对照/背景用药、`Rescue Medications`、`Standard of Care`、`FLOT Chemotherapy` 等非特异性干预；有 `ownershipAudit.interventions` 时严格排除非 `experimental`、`excluded_non_sponsor`、`excluded_*`、`third_party_owned`；移除无依据的 `"Investigational"` 标签，按证据等级使用 `Verified trial asset` / `Trial asset association` / 中性 `Trial intervention (<TICKER>-sponsored · <PHASE>)`；药物去重升级为证据等级优先（FDA `4` > 已验证权益 `3` > 资产关联 `2` > 中性 `1`）。
+  2. **Codex P2 `#5086873094`**（[global-search.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/lib/global-search.ts)、[Issuer.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/components/Issuer.tsx)、[home-helpers.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/lib/home-helpers.ts)）：新增 `trialResearchUrl` 保留精确 `trial=NCT...` 参数；`Pipeline` 自动按 `?trial=` 过滤并一次性打开对应试验详情弹窗，关闭后保留筛选后的单条表格。
+  3. **Codex P2 `#5086873104`**（[home-helpers.ts](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/lib/home-helpers.ts)、[HomeView.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/components/HomeView.tsx)）：新增 `shouldHandleRowKeyActivation`（限定 `event.target === event.currentTarget`），嵌套 `Remove` 按钮添加 `onKeyDown` `stopPropagation()`，避免 `Enter`/`Space` 误触发行跳转。
+  4. **Escape 退出与焦点恢复**（[GlobalSearch.tsx](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/components/GlobalSearch.tsx)）：Hero 搜索使用 `suppressFocusOpenRef` 保持焦点于输入框且不重开下拉；内页 `GlobalSearchModal` 记录触发元素并在关闭后通过 `requestAnimationFrame` 恢复焦点至 `.ws-compact-search`。
+- **验证与证据**：
+  - 自动化：`npx next typegen` PASS · `npm run check` `0` 错误 · TS **`98/98`** PASS（新增 3 项 Codex P2 回归测试） · pytest **`62/62`** PASS · `npm run build` PASS · `git diff --check` PASS · 受保护目录/模型/DB 零改动。
+  - 真实浏览器（`127.0.0.1:3106`）：`Pembrolizumab`（AZN 未出现在 Drugs）、`Rescue Medications`（0 药物结果）、`Rilvegostomig`（中性 `Trial asset association`）、`NCT06627647`（直达 `tab=pipeline&trial=NCT06627647` 并自动筛选与开窗）、`Enter`/`Space` 移除 `BMY` 不跳转且刷新后持久化、Hero 与 Modal `Escape` 退出与焦点恢复全部通过；6 视口零横向溢出、0 控制台错误、0 hydration 警告。
+  - 登录态说明：本地隔离 worktree 未挂载生产 Clerk 会话（不复制主仓密钥文件），故真实登录态用户名问候与云端同步写入未在本轮实测，已在报告中诚实标注。
+  - 7 张实景截图及 `MANIFEST.json` 已打包为单一可下载 ZIP：`reports/SEEBIO_Round_5_1_Screenshots.zip`。

@@ -123,7 +123,7 @@ https://seebio.vercel.app 生产 dpl_GnFvSAdJaLpamA7g7jJPgwz9d1RA 由本地文�
 - **生产基线**：`main` @ `d0cd098972ab40825f3aa05780fca97086b049cf`（Round 4 正式关闭）。
 - **Round 5.1 分支**：`feature/round-5-1-home-navigation`（独立 PR 与 Vercel Preview，未合并 `main`、未部署生产）。
 - **完成内容**：全新 Home（动态问候 + 合法化学结构 + 全局搜索 + 真实历史 sparkline 自选股 + 精度保留催化剂 + 真实最近更新）、可折叠侧栏与移动端抽屉、暖石墨深色模式与 `Newsreader` + `Inter` 字体体系；全部既有路由与研究模块（Trials / Diseases / Watchlist / Compare / Valuation Lab / Methodology / Sources / Help）完整保留。
-- **验证状态**：`tsc` 0 错误 · TS `95/95` PASS · Python `62/62` PASS · `next build` PASS · 6 视口（`1920`→`320`）零横向溢出 · 0 控制台/hydration 错误 · 11/11 深链通过。金融模型与 SQLite 数据库零改动。
+- **验证状态**：`tsc` 0 错误 · TS `98/98` PASS（含 3 项 Codex P2 回归测试） · Python `62/62` PASS · `next build` PASS · 6 视口（`1920`→`320`）零横向溢出 · 0 控制台/hydration 错误 · 3 项 Codex P2 与 `Escape` 退出/焦点恢复均已在真实浏览器通过。金融模型与 SQLite 数据库零改动。
 
 2026-12-19 15:48 Toronto · Overview 筛选布局与 Drugs 箭头已发布至 seebio.vercel.app，dpl_5GnNrb2YtJdYquAQoppAmUgtFfqn READY，390/1440 访客复测通过，未推送 GitHub。
 

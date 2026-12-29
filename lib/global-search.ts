@@ -50,15 +50,66 @@ const COMPANY_ALIASES: Record<string, string[]> = {
 
 const EXCLUDED_INTERVENTIONS = new Set([
   "placebo",
+  "sham",
+  "vehicle",
   "saline",
   "normal saline",
   "sodium chloride",
+  "water",
+  "sterile water",
+  "water for injection",
+  "diluent",
+  "solvent",
   "standard of care",
+  "standard of care soc",
   "soc",
   "best supportive care",
+  "bsc",
+  "supportive care",
+  "usual care",
+  "background therapy",
+  "concomitant medication",
+  "concomitant medications",
+  "rescue medication",
+  "rescue medications",
+  "rescue therapy",
+  "no intervention",
+  "observation",
+  "observation only",
+  "active surveillance",
+  "physicians choice",
+  "physician choice",
+  "investigators choice",
+  "investigator choice",
+  "chemotherapy",
+  "radiation therapy",
+  "radiotherapy",
+  "surgery",
+  "device",
+  "diet",
+  "exercise",
+  "behavioral",
+  "counseling",
+  "questionnaire",
+  "biopsy",
+  "imaging",
   "dexamethasone",
   "prednisone",
+  "acetaminophen",
+  "diphenhydramine",
 ]);
+
+const NONSPECIFIC_INTERVENTION_RE =
+  /\b(?:placebo|sham|saline|vehicle|diluent|solvent|rescue\s+medic(?:ation|ations|ine)|rescue\s+therap(?:y|ies)|supportive\s+care|standard\s+of\s+care|physician'?s?\s+choice|investigator'?s?\s+choice|usual\s+care|background\s+therapy|concomitant\s+med(?:ication|ications)?|chemotherapy(?:\s+phase)?|radiation\s+therapy|radiotherapy|active\s+surveillance|observation\s+only|no\s+intervention|questionnaire|biopsy|counseling|behavioral\s+therapy)\b/i;
+
+export function isNonspecificIntervention(raw: string): boolean {
+  const trimmed = (raw || "").trim();
+  if (!trimmed || trimmed.length < 3) return true;
+  const norm = normalize(trimmed);
+  if (!norm || EXCLUDED_INTERVENTIONS.has(norm)) return true;
+  if (NONSPECIFIC_INTERVENTION_RE.test(trimmed)) return true;
+  return false;
+}
 
 function normalize(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9&+]+/g, " ").trim();
@@ -88,6 +139,18 @@ export function drugResearchUrl(companyId: string, drugName: string): string {
       id: companyId,
       tab: "products",
       drug: drugName,
+    }).toString()
+  );
+}
+
+export function trialResearchUrl(companyId: string, nctId: string): string {
+  return (
+    "/workspace?" +
+    new URLSearchParams({
+      view: "companies",
+      id: companyId,
+      tab: "pipeline",
+      trial: nctId,
     }).toString()
   );
 }
@@ -149,7 +212,7 @@ export function searchWorkspace(
 
   const companyMatches: Array<SearchResultItem & { tie: number }> = [];
   const drugMatches: Array<SearchResultItem & { tie: number }> = [];
-  const seenDrugKey = new Set<string>();
+  const drugEntryByKey = new Map<string, { idx: number; rank: number }>();
   const trialCountByTicker = new Map<string, number>();
   for (const t of data.trials) {
     trialCountByTicker.set(t.ticker, (trialCountByTicker.get(t.ticker) || 0) + 1);
@@ -224,8 +287,7 @@ export function searchWorkspace(
 
       if (dScore > 0) {
         const key = `${c.id}|${dNorm}`;
-        if (seenDrugKey.has(key)) continue;
-        seenDrugKey.add(key);
+        if (drugEntryByKey.has(key)) continue;
         const detail = [
           c.ticker,
           d.ingredient ? d.ingredient.toLowerCase() : null,
@@ -233,6 +295,7 @@ export function searchWorkspace(
         ]
           .filter(Boolean)
           .join(" · ");
+        drugEntryByKey.set(key, { idx: drugMatches.length, rank: 4 });
         drugMatches.push({
           id: `drug:${c.id}:${d.application}:${dName}`,
           group: "drugs",
@@ -256,42 +319,95 @@ export function searchWorkspace(
     const comp = companyMap.get(t.ticker);
     if (!comp) continue;
 
-    // Investigational asset names & verified aliases
-    const candidates: string[] = [];
-    const sel = t.ownershipAudit?.selected;
-    if (sel?.name) candidates.push(sel.name);
-    if (sel?.canonicalAsset) candidates.push(sel.canonicalAsset);
-    for (const o of sel?.otherNames || []) candidates.push(o);
-    for (const iv of t.interventions || []) candidates.push(iv);
+    // Trial interventions classified strictly via structured ownershipAudit evidence.
+    // Comparators, background therapies, third-party-owned agents, and nonspecific treatments
+    // are excluded from drug search results; unclassified/unverified entries use neutral labels.
+    const phaseTxt = t.phase ? t.phase.replaceAll("_", " ") : "Clinical";
+    const auditedInterventions = t.ownershipAudit?.interventions;
 
-    for (const rawAsset of candidates) {
-      const cleaned = rawAsset.trim();
-      if (!cleaned || cleaned.length < 3) continue;
-      const aNorm = normalize(cleaned);
-      if (EXCLUDED_INTERVENTIONS.has(aNorm)) continue;
-      const key = `${comp.id}|${aNorm}`;
-      if (seenDrugKey.has(key)) continue;
+    const indexTrialCandidate = (
+      displayLabel: string,
+      searchTerms: string[],
+      subtitle: string,
+      evidenceRank: number,
+    ) => {
+      const cleanedDisplay = displayLabel.trim();
+      if (isNonspecificIntervention(cleanedDisplay)) return;
+      const key = `${comp.id}|${normalize(cleanedDisplay)}`;
+      const existing = drugEntryByKey.get(key);
+      if (existing && existing.rank >= evidenceRank) return;
 
-      const aCompact = compact(cleaned);
-      let aScore = 0;
-      if (aNorm === qNorm || aCompact === qCompact) aScore = 900;
-      else if (aNorm.startsWith(qNorm) || (qCompact.length >= 3 && aCompact.startsWith(qCompact))) aScore = 710;
-      else if (wordBoundaryHit(aNorm, qNorm)) aScore = 590;
-      else if (qNorm.length >= 3 && aNorm.includes(qNorm)) aScore = 470;
+      let bestScore = 0;
+      for (const term of searchTerms) {
+        const cleanedTerm = term.trim();
+        if (isNonspecificIntervention(cleanedTerm)) continue;
+        const aNorm = normalize(cleanedTerm);
+        const aCompact = compact(cleanedTerm);
+        let aScore = 0;
+        if (aNorm === qNorm || aCompact === qCompact) aScore = 900;
+        else if (
+          aNorm.startsWith(qNorm) ||
+          (qCompact.length >= 3 && aCompact.startsWith(qCompact))
+        )
+          aScore = 710;
+        else if (wordBoundaryHit(aNorm, qNorm)) aScore = 590;
+        else if (qNorm.length >= 3 && aNorm.includes(qNorm)) aScore = 470;
+        if (aScore > bestScore) bestScore = aScore;
+      }
 
-      if (aScore > 0) {
-        seenDrugKey.add(key);
-        const phaseTxt = t.phase ? t.phase.replaceAll("_", " ") : "Clinical";
-        drugMatches.push({
-          id: `asset:${comp.id}:${t.id}:${aNorm}`,
-          group: "drugs",
-          title: cleaned,
-          subtitle: `${comp.ticker} · Investigational (${phaseTxt})`,
+      if (bestScore > 0) {
+        const entry = {
+          id: `asset:${comp.id}:${t.id}:${normalize(cleanedDisplay)}`,
+          group: "drugs" as const,
+          title: cleanedDisplay,
+          subtitle,
           ticker: comp.ticker,
-          href: companyResearchUrl(comp.id, "pipeline"),
-          score: aScore,
+          href: trialResearchUrl(comp.id, t.id),
+          score: bestScore,
           tie: t.date ? Number(t.date.replace(/-/g, "")) : 0,
-        });
+        };
+        if (existing) {
+          drugMatches[existing.idx] = entry;
+          drugEntryByKey.set(key, { idx: existing.idx, rank: evidenceRank });
+        } else {
+          drugEntryByKey.set(key, { idx: drugMatches.length, rank: evidenceRank });
+          drugMatches.push(entry);
+        }
+      }
+    };
+
+    if (Array.isArray(auditedInterventions) && auditedInterventions.length > 0) {
+      for (const iv of auditedInterventions) {
+        if (iv.armRole !== "experimental") continue;
+        if (iv.rightsEvidenceTier === "excluded_non_sponsor") continue;
+        if ((iv.ownershipStatus || "").startsWith("excluded_")) continue;
+        if (iv.ownershipStatus === "third_party_owned") continue;
+        if (isNonspecificIntervention(iv.name)) continue;
+
+        const terms = [iv.name, iv.canonicalAsset || "", ...(iv.otherNames || [])];
+        const isVerifiedRights =
+          iv.rightsEvidenceTier === "verified_economic_rights" &&
+          iv.eligibleForValuation === true;
+        const isVerifiedAssoc =
+          iv.rightsEvidenceTier === "verified_asset_association";
+        const subtitle = isVerifiedRights
+          ? `${comp.ticker} · Verified trial asset (${phaseTxt})`
+          : isVerifiedAssoc
+            ? `${comp.ticker} · Trial asset association (${phaseTxt})`
+            : `Trial intervention (${comp.ticker}-sponsored · ${phaseTxt})`;
+        const evidenceRank = isVerifiedRights ? 3 : isVerifiedAssoc ? 2 : 1;
+
+        indexTrialCandidate(iv.name, terms, subtitle, evidenceRank);
+      }
+    } else {
+      for (const rawAsset of t.interventions || []) {
+        if (isNonspecificIntervention(rawAsset)) continue;
+        indexTrialCandidate(
+          rawAsset,
+          [rawAsset],
+          `Trial intervention (${comp.ticker}-sponsored · ${phaseTxt})`,
+          1,
+        );
       }
     }
 
@@ -312,7 +428,7 @@ export function searchWorkspace(
         title: t.title,
         subtitle: `${comp.ticker} · ${t.id}${t.conditions[0] ? ` · ${t.conditions[0]}` : ""}`,
         ticker: comp.ticker,
-        href: companyResearchUrl(comp.id, "pipeline"),
+        href: trialResearchUrl(comp.id, t.id),
         score: tScore,
         tie: t.completion ? Number(t.completion.replace(/-/g, "")) : 0,
       });

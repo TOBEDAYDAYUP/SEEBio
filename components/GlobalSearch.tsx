@@ -100,9 +100,18 @@ export function HeroGlobalSearch({
   const [activeIndex, setActiveIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const internalRef = useRef<HTMLInputElement>(null);
+  const suppressFocusOpenRef = useRef(false);
   const ref = inputRef ?? internalRef;
   const listboxId = useId();
   const optionPrefix = useId();
+
+  function dismissAndRestoreFocus() {
+    setOpen(false);
+    if (ref.current && document.activeElement !== ref.current) {
+      suppressFocusOpenRef.current = true;
+      ref.current.focus();
+    }
+  }
 
   const results = useMemo(
     () =>
@@ -137,8 +146,7 @@ export function HeroGlobalSearch({
     function handleEscape(e: KeyboardEvent) {
       if (open && isEscapeKey(e)) {
         e.preventDefault();
-        setOpen(false);
-        ref.current?.blur();
+        dismissAndRestoreFocus();
       }
     }
     document.addEventListener("mousedown", handleOutside);
@@ -161,8 +169,7 @@ export function HeroGlobalSearch({
     if (isEscapeKey(e)) {
       e.preventDefault();
       e.stopPropagation();
-      setOpen(false);
-      ref.current?.blur();
+      dismissAndRestoreFocus();
       return;
     }
     if (!open && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
@@ -219,7 +226,13 @@ export function HeroGlobalSearch({
           aria-autocomplete="list"
           placeholder="Search companies, tickers or drugs"
           value={query}
-          onFocus={() => setOpen(true)}
+          onFocus={() => {
+            if (suppressFocusOpenRef.current) {
+              suppressFocusOpenRef.current = false;
+              return;
+            }
+            setOpen(true);
+          }}
           onChange={(e) => {
             setQuery(e.target.value);
             setOpen(true);
@@ -227,8 +240,7 @@ export function HeroGlobalSearch({
           onKeyDown={handleKeyDown}
           onKeyUp={(e) => {
             if (isEscapeKey(e)) {
-              setOpen(false);
-              ref.current?.blur();
+              dismissAndRestoreFocus();
             }
           }}
           autoComplete="off"
@@ -353,13 +365,26 @@ export function GlobalSearchModal({
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const previousActiveRef = useRef<HTMLElement | null>(null);
   const listboxId = useId();
   const optionPrefix = useId();
 
   useEffect(() => {
+    previousActiveRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     const dlg = dialogRef.current;
     if (dlg && !dlg.open) dlg.showModal();
   }, []);
+
+  function handleClose() {
+    const prev = previousActiveRef.current;
+    onClose();
+    if (prev && typeof requestAnimationFrame !== "undefined") {
+      requestAnimationFrame(() => prev.focus());
+    }
+  }
 
   const results = useMemo(
     () =>
@@ -390,7 +415,7 @@ export function GlobalSearchModal({
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (isEscapeKey(e)) {
       e.preventDefault();
-      onClose();
+      handleClose();
       return;
     }
     if (e.key === "ArrowDown") {
@@ -420,9 +445,9 @@ export function GlobalSearchModal({
     <dialog
       ref={dialogRef}
       className="ws-search-modal"
-      onClose={onClose}
+      onClose={handleClose}
       onClick={(e) => {
-        if (e.target === dialogRef.current) onClose();
+        if (e.target === dialogRef.current) handleClose();
       }}
     >
       <div className="ws-search-modal-bar">
@@ -443,13 +468,13 @@ export function GlobalSearchModal({
           onKeyDown={handleKeyDown}
           onKeyUp={(e) => {
             if (isEscapeKey(e)) {
-              onClose();
+              handleClose();
             }
           }}
           autoComplete="off"
           spellCheck={false}
         />
-        <button type="button" className="ws-icon-btn" onClick={onClose} aria-label="Close search">
+        <button type="button" className="ws-icon-btn" onClick={handleClose} aria-label="Close search">
           <Icon name="close" size={17} />
         </button>
       </div>

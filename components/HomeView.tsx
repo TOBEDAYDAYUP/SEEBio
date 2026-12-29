@@ -10,6 +10,7 @@ import {
   getGreetingHeadline,
   selectHomeCatalysts,
   selectHomeRecentUpdates,
+  shouldHandleRowKeyActivation,
   summarizeWatchlistQuote,
 } from "../lib/home-helpers";
 import { useAccountSummary } from "./ClerkShell";
@@ -333,10 +334,9 @@ export function HomeView({
                   tabIndex={0}
                   onClick={() => router.push(href)}
                   onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      router.push(href);
-                    }
+                    if (!shouldHandleRowKeyActivation(e)) return;
+                    e.preventDefault();
+                    router.push(href);
                   }}
                 >
                   <CompanyMark ticker={c.ticker} size={30} />
@@ -372,6 +372,9 @@ export function HomeView({
                     className="ws-watch-remove"
                     aria-label={`Remove ${c.ticker} from watchlist`}
                     title={`Remove ${c.ticker}`}
+                    onKeyDown={(e) => {
+                      e.stopPropagation();
+                    }}
                     onClick={(e) => {
                       e.stopPropagation();
                       toggle(c.id);
