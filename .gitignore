@@ -27,6 +27,8 @@ checkpoints/*
 !checkpoints/README.md
 experiments/runs/
 database/*.sqlite
+database/.backups/
+database/.refresh-logs/
 !database/schema.sql
 !database/evidence.sqlite
 !database/mcts.sqlite

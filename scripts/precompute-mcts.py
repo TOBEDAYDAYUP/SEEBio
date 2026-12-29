@@ -1016,7 +1016,15 @@ def main():
     parser.add_argument("--paths", type=int, default=1000)
     parser.add_argument("--scenarios", default="", help="Comma-separated subset of baseline,cost,delay,tight")
     parser.add_argument("--tickers", default="", help="Comma-separated subset of tickers")
+    parser.add_argument("--tri-db", default=str(TRI_DB), help="Path to trials.sqlite")
+    parser.add_argument("--pub-db", default=str(PUB_DB), help="Path to public.sqlite")
+    parser.add_argument("--out-db", default=str(OUT_DB), help="Path to output mcts.sqlite")
+    parser.add_argument("--strict-version", action="store_true", help="Refuse partial update if existing out-db has mixed or mismatched model_version")
     args = parser.parse_args()
+
+    tri_db_path = Path(args.tri_db)
+    pub_db_path = Path(args.pub_db)
+    out_db_path = Path(args.out_db)
 
     selected_scenarios = (
         [s.strip().lower() for s in args.scenarios.split(",") if s.strip()]
@@ -1028,11 +1036,30 @@ def main():
         if args.tickers.strip()
         else None
     )
-    partial_update = bool((args.scenarios.strip() or args.tickers.strip()) and OUT_DB.exists())
+    partial_update = bool((args.scenarios.strip() or args.tickers.strip()) and out_db_path.exists())
+    if partial_update:
+        with sqlite3.connect(out_db_path) as existing_db:
+            tbl = existing_db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='company_mcts'").fetchone()
+            if not tbl:
+                partial_update = False
+            else:
+                versions = {r[0] for r in existing_db.execute("SELECT DISTINCT model_version FROM company_mcts")}
+                if versions != {MODEL_VERSION}:
+                    if args.strict_version:
+                        raise SystemExit(
+                            f"Refusing partial update: existing {out_db_path.name} has model_version(s) {sorted(str(v) for v in versions)}, expected {{{MODEL_VERSION}}}"
+                        )
+                    print(
+                        f"Existing {out_db_path.name} has mismatched model_version(s) {sorted(str(v) for v in versions)} != {{{MODEL_VERSION}}}; upgrading to full recompute.",
+                        flush=True,
+                    )
+                    partial_update = False
+                    selected_tickers = None
+                    selected_scenarios = ["baseline", "cost", "delay", "tight"]
 
     t0 = time.time()
-    pub = sqlite3.connect(PUB_DB)
-    tri = sqlite3.connect(TRI_DB)
+    pub = sqlite3.connect(pub_db_path)
+    tri = sqlite3.connect(tri_db_path)
     as_of_row = pub.execute("SELECT as_of FROM metadata").fetchone()
     as_of = as_of_row[0] if as_of_row else datetime.date.today().isoformat()
 
@@ -1114,12 +1141,13 @@ def main():
             if idx % 250 == 0:
                 print(f"Completed {idx}/{len(tasks)} ({time.time() - t0:.1f}s)", flush=True)
 
-    fd, path = tempfile.mkstemp(prefix=".mcts-", dir=OUT_DB.parent)
+    out_db_path.parent.mkdir(parents=True, exist_ok=True)
+    fd, path = tempfile.mkstemp(prefix=".mcts-", dir=out_db_path.parent)
     os.close(fd)
     try:
         if partial_update:
             import shutil
-            shutil.copy2(OUT_DB, path)
+            shutil.copy2(out_db_path, path)
             with sqlite3.connect(path) as db:
                 cols = {r[1] for r in db.execute("PRAGMA table_info(company_mcts)")}
                 if "rights_coverage_json" not in cols:
@@ -1176,12 +1204,12 @@ def main():
                     "INSERT INTO company_mcts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     results,
                 )
-        os.replace(path, OUT_DB)
-        sz_mb = OUT_DB.stat().st_size / (1024 * 1024)
+        os.replace(path, out_db_path)
+        sz_mb = out_db_path.stat().st_size / (1024 * 1024)
         from collections import Counter
         st_counts = Counter(r[4] for r in results)
         mode_label = "Partial updated" if partial_update else "Saved"
-        print(f"{mode_label} {len(results)} {MODEL_VERSION} records to {OUT_DB.name} ({sz_mb:.2f} MB) in {time.time() - t0:.2f}s | statuses: {dict(st_counts)}", flush=True)
+        print(f"{mode_label} {len(results)} {MODEL_VERSION} records to {out_db_path.name} ({sz_mb:.2f} MB) in {time.time() - t0:.2f}s | statuses: {dict(st_counts)}", flush=True)
     finally:
         if os.path.exists(path):
             os.unlink(path)

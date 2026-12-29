@@ -311,7 +311,7 @@ def matches_sponsor_code(ticker: str, strings: list[str]) -> str | None:
     return None
 
 
-def load_reference_data():
+def load_reference_data(pub_db: Path = PUB_DB):
     rights_raw = json.loads(RIGHTS_PATH.read_text()) if RIGHTS_PATH.exists() else {}
     rights_by_ticker: dict[str, list[dict]] = {}
     for entry in rights_raw.get("rights", []):
@@ -330,7 +330,7 @@ def load_reference_data():
     fda_by_ticker: dict[str, set[str]] = {}
     fda_global_owners: dict[str, set[str]] = {}
     company_names: dict[str, str] = {}
-    with sqlite3.connect(PUB_DB) as pub:
+    with sqlite3.connect(pub_db) as pub:
         for t, name in pub.execute("SELECT ticker, name FROM companies"):
             company_names[str(t).lower()] = str(name)
         for t, name, ing, appl_type, pathway in pub.execute(
@@ -786,28 +786,38 @@ def ensure_columns(con: sqlite3.Connection) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=str(TRI_DB))
+    ap.add_argument("--pub-db", default=str(PUB_DB))
     ap.add_argument("--tickers", default="", help="Optional comma-separated tickers")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--batch-size", type=int, default=25)
     ap.add_argument("--audit-only", action="store_true", help="Re-run ownership audit from cached CT.gov v2 JSON without refetching")
+    ap.add_argument("--only-missing", action="store_true", help="Only process rows with NULL/empty ownership_audit_json")
+    ap.add_argument("--strict", action="store_true", help="Fail non-zero without committing if any live CT.gov v2 fetch misses occur")
     args = ap.parse_args()
 
     t0 = time.time()
-    ref_data = load_reference_data()
+    ref_data = load_reference_data(Path(args.pub_db))
     con = sqlite3.connect(args.db)
     ensure_columns(con)
 
+    where_clauses: list[str] = []
+    params: list[str] = []
     if args.tickers.strip():
         tks = [x.strip().lower() for x in args.tickers.split(",") if x.strip()]
         ph = ",".join("?" * len(tks))
-        rows = con.execute(
-            f"SELECT nct, ticker, sponsor, lead_sponsor_class, collaborators_json, org_study_id, arms_json, interventions_detail_json FROM trials WHERE lower(ticker) IN ({ph}) ORDER BY nct",
-            tks,
-        ).fetchall()
-    else:
-        rows = con.execute(
-            "SELECT nct, ticker, sponsor, lead_sponsor_class, collaborators_json, org_study_id, arms_json, interventions_detail_json FROM trials ORDER BY nct"
-        ).fetchall()
+        where_clauses.append(f"lower(ticker) IN ({ph})")
+        params.extend(tks)
+    if args.only_missing:
+        where_clauses.append("(ownership_audit_json IS NULL OR trim(ownership_audit_json) = '')")
+    where_sql = f" WHERE {' AND '.join(where_clauses)}" if where_clauses else ""
+    rows = con.execute(
+        f"SELECT nct, ticker, sponsor, lead_sponsor_class, collaborators_json, org_study_id, arms_json, interventions_detail_json, ownership_audit_json FROM trials{where_sql} ORDER BY nct",
+        params,
+    ).fetchall()
+    if args.only_missing and not rows:
+        con.close()
+        print("Done in 0.0s | total=0 fetch_miss=0 eligible=0 excluded=0 | only-missing: nothing to enrich", flush=True)
+        return 0
 
     meta_by_nct = {r[0]: r for r in rows}
     fetched: dict[str, dict] = {}
@@ -825,7 +835,7 @@ def main() -> int:
     eligible_cnt = 0
     excl_counts: dict[str, int] = {}
     fetch_miss = 0
-    for nct, ticker, sponsor, ls_cls, collab_j, org_id, arms_j, ivd_j in rows:
+    for nct, ticker, sponsor, ls_cls, collab_j, org_id, arms_j, ivd_j, old_oa_j in rows:
         ps = fetched.get(nct)
         if ps is not None:
             sc = ps.get("sponsorCollaboratorsModule", {})
@@ -859,28 +869,40 @@ def main() -> int:
             r = audit["exclusionReason"] or "unknown"
             excl_counts[r] = excl_counts.get(r, 0) + 1
 
-        updates.append((
+        new_vals = (
             lead_cls,
             json.dumps(collabs),
             org_study,
             json.dumps(arms),
             json.dumps(ivs_detail),
             json.dumps(audit),
-            nct,
-        ))
+        )
+        if new_vals != (ls_cls, collab_j, org_id, arms_j, ivd_j, old_oa_j):
+            updates.append((*new_vals, nct))
 
-    con.executemany(
-        """UPDATE trials
-           SET lead_sponsor_class = ?,
-               collaborators_json = ?,
-               org_study_id = ?,
-               arms_json = ?,
-               interventions_detail_json = ?,
-               ownership_audit_json = ?
-           WHERE nct = ?""",
-        updates,
-    )
-    con.commit()
+    if args.strict and not args.audit_only and fetch_miss > 0:
+        import sys
+        con.close()
+        print(
+            f"ERROR: strict ownership enrichment failed with fetch_miss={fetch_miss} of {len(rows)} row(s); database not modified.",
+            file=sys.stderr,
+            flush=True,
+        )
+        return 2
+
+    if updates:
+        con.executemany(
+            """UPDATE trials
+               SET lead_sponsor_class = ?,
+                   collaborators_json = ?,
+                   org_study_id = ?,
+                   arms_json = ?,
+                   interventions_detail_json = ?,
+                   ownership_audit_json = ?
+               WHERE nct = ?""",
+            updates,
+        )
+        con.commit()
     con.close()
     print(
         f"Done in {time.time() - t0:.1f}s | total={len(rows)} fetch_miss={fetch_miss} eligible={eligible_cnt} excluded={len(rows)-eligible_cnt} | reasons={excl_counts}",

@@ -421,3 +421,16 @@
 - **全库重算统计（`p0-v4`）**：`total=2,112` 项试验中，`verified_economic_rights=22`（6 个唯一资产）、`verified_asset_association=801`、`inferred_sponsor_association=83`、`unknown_economic_rights=1,068`、`excluded_non_sponsor=138`、`default_excluded=2,090`；活跃非 PK 覆盖率 `22/1,886 = 1.17%`；`company_mcts` 基线：`completed=4`（`JNJ`, `BMY`, `MRK`, `MRNA`）、`unverified_pipeline_rights=305`、`no_active_programs=230`。
 - **验证结果**：`npx next typegen && npm run check` `0` 错误；TS 测试 **`89/89`** PASS；`.venv/bin/python -m pytest -q tests/` **`46/46`** PASS；`verify_ledger_parity.py` **`5/5`** PASS；`verify_ownership_parity.py` **`2,149/2,149`（`0` 差异）** PASS；`npm run build` PASS；`git diff --check` PASS。
 - **报告产物**：`reports/SEEBIO_Round_4_2_Ownership_Report.md`、`reports/round_4_2_summary.json`、`reports/pipeline_ownership_audit.csv`。
+
+
+## 2026-12-29 America/Toronto · Round 4.3 Refresh Reliability, BMY/MRK Diagnostic & Round 4 Closure (`p0-v4`)
+
+- **工作分支 / PR**：`fix/second-review-r01-r12` @ `/Users/tommy123/Documents/ChatGPT/SEEBio-r2-review`（PR #1，未合并 `main`，未部署生产，主仓库与 Codex 7 个未提交文件全程未动）。
+- **收尾政策**：FINAL SCOPE FREEZE — Round 4.3 为 Round 4 最终开发迭代（无 Round 4.4 / 4.5）。
+- **核心改动**：
+  1. **R4.3-01 (P0 · 17 列 Schema 兼容与 UPSERT)**：重构 [refresh-trials.py](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r2-review/scripts/refresh-trials.py) 移除两处位置参数 11 列 `INSERT OR REPLACE`，改为显式 17 列 `ON CONFLICT(nct) DO UPDATE` + NULL 安全 `IS` 变更检测：未变化行保留 6 列权益字段，变化行重置为 `NULL` 强制重审，兼容 11 列历史库迁移，入库前确定性去重。
+  2. **R4.3-02 (P0 · 原子暂存刷新与版本锁)**：暂存副本上先完成 `--only-missing --strict` 与 `--audit-only`（`check=True`）再做 `PRAGMA quick_check`、17 列校验、权益门禁与同步 `mcts.sqlite` 版本锁（`p0-v4`），发布前备份至 `database/.backups/`，发布失败自动回滚并写结构化 JSON 日志至 `database/.refresh-logs/`；`enrich-trials-ownership.py` 新增 `--only-missing`/`--strict`/`--pub-db` 且跳过无变更行写入；`precompute-mcts.py` 新增 `--tri-db`/`--pub-db`/`--out-db`/`--strict-version` 禁止混合版本更新；`.github/workflows/refresh.yml` 同步暂存与提交 `mcts.sqlite`；`.gitignore` 忽略备份与日志目录。
+  3. **真实隔离刷新额外修复**：实测发现 Teva 在 CT.gov 的在研发起主体名称已变更为 `Teva Branded Pharmaceutical Products R&D LLC`，且旧 `fetch_sponsor` 未优先拉取活跃试验，导致增量刷新误删全部 9 项活跃试验；已修正 `SPONSORS["teva"]`、`EXTRA_ALIASES["teva"]` 与 `fetch_sponsor`（优先跨别名拉取活跃试验再补全历史），二次实测保留全部活跃试验并捕获 1 项新增 `NOT_YET_RECRUITING` 试验，重复执行 `added=0, updated=0, deleted=0`（逻辑行哈希一致）。
+  4. **R4.3-04 (`BMY`/`MRK` 模型诊断 · 未改模型)**：两者均为 1 个已验证 NSCLC 3 期 `Oncology` 原型项目、`PoS=49.28%`、`0.5/0.5` 分成、非受限研发预算（`$4,308.3M` vs `$4,297.5M` vs 最大花费 `$245.5M`）及固定种子 `42`，故输出完全一致（`$944,515,041.99`）；观察到跨情景树搜索与评估共享 `rng` 导致抽样波动，列为 Backlog，不修改参数。
+- **验证结果**：`npx next typegen && npm run check` `0` 错误；TS 测试 **`89/89`** PASS；`.venv/bin/python -m pytest -q tests/` **`59/59`** PASS（含新增 13 项 R4.3 回归测试）；`verify_ledger_parity.py` **`5/5`** PASS；`verify_ownership_parity.py` **`2,149/2,149`（`0` 差异）** PASS；`npm run build` PASS；`git diff --check` PASS。
+- **报告产物**：`reports/SEEBIO_Round_4_3_Refresh_Report.md`、`reports/refresh_regression_summary.json`、`reports/SEEBIO_Round_4_Release_Readiness.md`（结论：**GO — Round 4 CLOSED，待用户批准合并上线**）。

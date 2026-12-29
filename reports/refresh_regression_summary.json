@@ -1,0 +1,273 @@
+{
+  "round": "4.3",
+  "closurePolicy": "FINAL_SCOPE_FREEZE \u2014 No Round 4.4 or 4.5",
+  "modelVersion": "p0-v4",
+  "schemaCompatibility": {
+    "legacyColumnsSupported": 11,
+    "currentColumns": 17,
+    "strategy": "Explicit 17-column UPSERT with NULL-safe IS change detection; unchanged rows preserve ownership columns; changed rows reset all 6 ownership columns to NULL for mandatory re-enrichment.",
+    "positionalInsertsRemaining": 0
+  },
+  "atomicRefresh": {
+    "stagingTrialsDb": true,
+    "stagingOwnershipEnrichmentBeforeReplace": true,
+    "subprocessCheckTrue": true,
+    "strictMissingFetchAbort": true,
+    "synchronizedMctsStagingAndVersionLock": true,
+    "recoverableBackupSnapshots": true,
+    "midPublishRollbackVerified": true,
+    "structuredJsonLogs": true,
+    "ciWorkflowSyncsMcts": true
+  },
+  "regressionTests": [
+    "test_legacy_11_column_database_migration_and_refresh",
+    "test_current_17_column_database_preserves_unchanged_ownership",
+    "test_successful_full_refresh_with_mcts_version_sync",
+    "test_successful_incremental_refresh_isolates_other_tickers",
+    "test_existing_record_update_invalidates_stale_audit_and_reverifies",
+    "test_new_trial_insertion_and_deleted_trial_pruning",
+    "test_duplicate_trial_in_upstream_payload_deduplicated",
+    "test_upstream_timeout_aborts_and_preserves_live_db",
+    "test_empty_upstream_response_aborts_and_preserves_live_db",
+    "test_ownership_enrichment_failure_aborts_before_publish",
+    "test_interrupted_refresh_and_mid_publish_mcts_failure_rollback",
+    "test_failed_validation_rollback_corrupt_audit_and_version_mismatch",
+    "test_repeated_refresh_idempotency_zero_diff_and_zero_refetch"
+  ],
+  "liveIsolatedRefreshEvidence": {
+    "worktreeTrialsSha256Unchanged": true,
+    "worktreeMctsSha256Unchanged": true,
+    "worktreeTrialsSha256": "cfee150f0f3e699ae2a06147bb9be07028f04f90307cf24a3b8cf57140a35503",
+    "worktreeMctsSha256": "d633a879761c58ce91b1847856f73ea845345ab5f7c26b6d50e246b49fdba8fa",
+    "preTotalTrials": 2112,
+    "preTevaStatuses": {
+      "ACTIVE_NOT_RECRUITING": 4,
+      "COMPLETED": 14,
+      "NOT_YET_RECRUITING": 1,
+      "RECRUITING": 4,
+      "TERMINATED": 7
+    },
+    "postTevaStatuses": {
+      "ACTIVE_NOT_RECRUITING": 4,
+      "COMPLETED": 15,
+      "NOT_YET_RECRUITING": 2,
+      "RECRUITING": 4,
+      "TERMINATED": 5
+    },
+    "liveRun1": {
+      "status": "ok",
+      "diff": {
+        "added": 6,
+        "updated": 2,
+        "unchanged": 22,
+        "deleted": 6,
+        "duplicatesDropped": 0
+      },
+      "trialsValidation": {
+        "totalTrials": 2112,
+        "columns": 17,
+        "eligibleTrials": 22,
+        "missingAudit": 0,
+        "quickCheck": "ok"
+      },
+      "mctsValidation": {
+        "totalRows": 2688,
+        "modelVersion": "p0-v4",
+        "quickCheck": "ok"
+      },
+      "backupsExist": true,
+      "tevaBaselineAfter": {
+        "modelVersion": "p0-v4",
+        "modelStatus": "unverified_pipeline_rights",
+        "mctsMeanUsd": null,
+        "rightsCoverage": {
+          "totalActiveNonPkTrials": 9,
+          "verifiedEconomicRightsTrials": 0,
+          "verifiedAssetAssociationTrials": 9,
+          "inferredSponsorAssociationTrials": 0,
+          "unknownEconomicRightsTrials": 0,
+          "excludedComparatorOrThirdPartyTrials": 0,
+          "includedUniquePrograms": 0,
+          "valuationCoveragePct": 0.0,
+          "sponsorAssociatedUnverifiedTrials": 9,
+          "exclusionDisclosure": "Excluded assets lack verified economic-rights evidence; exclusion does not imply zero asset value."
+        }
+      }
+    },
+    "liveRun2Idempotency": {
+      "status": "ok",
+      "diff": {
+        "added": 0,
+        "updated": 0,
+        "unchanged": 30,
+        "deleted": 0,
+        "duplicatesDropped": 0
+      },
+      "logicalRowHashUnchanged": true,
+      "binaryShaUnchanged": false
+    },
+    "liveFailureRecovery": {
+      "errorCaught": "Command '['enrich-trials-ownership.py']' returned non-zero exit status 2.",
+      "trialsShaUnchanged": true,
+      "mctsShaUnchanged": true,
+      "failureLog": {
+        "status": "failed",
+        "timestamp": "20261229T095239_732968Z",
+        "stage": "enrich_ownership_missing",
+        "errorType": "CalledProcessError",
+        "errorMessage": "Command '['enrich-trials-ownership.py']' returned non-zero exit status 2.",
+        "mode": "incremental",
+        "tickers": [
+          "teva"
+        ],
+        "rolledBackTrials": false,
+        "backups": {
+          "trials": null,
+          "mcts": null
+        },
+        "liveChecksums": {
+          "trialsSha256": "07697c2b5419cc84a30c9496f85857fa4a6877ace5a424875d674c390931042b",
+          "mctsSha256": "eb52afe1c7352137618ee13471e442f5097929e53f710d2465059c5c64106811"
+        }
+      }
+    }
+  },
+  "extraRealWorldBugFixed": "Live isolated TEVA refresh revealed two incremental-refresh bugs: (1) fetch_sponsor sorted solely by LastUpdatePostDate without prioritizing ACTIVE_STATUSES, and (2) Teva legal sponsor entity changed to 'Teva Branded Pharmaceutical Products R&D LLC' while SPONSORS['teva'] still referenced '..., Inc.' \u2014 causing incremental refresh to drop all 9 active TEVA trials and flip TEVA to no_active_programs. Fixed fetch_sponsor to fetch active studies first across SPONSORS + EXTRA_ALIASES.",
+  "bmyMrkModelDiagnostic": {
+    "bmyMctsMeanUsd": 944515041.9919401,
+    "mrkMctsMeanUsd": 944515041.9919401,
+    "exactBitwiseEqual": true,
+    "cause": "Genuine identical model inputs combined with non-binding R&D cash budgets and deterministic per-company RNG seed (42).",
+    "comparison": {
+      "verifiedUniquePrograms": {
+        "BMY": 1,
+        "MRK": 1
+      },
+      "leadTrial": {
+        "BMY": "NCT07361510 (Pumitamig, NSCLC)",
+        "MRK": "NCT06623422 (Intismeran autogene, NSCLC)"
+      },
+      "indicationArchetype": {
+        "BMY": "Oncology",
+        "MRK": "Oncology"
+      },
+      "stage": {
+        "BMY": "Phase 3 (stage=2)",
+        "MRK": "Phase 3 (stage=2)"
+      },
+      "cumulativePosPct": {
+        "BMY": 49.28,
+        "MRK": 49.28
+      },
+      "economicShare": {
+        "BMY": 0.5,
+        "MRK": 0.5
+      },
+      "costShare": {
+        "BMY": 0.5,
+        "MRK": 0.5
+      },
+      "peakSalesUsd": {
+        "BMY": 1559250000.0,
+        "MRK": 1559250000.0
+      },
+      "stageCostUsdAfterShare": {
+        "BMY": [
+          14000000.0,
+          37500000.0,
+          105000000.0,
+          12500000.0
+        ],
+        "MRK": [
+          14000000.0,
+          37500000.0,
+          105000000.0,
+          12500000.0
+        ]
+      },
+      "stageDurationQ": {
+        "BMY": [
+          4,
+          6,
+          9,
+          4
+        ],
+        "MRK": [
+          4,
+          6,
+          9,
+          4
+        ]
+      },
+      "launchPvUsd": {
+        "BMY": 3358234707.29,
+        "MRK": 3358234707.29
+      },
+      "analyticRnpvUsd": {
+        "BMY": 1103454052.61,
+        "MRK": 1103454052.61
+      },
+      "rdCashBudgetUsdBaseline": {
+        "BMY": 4308300000.0,
+        "MRK": 4297500000.0
+      },
+      "rdCashBudgetUsdTight": {
+        "BMY": 2154150000.0,
+        "MRK": 2148750000.0
+      },
+      "maxPossibleSpendUsd": 245500000.0,
+      "cashConstraintBinding": false,
+      "cashDepletionRatePct": 0.0,
+      "rngSeed": 42
+    },
+    "additionalDiagnosticObservation": "Under 1-program Oncology with non-binding cash, baseline MCTS mean ($944.52M \u00b1 $75.93M 95% CI, SE=$38.74M) is lower than cost ($1,013.97M \u00b1 $76.00M) and delay ($1,015.68M \u00b1 $72.52M) solely due to Monte Carlo sampling variance (all three 95% CIs overlap the theoretical static-minus-overhead values: $1,012.82M baseline, $974.10M cost, $956.59M delay) because tree expansion consumes a variable number of draws from the same rng instance before evaluation paths run. No model or seed changes were made (diagnostic only; logged under Future Improvement / Backlog).",
+    "modelModified": false
+  },
+  "verificationSuite": {
+    "typecheckErrors": 0,
+    "tsTestsPassed": 89,
+    "tsTestsTotal": 89,
+    "pytestPassed": 59,
+    "pytestTotal": 59,
+    "ledgerParityPassed": 5,
+    "ownershipParityChecked": 2149,
+    "ownershipParityDiscrepancies": 0,
+    "nextBuild": "PASS",
+    "gitDiffCheck": "PASS"
+  },
+  "releaseGate": {
+    "verdict": "GO \u2014 Round 4 CLOSED (Pending Final User Approval to Merge & Deploy)",
+    "releaseBlockers": 0,
+    "postReleaseHotfixes": [
+      {
+        "id": "codex-5082589847",
+        "severity": "P2",
+        "path": "scripts/enrich-sec-companyfacts.py:416",
+        "summary": "Non-disjoint convertible/broad LT debt aggregate check can conservatively mark valid debt as partial_component_only (false suppression, never overstates valuation)."
+      }
+    ],
+    "futureBacklog": [
+      {
+        "id": "codex-5082589839",
+        "summary": "Unify canonical aliases across non-registry FDA vs compound-code paths for clinical/CSV display (excluded from default MCTS in p0-v4)."
+      },
+      {
+        "id": "r4.3-rng-decoupling",
+        "summary": "Decouple MCTS tree-search RNG stream from evaluation Monte Carlo RNG stream for tighter cross-scenario comparisons."
+      },
+      {
+        "id": "rights-coverage-expansion",
+        "summary": "Expand primary SEC-verified economic rights coverage beyond 1.17% without relaxing evidence standards."
+      },
+      {
+        "id": "round-5-ux",
+        "summary": "Round 5: UI/UX, Information Architecture, and Zero-Tutorial Usability."
+      }
+    ]
+  },
+  "preview": {
+    "status": "PENDING_PUSH",
+    "commitSha": null,
+    "previewUrl": null
+  }
+}
