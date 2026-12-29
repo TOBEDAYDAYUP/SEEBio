@@ -19,6 +19,10 @@
   gap: 20px;
   flex-wrap: wrap;
 }
+.header > div {
+  min-width: 0;
+  max-width: 100%;
+}
 .headerMeta {
   display: flex;
   align-items: center;
@@ -50,6 +54,9 @@
   font-weight: 650;
   letter-spacing: -0.025em;
   line-height: 1.12;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 .header a {
   font-size: 0.82rem;
@@ -187,14 +194,18 @@
     flex-wrap: wrap;
     gap: 12px;
   }
+  .header h1 {
+    font-size: clamp(1.45rem, 6.2vw, 1.85rem);
+  }
   .metrics {
-    gap: 6px;
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
   .metrics > a {
-    padding: 11px 8px;
+    padding: 12px 14px;
   }
   .metrics span {
-    font-size: 0.76rem;
+    font-size: 0.78rem;
   }
 }
 

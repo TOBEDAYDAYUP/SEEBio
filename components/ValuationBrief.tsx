@@ -568,7 +568,7 @@ export function ValuationBrief({
             {allowStaleCash && isCashStale ? " · STALE CASH OVERRIDE ACTIVE" : ""}
           </p>
         </div>
-        <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+        <div className="vb-head-actions">
           <button
             type="button"
             className="secondary small"
@@ -581,13 +581,7 @@ export function ValuationBrief({
       </div>
 
       {/* 1. CASH RUNWAY */}
-      <div
-        style={{
-          border: "1px solid var(--line)",
-          borderRadius: "12px",
-          padding: "14px",
-        }}
-      >
+      <div className="vb-card">
         <div className="section-title" style={{ margin: "0 0 10px" }}>
           <h3 style={{ margin: 0, fontSize: "14px" }}>
             1. Cash Runway &amp; Burn Rate
@@ -670,8 +664,8 @@ export function ValuationBrief({
             </small>
           </div>
         </div>
-        <div className="toolbar" style={{ marginBottom: 0, fontSize: "12.5px" }}>
-          <label style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+        <div className="vb-controls">
+          <label className="vb-check">
             <input
               type="checkbox"
               checked={includeSti}
@@ -681,13 +675,12 @@ export function ValuationBrief({
             Include Short-Term Investments (
             {fin?.shortTermInvUsd ? usd(fin.shortTermInvUsd) : "N/A"})
           </label>
-          <label>
+          <label className="vb-control-inline">
             Restricted cash ($M)
             <input
               type="number"
               min="0"
               step="1"
-              style={{ width: "90px" }}
               placeholder={
                 fin?.cashBasis === "unrestricted_reported"
                   ? "0 (excl.)"
@@ -699,13 +692,12 @@ export function ValuationBrief({
               onChange={(e) => setRestrictedOverrideStr(e.target.value)}
             />
           </label>
-          <label>
+          <label className="vb-control-inline">
             Completed post-period financing ($M)
             <input
               type="number"
               min="0"
               step="1"
-              style={{ width: "90px" }}
               placeholder="0"
               value={completedFinancingStr}
               onChange={(e) => setCompletedFinancingStr(e.target.value)}
@@ -715,13 +707,7 @@ export function ValuationBrief({
       </div>
 
       {/* 2. FINANCING & DILUTION */}
-      <div
-        style={{
-          border: "1px solid var(--line)",
-          borderRadius: "12px",
-          padding: "14px",
-        }}
-      >
+      <div className="vb-card">
         <div className="section-title" style={{ margin: "0 0 10px" }}>
           <h3 style={{ margin: 0, fontSize: "14px" }}>
             2. Financing &amp; Dilution Scenario
@@ -730,15 +716,8 @@ export function ValuationBrief({
             Save Scenario Snapshot
           </button>
         </div>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
-            gap: "10px",
-            marginBottom: "10px",
-          }}
-        >
-          <label style={{ fontSize: "12px", display: "grid", gap: "4px" }}>
+        <div className="vb-form-grid">
+          <label className="vb-field">
             Instrument
             <select
               value={instrument}
@@ -751,7 +730,7 @@ export function ValuationBrief({
               <option value="convertible">Convertible Note</option>
             </select>
           </label>
-          <label style={{ fontSize: "12px", display: "grid", gap: "4px" }}>
+          <label className="vb-field">
             Planned raise ($M)
             <input
               type="number"
@@ -761,7 +740,7 @@ export function ValuationBrief({
               onChange={(e) => setRaiseM(Math.max(0, Number(e.target.value) || 0))}
             />
           </label>
-          <label style={{ fontSize: "12px", display: "grid", gap: "4px" }}>
+          <label className="vb-field">
             Ref. share price ($)
             <input
               type="number"
@@ -774,7 +753,7 @@ export function ValuationBrief({
             />
           </label>
           {instrument === "convertible" ? (
-            <label style={{ fontSize: "12px", display: "grid", gap: "4px" }}>
+            <label className="vb-field">
               Conversion premium (%)
               <input
                 type="number"
@@ -790,7 +769,7 @@ export function ValuationBrief({
               />
             </label>
           ) : (
-            <label style={{ fontSize: "12px", display: "grid", gap: "4px" }}>
+            <label className="vb-field">
               Offering discount (%)
               <input
                 type="number"
@@ -806,7 +785,7 @@ export function ValuationBrief({
               />
             </label>
           )}
-          <label style={{ fontSize: "12px", display: "grid", gap: "4px" }}>
+          <label className="vb-field">
             Fees (%)
             <input
               type="number"
@@ -819,9 +798,9 @@ export function ValuationBrief({
               }
             />
           </label>
-          <label style={{ fontSize: "12px", display: "grid", gap: "4px" }}>
+          <label className="vb-field vb-field-pair">
             Shelf capacity / avail. ($M)
-            <div style={{ display: "flex", gap: "4px" }}>
+            <div className="vb-pair">
               <input
                 type="number"
                 min="0"
@@ -842,9 +821,9 @@ export function ValuationBrief({
               />
             </div>
           </label>
-          <label style={{ fontSize: "12px", display: "grid", gap: "4px" }}>
+          <label className="vb-field vb-field-pair">
             Trial delay (mo) / cost (+%)
-            <div style={{ display: "flex", gap: "4px" }}>
+            <div className="vb-pair">
               <input
                 type="number"
                 min="0"
@@ -962,13 +941,7 @@ export function ValuationBrief({
       </div>
 
       {/* 3. PER-SHARE EQUITY BRIDGE */}
-      <div
-        style={{
-          border: "1px solid var(--line)",
-          borderRadius: "12px",
-          padding: "14px",
-        }}
-      >
+      <div className="vb-card">
         <div className="section-title" style={{ margin: "0 0 10px" }}>
           <h3 style={{ margin: 0, fontSize: "14px" }}>
             3. Per-Share Equity Bridge (Scenario Valuation)
@@ -1142,14 +1115,13 @@ export function ValuationBrief({
               ).
             </p>
           )}
-        <div className="toolbar" style={{ marginBottom: 0, fontSize: "12px" }}>
-          <label>
+        <div className="vb-controls">
+          <label className="vb-control-inline">
             Debt override ($M)
-            <div style={{ display: "flex", gap: "4px" }}>
+            <span className="vb-inline-group">
               <input
                 type="number"
                 min="0"
-                style={{ width: "110px" }}
                 placeholder={
                   debtRes.eligibility === "stale_excluded" && debtRes.historicalDebtUsd !== null
                     ? `Stale (${(debtRes.historicalDebtUsd / 1e6).toFixed(1)})`
@@ -1171,20 +1143,19 @@ export function ValuationBrief({
                   Clear
                 </button>
               )}
-            </div>
+            </span>
           </label>
-          <label>
+          <label className="vb-control-inline">
             Unallocated HQ ($M, assumption)
             <input
               type="number"
               min="0"
-              style={{ width: "96px" }}
               placeholder="0"
               value={hqOverrideStr}
               onChange={(e) => setHqOverrideStr(e.target.value)}
             />
           </label>
-          <label style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+          <label className="vb-check">
             <input
               type="checkbox"
               checked={currencyMismatch}
@@ -1192,7 +1163,7 @@ export function ValuationBrief({
             />
             Currency mismatch
           </label>
-          <label style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+          <label className="vb-check">
             <input
               type="checkbox"
               checked={rightsUnverified}
@@ -1201,7 +1172,7 @@ export function ValuationBrief({
             Commercialization rights unverified
           </label>
           {fin?.sharesKind === "CommonOutstanding" && (
-            <label style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <label className="vb-check">
               <input
                 type="checkbox"
                 checked={allowBasicSharesAsProxy}

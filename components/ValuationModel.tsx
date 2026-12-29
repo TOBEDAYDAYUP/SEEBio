@@ -1013,15 +1013,17 @@ function ValuationResults({
                                 style={{
                                   display: "grid",
                                   gridTemplateColumns:
-                                    "repeat(auto-fit, minmax(180px, 1fr))",
+                                    "repeat(auto-fit, minmax(min(100%, 175px), 1fr))",
                                   gap: "12px",
                                   marginBottom: "16px",
+                                  minWidth: 0,
                                 }}
                               >
                                 <label
                                   style={{
                                     display: "grid",
                                     gap: "5px",
+                                    minWidth: 0,
                                     fontSize: "12px",
                                     color: "var(--muted)",
                                   }}
@@ -1040,6 +1042,7 @@ function ValuationResults({
                                   style={{
                                     display: "grid",
                                     gap: "5px",
+                                    minWidth: 0,
                                     fontSize: "12px",
                                     color: "var(--muted)",
                                   }}
@@ -1060,6 +1063,7 @@ function ValuationResults({
                                   style={{
                                     display: "grid",
                                     gap: "5px",
+                                    minWidth: 0,
                                     fontSize: "12px",
                                     color: "var(--muted)",
                                   }}
@@ -1078,6 +1082,7 @@ function ValuationResults({
                                   style={{
                                     display: "grid",
                                     gap: "5px",
+                                    minWidth: 0,
                                     fontSize: "12px",
                                     color: "var(--muted)",
                                   }}
@@ -1098,6 +1103,7 @@ function ValuationResults({
                                   style={{
                                     display: "grid",
                                     gap: "5px",
+                                    minWidth: 0,
                                     fontSize: "12px",
                                     color: "var(--muted)",
                                   }}
@@ -1117,6 +1123,7 @@ function ValuationResults({
                                   style={{
                                     display: "grid",
                                     gap: "5px",
+                                    minWidth: 0,
                                     fontSize: "12px",
                                     color: "var(--muted)",
                                   }}
