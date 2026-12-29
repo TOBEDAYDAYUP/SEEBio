@@ -1,6 +1,6 @@
 "use client";
-import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import type { Coverage, RegistryTrial } from "../lib/coverage-types";
 import type { PublicCompany, PublicDrug } from "../lib/public-types";
 import {
@@ -55,7 +55,9 @@ export function PublicRecords({
   view: string;
 }) {
   const router = useRouter();
-  const [q, set] = useState(""),
+  const qs = useSearchParams();
+  const initialQuery = qs?.get("q") || "";
+  const [q, set] = useState(initialQuery),
     [horizon, setHorizon] = useState<HorizonFilter>("all"),
     [catFilter, setCatFilter] = useState<CatalystDateKind | "all">("all"),
     [phaseFilter, setPhaseFilter] = useState("all"),
@@ -71,6 +73,12 @@ export function PublicRecords({
       company: PublicCompany;
       drug: PublicDrug;
     } | null>(null);
+  useEffect(() => {
+    if (initialQuery) {
+      set(initialQuery);
+      setPage(0);
+    }
+  }, [initialQuery]);
   const catalysts = useMemo(
     () => (view === "catalysts" ? buildCatalystTimeline(data) : []),
     [data, view],

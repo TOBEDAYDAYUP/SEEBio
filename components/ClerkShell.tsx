@@ -7,6 +7,7 @@ import {
   BillingEnabled,
 } from "./WorkspaceSync";
 import {
+  createContext,
   useContext,
   useEffect,
   useMemo,
@@ -31,6 +32,82 @@ import {
 const publishableKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || "";
 export const CLERK_ENABLED = Boolean(publishableKey);
 
+export type AccountSummary = {
+  clerkEnabled: boolean;
+  isLoaded: boolean;
+  isSignedIn: boolean;
+  firstName: string | null;
+  fullName: string | null;
+  initials: string;
+  email: string | null;
+  planLabel: "Pro" | "Free" | null;
+  openUserProfile: () => void;
+  signOut: (redirectUrl?: string) => void;
+};
+
+const GUEST_SUMMARY: AccountSummary = {
+  clerkEnabled: false,
+  isLoaded: true,
+  isSignedIn: false,
+  firstName: null,
+  fullName: null,
+  initials: "G",
+  email: null,
+  planLabel: null,
+  openUserProfile: () => {},
+  signOut: () => {},
+};
+
+const AccountSummaryContext = createContext<AccountSummary>(GUEST_SUMMARY);
+
+export function useAccountSummary(): AccountSummary {
+  return useContext(AccountSummaryContext);
+}
+
+function ClerkAccountSummaryBridge({ children }: { children: ReactNode }) {
+  const { isLoaded, isSignedIn, user } = useUser();
+  const { openUserProfile, signOut } = useClerk();
+  const value = useMemo<AccountSummary>(() => {
+    if (!isLoaded) {
+      return { ...GUEST_SUMMARY, clerkEnabled: true, isLoaded: false };
+    }
+    if (!isSignedIn || !user) {
+      return { ...GUEST_SUMMARY, clerkEnabled: true, isLoaded: true };
+    }
+    const email = user.primaryEmailAddress?.emailAddress || null;
+    const firstName = user.firstName || null;
+    const fullName =
+      user.fullName ||
+      [user.firstName, user.lastName].filter(Boolean).join(" ").trim() ||
+      firstName ||
+      (email ? email.split("@")[0] : null) ||
+      "Account";
+    const parts = fullName.trim().split(/\s+/).filter(Boolean);
+    const initials =
+      parts.length >= 2
+        ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+        : (fullName.slice(0, 2) || "AC").toUpperCase();
+    return {
+      clerkEnabled: true,
+      isLoaded: true,
+      isSignedIn: true,
+      firstName: firstName || parts[0] || null,
+      fullName,
+      initials,
+      email,
+      planLabel: user.publicMetadata?.plan === "pro" ? "Pro" : "Free",
+      openUserProfile: () => openUserProfile(),
+      signOut: (redirectUrl = "/workspace") => void signOut({ redirectUrl }),
+    };
+  }, [isLoaded, isSignedIn, user, openUserProfile, signOut]);
+
+  return (
+    <AccountSummaryContext.Provider value={value}>
+      {children}
+    </AccountSummaryContext.Provider>
+  );
+}
+
 export function AuthProvider({
   children,
   billing,
@@ -53,7 +130,9 @@ export function AuthProvider({
       signUpFallbackRedirectUrl="/workspace"
     >
       <BillingEnabled.Provider value={billing}>
-        <WorkspaceSync>{children}</WorkspaceSync>
+        <ClerkAccountSummaryBridge>
+          <WorkspaceSync>{children}</WorkspaceSync>
+        </ClerkAccountSummaryBridge>
       </BillingEnabled.Provider>
     </ClerkProvider>
   );

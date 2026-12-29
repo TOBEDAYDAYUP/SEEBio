@@ -2,32 +2,38 @@
    Day tokens reuse the same semantic roles across the public site and workspace. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --canvas: #f7f9fa;
+  --canvas: #f8f8f5;
   --surface: #ffffff;
-  --secondary-surface: #f1f5f7;
+  --secondary-surface: #f2f2ed;
   --input-surface: #ffffff;
-  --hover-surface: #e8eef1;
-  --hero-surface: #f5f9f8;
-  --hero-tint: #d8f0e7;
+  --hover-surface: #efefe9;
+  --hero-surface: #f5f7f3;
+  --hero-tint: #dce9e1;
   --preview-surface: #ffffff;
-  --preview-shadow: rgba(15, 23, 42, 0.08);
-  --active-surface: #e3f4ee;
-  --track: #e5ecef;
-  --rule: #e2e8ec;
-  --control-stroke: #cbd5dc;
-  --accent-stroke: #8cc9b7;
-  --text: #0f172a;
-  --secondary-text: #334155;
-  --quiet-text: #64748b;
-  --accent-ink: #0a6c55;
-  --accent-mark: #0d8a6d;
-  --button-surface: #0b6e58;
+  --preview-shadow: rgba(32, 33, 31, 0.08);
+  --active-surface: #e5ede8;
+  --track: #eaebe5;
+  --rule: #e9eae5;
+  --control-stroke: #dcded7;
+  --accent-stroke: #b9cfc3;
+  --text: #20211f;
+  --secondary-text: #5a5c57;
+  --quiet-text: #787974;
+  --sage: #789c89;
+  --forest: #245b45;
+  --accent-ink: #245b45;
+  --accent-mark: #789c89;
+  --button-surface: #245b45;
   --button-ink: #ffffff;
-  --button-hover: #085644;
-  --negative-ink: #dc2626;
+  --button-hover: #1b4735;
+  --positive-ink: #245b45;
+  --negative-ink: #b84a39;
+  --spark-up: #4e825e;
+  --spark-down: #bd5848;
+  --mol-stroke: #8ea99b;
   --card-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 1px 3px rgba(15, 23, 42, 0.02);
+    0 1px 2px rgba(32, 33, 31, 0.04),
+    0 1px 3px rgba(32, 33, 31, 0.02);
 }
 
 :root[data-theme="light"]

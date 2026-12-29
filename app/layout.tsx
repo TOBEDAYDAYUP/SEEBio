@@ -1,7 +1,20 @@
+import { Inter, Newsreader } from "next/font/google";
 import "./globals.css";
 import "./theme.css";
 import { AuthProvider } from "../components/ClerkShell";
 import { ThemeProvider } from "../components/Theme";
+
+const serif = Newsreader({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-serif",
+  display: "swap",
+});
+const sans = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 // Apply the preference before first paint, including on statically generated pages.
 const initialTheme = `(()=>{let mode="system";try{mode=localStorage.getItem("seebio-theme")}catch{}document.documentElement.dataset.theme=mode==="dark"||mode==="light"?mode:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})();`;
@@ -20,7 +33,11 @@ export const metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${serif.variable} ${sans.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: initialTheme }} />
       </head>

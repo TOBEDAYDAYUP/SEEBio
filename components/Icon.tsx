@@ -1,4 +1,14 @@
 const paths: Record<string, string> = {
+  home: "M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4.25v-5.25h-4.5v5.25H5.5A1.5 1.5 0 0 1 4 19z",
+  companiesBar:
+    "M5 20V11.5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1V20 M10.25 20V5.5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1V20 M15.5 20V13.5a1 1 0 0 1 1-1H19a1 1 0 0 1 1 1V20 M3.5 20h17",
+  help: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.6 9.3a2.45 2.45 0 0 1 4.75.8c0 1.6-2.35 2.1-2.35 3.4 M12 16.7h.01",
+  bell: "M6 9.5a6 6 0 0 1 12 0c0 5 1.8 6.5 2.2 7H3.8c.4-.5 2.2-2 2.2-7z M10 19.5a2.1 2.1 0 0 0 4 0",
+  chevronsLeft: "m11.5 7-5 5 5 5 M17.5 7l-5 5 5 5",
+  chevronsRight: "m6.5 7 5 5-5 5 M12.5 7l5 5-5 5",
+  chevronDown: "m6.5 9.5 5.5 5 5.5-5",
+  arrowUpRight: "M7 17 17 7 M8.5 7H17v8.5",
+  plus: "M12 5v14 M5 12h14",
   overview: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
   companies:
     "M3 21h18 M5 21V7l9-4v18 M14 10h5v11 M8 9v1m3-2v1m-3 4v1m3-2v1m-3 4v1m3-2v1",

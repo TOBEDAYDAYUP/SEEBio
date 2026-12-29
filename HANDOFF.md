@@ -72,3 +72,22 @@ https://seebio.vercel.app 生产 dpl_GnFvSAdJaLpamA7g7jJPgwz9d1RA 由本地文�
 2026-12-19 16:06 Toronto · M6 数据已上线 dpl_DwRpu47pakzyQJHj5jjChq82sgzY。GitHub 853811c 的自动发布因作者未关联被拦，改用已授权 Vercel 直接部署，生产 API、390/1440 验证通过。定时刷新工作流加发布状态检查，首次定时推送仍待验证。专属云同步待确认。
 
 2026-12-19 18:23 Toronto · M6 续验。GitHub main f0b7c03 对应生产 READY；正式快照 670 家、FDA 3931、试验 2050。云端价格 50553053469 通过，无新行，SCNI 缺失。FDA 50552978994 云端 404，本机 scripts/refresh-local.py fda 验证通过，默认只检查，--publish 才推送。尚未安装 Mac 定时任务，未创建 Supabase。下一次有新行情须核实机器人发布。
+
+## 2026-12-29 Toronto · Round 5.1 (Home, Navigation & Global Search Redesign — PR Review Pending)
+- **分支 / Worktree**：`feature/round-5-1-home-navigation` @ `/Users/tommy123/Documents/ChatGPT/SEEBio-r5-1`（基于生产基线 `d0cd098972ab40825f3aa05780fca97086b049cf`）。**未合并 `main`、未部署生产、未启动 Round 5.2**。
+- **核心改动**：按已批准视觉参考重构设计令牌（Light `#F8F8F5/#FFFFFF/#20211F/#787974/#E9EAE5/#789C89/#245B45`，Dark 暖石墨 `#161715/#1E201D/#2B2D28`）、Google Fonts（`Newsreader` + `Inter`）、可折叠左侧栏（`244px ↔ 68px`，5 主导航 + 3 底部项 + 账户弹窗保留全部二级研究模块入口 + 移动端抽屉）、全新 `/workspace` Home（动态时间/用户问候与轻量合法化学结构 `MolecularArt`、Hero 全局搜索、`My watchlist` 真实 30 日历史 sparkline 与增删持久化、`Upcoming catalysts` 精度保留时间轴、`Recent updates` 真实动态），以及全站内页紧凑 `⌘K` 搜索弹窗。
+- **保护边界**：`database/`、`scripts/`、`lib/valuation.ts`、`lib/biotech-finance.ts`、`lib/event-study.ts`、`lib/calibration.ts`、`app/api/user/state/` 全部零改动。
+- **待办**：等待用户与 ChatGPT 视觉审阅 PR #2 与 Vercel Preview 后，再决定合并或进入 Round 5.2。
+
+## 2026-12-29 Toronto · Round 5.1 Pre-Merge Corrections（3 项 Codex P2 全部闭环）
+- 已在 `feature/round-5-1-home-navigation`（PR #2）修复 3 项 Codex P2：`#5086873087`（严格按 `ownershipAudit.interventions` 区分试验干预与在研资产，排除对照组/背景药/第三方及非特异性治疗，未验证权益使用中性标签 `Trial intervention (<TICKER>-sponsored · <PHASE>)` 且高证据等级优先去重）、`#5086873094`（搜索/催化剂/更新保留精确 `trial=NCT...` 参数，`Pipeline` 自动筛选并弹出对应试验详情）、`#5086873104`（`shouldHandleRowKeyActivation` + Remove 按钮 `onKeyDown` `stopPropagation` 阻断 `Enter`/`Space` 冒泡导航）。
+- 加固并实测验证 `Escape` 退出与焦点恢复（Hero 搜索保留焦点于输入框，Modal 搜索焦点恢复至触发按钮）。
+- 7 张实景截图打包于 `reports/SEEBIO_Round_5_1_Screenshots.zip` 供外部审查下载。未合并 `main`、未部署生产、未启动 Round 5.2。
+
+## 2026-12-29 Toronto · Round 5.1 Final Visual Approval Corrections（最终视觉审批微调）
+- 按 ChatGPT 视觉审批意见完成 3 项限定微调（严守 Scope Freeze，零金融模型/数据库/权益规则改动）：
+  1. **桌面端主内容宽度**：`.ws-home` 由 `min(880px, 100%)` 增至 `min(1000px, 100%)`（`+13.6%`）；侧栏折叠后扩展至 `min(1120px, 100%)`（超宽屏 `1920px` 仍保持合理居中留白）。
+  2. **Watchlist 行情说明前置**：新增动态辅助函数 `formatWatchlistMarketMeta` / `formatIsoDateReadable`，将 `30-session trend · 1D change · Close Dec 21, 2026 · Delayed` 直接置于 `My watchlist` 标题下方，消除走势图与 1D 涨跌周期误解；底部页脚精简为公共数据源快照说明，避免重复。
+  3. **移动端公司名规范化**：新增通用法人后缀规范化函数 `formatCompanyDisplayName`（无任何单公司硬编码例外，全量 `670` 家公司校验通过），移动端改为 `价格 / 1D 涨跌` 纵向堆叠布局，使 `390px` 与 `320px` 均完整单行显示 `Johnson & Johnson`、`Bristol-Myers Squibb`、`Merck & Co.`（无截断）；完整法定名称保留于 `title`、`aria-label` 与公司详情页 `<h1>`。
+- 自动化验证：`tsc` `0` 错误 · TS **`100/100`** PASS · pytest **`62/62`** PASS · `next build` PASS · 6 视口零横向溢出 · 0 控制台/hydration 错误。已更新 7 张最新截图打包于 `reports/SEEBIO_Round_5_1_Screenshots.zip`。
+- 登录态说明：本地隔离 worktree 无已授权 Clerk 测试会话，真实登录态问候与云端同步写入诚实标记为 `NOT TESTED`。未合并 `main`、未部署生产、未启动 Round 5.2。
