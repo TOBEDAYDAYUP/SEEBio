@@ -15,23 +15,22 @@ const PRIMARY_NAV = [
   },
   { key: "drugs", label: "Drugs", icon: "drugs", href: "/workspace?view=drugs" },
   {
+    key: "diseases",
+    label: "Diseases",
+    icon: "diseases",
+    href: "/workspace?view=diseases",
+  },
+  {
     key: "catalysts",
     label: "Catalysts",
     icon: "catalysts",
     href: "/workspace?view=catalysts",
-  },
-  {
-    key: "screener",
-    label: "Screener",
-    icon: "search",
-    href: "/workspace?view=screener",
   },
 ] as const;
 
 const CONTEXTUAL_LINKS = [
   { key: "watchlist", label: "Watchlist", href: "/workspace?view=watchlist" },
   { key: "trials", label: "Clinical trials", href: "/workspace?view=trials" },
-  { key: "diseases", label: "Diseases", href: "/workspace?view=diseases" },
   { key: "mcts", label: "Valuation lab", href: "/workspace?view=mcts" },
   { key: "compare", label: "Compare", href: "/workspace?view=compare" },
   { key: "methodology", label: "Methodology", href: "/workspace?view=methodology" },

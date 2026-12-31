@@ -211,7 +211,7 @@ function Compare({ data }: { data: Coverage }) {
     <div style={{ display: "grid", gap: "18px" }}>
       <section className="panel editorial-banner">
         <div>
-          <h2>⚖️ Compare Head-to-Head</h2>
+          <h2>Compare Head-to-Head</h2>
           <p className="muted" style={{ fontSize: "13.5px", marginBottom: 0 }}>
             Stack any two biopharma stocks side by side across price performance, FDA drug portfolios, shared disease pipelines, and SEC filings.
           </p>
@@ -795,7 +795,7 @@ function UnifiedOverview({
         <div className="dash-hero-copy">
           <div className="dash-hero-title">
             <h1>Overview</h1>
-            <span className="emoji-pill">✨ Biopharma Market Desk</span>
+            <span className="emoji-pill">Biopharma Market Desk</span>
           </div>
           <p className="muted" style={{ fontSize: "14px", marginBottom: "14px" }}>
             Track stock momentum, FDA-approved drugs, patent cliffs, and
@@ -847,7 +847,7 @@ function UnifiedOverview({
           {queryLower ? (
             <div className="dash-quickrow">
               <small className="muted">
-                🔎 {rows.length.toLocaleString("en-US")}{" "}
+                {rows.length.toLocaleString("en-US")}{" "}
                 {rows.length === 1 ? "match" : "matches"}:
               </small>
               {rows.slice(0, 6).map((c) => (
@@ -860,9 +860,10 @@ function UnifiedOverview({
                     <button
                       type="button"
                       title={`Preview ${c.ticker} on chart`}
+                      aria-label={`Preview ${c.ticker} on chart`}
                       onClick={() => focusChart(c.id)}
                     >
-                      📈
+                      <Icon name="chart" size={14} />
                     </button>
                   ) : null}
                 </span>
@@ -875,7 +876,7 @@ function UnifiedOverview({
             </div>
           ) : (
             <div className="dash-quickrow">
-              <small className="muted">📻 Tune chart:</small>
+              <small className="muted">Quick switch:</small>
               {tunerIds.map((id) => (
                 <button
                   key={id}
@@ -1038,8 +1039,8 @@ function UnifiedOverview({
               <span className="ticker-tag">{chartCompany.ticker}</span>
               <strong>{chartCompany.name}</strong>
               <small className="muted">
-                💊 {chartCompany.drugs.length ? chartCompany.drugs.length.toLocaleString("en-US") + " FDA records" : "No FDA match"} ·
-                🧬 {trialCounts.get(chartCompany.id) ? trialCounts.get(chartCompany.id) + " indexed trials" : "No trial match"}
+                {chartCompany.drugs.length ? chartCompany.drugs.length.toLocaleString("en-US") + " FDA records" : "No FDA match"} ·{" "}
+                {trialCounts.get(chartCompany.id) ? trialCounts.get(chartCompany.id) + " indexed trials" : "No trial match"}
               </small>
             </div>
             <div className="chart-stage-actions">
@@ -1192,7 +1193,7 @@ function UnifiedOverview({
       {/* 3. Six Featured Biopharma Leaders */}
       <div>
         <div className="section-title" style={{ marginTop: "4px" }}>
-          <h2>🏆 Featured biopharma leaders</h2>
+          <h2>Featured biopharma leaders</h2>
           <a href="#all-companies">
             Browse all {data.companies.length.toLocaleString("en-US")} companies ↓
           </a>
@@ -1243,13 +1244,14 @@ function UnifiedOverview({
                       type="button"
                       className="small icon-pill"
                       title={`Show ${c.ticker} on chart above`}
+                      aria-label={`Show ${c.ticker} on chart above`}
                       aria-pressed={isOnChart}
                       onClick={(e) => {
                         e.stopPropagation();
                         focusChart(c.id, true);
                       }}
                     >
-                      📈
+                      <Icon name="chart" size={14} />
                     </button>
                     <button
                       type="button"
@@ -1269,8 +1271,8 @@ function UnifiedOverview({
                   {deltaBadge(m)}
                 </div>
                 <div className="bellfoot">
-                  <span>💊 {c.drugs.length || "—"} FDA</span>
-                  <span>🧬 {trialCounts.get(c.id) || "—"} trials</span>
+                  <span>{c.drugs.length || "—"} FDA</span>
+                  <span>{trialCounts.get(c.id) || "—"} trials</span>
                   <span>{p?.date || "—"}</span>
                 </div>
               </article>
@@ -1322,7 +1324,6 @@ function UnifiedOverview({
       <section className="panel" style={{ margin: 0 }}>
         <div className="section-title" style={{ margin: "0 0 12px" }}>
           <h2>
-            ⭐{" "}
             {followed.length
               ? `${followed.length} followed ${followed.length === 1 ? "company" : "companies"}`
               : "Quick-follow a company"}
@@ -1350,7 +1351,7 @@ function UnifiedOverview({
         <section className="panel">
           <div className="section-title" style={{ margin: "0 0 10px" }}>
             <div>
-              <h2>🗓️ Upcoming primary completions</h2>
+              <h2>Upcoming primary completions</h2>
               <small className="muted" style={{ fontSize: "12px" }}>
                 ClinicalTrials.gov final endpoint collection dates (distinct from topline readouts)
               </small>
@@ -1406,7 +1407,7 @@ function UnifiedOverview({
       <section id="all-companies" className="panel" style={{ margin: 0 }}>
         <div className="section-title" style={{ marginTop: 0 }}>
           <h2>
-            🏢 All biopharma companies ({rows.length.toLocaleString("en-US")})
+            All biopharma companies ({rows.length.toLocaleString("en-US")})
           </h2>
           <div className="toolbar" style={{ marginBottom: 0 }}>
             <input
@@ -1481,10 +1482,11 @@ function UnifiedOverview({
                     type="button"
                     className="small icon-pill"
                     title={`Load ${c.ticker} on top chart`}
+                    aria-label={`Load ${c.ticker} on top chart`}
                     aria-pressed={chartCompany?.id === c.id}
                     onClick={() => focusChart(c.id, true)}
                   >
-                    📈
+                    <Icon name="chart" size={14} />
                   </button>
                 )}
                 <button
@@ -1685,7 +1687,7 @@ export default function StockDesk({
     <>
       <section className="panel editorial-banner" style={{ marginBottom: "18px" }}>
         <div>
-          <h2>📡 Personal Watchlist &amp; Catalyst Radar</h2>
+          <h2>Personal Watchlist &amp; Catalyst Radar</h2>
           <p className="muted" style={{ fontSize: "13.5px", marginBottom: 0 }}>
             Follow your favorite biotech tickers, track share counts, and monitor upcoming clinical readouts &amp; SEC filings in real time.
           </p>

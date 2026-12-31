@@ -553,22 +553,22 @@ export function PublicRecords({
     { title: string; copy: string; art: IllustrationName }
   > = {
     drugs: {
-      title: "💊 Approved FDA Drugs & Patent Protection",
+      title: "Approved FDA Drugs & Patent Protection",
       copy: "Click any drug name to inspect active ingredients, Orange Book patent expiry countdowns, estimated 10-year value, and related clinical trials.",
       art: "drug",
     },
     trials: {
-      title: "🧬 Registered Clinical Trials",
+      title: "Registered Clinical Trials",
       copy: "Browse active interventional studies across covered biopharma companies. Click any trial title to view full protocol arms, endpoints, and eligibility.",
       art: "trials",
     },
     diseases: {
-      title: "🩺 Disease & Indication Landscape",
+      title: "Disease & Indication Landscape",
       copy: "Explore conditions actively targeted across clinical pipelines and jump directly into the sponsors competing in each disease area.",
       art: "disease",
     },
     catalysts: {
-      title: "🗓️ Clinical Milestones & Catalyst Timeline",
+      title: "Clinical Milestones & Catalyst Timeline",
       copy: "Strictly separates ClinicalTrials.gov Primary Completion Dates (last endpoint data collection) from model-inferred Expected Data Readout windows, SEC-disclosed Company-Guided events, FDA Regulatory Decisions, and Actual Completed studies.",
       art: "milestones",
     },
