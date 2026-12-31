@@ -201,6 +201,18 @@ def apply_migration(db: sqlite3.Connection, now_iso: str) -> None:
         "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
         ("001_pit_foundation", now_iso),
     )
+    mig2 = ROOT / "scripts" / "migrations" / "002_r2_expansion.sql"
+    if mig2.exists():
+        db.executescript(mig2.read_text(encoding="utf-8"))
+        db.execute(
+            "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
+            ("002_r2_expansion", now_iso),
+        )
+    pf_cols = {r[1] for r in db.execute("PRAGMA table_info(pit_facts)")}
+    if "history_mode" not in pf_cols:
+        db.execute("ALTER TABLE pit_facts ADD COLUMN history_mode TEXT NOT NULL DEFAULT 'LIVE_CAPTURED'")
+    if "retrieved_at" not in pf_cols:
+        db.execute("ALTER TABLE pit_facts ADD COLUMN retrieved_at TEXT")
 
 
 def rollback_migration(db: sqlite3.Connection) -> None:
@@ -748,15 +760,22 @@ def build_snapshot(
                 )
                 counts["pit_facts_added"] += cur.rowcount
 
-        # 7. Data Quality Quarantine Rules (clear open items from prior snapshot run of same ruleset)
+        # 7. Data Quality Quarantine Rules (reconcile against current run so fixed rules become 'resolved')
+        active_qids: set[str] = set()
+
         def quarantine(ticker: str, rule: str, sev: str, field: str, obs: object, explanation: str) -> None:
             qid = "q:" + sha256_short(ticker, rule, field, obs)
+            active_qids.add(qid)
             cur = pit.execute(
                 """
-                INSERT OR IGNORE INTO data_quality_quarantine(
+                INSERT INTO data_quality_quarantine(
                   quarantine_id, entity_id, ticker, rule_code, severity, field_name,
                   observed_value, explanation, detected_at, resolved_at, status
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 'open')
+                ON CONFLICT(quarantine_id) DO UPDATE SET
+                  status = 'open',
+                  resolved_at = NULL
+                WHERE data_quality_quarantine.status != 'open'
                 """,
                 (qid, f"ent:issuer:{ticker}", ticker, rule, sev, field, None if obs is None else str(obs), explanation, now_iso),
             )
@@ -838,6 +857,19 @@ def build_snapshot(
                     f"last={last_dt}, market_latest={latest_mkt}",
                     "Ticker missing latest completed market bar (possible halt, delisting, or split adjustment delay).",
                 )
+
+        # Resolve previously open quarantine items whose rule no longer triggers
+        if active_qids:
+            open_rows = pit.execute("SELECT quarantine_id FROM data_quality_quarantine WHERE status = 'open'").fetchall()
+            to_resolve = [(now_iso, r[0]) for r in open_rows if r[0] not in active_qids]
+            if to_resolve:
+                pit.executemany(
+                    "UPDATE data_quality_quarantine SET status = 'resolved', resolved_at = ? WHERE quarantine_id = ?",
+                    to_resolve,
+                )
+            counts["quarantine_resolved"] = len(to_resolve)
+        else:
+            counts["quarantine_resolved"] = 0
 
     pub.close()
     tr.close()

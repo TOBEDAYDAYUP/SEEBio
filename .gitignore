@@ -11,6 +11,7 @@ __pycache__/
 reports/*
 !reports/CURRENT_RESEARCH_REPORT.md
 !reports/strategic-upgrade/
+!reports/strategic-upgrade-round2/
 .agent-*
 *.pem
 *.key

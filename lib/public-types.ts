@@ -69,6 +69,12 @@ export type CompanyFinancials = {
   sharesOutstanding?: number | null;
   sharesDate?: string | null;
   sharesKind?: string | null;
+  actualSharesOutstanding?: number | null;
+  dilutedWeightedShares?: number | null;
+  dilutedSharesDate?: string | null;
+  reportingStandard?: string | null;
+  reportingCurrency?: string | null;
+  scaleAnomalyFlag?: number | null;
   source: string;
 };
 

@@ -8,10 +8,15 @@ import datetime
 import json
 import sqlite3
 import subprocess
+import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+import sec_concept_registry as scr  # noqa: E402
+
 PUB_DB = ROOT / "database" / "public.sqlite"
 UA = "SEEBIO-Research/1.0 contact@seebio.local"
 VALID_FORMS = ("10-Q", "10-K", "20-F", "10-Q/A", "10-K/A", "6-K", "")
@@ -970,6 +975,47 @@ def extract_standalone_ocf(
     }
 
 
+def discover_missing_ciks(con: sqlite3.Connection) -> int:
+    """Populate company_financials skeleton rows for covered companies missing CIK using SEC company_tickers.json."""
+    url = "https://www.sec.gov/files/company_tickers.json"
+    try:
+        proc = subprocess.run(
+            ["curl", "-sS", "--max-time", "20", "-H", f"User-Agent: {UA}", url],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        raw = json.loads(proc.stdout)
+    except Exception:
+        return 0
+    cik_by_ticker: dict[str, int] = {}
+    for entry in raw.values():
+        tk = str(entry.get("ticker") or "").upper().strip()
+        ck = entry.get("cik_str")
+        if tk and ck is not None:
+            cik_by_ticker[tk] = int(ck)
+            cik_by_ticker[tk.replace("-", ".")] = int(ck)
+    missing = [
+        r[0]
+        for r in con.execute(
+            "SELECT ticker FROM companies WHERE ticker NOT IN (SELECT ticker FROM company_financials)"
+        )
+    ]
+    added = 0
+    for tk in missing:
+        ck = cik_by_ticker.get(tk.upper()) or cik_by_ticker.get(tk.upper().replace(".", "-"))
+        if ck is None:
+            continue
+        con.execute(
+            """INSERT OR IGNORE INTO company_financials(ticker, cik, source)
+               VALUES (?, ?, ?)""",
+            (tk.upper(), ck, f"https://www.sec.gov/edgar/browse/?CIK={ck:010d}"),
+        )
+        added += 1
+    con.commit()
+    return added
+
+
 def process_row(row: tuple, as_of: str) -> tuple[str, dict]:
     if len(row) == 4:
         ticker, cik, cash_date, cash_usd = row
@@ -979,29 +1025,108 @@ def process_row(row: tuple, as_of: str) -> tuple[str, dict]:
     data = fetch_companyfacts(cik)
     if not data:
         return ticker, {"fetch_ok": False}
-    gaap = data.get("facts", {}).get("us-gaap", {})
-    if not gaap:
+    std, currency = scr.detect_currency_and_standard(data)
+    facts = data.get("facts", {})
+    gaap = facts.get("us-gaap", {})
+    ifrs = facts.get("ifrs-full", {})
+    if not gaap and not ifrs:
         return ticker, {"fetch_ok": False}
-    _, _, cash_filed = latest_instant(
-        gaap,
-        [
-            "CashAndCashEquivalentsAtCarryingValue",
-            "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
-        ],
-        as_of,
-    )
-    debt_anchor = cash_date or resolve_latest_anchor_period(gaap, as_of)
-    # Round 4.1 P0: STRICTLY same-period restricted cash & cash basis resolution (NO cross-period fallback!)
-    cash_info = extract_cash_and_restricted_same_period(gaap, cash_usd, cash_date, as_of)
-    debt = extract_debt_same_period(gaap, as_of, debt_anchor)
-    ocf = extract_standalone_ocf(gaap, as_of, debt_anchor)
+
+    shares_info = scr.extract_share_capital_and_instruments(data, as_of)
+
+    if std == "us-gaap" and gaap:
+        cash_info = scr.resolve_cash_extended(gaap, as_of, extract_cash_and_restricted_same_period)
+        eff_cash_usd = cash_info.get("cash_usd") if cash_info.get("cash_usd") is not None else cash_usd
+        eff_cash_date = cash_info.get("cash_date") or cash_date
+        debt_anchor = eff_cash_date or resolve_latest_anchor_period(gaap, as_of)
+        debt = extract_debt_same_period(gaap, as_of, debt_anchor)
+        if debt.get("debt_completeness") == "unavailable" and debt_anchor:
+            vz = scr.prove_verified_zero_debt(gaap, debt_anchor, as_of)
+            if vz is not None:
+                debt.update(vz)
+        ocf = extract_standalone_ocf(gaap, as_of, debt_anchor)
+        ext = scr.extract_balance_and_income_extended(data, as_of, "us-gaap", currency, debt_anchor)
+        return ticker, {
+            "fetch_ok": True,
+            "cash_usd_v2": eff_cash_usd,
+            "cash_date_v2": eff_cash_date,
+            "cash_filed": cash_info.get("cash_filed"),
+            "restr_val": cash_info.get("restricted_cash_usd"),
+            **cash_info,
+            **debt,
+            **ocf,
+            **shares_info,
+            **ext,
+        }
+
+    # IFRS foreign private issuer support (AZN, BNTX, ARGX, ASND, SNY, NVS, GSK, NVO, etc.)
+    if currency == "USD":
+        cm = scr._pick_instant_meta(ifrs, "CashAndCashEquivalents", as_of, unit="USD")
+        c_val, c_dt, c_fl, c_fm, c_acc = cm if cm else (None, None, None, None, None)
+        debt_anchor = c_dt or cash_date
+        debt = (
+            scr.extract_ifrs_borrowings(ifrs, debt_anchor, as_of)
+            if debt_anchor
+            else {
+                "total_debt_usd": None, "debt_date": None, "debt_lt_usd": None, "debt_st_usd": None,
+                "debt_completeness": "unavailable", "debt_method": None, "debt_is_stale": 1,
+                "debt_filing_accn": None, "debt_filing_form": None,
+            }
+        )
+        ocf_ifrs_gaap = {
+            "NetCashProvidedByUsedInOperatingActivities": ifrs.get("CashFlowsFromUsedInOperatingActivities", {})
+        }
+        ocf = extract_standalone_ocf(ocf_ifrs_gaap, as_of, debt_anchor)
+        ext = scr.extract_balance_and_income_extended(data, as_of, "ifrs-full", "USD", debt_anchor)
+        return ticker, {
+            "fetch_ok": True,
+            "cash_usd_v2": c_val,
+            "cash_date_v2": c_dt,
+            "cash_filed": c_fl,
+            "restr_val": None,
+            "cash_basis": "unrestricted_reported" if c_val is not None else "unavailable",
+            "cash_basis_tag": "ifrs-full:CashAndCashEquivalents" if c_val is not None else None,
+            "cash_available_usd": c_val,
+            "restricted_cash_usd": None,
+            "restricted_cash_date": None,
+            "restricted_cash_method": None,
+            "restricted_cash_deducted": 0,
+            "cash_basis_uncertain": 0,
+            "cash_filing_accn": c_acc,
+            "cash_filing_form": c_fm,
+            **debt,
+            **ocf,
+            **shares_info,
+            **ext,
+        }
+
+    # Non-USD IFRS filer: preserve functional currency & shares WITHOUT writing foreign currency into *_usd columns
+    ext = scr.extract_balance_and_income_extended(data, as_of, "ifrs-full", currency, None)
     return ticker, {
         "fetch_ok": True,
-        "cash_filed": cash_filed,
-        "restr_val": cash_info["restricted_cash_usd"],
-        **cash_info,
-        **debt,
-        **ocf,
+        "cash_usd_v2": None,
+        "cash_date_v2": None,
+        "cash_filed": None,
+        "restr_val": None,
+        "cash_basis": "unavailable",
+        "cash_basis_tag": f"ifrs-full:currency={currency}",
+        "cash_available_usd": None,
+        "restricted_cash_usd": None,
+        "restricted_cash_date": None,
+        "restricted_cash_method": None,
+        "restricted_cash_deducted": 0,
+        "cash_basis_uncertain": 0,
+        "cash_filing_accn": None,
+        "cash_filing_form": None,
+        "total_debt_usd": None, "debt_date": None, "debt_lt_usd": None, "debt_st_usd": None,
+        "debt_completeness": "unavailable", "debt_method": None, "debt_is_stale": 1,
+        "debt_filing_accn": None, "debt_filing_form": None,
+        "ocf_q_usd": None, "ocf_q_period": None, "ocf_4q_avg_usd": None, "ocf_4q_count": 0,
+        "ocf_avail_avg_usd": None, "ocf_avail_q_count": 0, "ocf_annual_proxy_usd": None,
+        "ocf_annual_proxy_period": None, "ocf_method": None, "ocf_age_days": None,
+        "ocf_is_stale": 0, "ocf_stale_q_usd": None, "ocf_stale_q_period": None,
+        **shares_info,
+        **ext,
     }
 
 
@@ -1039,6 +1164,24 @@ def ensure_columns(con: sqlite3.Connection) -> None:
         ("ocf_stale_q_period", "TEXT"),
         ("ocf_fetch_status", "TEXT"),
         ("sec_enriched_at", "TEXT"),
+        ("actual_shares_outstanding", "REAL"),
+        ("basic_weighted_shares", "REAL"),
+        ("diluted_weighted_shares", "REAL"),
+        ("diluted_shares_date", "TEXT"),
+        ("assets_usd", "REAL"),
+        ("liabilities_usd", "REAL"),
+        ("equity_usd", "REAL"),
+        ("cfo_ytd_usd", "REAL"),
+        ("cfi_ytd_usd", "REAL"),
+        ("cff_ytd_usd", "REAL"),
+        ("fx_cash_usd", "REAL"),
+        ("capex_usd", "REAL"),
+        ("sga_usd", "REAL"),
+        ("sbc_usd", "REAL"),
+        ("reporting_standard", "TEXT"),
+        ("reporting_currency", "TEXT"),
+        ("scale_anomaly_flag", "INTEGER"),
+        ("sec_instruments_json", "TEXT"),
     ]:
         if name not in cols:
             con.execute(f"ALTER TABLE company_financials ADD COLUMN {name} {typ}")
@@ -1048,7 +1191,8 @@ def apply_enrichment_result(
     con: sqlite3.Connection, ticker: str, res: dict, enriched_at: str
 ) -> None:
     """Persist enrichment result safely:
-    - On fetch_ok=True: overwrite ALL derived OCF, cash-basis & debt columns (clearing stale values to NULL).
+    - On fetch_ok=True: overwrite derived OCF, cash-basis & debt columns (clearing stale values to NULL).
+      Updates Round 2 v2 columns when present in `res`.
     - On fetch_ok=False: preserve prior values and mark ocf_fetch_status='fetch_failed_stale'.
     """
     if not res.get("fetch_ok"):
@@ -1058,8 +1202,77 @@ def apply_enrichment_result(
         )
         return
 
+    existing_cols = {r[1] for r in con.execute("PRAGMA table_info(company_financials)")}
+
+    # Resolve share count legacy columns only when v2 share info was extracted
+    shares_update_sql = ""
+    shares_params: list = []
+    if "actual_shares_outstanding" in res and "shares_outstanding" in existing_cols:
+        act = res.get("actual_shares_outstanding")
+        dil = res.get("diluted_weighted_shares")
+        bas = res.get("basic_weighted_shares")
+        if dil is not None and dil > 0:
+            shares_update_sql = ", shares_outstanding = ?, shares_date = COALESCE(?, shares_date), shares_kind = ?"
+            shares_params = [dil, res.get("diluted_shares_date"), "DilutedWeightedAvg"]
+        elif act is not None and act > 0:
+            shares_update_sql = ", shares_outstanding = ?, shares_date = COALESCE(?, shares_date), shares_kind = ?"
+            shares_params = [act, res.get("actual_shares_date"), "CommonOutstanding"]
+        elif bas is not None and bas > 0:
+            shares_update_sql = ", shares_outstanding = ?, shares_kind = ?"
+            shares_params = [bas, "BasicWeightedAvg"]
+
+    cash_update_sql = ""
+    cash_params: list = []
+    if "cash_usd_v2" in res and res.get("cash_usd_v2") is not None and "cash_usd" in existing_cols:
+        cash_update_sql = ", cash_usd = ?, cash_date = ?"
+        cash_params = [res.get("cash_usd_v2"), res.get("cash_date_v2")]
+
+    rev_update_sql = ""
+    rev_params: list = []
+    if "scale_anomaly_flag" in res and "revenue_usd" in existing_cols:
+        if res.get("scale_anomaly_flag") == 1:
+            rev_update_sql = ", revenue_usd = NULL"
+        elif res.get("revenue_usd_v2") is not None:
+            rev_update_sql = ", revenue_usd = COALESCE(?, revenue_usd)"
+            rev_params = [res.get("revenue_usd_v2")]
+
+    sti_update_sql = ""
+    sti_params: list = []
+    if res.get("sti_usd_v2") is not None and "short_term_inv_usd" in existing_cols:
+        sti_update_sql = ", short_term_inv_usd = ?"
+        sti_params = [res.get("sti_usd_v2")]
+
+    v2_sql = ""
+    v2_params: list = []
+    if "reporting_standard" in res and "reporting_standard" in existing_cols:
+        v2_sql = """, actual_shares_outstanding = ?, basic_weighted_shares = ?, diluted_weighted_shares = ?,
+                      diluted_shares_date = ?, assets_usd = ?, liabilities_usd = ?, equity_usd = ?,
+                      cfo_ytd_usd = ?, cfi_ytd_usd = ?, cff_ytd_usd = ?, fx_cash_usd = ?,
+                      capex_usd = ?, sga_usd = ?, sbc_usd = ?, reporting_standard = ?,
+                      reporting_currency = ?, scale_anomaly_flag = ?, sec_instruments_json = ?"""
+        v2_params = [
+            res.get("actual_shares_outstanding"),
+            res.get("basic_weighted_shares"),
+            res.get("diluted_weighted_shares"),
+            res.get("diluted_shares_date"),
+            res.get("assets_usd"),
+            res.get("liabilities_usd"),
+            res.get("equity_usd"),
+            res.get("cfo_ytd_usd"),
+            res.get("cfi_ytd_usd"),
+            res.get("cff_ytd_usd"),
+            res.get("fx_cash_usd"),
+            res.get("capex_usd"),
+            res.get("sga_usd"),
+            res.get("sbc_usd"),
+            res.get("reporting_standard"),
+            res.get("reporting_currency"),
+            res.get("scale_anomaly_flag", 0),
+            res.get("sec_instruments_json"),
+        ]
+
     con.execute(
-        """UPDATE company_financials
+        f"""UPDATE company_financials
            SET cash_filed_date = COALESCE(?, cash_filed_date),
                restricted_cash_usd = ?,
                restricted_cash_date = ?,
@@ -1095,6 +1308,11 @@ def apply_enrichment_result(
                ocf_stale_q_period = ?,
                ocf_fetch_status = 'ok',
                sec_enriched_at = ?
+               {cash_update_sql}
+               {shares_update_sql}
+               {rev_update_sql}
+               {sti_update_sql}
+               {v2_sql}
            WHERE ticker = ?""",
         (
             res.get("cash_filed"),
@@ -1131,6 +1349,11 @@ def apply_enrichment_result(
             res.get("ocf_stale_q_usd"),
             res.get("ocf_stale_q_period"),
             enriched_at,
+            *cash_params,
+            *shares_params,
+            *rev_params,
+            *sti_params,
+            *v2_params,
             ticker,
         ),
     )
@@ -1143,12 +1366,17 @@ def main() -> int:
     ap.add_argument("--tickers", default="", help="Comma-separated tickers")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--discover-missing-ciks", action="store_true")
     args = ap.parse_args()
 
     t0 = time.time()
     enriched_at = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     con = sqlite3.connect(args.db)
     ensure_columns(con)
+
+    if args.discover_missing_ciks:
+        added = discover_missing_ciks(con)
+        print(f"Discovered {added} missing CIK rows from SEC company_tickers.json", flush=True)
 
     if args.tickers.strip():
         tks = [t.strip().upper() for t in args.tickers.split(",") if t.strip()]

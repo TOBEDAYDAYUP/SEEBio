@@ -2,6 +2,8 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
+export type BacktestMode = "PUBLIC_INFORMATION_AS_OF" | "SYSTEM_KNOWLEDGE_AS_OF";
+
 export type PitFactRecord = {
   factId: string;
   entityId: string;
@@ -23,6 +25,59 @@ export type PitFactRecord = {
   extractionMethod: string;
   parserVersion: string;
   verificationStatus: string;
+  historyMode?: string;
+  retrievedAt?: string | null;
+};
+
+export type CapitalInstrumentRecord = {
+  securityId: string;
+  ticker: string;
+  instrumentType: string;
+  units: number | null;
+  exercisePrice: number | null;
+  conversionPrice: number | null;
+  conversionRatio: number | null;
+  principalUsd: number | null;
+  expirationDate: string | null;
+  sourceFilingAccn: string | null;
+  sourceUrl: string | null;
+  effectiveDate: string | null;
+  status: string;
+  evidenceNote: string | null;
+};
+
+export type EconomicRightsEvidenceRecord = {
+  evidenceId: string;
+  ticker: string;
+  drugName: string | null;
+  canonicalAsset: string | null;
+  partner: string | null;
+  agreementType: string | null;
+  territory: string | null;
+  royaltyDisclosure: string | null;
+  economicShare: number | null;
+  costShare: number | null;
+  verificationTier: string;
+  reviewStatus: string;
+  sourceUrl: string | null;
+  accessionNumber: string | null;
+  filingDate: string | null;
+  form: string | null;
+  excerpt: string | null;
+};
+
+export type HistoricalOutcomeRecord = {
+  outcomeId: string;
+  ticker: string | null;
+  drugName: string | null;
+  indication: string | null;
+  nctId: string | null;
+  outcomeType: string;
+  announcementDate: string | null;
+  sourceType: string;
+  sourceUrl: string | null;
+  evidenceText: string | null;
+  labelDefinition: string;
 };
 
 export type PitRelationshipRecord = {
@@ -105,6 +160,7 @@ export function getPitFactsAsOf(
   tickerOrEntityId: string,
   asOfIso?: string | null,
   dbPath?: string,
+  backtestMode: BacktestMode = "PUBLIC_INFORMATION_AS_OF",
 ) {
   const db = openPitReadOnly(dbPath);
   if (!db) {
@@ -112,6 +168,7 @@ export function getPitFactsAsOf(
       available: false as const,
       entityId: null,
       asOf: asOfIso || null,
+      backtestMode,
       historicalCoverageGap: true,
       snapshotCaptureGap: true,
       earliestEffectiveDate: null,
@@ -138,20 +195,30 @@ export function getPitFactsAsOf(
         : null;
 
     const rows = cleanAsOf
-      ? (db
-          .prepare(
-            `SELECT * FROM pit_facts
-             WHERE entity_id = ?
-               AND substr(effective_at, 1, 10) <= ?
-               AND (source_published_at IS NULL OR substr(source_published_at, 1, 10) <= ?)
-               AND substr(valid_from, 1, 10) <= ?
-               AND (valid_to IS NULL OR substr(valid_to, 1, 10) > ?)
-             ORDER BY field_name, effective_at DESC, discovered_at DESC`,
-          )
-          .all(entityId, cleanAsOf, cleanAsOf, cleanAsOf, cleanAsOf) as Record<
-          string,
-          unknown
-        >[])
+      ? backtestMode === "SYSTEM_KNOWLEDGE_AS_OF"
+        ? (db
+            .prepare(
+              `SELECT * FROM pit_facts
+               WHERE entity_id = ?
+                 AND substr(discovered_at, 1, 10) <= ?
+                 AND substr(effective_at, 1, 10) <= ?
+               ORDER BY field_name, effective_at DESC, discovered_at DESC`,
+            )
+            .all(entityId, cleanAsOf, cleanAsOf) as Record<string, unknown>[])
+        : (db
+            .prepare(
+              `SELECT * FROM pit_facts
+               WHERE entity_id = ?
+                 AND substr(effective_at, 1, 10) <= ?
+                 AND (source_published_at IS NULL OR substr(source_published_at, 1, 10) <= ?)
+                 AND substr(valid_from, 1, 10) <= ?
+                 AND (valid_to IS NULL OR substr(valid_to, 1, 10) > ?)
+               ORDER BY field_name, effective_at DESC, discovered_at DESC`,
+            )
+            .all(entityId, cleanAsOf, cleanAsOf, cleanAsOf, cleanAsOf) as Record<
+            string,
+            unknown
+          >[])
       : (db
           .prepare(
             `SELECT * FROM pit_facts
@@ -181,6 +248,8 @@ export function getPitFactsAsOf(
       extractionMethod: String(r.extraction_method),
       parserVersion: String(r.parser_version),
       verificationStatus: String(r.verification_status),
+      historyMode: r.history_mode ? String(r.history_mode) : "LIVE_CAPTURED",
+      retrievedAt: r.retrieved_at ? String(r.retrieved_at) : null,
     }));
 
     const historicalCoverageGap = Boolean(
@@ -194,6 +263,7 @@ export function getPitFactsAsOf(
       available: true as const,
       entityId,
       asOf: cleanAsOf,
+      backtestMode,
       historicalCoverageGap,
       snapshotCaptureGap,
       earliestEffectiveDate,
@@ -356,6 +426,148 @@ export function getSourceRegistryAndQuality(dbPath?: string) {
       openQuarantineCount,
       sampleQuarantine,
       pitCounts,
+    };
+  } finally {
+    db.close();
+  }
+}
+
+export function getCapitalStructureInstruments(ticker: string, dbPath?: string) {
+  const db = openPitReadOnly(dbPath);
+  if (!db) return { available: false as const, instruments: [] as CapitalInstrumentRecord[] };
+  try {
+    const hasTable = db
+      .prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='capital_structure_instruments'")
+      .get();
+    if (!hasTable) return { available: false as const, instruments: [] as CapitalInstrumentRecord[] };
+    const rows = db
+      .prepare(
+        `SELECT security_id, ticker, instrument_type, units, exercise_price, conversion_price,
+                conversion_ratio, principal_usd, expiration_date, source_filing_accn,
+                source_url, effective_date, status, evidence_note
+         FROM capital_structure_instruments
+         WHERE upper(ticker) = ?
+         ORDER BY instrument_type, effective_date DESC`,
+      )
+      .all(ticker.trim().toUpperCase()) as Record<string, unknown>[];
+    return {
+      available: true as const,
+      instruments: rows.map((r) => ({
+        securityId: String(r.security_id),
+        ticker: String(r.ticker),
+        instrumentType: String(r.instrument_type),
+        units: r.units === null ? null : Number(r.units),
+        exercisePrice: r.exercise_price === null ? null : Number(r.exercise_price),
+        conversionPrice: r.conversion_price === null ? null : Number(r.conversion_price),
+        conversionRatio: r.conversion_ratio === null ? null : Number(r.conversion_ratio),
+        principalUsd: r.principal_usd === null ? null : Number(r.principal_usd),
+        expirationDate: r.expiration_date === null ? null : String(r.expiration_date),
+        sourceFilingAccn: r.source_filing_accn === null ? null : String(r.source_filing_accn),
+        sourceUrl: r.source_url === null ? null : String(r.source_url),
+        effectiveDate: r.effective_date === null ? null : String(r.effective_date),
+        status: String(r.status),
+        evidenceNote: r.evidence_note === null ? null : String(r.evidence_note),
+      })),
+    };
+  } finally {
+    db.close();
+  }
+}
+
+export function getEconomicRightsEvidence(ticker: string, dbPath?: string) {
+  const db = openPitReadOnly(dbPath);
+  if (!db) return { available: false as const, evidence: [] as EconomicRightsEvidenceRecord[] };
+  try {
+    const hasTable = db
+      .prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='economic_rights_evidence'")
+      .get();
+    if (!hasTable) return { available: false as const, evidence: [] as EconomicRightsEvidenceRecord[] };
+    const rows = db
+      .prepare(
+        `SELECT evidence_id, ticker, drug_name, canonical_asset, partner, agreement_type,
+                territory, royalty_disclosure, economic_share, cost_share, verification_tier,
+                review_status, source_url, accession_number, filing_date, form, excerpt
+         FROM economic_rights_evidence
+         WHERE upper(ticker) = ?
+         ORDER BY CASE verification_tier
+           WHEN 'TIER_A_EXECUTED_VERIFIED' THEN 0
+           WHEN 'TIER_B_REGULATORY_FILING' THEN 1
+           WHEN 'TIER_C_COMPANY_DISCLOSED' THEN 2
+           WHEN 'TIER_D_INFERRED' THEN 3
+           ELSE 4 END, filing_date DESC`,
+      )
+      .all(ticker.trim().toUpperCase()) as Record<string, unknown>[];
+    return {
+      available: true as const,
+      evidence: rows.map((r) => ({
+        evidenceId: String(r.evidence_id),
+        ticker: String(r.ticker),
+        drugName: r.drug_name === null ? null : String(r.drug_name),
+        canonicalAsset: r.canonical_asset === null ? null : String(r.canonical_asset),
+        partner: r.partner === null ? null : String(r.partner),
+        agreementType: r.agreement_type === null ? null : String(r.agreement_type),
+        territory: r.territory === null ? null : String(r.territory),
+        royaltyDisclosure: r.royalty_disclosure === null ? null : String(r.royalty_disclosure),
+        economicShare: r.economic_share === null ? null : Number(r.economic_share),
+        costShare: r.cost_share === null ? null : Number(r.cost_share),
+        verificationTier: String(r.verification_tier),
+        reviewStatus: String(r.review_status),
+        sourceUrl: r.source_url === null ? null : String(r.source_url),
+        accessionNumber: r.accession_number === null ? null : String(r.accession_number),
+        filingDate: r.filing_date === null ? null : String(r.filing_date),
+        form: r.form === null ? null : String(r.form),
+        excerpt: r.excerpt === null ? null : String(r.excerpt),
+      })),
+    };
+  } finally {
+    db.close();
+  }
+}
+
+export function getHistoricalOutcomes(ticker?: string, limit = 100, dbPath?: string) {
+  const db = openPitReadOnly(dbPath);
+  if (!db) return { available: false as const, outcomes: [] as HistoricalOutcomeRecord[] };
+  try {
+    const hasTable = db
+      .prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='historical_clinical_outcomes'")
+      .get();
+    if (!hasTable) return { available: false as const, outcomes: [] as HistoricalOutcomeRecord[] };
+    const safeLimit = Math.max(1, Math.min(500, Number(limit) || 100));
+    const rows = (
+      ticker
+        ? db
+            .prepare(
+              `SELECT outcome_id, ticker, drug_name, indication, nct_id, outcome_type,
+                      announcement_date, source_type, source_url, evidence_text, label_definition
+               FROM historical_clinical_outcomes
+               WHERE upper(ticker) = ?
+               ORDER BY announcement_date DESC LIMIT ${safeLimit}`,
+            )
+            .all(ticker.trim().toUpperCase())
+        : db
+            .prepare(
+              `SELECT outcome_id, ticker, drug_name, indication, nct_id, outcome_type,
+                      announcement_date, source_type, source_url, evidence_text, label_definition
+               FROM historical_clinical_outcomes
+               ORDER BY announcement_date DESC LIMIT ${safeLimit}`,
+            )
+            .all()
+    ) as Record<string, unknown>[];
+    return {
+      available: true as const,
+      outcomes: rows.map((r) => ({
+        outcomeId: String(r.outcome_id),
+        ticker: r.ticker === null ? null : String(r.ticker),
+        drugName: r.drug_name === null ? null : String(r.drug_name),
+        indication: r.indication === null ? null : String(r.indication),
+        nctId: r.nct_id === null ? null : String(r.nct_id),
+        outcomeType: String(r.outcome_type),
+        announcementDate: r.announcement_date === null ? null : String(r.announcement_date),
+        sourceType: String(r.source_type),
+        sourceUrl: r.source_url === null ? null : String(r.source_url),
+        evidenceText: r.evidence_text === null ? null : String(r.evidence_text),
+        labelDefinition: String(r.label_definition),
+      })),
     };
   } finally {
     db.close();

@@ -3,7 +3,7 @@ import path from "node:path";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { readCoverage } from "../../../../../lib/coverage";
 import { buildDrugRightsGraph } from "../../../../../lib/economic-waterfall";
-import { getEntityRelationshipsByTicker } from "../../../../../lib/pit-db";
+import { getEconomicRightsEvidence, getEntityRelationshipsByTicker } from "../../../../../lib/pit-db";
 import { buildVersionedExportEnvelope } from "../../../../../lib/export-api";
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -63,6 +63,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   const pitRels = getEntityRelationshipsByTicker(company.ticker);
+  const pitEv = getEconomicRightsEvidence(company.ticker);
 
   res.setHeader("Cache-Control", "public, max-age=300");
   res.setHeader("X-API-Version", "1.0");
@@ -83,6 +84,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           },
           pitRelationshipsAvailable: pitRels.available,
           pitRelationshipCount: pitRels.relationships.length,
+          pitEvidenceRows: pitEv.evidence,
           nonZeroValueDisclosure:
             "Exclusion of an asset due to unverified economic rights does NOT imply zero asset value.",
         },

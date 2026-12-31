@@ -22,12 +22,22 @@ test("pit-db queries real database/pit.sqlite with strict bitemporal boundaries"
   assert.equal(histCurrent.historicalCoverageGap, false);
   assert.ok(histCurrent.facts.length >= 4);
 
-  // Strict point-in-time: no future facts leak into 2024-01-01
-  const histEarly = getPitFactsAsOf("TEVA", "2024-01-01");
-  assert.equal(histEarly.available, true);
-  assert.equal(histEarly.historicalCoverageGap, true);
-  assert.equal(histEarly.snapshotCaptureGap, true);
-  assert.equal(histEarly.facts.length, 0);
+  // Strict point-in-time (SYSTEM_KNOWLEDGE_AS_OF): zero future facts leak before live capture
+  const histSysEarly = getPitFactsAsOf("TEVA", "2024-01-01", undefined, "SYSTEM_KNOWLEDGE_AS_OF");
+  assert.equal(histSysEarly.available, true);
+  assert.equal(histSysEarly.historicalCoverageGap, true);
+  assert.equal(histSysEarly.snapshotCaptureGap, true);
+  assert.equal(histSysEarly.facts.length, 0);
+
+  // Public-information backtest mode: may include HISTORICAL_BACKFILL, NEVER filed after 2024-01-01
+  const histPubEarly = getPitFactsAsOf("TEVA", "2024-01-01", undefined, "PUBLIC_INFORMATION_AS_OF");
+  assert.equal(histPubEarly.available, true);
+  for (const f of histPubEarly.facts) {
+    assert.ok(f.effectiveAt.slice(0, 10) <= "2024-01-01");
+    if (f.sourcePublishedAt) {
+      assert.ok(f.sourcePublishedAt.slice(0, 10) <= "2024-01-01");
+    }
+  }
 
   // JNJ verified SEC economic rights relationships exist and have exact accession numbers
   const jnjRights = getEntityRelationshipsByTicker("JNJ", "verified_economic_rights");
@@ -45,13 +55,12 @@ test("pit-db queries real database/pit.sqlite with strict bitemporal boundaries"
     assert.equal(rel.economicShare, null);
   }
 
-  // Source registry & live quarantine summary
+  // Source registry & live quarantine summary (Round 2 resolved NSRX scale typo + GILD/BIIB cash)
   const reg = getSourceRegistryAndQuality();
   assert.equal(reg.available, true);
   assert.ok(reg.sources.length >= 9);
-  assert.ok(reg.openQuarantineCount >= 200);
-  assert.ok((reg.quarantineByRule.REVENUE_CASH_SCALE_OUTLIER ?? 0) >= 1);
-  assert.ok((reg.quarantineByRule.MISSING_CASH_MAJOR_FILER ?? 0) >= 2);
+  assert.ok(reg.openQuarantineCount >= 100);
+  assert.equal(reg.quarantineByRule.REVENUE_CASH_SCALE_OUTLIER ?? 0, 0);
 
   // Trial versions available
   const tv = getTrialChanges("NCT06307652");

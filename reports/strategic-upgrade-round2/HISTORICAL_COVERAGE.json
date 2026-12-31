@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-31T14:24:45+00:00",
+  "backfillStartYear": 2018,
+  "companiesBackfilled": 235,
+  "totalPitFacts": 17757,
+  "factsByHistoryMode": {
+    "HISTORICAL_BACKFILL": 13005,
+    "LIVE_CAPTURED": 4752
+  },
+  "backfillFactsByYear": {
+    "2018": 1155,
+    "2019": 1367,
+    "2020": 1564,
+    "2021": 1645,
+    "2022": 1744,
+    "2023": 1848,
+    "2024": 1825,
+    "2025": 1810,
+    "2026": 47
+  },
+  "effectiveDateRange": {
+    "min": "2018-01-01",
+    "max": "2026-09-30"
+  },
+  "capitalStructureInstrumentsTotal": 936,
+  "capitalStructureCompanies": 521,
+  "capitalStructureByType": {
+    "convertible_debt": 103,
+    "rsu_unvested": 146,
+    "stock_options": 455,
+    "warrants": 232
+  },
+  "pitDatabaseSizeMb": 19.46,
+  "dualModeDisclosure": {
+    "PUBLIC_INFORMATION_AS_OF": "Filters strictly by source_published_at <= asOf (excludes post-date filings, includes HISTORICAL_BACKFILL using actual SEC filed date).",
+    "SYSTEM_KNOWLEDGE_AS_OF": "Filters strictly by discovered_at <= asOf (proves zero future-system knowledge; returns empty/gap prior to 2026-12-31 live capture)."
+  },
+  "capitalStructureByStatus": {
+    "active": 583,
+    "historical_stale": 353
+  }
+}

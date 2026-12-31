@@ -213,6 +213,24 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
                 sharesOutstanding: numOrNull(f.shares_outstanding),
                 sharesDate: strOrNull(f.shares_date),
                 sharesKind: strOrNull(f.shares_kind),
+                actualSharesOutstanding: finCols.has("actual_shares_outstanding")
+                  ? numOrNull(f.actual_shares_outstanding)
+                  : null,
+                dilutedWeightedShares: finCols.has("diluted_weighted_shares")
+                  ? numOrNull(f.diluted_weighted_shares)
+                  : null,
+                dilutedSharesDate: finCols.has("diluted_shares_date")
+                  ? strOrNull(f.diluted_shares_date)
+                  : null,
+                reportingStandard: finCols.has("reporting_standard")
+                  ? strOrNull(f.reporting_standard)
+                  : null,
+                reportingCurrency: finCols.has("reporting_currency")
+                  ? strOrNull(f.reporting_currency)
+                  : null,
+                scaleAnomalyFlag: finCols.has("scale_anomaly_flag")
+                  ? numOrNull(f.scale_anomaly_flag)
+                  : null,
               }
             : {}),
           source: String(f.source),
