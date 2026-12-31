@@ -32,12 +32,14 @@ def inspect(root):
 
 
 def check(before, after):
-    for key,value in before.items():
+    for key, value in before.items():
+        if key == "current" and after["latest"] > before["latest"]:
+            continue
         if after[key] < value:
             raise ValueError(f"Coverage regression: {key} {value} -> {after[key]}")
-    if after["current"] < .99 * after["companies"]:
+    if after["current"] < 0.99 * after["companies"]:
         raise ValueError("Under 99% daily coverage")
-    if not date.today()-timedelta(days=4) <= date.fromisoformat(after["latest"]) <= date.today():
+    if not date.today() - timedelta(days=4) <= date.fromisoformat(after["latest"]) <= date.today():
         raise ValueError("Stale or future daily bars")
 
 
