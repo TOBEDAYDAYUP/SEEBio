@@ -24,6 +24,10 @@ import {
 } from "../lib/valuation";
 import { SpotIllustration } from "./SpotIllustration";
 import { ValuationBrief } from "./ValuationBrief";
+import {
+  formatModelStatusExplanation,
+  formatModelStatusLabel,
+} from "../lib/valuation-labels";
 
 function usd(v: number | null | undefined) {
   if (v === null || v === undefined || !Number.isFinite(v)) return "—";
@@ -376,16 +380,16 @@ function ValuationResults({
       : null;
   const statusBadgeLabel: Record<string, string> = {
     completed: `${mcts.paths.toLocaleString("en-US")} Scenarios`,
-    unavailable_cash: "Unavailable Cash",
-    stale_cash: "Stale Cash (>180d)",
-    uncertain_cash_basis: "Uncertain Cash Basis",
-    unverified_pipeline_rights: "Unverified Pipeline Rights",
-    data_anomaly: "Data Anomaly",
-    no_active_programs: "No Active Programs",
-    not_covered: "Not Covered",
+    unavailable_cash: formatModelStatusLabel("unavailable_cash"),
+    stale_cash: formatModelStatusLabel("stale_cash"),
+    uncertain_cash_basis: formatModelStatusLabel("uncertain_cash_basis"),
+    unverified_pipeline_rights: formatModelStatusLabel("unverified_pipeline_rights"),
+    data_anomaly: formatModelStatusLabel("data_anomaly"),
+    no_active_programs: formatModelStatusLabel("no_active_programs"),
+    not_covered: formatModelStatusLabel("not_covered"),
   };
   const plainPriority = !isCompleted
-    ? mcts.statusReason || mcts.mctsOptimalAction
+    ? formatModelStatusExplanation(mcts.modelStatus, mcts.statusReason)
     : mcts.mctsOptimalAction.startsWith("Advance ")
       ? "Top R&D priority: " + mcts.mctsOptimalAction.slice("Advance ".length)
       : mcts.mctsOptimalAction.includes("Preserve R&D cash")
@@ -395,17 +399,10 @@ function ValuationResults({
   const excl = mcts.excludedPrograms;
   const scenarioCountLabel = isCompleted
     ? `${mcts.paths.toLocaleString("en-US")} Scenarios`
-    : statusBadgeLabel[mcts.modelStatus] || mcts.modelStatus;
+    : statusBadgeLabel[mcts.modelStatus] || formatModelStatusLabel(mcts.modelStatus);
 
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "minmax(0, 1fr)",
-        minWidth: 0,
-        gap: "18px",
-      }}
-    >
+    <div className="vf-page">
       <ValuationBrief
         company={company}
         trials={trials}
@@ -426,77 +423,17 @@ function ValuationResults({
         }}
       />
 
-      <div className="kpigrid">
-        <div className="kpicard">
-          <span>Reported Revenue &amp; Cash</span>
-          <strong>
-            {sec?.revenueUsd ? usd(sec.revenueUsd) : "Pre-revenue / Unreported"}
-          </strong>
-          <small>
-            {sec
-              ? `SEC (${sec.cashPeriod || sec.period}${sec.cashDate ? ` · ${sec.cashDate}` : ""}) · Cash ${sec.cashUsd !== null ? usd(sec.cashUsd) : "N/A"}${bb?.cashStale ? " (Stale)" : ""}`
-              : "No SEC filing indexed"}
-          </small>
-        </div>
-        <div className="kpicard">
-          <span>
-            Est. Approved Drugs Value{" "}
-            <em className="badge badge-neutral">10Y Est.</em>
-          </span>
-          <strong>{usd(mcts.commercialDcfUsd)}</strong>
-          <small>
-            {company.drugs.length} FDA drugs · {usd(mcts.cliff5ySalesUsd)} sales
-            expiring in 5Y
-          </small>
-        </div>
-        <div className="kpicard">
-          <span>
-            Est. Clinical Pipeline Value{" "}
-            <em
-              className={
-                isCompleted ? "badge badge-accent" : "badge badge-neutral"
-              }
-            >
-              {scenarioCountLabel}
-            </em>
-          </span>
-          <strong>
-            {isCompleted ? usd(mcts.pipelineMctsMeanUsd) : "N/A"}
-          </strong>
-          <small>
-            {isCompleted && mctsRuinCi
-              ? `Cash shortfall: ${mctsRuinCi.ratePct.toFixed(1)}% (95% CI ${mctsRuinCi.lowPct.toFixed(1)}%–${mctsRuinCi.highPct.toFixed(1)}%) · Static rNPV policy: ${usd(mcts.pipelineRnpvPolicyMeanUsd)}`
-              : statusBadgeLabel[mcts.modelStatus] || mcts.modelStatus}
-          </small>
-        </div>
-        <div className="kpicard">
-          <span>
-            Total Estimated Drug Value{" "}
-            <em className="badge badge-neutral">Combined Est.</em>
-          </span>
-          <strong>
-            {totalCombinedUsd !== null
-              ? usd(totalCombinedUsd)
-              : `${usd(mcts.commercialDcfUsd)} (comm. only)`}
-          </strong>
-          <small>{plainPriority}</small>
-        </div>
-      </div>
-
-      <section className="panel">
-        <div className="section-title" style={{ marginTop: 0 }}>
+      <section className="vf-section">
+        <div className="vf-section-head">
           <div>
-            <h2>Pipeline Stress Test &amp; R&amp;D Cash Simulator</h2>
-            <p
-              className="muted"
-              style={{ fontSize: "13px", margin: "6px 0 0" }}
-            >
+            <h2 className="vf-title">Pipeline Stress Test</h2>
+            <p className="vf-subtitle">
               {isCompleted
                 ? `Simulates ${mcts.paths.toLocaleString("en-US")} clinical trial paths (${mcts.rollouts.toLocaleString("en-US")} rollouts/decision, ${mcts.programs.length} active programs) using separate spendable-cash and valuation-reward ledgers.`
-                : `Status: ${statusBadgeLabel[mcts.modelStatus] || mcts.modelStatus} — ${mcts.statusReason || "Simulation paused rather than reporting zero risk."}`}
+                : `${scenarioCountLabel} — ${plainPriority}`}
             </p>
           </div>
-          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+          <div className="vb-head-actions">
             <span
               className={
                 isCompleted
@@ -510,15 +447,13 @@ function ValuationResults({
                 ? stored
                   ? `${mcts.paths.toLocaleString("en-US")} Precomputed`
                   : `${mcts.paths.toLocaleString("en-US")} Live`
-                : statusBadgeLabel[mcts.modelStatus] || mcts.modelStatus}
+                : scenarioCountLabel}
             </span>
             <span className="badge badge-neutral">
               R&amp;D Budget:{" "}
               {mcts.cashBudgetUsd !== null ? usd(mcts.cashBudgetUsd) : "N/A"}
             </span>
-            <span className="badge badge-neutral">
-              {mcts.modelVersion || "p0-v2"}
-            </span>
+            <span className="vf-quiet-tag">{mcts.modelVersion || "p0-v2"}</span>
           </div>
         </div>
         <div className="toolbar" style={{ marginBottom: "6px" }}>
@@ -740,22 +675,10 @@ function ValuationResults({
         </details>
           </>
         ) : (
-          <div
-            className="muted"
-            style={{
-              padding: "14px",
-              borderRadius: "10px",
-              border: "1px dashed var(--line)",
-              marginBottom: "10px",
-              fontSize: "13px",
-            }}
-          >
-            <strong>
-              No model result ({statusBadgeLabel[mcts.modelStatus] || mcts.modelStatus}):
-            </strong>{" "}
-            {mcts.statusReason || "Required inputs are unavailable or stale."}{" "}
-            Risk is intentionally shown as <strong>N/A</strong> rather than 0%.
-          </div>
+          <p className="vf-paused-note">
+            <strong>{scenarioCountLabel}:</strong> {plainPriority} Risk is shown
+            as <strong>N/A</strong> rather than 0%.
+          </p>
         )}
 
         {excl && excl.totalTrials > 0 && (
@@ -833,16 +756,15 @@ function ValuationResults({
         )}
       </section>
 
-      <section className="panel">
-        <div className="section-title" style={{ marginTop: 0 }}>
+      <section className="vf-section">
+        <div className="vf-section-head">
           <div>
-            <h2>
-              Valuation Breakdown by Drug &amp; Clinical Trial (
-              {mcts.programs.length} pipeline +{" "}
+            <h2 className="vf-title">
+              Drug &amp; Pipeline Breakdown ({mcts.programs.length} pipeline +{" "}
               {Math.min(40, modeledProducts.length)} approved)
             </h2>
           </div>
-          <small className="muted">
+          <small className="vf-quiet-tag">
             Select a row to adjust assumptions and estimate 10-year value.
           </small>
         </div>
@@ -1009,25 +931,8 @@ function ValuationResults({
                                   Official source ↗
                                 </a>
                               </div>
-                              <div
-                                style={{
-                                  display: "grid",
-                                  gridTemplateColumns:
-                                    "repeat(auto-fit, minmax(min(100%, 175px), 1fr))",
-                                  gap: "12px",
-                                  marginBottom: "16px",
-                                  minWidth: 0,
-                                }}
-                              >
-                                <label
-                                  style={{
-                                    display: "grid",
-                                    gap: "5px",
-                                    minWidth: 0,
-                                    fontSize: "12px",
-                                    color: "var(--muted)",
-                                  }}
-                                >
+                              <div className="vf-calc-grid">
+                                <label className="vb-field">
                                   Target patient pool
                                   <input
                                     type="number"
@@ -1038,15 +943,7 @@ function ValuationResults({
                                     }
                                   />
                                 </label>
-                                <label
-                                  style={{
-                                    display: "grid",
-                                    gap: "5px",
-                                    minWidth: 0,
-                                    fontSize: "12px",
-                                    color: "var(--muted)",
-                                  }}
-                                >
+                                <label className="vb-field">
                                   Expected market share (%)
                                   <input
                                     type="number"
@@ -1059,15 +956,7 @@ function ValuationResults({
                                     }
                                   />
                                 </label>
-                                <label
-                                  style={{
-                                    display: "grid",
-                                    gap: "5px",
-                                    minWidth: 0,
-                                    fontSize: "12px",
-                                    color: "var(--muted)",
-                                  }}
-                                >
+                                <label className="vb-field">
                                   Net price / patient / yr ($)
                                   <input
                                     type="number"
@@ -1078,15 +967,7 @@ function ValuationResults({
                                     }
                                   />
                                 </label>
-                                <label
-                                  style={{
-                                    display: "grid",
-                                    gap: "5px",
-                                    minWidth: 0,
-                                    fontSize: "12px",
-                                    color: "var(--muted)",
-                                  }}
-                                >
+                                <label className="vb-field">
                                   Profit margin (%)
                                   <input
                                     type="number"
@@ -1099,15 +980,7 @@ function ValuationResults({
                                     }
                                   />
                                 </label>
-                                <label
-                                  style={{
-                                    display: "grid",
-                                    gap: "5px",
-                                    minWidth: 0,
-                                    fontSize: "12px",
-                                    color: "var(--muted)",
-                                  }}
-                                >
+                                <label className="vb-field">
                                   Years before generics
                                   <input
                                     type="number"
@@ -1119,15 +992,7 @@ function ValuationResults({
                                     }
                                   />
                                 </label>
-                                <label
-                                  style={{
-                                    display: "grid",
-                                    gap: "5px",
-                                    minWidth: 0,
-                                    fontSize: "12px",
-                                    color: "var(--muted)",
-                                  }}
-                                >
+                                <label className="vb-field">
                                   Approval odds (%)
                                   <input
                                     type="number"
@@ -1217,7 +1082,7 @@ export function GlobalMctsDesk({ data }: { data: Coverage }) {
       <section className="panel">
         <div className="editorial-inline" style={{ marginBottom: "14px" }}>
           <div>
-            <h2>🧮 Company Drug &amp; Pipeline Valuation</h2>
+            <h2>Company Drug &amp; Pipeline Valuation</h2>
             <p
               className="muted"
               style={{ fontSize: "13.5px", marginBottom: 0 }}

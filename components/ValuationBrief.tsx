@@ -14,6 +14,17 @@ import {
 } from "../lib/biotech-finance";
 import { buildCatalystTimeline, shiftIsoByMonths } from "../lib/catalysts";
 import type { CompanyValuationSummary } from "../lib/valuation";
+import {
+  formatCashBasisLabel,
+  formatCatalystKind,
+  formatDebtCompleteness,
+  formatInstrumentLabel,
+  formatModelStatusExplanation,
+  formatModelStatusLabel,
+  formatOcfMethod,
+  formatSharesKind,
+  humanizeSuppressionReason,
+} from "../lib/valuation-labels";
 
 function usd(v: number | null | undefined) {
   if (v === null || v === undefined || !Number.isFinite(v)) return "N/A";
@@ -42,11 +53,7 @@ const PROV_META: Record<ValueProvenance, { label: string; cls: string }> = {
 
 function ProvBadge({ p }: { p: ValueProvenance }) {
   const m = PROV_META[p];
-  return (
-    <span className={m.cls} style={{ fontSize: "10.5px", padding: "2px 6px" }}>
-      {m.label}
-    </span>
-  );
+  return <span className={`vf-prov-badge ${m.cls}`}>{m.label}</span>;
 }
 
 type DilutionSnapshot = {
@@ -93,9 +100,9 @@ export function ValuationBrief({
   onResetStress?: () => void;
 }) {
   const fin = company.financials;
-  const [includeSti, setIncludeSti] = useState(
-    Boolean(fin?.shortTermInvUsd && fin.shortTermInvUsd > 0),
-  );
+  const defaultIncludeSti = Boolean(fin?.shortTermInvUsd && fin.shortTermInvUsd > 0);
+  const [customOpen, setCustomOpen] = useState(false);
+  const [includeSti, setIncludeSti] = useState(defaultIncludeSti);
   const [completedFinancingStr, setCompletedFinancingStr] = useState("");
   const [restrictedOverrideStr, setRestrictedOverrideStr] = useState("");
 
@@ -291,15 +298,16 @@ export function ValuationBrief({
       : mcts.modelStatus === "no_active_programs"
         ? "not_applicable"
         : "unavailable";
-  const cashProv: ValueProvenance = restrictedOverrideActive && !runway.cashBasisUncertain
-    ? "user_assumption"
-    : runway.cashBasisUncertain
-      ? "unavailable"
-      : fin?.cashUsd === null || fin?.cashUsd === undefined
+  const cashProv: ValueProvenance =
+    restrictedOverrideActive && !runway.cashBasisUncertain
+      ? "user_assumption"
+      : runway.cashBasisUncertain
         ? "unavailable"
-        : runway.effectiveLiquidityUsd === 0
-          ? "verified_zero"
-          : "verified";
+        : fin?.cashUsd === null || fin?.cashUsd === undefined
+          ? "unavailable"
+          : runway.effectiveLiquidityUsd === 0
+            ? "verified_zero"
+            : "verified";
   const stressAllowed = mcts.modelStatus === "completed";
 
   const bridgeBase = useMemo(
@@ -491,29 +499,68 @@ export function ValuationBrief({
     unavailable_cash: "badge badge-neutral",
   }[runway.status];
 
-  const runwayLabel =
+  const runwayHeadline =
     runway.status === "net_inflow"
-      ? "Cash-Generating (Net Inflow)"
+      ? "Cash-generating"
       : runway.status === "uncertain_cash_basis"
-        ? "Paused (Uncertain Cash Basis)"
+        ? "Paused"
         : runway.status === "stale_ocf"
-        ? "Paused (Stale OCF >180d)"
-        : runway.status === "unknown"
-          ? "Unknown (No Verified Q OCF)"
-          : runway.status === "stale_cash"
-            ? "Paused (Stale Cash >180d)"
-            : runway.status === "unavailable_cash"
-              ? "Unavailable Cash"
-              : runway.runwayMonthsLatest !== null
-                ? `${runway.runwayMonthsLatest.toFixed(1)} mo${runway.staleCashOverridden ? " (Stale Override)" : ""}`
-                : "N/A";
+          ? "Paused"
+          : runway.status === "unknown"
+            ? "Unknown"
+            : runway.status === "stale_cash"
+              ? "Paused"
+              : runway.status === "unavailable_cash"
+                ? "Unavailable"
+                : runway.runwayMonthsLatest !== null
+                  ? `${runway.runwayMonthsLatest.toFixed(1)} mo`
+                  : "N/A";
+
+  const runwayBadgeLabel =
+    runway.status === "net_inflow"
+      ? "Net inflow"
+      : runway.status === "uncertain_cash_basis"
+        ? "Unclear cash basis"
+        : runway.status === "stale_ocf"
+          ? "Stale OCF (>180d)"
+          : runway.status === "unknown"
+            ? "No verified Q OCF"
+            : runway.status === "stale_cash"
+              ? "Stale cash (>180d)"
+              : runway.status === "unavailable_cash"
+                ? "No SEC cash"
+                : runway.staleCashOverridden
+                  ? "Stale cash override"
+                  : runway.status === "tight"
+                    ? "Tight runway"
+                    : "Covers catalyst";
+
+  const activeScenarioCount =
+    Number(includeSti !== defaultIncludeSti) +
+    Number(completedFinancingStr.trim() !== "") +
+    Number(restrictedOverrideStr.trim() !== "") +
+    Number(raiseM > 0) +
+    Number(delayMonths > 0) +
+    Number(costIncreasePct > 0) +
+    Number(shelfCapM > 0 || shelfAvailM > 0) +
+    Number(debtOverrideStr.trim() !== "") +
+    Number(hqOverrideStr.trim() !== "") +
+    Number(currencyMismatch) +
+    Number(rightsUnverified) +
+    Number(allowBasicSharesAsProxy);
+
+  const hasStressOrRaise =
+    raiseM > 0 || delayMonths > 0 || costIncreasePct > 0;
+
+  const sharesLabel = formatSharesKind(fin?.sharesKind);
+  const cashBasisLabel = formatCashBasisLabel(fin?.cashBasis);
 
   const saveSnapshot = () => {
     const leg = dilution.convertibleLegs?.ifConverted;
     setSnapshots((prev) => [
       {
         id: String(Date.now()),
-        label: `${instrument.replaceAll("_", " ")} $${raiseM}M`,
+        label: `${formatInstrumentLabel(instrument)} $${raiseM}M`,
         instrument,
         raiseM,
         discountOrPremiumPct:
@@ -532,6 +579,7 @@ export function ValuationBrief({
   };
 
   const resetAllScenarios = () => {
+    setIncludeSti(defaultIncludeSti);
     setRaiseM(0);
     setDiscountPct(10);
     setConversionPremiumPct(25);
@@ -548,438 +596,587 @@ export function ValuationBrief({
     onResetStress?.();
   };
 
+  const openDebtEditor = () => {
+    setCustomOpen(true);
+  };
+
   return (
-    <section
-      className="panel"
-      style={{
-        display: "grid",
-        gridTemplateColumns: "minmax(0, 1fr)",
-        gap: "16px",
-      }}
-    >
-      <div className="section-title" style={{ marginTop: 0, marginBottom: 0 }}>
+    <section className="vf-brief">
+      <header className="vf-header">
         <div>
-          <h2>Investor Research Brief — Cash → Catalyst &amp; Dilution → Value</h2>
-          <p className="muted" style={{ fontSize: "13px", margin: "4px 0 0" }}>
-            Shared valuation date: <strong>{asOf}</strong>
-            {fin?.cashDate ? ` · SEC cash period end: ${fin.cashDate}` : ""}
-            {fin?.cashFiledDate ? ` (filed ${fin.cashFiledDate})` : ""}
-            {fin?.ocfMethod ? ` · OCF method: ${fin.ocfMethod}` : ""}
-            {allowStaleCash && isCashStale ? " · STALE CASH OVERRIDE ACTIVE" : ""}
+          <h2 className="vf-title">Valuation &amp; Scenario Brief</h2>
+          <p className="vf-subtitle">
+            As of <strong>{asOf}</strong>
+            {fin?.cashDate ? ` · SEC cash period ${fin.cashDate}` : ""}
+            {allowStaleCash && isCashStale ? " · Stale cash override active" : ""}
           </p>
         </div>
         <div className="vb-head-actions">
           <button
             type="button"
-            className="secondary small"
-            onClick={resetAllScenarios}
+            className={"vf-toggle-btn" + (customOpen ? " is-open" : "")}
+            aria-expanded={customOpen}
+            onClick={() => setCustomOpen((prev) => !prev)}
           >
-            Reset Scenario
+            {customOpen ? "Hide Customize Scenario" : "Customize Scenario"}
+            {activeScenarioCount > 0 && (
+              <span className="vf-count-pill">{activeScenarioCount} active</span>
+            )}
           </button>
-          <span className="badge badge-neutral">Scenario Valuation</span>
-        </div>
-      </div>
-
-      {/* 1. CASH RUNWAY */}
-      <div className="vb-card">
-        <div className="section-title" style={{ margin: "0 0 10px" }}>
-          <h3 style={{ margin: 0, fontSize: "14px" }}>
-            1. Cash Runway &amp; Burn Rate
-          </h3>
-          <span className={runwayBadge}>{runwayLabel}</span>
-        </div>
-        <div className="kpigrid" style={{ marginBottom: "10px" }}>
-          <div className="kpicard">
-            <span>Gross Unrestricted Cash</span>
-            <strong>{usd(runway.effectiveLiquidityUsd)}</strong>
-            <small>
-              Cash {usd(fin?.cashUsd)}
-              {fin?.cashBasis === "unrestricted_reported"
-                ? " (unrestricted)"
-                : fin?.cashBasis === "includes_restricted"
-                  ? " (incl. restricted)"
-                  : ""}
-              {includeSti && fin?.shortTermInvUsd
-                ? ` + STI ${usd(fin.shortTermInvUsd)}`
-                : ""}
-              {runway.restrictedDeductedUsd > 0
-                ? ` − Restr. ${usd(runway.restrictedDeductedUsd)}`
-                : fin?.restrictedCashUsd && fin.restrictedCashUsd > 0 && fin?.cashBasis === "unrestricted_reported"
-                  ? ` (sep. restr. ${usd(fin.restrictedCashUsd)} not deducted)`
-                  : ""}
-              {completedFinancingStr.trim() !== "" && financingRes.value
-                ? ` + Fin. ${usd(financingRes.value)}`
-                : ""}
-            </small>
-          </div>
-          <div className="kpicard">
-            <span>Verified Standalone Q OCF</span>
-            <strong>
-              {verifiedStandaloneOcf !== null
-                ? usd(verifiedStandaloneOcf)
-                : "Unavailable"}
-            </strong>
-            <small>
-              {verifiedStandaloneOcf !== null
-                ? `${fin?.ocfQPeriod || "Period N/A"} (${fin?.ocfMethod || "SEC"})`
-                : isOcfStaleFlag
-                  ? `Last Q ${fin?.ocfStaleQPeriod || "N/A"} (${usd(fin?.ocfStaleQUsd)}) excluded — stale >180d`
-                  : annualProxyOcf !== null
-                    ? `Est. FY/4 proxy: ${usd(annualProxyOcf)} (annual_div4_proxy — not verified Q)`
-                    : "No SEC quarterly OCF"}
-              {strict4qAvg !== null
-                ? ` · 4Q avg ${usd(strict4qAvg)}`
-                : partialAvg && partialAvg.n > 0
-                  ? ` · ${partialAvg.n}Q partial avg ${usd(partialAvg.avg)} (<4Q)`
-                  : ""}
-            </small>
-          </div>
-          <div className="kpicard">
-            <span>Next Active Catalyst</span>
-            <strong>
-              {nextCatalyst
-                ? delayMonths > 0 && shiftedCatalystDate
-                  ? `${shiftedCatalystDate} (was ${nextCatalyst.date})`
-                  : nextCatalyst.date
-                : "None indexed"}
-            </strong>
-            <small>
-              {nextCatalyst
-                ? `${nextCatalyst.ticker} · ${nextCatalyst.kind.replaceAll("_", " ")}${delayMonths > 0 ? ` (+${delayMonths}m once/program)` : ""}`
-                : "No active future readout/completion"}
-            </small>
-          </div>
-          <div className="kpicard">
-            <span>Headroom to Catalyst Window</span>
-            <strong>
-              {runway.headroomToStartMonths !== null
-                ? `${runway.headroomToStartMonths.toFixed(1)} mo`
-                : "N/A"}
-            </strong>
-            <small>
-              {runway.headroomToEndMonths !== null &&
-              runway.headroomToEndMonths !== runway.headroomToStartMonths
-                ? `End of window: ${runway.headroomToEndMonths.toFixed(1)} mo`
-                : runway.note}
-            </small>
-          </div>
-        </div>
-        <div className="vb-controls">
-          <label className="vb-check">
-            <input
-              type="checkbox"
-              checked={includeSti}
-              disabled={!fin?.shortTermInvUsd}
-              onChange={(e) => setIncludeSti(e.target.checked)}
-            />
-            Include Short-Term Investments (
-            {fin?.shortTermInvUsd ? usd(fin.shortTermInvUsd) : "N/A"})
-          </label>
-          <label className="vb-control-inline">
-            Restricted cash ($M)
-            <input
-              type="number"
-              min="0"
-              step="1"
-              placeholder={
-                fin?.cashBasis === "unrestricted_reported"
-                  ? "0 (excl.)"
-                  : fin?.restrictedCashUsd !== null && fin?.restrictedCashUsd !== undefined
-                    ? String((fin.restrictedCashUsd / 1e6).toFixed(1))
-                    : "Unknown"
-              }
-              value={restrictedOverrideStr}
-              onChange={(e) => setRestrictedOverrideStr(e.target.value)}
-            />
-          </label>
-          <label className="vb-control-inline">
-            Completed post-period financing ($M)
-            <input
-              type="number"
-              min="0"
-              step="1"
-              placeholder="0"
-              value={completedFinancingStr}
-              onChange={(e) => setCompletedFinancingStr(e.target.value)}
-            />
-          </label>
-        </div>
-      </div>
-
-      {/* 2. FINANCING & DILUTION */}
-      <div className="vb-card">
-        <div className="section-title" style={{ margin: "0 0 10px" }}>
-          <h3 style={{ margin: 0, fontSize: "14px" }}>
-            2. Financing &amp; Dilution Scenario
-          </h3>
-          <button type="button" className="secondary small" onClick={saveSnapshot}>
-            Save Scenario Snapshot
-          </button>
-        </div>
-        <div className="vb-form-grid">
-          <label className="vb-field">
-            Instrument
-            <select
-              value={instrument}
-              onChange={(e) =>
-                setInstrument(e.target.value as FinancingInstrument)
-              }
+          {activeScenarioCount > 0 && (
+            <button
+              type="button"
+              className="secondary small"
+              onClick={resetAllScenarios}
             >
-              <option value="equity_follow_on">Equity Follow-On</option>
-              <option value="atm">ATM Facility</option>
-              <option value="convertible">Convertible Note</option>
-            </select>
-          </label>
-          <label className="vb-field">
-            Planned raise ($M)
-            <input
-              type="number"
-              min="0"
-              step="5"
-              value={raiseM}
-              onChange={(e) => setRaiseM(Math.max(0, Number(e.target.value) || 0))}
-            />
-          </label>
-          <label className="vb-field">
-            Ref. share price ($)
-            <input
-              type="number"
-              min="0.01"
-              step="0.25"
-              value={sharePriceInput}
-              onChange={(e) =>
-                setSharePriceInput(Math.max(0, Number(e.target.value) || 0))
-              }
-            />
-          </label>
-          {instrument === "convertible" ? (
-            <label className="vb-field">
-              Conversion premium (%)
-              <input
-                type="number"
-                min="0"
-                max="300"
-                step="1"
-                value={conversionPremiumPct}
-                onChange={(e) =>
-                  setConversionPremiumPct(
-                    Math.max(0, Math.min(300, Number(e.target.value) || 0)),
-                  )
-                }
-              />
-            </label>
-          ) : (
-            <label className="vb-field">
-              Offering discount (%)
-              <input
-                type="number"
-                min="0"
-                max="80"
-                step="1"
-                value={discountPct}
-                onChange={(e) =>
-                  setDiscountPct(
-                    Math.max(0, Math.min(80, Number(e.target.value) || 0)),
-                  )
-                }
-              />
-            </label>
+              Reset
+            </button>
           )}
-          <label className="vb-field">
-            Fees (%)
-            <input
-              type="number"
-              min="0"
-              max="25"
-              step="0.5"
-              value={feePct}
-              onChange={(e) =>
-                setFeePct(Math.max(0, Math.min(25, Number(e.target.value) || 0)))
-              }
-            />
-          </label>
-          <label className="vb-field vb-field-pair">
-            Shelf capacity / avail. ($M)
-            <div className="vb-pair">
-              <input
-                type="number"
-                min="0"
-                placeholder="Cap"
-                value={shelfCapM || ""}
-                onChange={(e) =>
-                  setShelfCapM(Math.max(0, Number(e.target.value) || 0))
-                }
-              />
-              <input
-                type="number"
-                min="0"
-                placeholder="Avail"
-                value={shelfAvailM || ""}
-                onChange={(e) =>
-                  setShelfAvailM(Math.max(0, Number(e.target.value) || 0))
-                }
-              />
-            </div>
-          </label>
-          <label className="vb-field vb-field-pair">
-            Trial delay (mo) / cost (+%)
-            <div className="vb-pair">
-              <input
-                type="number"
-                min="0"
-                disabled={!stressAllowed}
-                placeholder="Mo"
-                value={delayMonths || ""}
-                onChange={(e) =>
-                  onDelayMonthsChange?.(Math.max(0, Number(e.target.value) || 0))
-                }
-              />
-              <input
-                type="number"
-                min="0"
-                disabled={!stressAllowed}
-                placeholder="+%"
-                value={costIncreasePct || ""}
-                onChange={(e) =>
-                  onCostIncreaseChange?.(
-                    Math.max(0, Number(e.target.value) || 0),
-                  )
-                }
-              />
-            </div>
-          </label>
         </div>
-        {!stressAllowed && (
-          <p className="muted" style={{ fontSize: "12px", margin: "0 0 8px" }}>
-            Pipeline cost/delay revaluation disabled while simulation status is{" "}
-            <strong>{mcts.modelStatus}</strong> (cannot apply stress to an unavailable pipeline NPV).
+      </header>
+
+      {/* Above-the-fold 3-pillar editorial summary */}
+      <div className="vf-summary-strip">
+        <div className="vf-pillar">
+          <div className="vf-pillar-head">
+            <span className="vf-eyebrow">Cash Runway</span>
+            <span className={runwayBadge}>{runwayBadgeLabel}</span>
+          </div>
+          <strong className="vf-metric">{runwayHeadline}</strong>
+          <p className="vf-pillar-copy">
+            {usd(runway.effectiveLiquidityUsd)} available cash
+            {cashBasisLabel ? ` (${cashBasisLabel})` : ""} ·{" "}
+            {verifiedStandaloneOcf !== null
+              ? `${usd(verifiedStandaloneOcf)} quarterly OCF`
+              : isOcfStaleFlag
+                ? `OCF excluded (stale >180d)`
+                : annualProxyOcf !== null
+                  ? `FY/4 proxy ${usd(annualProxyOcf)} (unverified Q)`
+                  : "no verified quarterly OCF"}
           </p>
-        )}
-        {stressAllowed && (costIncreasePct > 0 || delayMonths > 0) && (
-          <p className="muted" style={{ fontSize: "12px", margin: "0 0 8px" }}>
-            Stress applied directly to future cost cash flows (+{costIncreasePct}%) and once per program on its current active stage ({delayMonths} mo → {Math.round(delayMonths / 3)}Q discrete MCTS rounding; unified across Catalyst Timeline, Cash Runway, Static rNPV, and MCTS).{" "}
-            {mcts.fixedPolicyStressedMeanUsd !== undefined &&
-              mcts.fixedPolicyStressedMeanUsd !== null &&
-              mcts.pipelineMctsMeanUsd !== null && (
+          <p className="vf-pillar-meta">
+            {nextCatalyst ? (
+              <>
+                Next catalyst:{" "}
+                <strong>
+                  {delayMonths > 0 && shiftedCatalystDate
+                    ? shiftedCatalystDate
+                    : nextCatalyst.date}
+                </strong>{" "}
+                ({formatCatalystKind(nextCatalyst.kind)}
+                {runway.headroomToStartMonths !== null
+                  ? ` · ${runway.headroomToStartMonths.toFixed(1)} mo headroom`
+                  : ""}
+                )
+              </>
+            ) : (
+              "No active future catalyst indexed"
+            )}
+          </p>
+        </div>
+
+        <div className="vf-pillar">
+          <div className="vf-pillar-head">
+            <span className="vf-eyebrow">Scenario Value / Share</span>
+            <span className="vf-quiet-tag">Not a target price</span>
+          </div>
+          <strong className="vf-metric">
+            {fmtPerShare(bridgeBase.perShareUsd)}
+          </strong>
+          <p className="vf-pillar-copy">
+            {marketPrice ? (
+              <>
+                vs <strong>${marketPrice.toFixed(2)}</strong> market price
+                {marketPriceDate ? ` (${marketPriceDate})` : ""}
+              </>
+            ) : (
+              "Market price unavailable"
+            )}
+            {hasStressOrRaise && bridgePostPrimary.perShareUsd !== null && (
+              <>
+                {" "}· Post-scenario:{" "}
+                <strong>{fmtPerShare(bridgePostPrimary.perShareUsd)}</strong>
+              </>
+            )}
+          </p>
+          <p className="vf-pillar-meta">
+            {bridgeBase.status === "suppressed"
+              ? humanizeSuppressionReason(
+                  bridgeBase.suppressionReasons[0] || "Missing required inputs",
+                )
+              : `${existingShares > 0 ? `${(existingShares / 1e6).toFixed(2)}M ${sharesLabel.toLowerCase()}` : "Shares N/A"}`}
+          </p>
+        </div>
+
+        <div className="vf-pillar">
+          <div className="vf-pillar-head">
+            <span className="vf-eyebrow">Asset Value Breakdown</span>
+            <span className="vf-quiet-tag">Model estimate</span>
+          </div>
+          <div className="vf-breakdown-list">
+            <div className="vf-breakdown-row">
+              <span>Approved drugs (10Y est.)</span>
+              <strong>{usd(mcts.commercialDcfUsd)}</strong>
+            </div>
+            <div className="vf-breakdown-row">
+              <span>Clinical pipeline (MCTS)</span>
+              <strong>
+                {mcts.modelStatus === "completed"
+                  ? usd(mcts.pipelineMctsMeanUsd)
+                  : formatModelStatusLabel(mcts.modelStatus)}
+              </strong>
+            </div>
+          </div>
+          <p className="vf-pillar-meta">
+            {fin?.revenueUsd
+              ? `SEC revenue: ${usd(fin.revenueUsd)}`
+              : "Pre-revenue or unreported"}
+            {company.drugs.length > 0
+              ? ` · ${company.drugs.length} FDA drugs`
+              : ""}
+            {mcts.cliff5ySalesUsd > 0
+              ? ` · ${usd(mcts.cliff5ySalesUsd)} expiring in 5Y`
+              : ""}
+          </p>
+        </div>
+      </div>
+
+      {/* Collapsible Customize Scenario drawer */}
+      {customOpen && (
+        <div className="vf-drawer" aria-label="Customize valuation scenario">
+          <div className="vf-drawer-group">
+            <h3 className="vf-drawer-heading">Cash &amp; Liquidity</h3>
+            <div className="vb-controls vf-controls-bare">
+              <label className="vb-check">
+                <input
+                  type="checkbox"
+                  checked={includeSti}
+                  disabled={!fin?.shortTermInvUsd}
+                  onChange={(e) => setIncludeSti(e.target.checked)}
+                />
+                Include Short-Term Investments (
+                {fin?.shortTermInvUsd ? usd(fin.shortTermInvUsd) : "N/A"})
+              </label>
+              <label className="vb-control-inline">
+                Restricted cash ($M)
+                <input
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder={
+                    fin?.cashBasis === "unrestricted_reported"
+                      ? "0 (excl.)"
+                      : fin?.restrictedCashUsd !== null &&
+                          fin?.restrictedCashUsd !== undefined
+                        ? String((fin.restrictedCashUsd / 1e6).toFixed(1))
+                        : "Unknown"
+                  }
+                  value={restrictedOverrideStr}
+                  onChange={(e) => setRestrictedOverrideStr(e.target.value)}
+                />
+              </label>
+              <label className="vb-control-inline">
+                Completed post-period financing ($M)
+                <input
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="0"
+                  value={completedFinancingStr}
+                  onChange={(e) => setCompletedFinancingStr(e.target.value)}
+                />
+              </label>
+            </div>
+          </div>
+
+          <div className="vf-drawer-group">
+            <div className="vf-drawer-head">
+              <h3 className="vf-drawer-heading">
+                Financing, Dilution &amp; Trial Stress
+              </h3>
+              <button
+                type="button"
+                className="secondary small"
+                onClick={saveSnapshot}
+              >
+                Save Scenario Snapshot
+              </button>
+            </div>
+            <div className="vb-form-grid">
+              <label className="vb-field">
+                Instrument
+                <select
+                  value={instrument}
+                  onChange={(e) =>
+                    setInstrument(e.target.value as FinancingInstrument)
+                  }
+                >
+                  <option value="equity_follow_on">Equity Follow-On</option>
+                  <option value="atm">ATM Facility</option>
+                  <option value="convertible">Convertible Note</option>
+                </select>
+              </label>
+              <label className="vb-field">
+                Planned raise ($M)
+                <input
+                  type="number"
+                  min="0"
+                  step="5"
+                  value={raiseM}
+                  onChange={(e) =>
+                    setRaiseM(Math.max(0, Number(e.target.value) || 0))
+                  }
+                />
+              </label>
+              <label className="vb-field">
+                Ref. share price ($)
+                <input
+                  type="number"
+                  min="0.01"
+                  step="0.25"
+                  value={sharePriceInput}
+                  onChange={(e) =>
+                    setSharePriceInput(Math.max(0, Number(e.target.value) || 0))
+                  }
+                />
+              </label>
+              {instrument === "convertible" ? (
+                <label className="vb-field">
+                  Conversion premium (%)
+                  <input
+                    type="number"
+                    min="0"
+                    max="300"
+                    step="1"
+                    value={conversionPremiumPct}
+                    onChange={(e) =>
+                      setConversionPremiumPct(
+                        Math.max(0, Math.min(300, Number(e.target.value) || 0)),
+                      )
+                    }
+                  />
+                </label>
+              ) : (
+                <label className="vb-field">
+                  Offering discount (%)
+                  <input
+                    type="number"
+                    min="0"
+                    max="80"
+                    step="1"
+                    value={discountPct}
+                    onChange={(e) =>
+                      setDiscountPct(
+                        Math.max(0, Math.min(80, Number(e.target.value) || 0)),
+                      )
+                    }
+                  />
+                </label>
+              )}
+              <label className="vb-field">
+                Fees (%)
+                <input
+                  type="number"
+                  min="0"
+                  max="25"
+                  step="0.5"
+                  value={feePct}
+                  onChange={(e) =>
+                    setFeePct(
+                      Math.max(0, Math.min(25, Number(e.target.value) || 0)),
+                    )
+                  }
+                />
+              </label>
+              <label className="vb-field vb-field-pair">
+                Shelf capacity / avail. ($M)
+                <div className="vb-pair">
+                  <input
+                    type="number"
+                    min="0"
+                    placeholder="Cap"
+                    value={shelfCapM || ""}
+                    onChange={(e) =>
+                      setShelfCapM(Math.max(0, Number(e.target.value) || 0))
+                    }
+                  />
+                  <input
+                    type="number"
+                    min="0"
+                    placeholder="Avail"
+                    value={shelfAvailM || ""}
+                    onChange={(e) =>
+                      setShelfAvailM(Math.max(0, Number(e.target.value) || 0))
+                    }
+                  />
+                </div>
+              </label>
+              <label className="vb-field vb-field-pair">
+                Trial delay (mo) / cost (+%)
+                <div className="vb-pair">
+                  <input
+                    type="number"
+                    min="0"
+                    disabled={!stressAllowed}
+                    placeholder="Mo"
+                    value={delayMonths || ""}
+                    onChange={(e) =>
+                      onDelayMonthsChange?.(
+                        Math.max(0, Number(e.target.value) || 0),
+                      )
+                    }
+                  />
+                  <input
+                    type="number"
+                    min="0"
+                    disabled={!stressAllowed}
+                    placeholder="+%"
+                    value={costIncreasePct || ""}
+                    onChange={(e) =>
+                      onCostIncreaseChange?.(
+                        Math.max(0, Number(e.target.value) || 0),
+                      )
+                    }
+                  />
+                </div>
+              </label>
+            </div>
+            {!stressAllowed && (
+              <p className="vf-note">
+                Trial delay and cost stress are unavailable right now:{" "}
+                {formatModelStatusExplanation(mcts.modelStatus, mcts.statusReason)}
+              </p>
+            )}
+            {stressAllowed && (costIncreasePct > 0 || delayMonths > 0) && (
+              <p className="vf-note">
+                Stress applied to future cost cash flows (+{costIncreasePct}%)
+                and once per active program stage ({delayMonths} mo →{" "}
+                {Math.round(delayMonths / 3)}Q MCTS rounding).{" "}
+                {mcts.fixedPolicyStressedMeanUsd !== undefined &&
+                  mcts.fixedPolicyStressedMeanUsd !== null &&
+                  mcts.pipelineMctsMeanUsd !== null && (
+                    <>
+                      Fixed baseline policy:{" "}
+                      <strong>{usd(mcts.fixedPolicyStressedMeanUsd)}</strong> vs
+                      re-optimized MCTS:{" "}
+                      <strong>{usd(mcts.pipelineMctsMeanUsd)}</strong> (delta:{" "}
+                      {usd(
+                        mcts.pipelineMctsMeanUsd -
+                          mcts.fixedPolicyStressedMeanUsd,
+                      )}
+                      ).
+                    </>
+                  )}
+              </p>
+            )}
+            <p className="vf-note">
+              Existing shares:{" "}
+              <strong>
+                {existingShares > 0
+                  ? `${(existingShares / 1e6).toFixed(2)}M (${sharesLabel})`
+                  : "Unavailable"}
+              </strong>{" "}
+              · Net cash proceeds:{" "}
+              <strong>{usd(dilution.netCashProceedsUsd)}</strong> (fees:{" "}
+              {usd(dilution.feesUsd)})
+              {dilution.convertibleLegs ? (
                 <>
-                  Fixed baseline policy: <strong>{usd(mcts.fixedPolicyStressedMeanUsd)}</strong> vs Re-optimized MCTS:{" "}
-                  <strong>{usd(mcts.pipelineMctsMeanUsd)}</strong> (policy delta:{" "}
-                  {usd(mcts.pipelineMctsMeanUsd - mcts.fixedPolicyStressedMeanUsd)}).
+                  {" "}· Conv. price:{" "}
+                  <strong>
+                    ${dilution.convertibleLegs.conversionPrice.toFixed(2)}
+                  </strong>{" "}
+                  · Unconverted: +{usd(dilution.convertibleLegs.unconverted.debtAddedUsd)} debt, 0 new shares · If-Converted:{" "}
+                  +{(dilution.convertibleLegs.ifConverted.newShares / 1e6).toFixed(2)}M shares (+
+                  {dilution.convertibleLegs.ifConverted.dilutionPct.toFixed(1)}%).
+                </>
+              ) : (
+                <>
+                  {" "}· New shares:{" "}
+                  <strong>{(dilution.newShares / 1e6).toFixed(2)}M</strong> (+
+                  {dilution.dilutionPct.toFixed(1)}%) · Ownership change:{" "}
+                  <strong>{dilution.ownershipChangePct.toFixed(2)}%</strong>
                 </>
               )}
-          </p>
-        )}
-        <div className="muted" style={{ fontSize: "12.5px" }}>
-          Existing shares:{" "}
-          <strong>
-            {existingShares > 0
-              ? `${(existingShares / 1e6).toFixed(2)}M (${fin?.sharesKind || "SEC"})`
-              : "Unavailable"}
-          </strong>{" "}
-          · Net cash proceeds: <strong>{usd(dilution.netCashProceedsUsd)}</strong>{" "}
-          (fees: {usd(dilution.feesUsd)})
-          {dilution.convertibleLegs ? (
-            <>
-              {" "}· Conv. price: <strong>${dilution.convertibleLegs.conversionPrice.toFixed(2)}</strong>{" "}
-              · <em>Unconverted:</em> +{usd(dilution.convertibleLegs.unconverted.debtAddedUsd)} debt, 0 new shares{" "}
-              · <em>If-Converted:</em> +{usd(0)} debt, +{(dilution.convertibleLegs.ifConverted.newShares / 1e6).toFixed(2)}M shares (+{dilution.convertibleLegs.ifConverted.dilutionPct.toFixed(1)}%).
-            </>
-          ) : (
-            <>
-              {" "}· New shares: <strong>{(dilution.newShares / 1e6).toFixed(2)}M</strong> (+{dilution.dilutionPct.toFixed(1)}%) · Ownership change: <strong>{dilution.ownershipChangePct.toFixed(2)}%</strong>
-            </>
-          )}
-          {dilution.shelfWarning && (
-            <span className="badge badge-down" style={{ marginLeft: "8px" }}>
-              {dilution.shelfWarning}
-            </span>
-          )}
-        </div>
-        {dilution.convertibleLegs && (
-          <p className="muted" style={{ fontSize: "12px", margin: "6px 0 0" }}>
-            {dilution.convertibleLegs.simplificationNotice}
-          </p>
-        )}
-        {snapshots.length > 0 && (
-          <div className="tablewrap" style={{ marginTop: "10px", marginBottom: 0 }}>
-            <table>
-              <thead>
-                <tr>
-                  <th>Snapshot</th>
-                  <th className="num">Delay / Cost</th>
-                  <th className="num">Headroom</th>
-                  <th className="num">New Shares</th>
-                  <th className="num">
-                    {instrument === "convertible" ? "Unconv. / If-Conv." : "Post $/sh"}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {snapshots.map((s) => (
-                  <tr key={s.id}>
-                    <td>{s.label}</td>
-                    <td className="num">
-                      {s.delayMonths}m / +{s.costIncreasePct}%
-                    </td>
-                    <td className="num">
-                      {s.headroomStartMo !== null
-                        ? `${s.headroomStartMo.toFixed(1)} mo`
-                        : "N/A"}
-                    </td>
-                    <td className="num">+{s.newSharesM.toFixed(2)}M</td>
-                    <td className="num">
-                      {s.perShareIfConvertedUsd !== null && s.perShareIfConvertedUsd !== undefined
-                        ? `${fmtPerShare(s.perSharePrimaryUsd)} / ${fmtPerShare(s.perShareIfConvertedUsd)}`
-                        : fmtPerShare(s.perSharePrimaryUsd)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+              {dilution.shelfWarning && (
+                <span className="badge badge-down vf-inline-badge">
+                  {dilution.shelfWarning}
+                </span>
+              )}
+            </p>
+            {dilution.convertibleLegs && (
+              <p className="vf-note">
+                {dilution.convertibleLegs.simplificationNotice}
+              </p>
+            )}
           </div>
-        )}
-      </div>
 
-      {/* 3. PER-SHARE EQUITY BRIDGE */}
-      <div className="vb-card">
-        <div className="section-title" style={{ margin: "0 0 10px" }}>
-          <h3 style={{ margin: 0, fontSize: "14px" }}>
-            3. Per-Share Equity Bridge (Scenario Valuation)
-          </h3>
-          <span className="badge badge-neutral">
-            Not a Target Price · As of {asOf}
-          </span>
+          <div className="vf-drawer-group">
+            <h3 className="vf-drawer-heading">
+              Bridge Overrides &amp; Disclosures
+            </h3>
+            <div className="vb-controls vf-controls-bare">
+              <label className="vb-control-inline">
+                Debt override ($M)
+                <span className="vb-inline-group">
+                  <input
+                    type="number"
+                    min="0"
+                    placeholder={
+                      debtRes.eligibility === "stale_excluded" &&
+                      debtRes.historicalDebtUsd !== null
+                        ? `Stale (${(debtRes.historicalDebtUsd / 1e6).toFixed(1)})`
+                        : !debtRes.valuationEligible ||
+                            debtRes.historicalDebtUsd === null
+                          ? "Unknown"
+                          : debtRes.historicalDebtUsd === 0
+                            ? "0 (SEC)"
+                            : String((debtRes.historicalDebtUsd / 1e6).toFixed(1))
+                    }
+                    value={debtOverrideStr}
+                    onChange={(e) => setDebtOverrideStr(e.target.value)}
+                  />
+                  {debtOverrideStr !== "" && (
+                    <button
+                      type="button"
+                      className="secondary small"
+                      onClick={() => setDebtOverrideStr("")}
+                    >
+                      Clear
+                    </button>
+                  )}
+                </span>
+              </label>
+              <label className="vb-control-inline">
+                Unallocated HQ ($M, assumption)
+                <input
+                  type="number"
+                  min="0"
+                  placeholder="0"
+                  value={hqOverrideStr}
+                  onChange={(e) => setHqOverrideStr(e.target.value)}
+                />
+              </label>
+              <label className="vb-check">
+                <input
+                  type="checkbox"
+                  checked={currencyMismatch}
+                  onChange={(e) => setCurrencyMismatch(e.target.checked)}
+                />
+                Currency mismatch
+              </label>
+              <label className="vb-check">
+                <input
+                  type="checkbox"
+                  checked={rightsUnverified}
+                  onChange={(e) => setRightsUnverified(e.target.checked)}
+                />
+                Commercialization rights unverified
+              </label>
+              {fin?.sharesKind === "CommonOutstanding" && (
+                <label className="vb-check">
+                  <input
+                    type="checkbox"
+                    checked={allowBasicSharesAsProxy}
+                    onChange={(e) =>
+                      setAllowBasicSharesAsProxy(e.target.checked)
+                    }
+                  />
+                  Use basic shares as diluted proxy
+                </label>
+              )}
+            </div>
+          </div>
         </div>
-        <div className="tablewrap" style={{ marginBottom: "10px" }}>
+      )}
+
+      {snapshots.length > 0 && (
+        <div className="tablewrap vf-snapshots">
           <table>
             <thead>
               <tr>
-                <th>Bridge Component</th>
+                <th>Saved Scenario</th>
+                <th className="num">Delay / Cost</th>
+                <th className="num">Headroom</th>
+                <th className="num">New Shares</th>
+                <th className="num">
+                  {instrument === "convertible"
+                    ? "Unconv. / If-Conv."
+                    : "Post $/sh"}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {snapshots.map((s) => (
+                <tr key={s.id}>
+                  <td>{s.label}</td>
+                  <td className="num">
+                    {s.delayMonths}m / +{s.costIncreasePct}%
+                  </td>
+                  <td className="num">
+                    {s.headroomStartMo !== null
+                      ? `${s.headroomStartMo.toFixed(1)} mo`
+                      : "N/A"}
+                  </td>
+                  <td className="num">+{s.newSharesM.toFixed(2)}M</td>
+                  <td className="num">
+                    {s.perShareIfConvertedUsd !== null &&
+                    s.perShareIfConvertedUsd !== undefined
+                      ? `${fmtPerShare(s.perSharePrimaryUsd)} / ${fmtPerShare(s.perShareIfConvertedUsd)}`
+                      : fmtPerShare(s.perSharePrimaryUsd)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {/* Open Per-Share Equity Bridge */}
+      <div className="vf-section">
+        <div className="vf-section-head">
+          <h3 className="vf-section-title">Per-Share Equity Bridge</h3>
+          <span className="vf-quiet-tag">As of {asOf} · Scenario estimate</span>
+        </div>
+        <div className="tablewrap vf-tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Component</th>
                 <th>Source</th>
                 <th className="num">Base Scenario</th>
                 {dilution.convertibleLegs && bridgeIfConverted ? (
                   <>
-                    <th className="num">Post (Unconverted — Debt)</th>
-                    <th className="num">Post (If-Converted — Shares)</th>
+                    <th className="num">Post (Unconverted)</th>
+                    <th className="num">Post (If-Converted)</th>
                   </>
                 ) : (
-                  <th className="num">Post-Financing / Stress</th>
+                  <th className="num">Post-Scenario</th>
                 )}
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Approved Drugs Asset PV (10Y Est.)</td>
-                <td><ProvBadge p={bridgeBase.provenance.marketed} /></td>
-                <td className="num">{usd(bridgeBase.components.marketedPvUsd)}</td>
-                <td className="num">{usd(bridgePostPrimary.components.marketedPvUsd)}</td>
+                <td>Approved Drugs (10Y Est.)</td>
+                <td>
+                  <ProvBadge p={bridgeBase.provenance.marketed} />
+                </td>
+                <td className="num">
+                  {usd(bridgeBase.components.marketedPvUsd)}
+                </td>
+                <td className="num">
+                  {usd(bridgePostPrimary.components.marketedPvUsd)}
+                </td>
                 {bridgeIfConverted && (
-                  <td className="num">{usd(bridgeIfConverted.components.marketedPvUsd)}</td>
+                  <td className="num">
+                    {usd(bridgeIfConverted.components.marketedPvUsd)}
+                  </td>
                 )}
               </tr>
               <tr>
                 <td>+ Risk-Adjusted Pipeline (MCTS)</td>
-                <td><ProvBadge p={bridgeBase.provenance.pipeline} /></td>
+                <td>
+                  <ProvBadge p={bridgeBase.provenance.pipeline} />
+                </td>
                 <td className="num">
                   {bridgeBase.components.riskAdjustedPipelineUsd !== null
                     ? usd(bridgeBase.components.riskAdjustedPipelineUsd)
@@ -992,35 +1189,50 @@ export function ValuationBrief({
                 </td>
                 {bridgeIfConverted && (
                   <td className="num">
-                    {bridgeIfConverted.components.riskAdjustedPipelineUsd !== null
-                      ? usd(bridgeIfConverted.components.riskAdjustedPipelineUsd)
+                    {bridgeIfConverted.components.riskAdjustedPipelineUsd !==
+                    null
+                      ? usd(
+                          bridgeIfConverted.components.riskAdjustedPipelineUsd,
+                        )
                       : "N/A"}
                   </td>
                 )}
               </tr>
               <tr>
-                <td>+ Gross Unrestricted Cash</td>
-                <td><ProvBadge p={bridgeBase.provenance.cash} /></td>
-                <td className="num">{usd(bridgeBase.components.grossCashUsd)}</td>
-                <td className="num">{usd(bridgePostPrimary.components.grossCashUsd)}</td>
+                <td>+ Unrestricted Cash</td>
+                <td>
+                  <ProvBadge p={bridgeBase.provenance.cash} />
+                </td>
+                <td className="num">
+                  {usd(bridgeBase.components.grossCashUsd)}
+                </td>
+                <td className="num">
+                  {usd(bridgePostPrimary.components.grossCashUsd)}
+                </td>
                 {bridgeIfConverted && (
-                  <td className="num">{usd(bridgeIfConverted.components.grossCashUsd)}</td>
+                  <td className="num">
+                    {usd(bridgeIfConverted.components.grossCashUsd)}
+                  </td>
                 )}
               </tr>
               <tr>
                 <td>− Total Debt</td>
-                <td><ProvBadge p={bridgeBase.provenance.debt} /></td>
+                <td>
+                  <ProvBadge p={bridgeBase.provenance.debt} />
+                </td>
                 <td className="num">
                   {bridgeBase.components.debtUsd !== null
                     ? `−${usd(bridgeBase.components.debtUsd)}`
-                    : debtRes.eligibility === "stale_excluded" && debtRes.historicalDebtUsd !== null
+                    : debtRes.eligibility === "stale_excluded" &&
+                        debtRes.historicalDebtUsd !== null
                       ? `Excluded (Hist: ${usd(debtRes.historicalDebtUsd)})`
                       : "Unknown"}
                 </td>
                 <td className="num">
                   {bridgePostPrimary.components.debtUsd !== null
                     ? `−${usd(bridgePostPrimary.components.debtUsd)}`
-                    : debtRes.eligibility === "stale_excluded" && debtRes.historicalDebtUsd !== null
+                    : debtRes.eligibility === "stale_excluded" &&
+                        debtRes.historicalDebtUsd !== null
                       ? `Excluded (Hist: ${usd(debtRes.historicalDebtUsd)})`
                       : "Unknown"}
                 </td>
@@ -1028,7 +1240,8 @@ export function ValuationBrief({
                   <td className="num">
                     {bridgeIfConverted.components.debtUsd !== null
                       ? `−${usd(bridgeIfConverted.components.debtUsd)}`
-                      : debtRes.eligibility === "stale_excluded" && debtRes.historicalDebtUsd !== null
+                      : debtRes.eligibility === "stale_excluded" &&
+                          debtRes.historicalDebtUsd !== null
                         ? `Excluded (Hist: ${usd(debtRes.historicalDebtUsd)})`
                         : "Unknown"}
                   </td>
@@ -1036,18 +1249,30 @@ export function ValuationBrief({
               </tr>
               <tr>
                 <td>− Unallocated HQ Overhead</td>
-                <td><ProvBadge p={bridgeBase.provenance.hq} /></td>
-                <td className="num">−{usd(bridgeBase.components.unallocatedHqUsd)}</td>
-                <td className="num">−{usd(bridgePostPrimary.components.unallocatedHqUsd)}</td>
+                <td>
+                  <ProvBadge p={bridgeBase.provenance.hq} />
+                </td>
+                <td className="num">
+                  −{usd(bridgeBase.components.unallocatedHqUsd)}
+                </td>
+                <td className="num">
+                  −{usd(bridgePostPrimary.components.unallocatedHqUsd)}
+                </td>
                 {bridgeIfConverted && (
-                  <td className="num">−{usd(bridgeIfConverted.components.unallocatedHqUsd)}</td>
+                  <td className="num">
+                    −{usd(bridgeIfConverted.components.unallocatedHqUsd)}
+                  </td>
                 )}
               </tr>
               <tr>
-                <td>Shares ({fin?.sharesKind || "Unknown"})</td>
-                <td><ProvBadge p={bridgeBase.provenance.shares} /></td>
+                <td>Shares ({sharesLabel})</td>
+                <td>
+                  <ProvBadge p={bridgeBase.provenance.shares} />
+                </td>
                 <td className="num">
-                  {existingShares > 0 ? `${(existingShares / 1e6).toFixed(2)}M` : "N/A"}
+                  {existingShares > 0
+                    ? `${(existingShares / 1e6).toFixed(2)}M`
+                    : "N/A"}
                 </td>
                 <td className="num">
                   {dilution.valid && dilution.postShares > 0
@@ -1060,11 +1285,11 @@ export function ValuationBrief({
                   <td className="num">{`${(convIfConvLeg.postShares / 1e6).toFixed(2)}M`}</td>
                 )}
               </tr>
-              <tr>
+              <tr className="vf-total-row">
                 <td>
                   <strong>Scenario Valuation / Share</strong>
                 </td>
-                <td className="muted" style={{ fontSize: "11.5px" }}>
+                <td className="vf-market-cell">
                   {marketPrice ? `Mkt: $${marketPrice.toFixed(2)}` : "Mkt: N/A"}
                   {marketPriceDate ? ` (${marketPriceDate})` : ""}
                 </td>
@@ -1083,105 +1308,130 @@ export function ValuationBrief({
             </tbody>
           </table>
         </div>
-        {bridgeBase.status === "suppressed" && (
-          <p className="muted" style={{ fontSize: "12.5px", color: "#b45309", margin: "0 0 8px" }}>
-            Per-share value suppressed: {bridgeBase.suppressionReasons.join(" ")}
-          </p>
-        )}
-        {debtRes.eligibility === "stale_excluded" && debtRes.historicalDebtUsd !== null && (
-          <p className="muted" style={{ fontSize: "12px", margin: "0 0 8px" }}>
-            Historical SEC debt reference ({debtRes.historicalDebtDate || "date unknown"}
-            {debtRes.debtAgeDays !== null ? `, ${debtRes.debtAgeDays}d old` : ""}):{" "}
-            <strong>{usd(debtRes.historicalDebtUsd)}</strong> — stale (&gt;180d) and excluded from default valuation (never defaulted to $0). Enter an explicit override to run a scenario.
-          </p>
-        )}
-        {debtRes.eligibility === "user_override" &&
-          debtRes.historicalDebtUsd !== null &&
-          debtRes.freshness === "stale" && (
-            <p className="muted" style={{ fontSize: "12px", margin: "0 0 8px" }}>
-              Manual debt assumption active ({usd(debtRes.valuationDebtUsd)}). Preserved historical SEC reference ({debtRes.historicalDebtDate || "date unknown"}):{" "}
-              <strong>{usd(debtRes.historicalDebtUsd)}</strong> (stale &gt;180d). Clear override to restore default exclusion.
+
+        <div className="vf-disclosures">
+          {bridgeBase.status === "suppressed" && (
+            <p className="vf-alert-copy">
+              Per-share value suppressed:{" "}
+              {bridgeBase.suppressionReasons
+                .map(humanizeSuppressionReason)
+                .join(" ")}
             </p>
           )}
-        {(fin?.totalDebtUsd === null || fin?.totalDebtUsd === undefined) &&
-          fin?.debtCompleteness?.startsWith("partial_") && (
-            <p className="muted" style={{ fontSize: "12px", margin: "0 0 8px" }}>
-              Partial SEC debt ({fin.debtDate || "period N/A"}): LT{" "}
-              <strong>{usd(fin.debtLtUsd)}</strong> / ST{" "}
-              <strong>{usd(fin.debtStUsd)}</strong> (
-              {fin.debtCompleteness === "partial_component_only"
-                ? "partial_component_only — narrow components only, no verified total; excluded from default valuation"
-                : `${fin.debtCompleteness} — missing side is NOT defaulted to $0`}
-              ).
-            </p>
-          )}
-        <div className="vb-controls">
-          <label className="vb-control-inline">
-            Debt override ($M)
-            <span className="vb-inline-group">
-              <input
-                type="number"
-                min="0"
-                placeholder={
-                  debtRes.eligibility === "stale_excluded" && debtRes.historicalDebtUsd !== null
-                    ? `Stale (${(debtRes.historicalDebtUsd / 1e6).toFixed(1)})`
-                    : !debtRes.valuationEligible || debtRes.historicalDebtUsd === null
-                      ? "Unknown"
-                      : debtRes.historicalDebtUsd === 0
-                        ? "0 (SEC)"
-                        : String((debtRes.historicalDebtUsd / 1e6).toFixed(1))
-                }
-                value={debtOverrideStr}
-                onChange={(e) => setDebtOverrideStr(e.target.value)}
-              />
-              {debtOverrideStr !== "" && (
+          {debtRes.eligibility === "stale_excluded" &&
+            debtRes.historicalDebtUsd !== null && (
+              <p className="vf-note">
+                Historical SEC debt ({debtRes.historicalDebtDate || "date unknown"}
+                {debtRes.debtAgeDays !== null
+                  ? `, ${debtRes.debtAgeDays}d old`
+                  : ""}
+                ): <strong>{usd(debtRes.historicalDebtUsd)}</strong> — older
+                than 180 days, so it is excluded from default valuation (never
+                defaulted to $0).{" "}
                 <button
                   type="button"
-                  className="secondary small"
+                  className="vf-inline-link"
+                  onClick={openDebtEditor}
+                >
+                  Enter debt assumption
+                </button>
+              </p>
+            )}
+          {debtRes.eligibility === "user_override" &&
+            debtRes.historicalDebtUsd !== null &&
+            debtRes.freshness === "stale" && (
+              <p className="vf-note">
+                Manual debt assumption active (
+                <strong>{usd(debtRes.valuationDebtUsd)}</strong>). Preserved
+                historical SEC reference ({debtRes.historicalDebtDate || "date unknown"}
+                ): {usd(debtRes.historicalDebtUsd)} (stale &gt;180d).{" "}
+                <button
+                  type="button"
+                  className="vf-inline-link"
                   onClick={() => setDebtOverrideStr("")}
                 >
-                  Clear
+                  Clear override
                 </button>
-              )}
-            </span>
-          </label>
-          <label className="vb-control-inline">
-            Unallocated HQ ($M, assumption)
-            <input
-              type="number"
-              min="0"
-              placeholder="0"
-              value={hqOverrideStr}
-              onChange={(e) => setHqOverrideStr(e.target.value)}
-            />
-          </label>
-          <label className="vb-check">
-            <input
-              type="checkbox"
-              checked={currencyMismatch}
-              onChange={(e) => setCurrencyMismatch(e.target.checked)}
-            />
-            Currency mismatch
-          </label>
-          <label className="vb-check">
-            <input
-              type="checkbox"
-              checked={rightsUnverified}
-              onChange={(e) => setRightsUnverified(e.target.checked)}
-            />
-            Commercialization rights unverified
-          </label>
-          {fin?.sharesKind === "CommonOutstanding" && (
-            <label className="vb-check">
-              <input
-                type="checkbox"
-                checked={allowBasicSharesAsProxy}
-                onChange={(e) => setAllowBasicSharesAsProxy(e.target.checked)}
-              />
-              Use basic shares as diluted proxy
-            </label>
-          )}
+              </p>
+            )}
+          {(fin?.totalDebtUsd === null || fin?.totalDebtUsd === undefined) &&
+            fin?.debtCompleteness?.startsWith("partial_") && (
+              <p className="vf-note">
+                Partial SEC debt ({fin.debtDate || "period N/A"}): LT{" "}
+                <strong>{usd(fin.debtLtUsd)}</strong> / ST{" "}
+                <strong>{usd(fin.debtStUsd)}</strong> —{" "}
+                {formatDebtCompleteness(fin.debtCompleteness)}.
+              </p>
+            )}
         </div>
+
+        <details className="vf-audit-details">
+          <summary>Sources &amp; audit details</summary>
+          <dl className="vf-audit-grid">
+            <div>
+              <dt>Cash filing</dt>
+              <dd>
+                {fin?.cashDate || "Unavailable"}
+                {fin?.cashFiledDate ? ` (filed ${fin.cashFiledDate})` : ""}
+                {cashBasisLabel ? ` · ${cashBasisLabel}` : ""}
+              </dd>
+            </div>
+            <div>
+              <dt>Operating cash flow method</dt>
+              <dd>
+                {formatOcfMethod(fin?.ocfMethod)}
+                {fin?.ocfMethod && (
+                  <>
+                    {" "}
+                    <code className="vf-code">{fin.ocfMethod}</code>
+                  </>
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt>Quarterly OCF average</dt>
+              <dd>
+                {strict4qAvg !== null
+                  ? `4Q average: ${usd(strict4qAvg)}`
+                  : partialAvg && partialAvg.n > 0
+                    ? `${partialAvg.n}Q partial average: ${usd(partialAvg.avg)}`
+                    : "Unavailable"}
+                {isOcfStaleFlag && fin?.ocfStaleQPeriod
+                  ? ` · excluded stale ${fin.ocfStaleQPeriod} (${usd(fin.ocfStaleQUsd)})`
+                  : ""}
+              </dd>
+            </div>
+            <div>
+              <dt>Debt disclosure</dt>
+              <dd>
+                {formatDebtCompleteness(fin?.debtCompleteness)}
+                {fin?.debtDate ? ` · ${fin.debtDate}` : ""}
+                {fin?.debtCompleteness && (
+                  <>
+                    {" "}
+                    <code className="vf-code">{fin.debtCompleteness}</code>
+                  </>
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt>Share count basis</dt>
+              <dd>
+                {sharesLabel}
+                {fin?.sharesKind && (
+                  <>
+                    {" "}
+                    <code className="vf-code">{fin.sharesKind}</code>
+                  </>
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt>Pipeline simulation status</dt>
+              <dd>{formatModelStatusExplanation(mcts.modelStatus, mcts.statusReason)}</dd>
+            </div>
+          </dl>
+        </details>
       </div>
     </section>
   );

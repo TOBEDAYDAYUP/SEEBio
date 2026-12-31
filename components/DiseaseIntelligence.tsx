@@ -124,7 +124,7 @@ export function DiseaseDirectoryView({ data }: { data: Coverage }) {
     <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "18px", minWidth: 0 }}>
       <section className="panel editorial-banner" style={{ margin: 0 }}>
         <div>
-          <h2>🩺 Disease &amp; Market Intelligence</h2>
+          <h2>Disease &amp; Market Intelligence</h2>
           <p className="muted" style={{ fontSize: "13.5px", marginBottom: 0 }}>
             Click any disease to inspect <strong>US patient volume &amp; 10-year growth</strong>,{" "}
             <strong>competing treatment directions</strong> (GLP-1s, ADCs, biologics, oral pills, RNA),{" "}
@@ -136,7 +136,7 @@ export function DiseaseDirectoryView({ data }: { data: Coverage }) {
 
       <div>
         <div className="section-title" style={{ marginTop: "4px" }}>
-          <h2>🔥 High-Interest Indication Markets</h2>
+          <h2>High-Interest Indication Markets</h2>
           <small className="muted">Click any card to open full disease dossier</small>
         </div>
         <div className="bellgrid" style={{ marginBottom: 0 }}>
@@ -182,8 +182,8 @@ export function DiseaseDirectoryView({ data }: { data: Coverage }) {
                 </div>
               </div>
               <div className="bellfoot">
-                <span>💊 {d.approvedDrugCount} matched FDA</span>
-                <span>🧬 {d.phase3Count} Ph3</span>
+                <span>{d.approvedDrugCount} matched FDA</span>
+                <span>{d.phase3Count} Ph3</span>
                 <span>{d.topTickers.slice(0, 3).join(" · ")}</span>
               </div>
             </article>
@@ -619,7 +619,7 @@ export function DiseaseDetailView({
       <section className="panel" style={{ margin: 0 }}>
         <div className="section-title" style={{ marginTop: 0 }}>
           <div>
-            <h2>📈 Patient Population Growth &amp; Market Simulator</h2>
+            <h2>Patient Population Growth &amp; Market Simulator</h2>
             <p className="muted" style={{ fontSize: "13px", margin: "4px 0 0" }}>
               See how patient growth translates into total disease spending and potential peak sales for a leading drug.
             </p>
@@ -627,9 +627,9 @@ export function DiseaseDetailView({
           <div className="segbar" style={{ marginBottom: 0 }} role="group" aria-label="Population growth scenario">
             {(
               [
-                ["low", "🐻 Conservative"],
-                ["base", "⚖️ Base"],
-                ["high", "🐂 High Growth"],
+                ["low", "Conservative"],
+                ["base", "Base"],
+                ["high", "High Growth"],
               ] as const
             ).map(([k, label]) => (
               <button
@@ -708,7 +708,7 @@ export function DiseaseDetailView({
       <section className="panel" style={{ margin: 0 }}>
         <div className="section-title" style={{ marginTop: 0 }}>
           <div>
-            <h2>🧬 Competing Treatment Directions ({directions.length})</h2>
+            <h2>Competing Treatment Directions ({directions.length})</h2>
             <p className="muted" style={{ fontSize: "13px", margin: "4px 0 0" }}>
               Click any mechanism card to filter the approved drugs and clinical trials below.
             </p>
@@ -763,7 +763,7 @@ export function DiseaseDetailView({
         <div className="section-title" style={{ marginTop: 0 }}>
           <div>
             <h2>
-              💊 Approved Products &amp; Estimated Sales ({visibleProducts.length})
+              Approved Products &amp; Estimated Sales ({visibleProducts.length})
             </h2>
             <p className="muted" style={{ fontSize: "13px", margin: "4px 0 0" }}>
               Click any drug to inspect FDA approval, patent cliff, and full commercial model. Sales estimates are anchored to SEC filings or therapeutic benchmarks.
@@ -890,7 +890,7 @@ export function DiseaseDetailView({
       <section className="panel" style={{ margin: 0 }}>
         <div className="section-title" style={{ marginTop: 0 }}>
           <div>
-            <h2>🏢 Competing Biopharma Companies ({competitors.length})</h2>
+            <h2>Competing Biopharma Companies ({competitors.length})</h2>
             <p className="muted" style={{ fontSize: "13px", margin: "4px 0 0" }}>
               Companies developing or marketing therapies for {group.name}, with latest stock quote, company-wide SEC revenue/R&amp;D, and trial depth.
             </p>
@@ -1008,7 +1008,7 @@ export function DiseaseDetailView({
       <section className="panel" style={{ margin: 0 }}>
         <div className="section-title" style={{ marginTop: 0 }}>
           <div>
-            <h2>🔬 Clinical Trials in {group.name} ({visibleTrials.length})</h2>
+            <h2>Clinical Trials in {group.name} ({visibleTrials.length})</h2>
             <p className="muted" style={{ fontSize: "13px", margin: "4px 0 0" }}>
               Click any trial to inspect arms, primary endpoints, and eligibility criteria from ClinicalTrials.gov.
             </p>

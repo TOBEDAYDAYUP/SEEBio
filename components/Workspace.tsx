@@ -477,7 +477,7 @@ export default function Workspace() {
 
   const activeNav = isHome
     ? "home"
-    : v === "companies" || (v === "overview" && Boolean(id))
+    : v === "companies" || v === "screener" || (v === "overview" && Boolean(id))
       ? "companies"
       : v === "alerts"
         ? "watchlist"
