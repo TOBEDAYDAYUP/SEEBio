@@ -14,6 +14,7 @@ reports/*
 !reports/strategic-upgrade-round2/
 !reports/strategic-upgrade-round3/
 !reports/strategic-upgrade-round4/
+!reports/strategic-upgrade-round5/
 cache/sec_docs/
 .agent-*
 *.pem

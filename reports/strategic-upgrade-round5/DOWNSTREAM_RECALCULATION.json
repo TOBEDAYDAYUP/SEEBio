@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-31T23:15:19+00:00",
+  "financialPeriodCorrections": 230,
+  "affectedCompanies": 114,
+  "dbRowsMutated": 226,
+  "pipelineTrialsAdded": 35,
+  "pipelineSponsorsAdded": 10,
+  "dqScoreBefore": 62.89,
+  "dqScoreAfter": 62.89,
+  "downstreamMetricDeltas": {
+    "strict_equity_bridge": {
+      "before": 91,
+      "after": 85,
+      "delta": -6
+    },
+    "mcts_paused_unverified_rights": {
+      "before": 314,
+      "after": 324,
+      "delta": 10
+    },
+    "pit_facts_total": {
+      "before": 19761,
+      "after": 19995,
+      "delta": 234
+    }
+  }
+}

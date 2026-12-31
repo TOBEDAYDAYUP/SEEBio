@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-31T23:22:00+00:00",
+  "branch": "feat/strategic-upgrade-round5",
+  "checks": {
+    "nextTypegen": "PASS",
+    "tscCheck": "PASS (0 errors)",
+    "typeScriptTests": "PASS (133/133, incl. 6 regional-economics tests)",
+    "pythonTests": "PASS (89/89, incl. hotfix, financial-period, XLSX formula tests)",
+    "ledgerParity": "PASS (5/5)",
+    "ownershipParity": "PASS (2184/2184, 0 discrepancies)",
+    "migration004RoundTrip": "PASS (29 -> 17 -> 29 tables on isolated /tmp DB)",
+    "pitSnapshotIdempotency": "PASS (run 2: 0 added, 0 resolved)",
+    "goldenDataset300Cells": "PASS (220 PASS / 0 FAIL / 80 INSUFFICIENT_EVIDENCE, 73.33% coverage, 94.0% cited, 100.0% accuracy)",
+    "nextProductionBuild": "PASS (next build --webpack, incl. /api/v1/companies/[id]/regional-economics)",
+    "gitDiffCheck": "PASS",
+    "httpIntegrationTests": "PASS (13/13 HTTP 200)",
+    "browser21CompaniesAudit": "PASS (21/21 across 3 batches, 0 console errors, 0 overflow)",
+    "githubActionsHotfixPr8": "PASS (run 53053199802, 9/9 steps green)"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-31T23:16:30+00:00",
+  "LOCAL_REFRESH_VERIFIED": true,
+  "BRANCH_CI_VERIFIED": true,
+  "MAIN_CI_VERIFIED": false,
+  "PRODUCTION_PERSISTENCE_VERIFIED": false,
+  "urgentHotfixPr": {
+    "number": 8,
+    "url": "https://github.com/TOBEDAYDAYUP/SEEBio/pull/8",
+    "branch": "fix/research-refresh-reliability",
+    "commitSha": "d4ee226",
+    "draft": true,
+    "ciRunId": 53053199802,
+    "ciRunUrl": "https://github.com/TOBEDAYDAYUP/SEEBio/actions/runs/53053199802",
+    "conclusion": "success",
+    "stepsPassed": "9/9 (checkout, setup python/node, pytest install, db quick_check + isolated rollback/idempotency, pytest 5/5 hotfix, npm ci + typegen + tsc + next build, artifact upload)"
+  },
+  "strategicRound5Pr": {
+    "status": "PENDING_PUSH_AND_CI"
+  },
+  "mainBranchHistory": {
+    "lastSuccessRunId": 51779935820,
+    "lastSuccessAt": "2026-12-25T11:45:25Z",
+    "consecutiveFailures": 8,
+    "note": "MAIN_CI_VERIFIED remains false until PR #8 (or PR B) is reviewed, approved, and merged to main."
+  }
+}

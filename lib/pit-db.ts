@@ -573,3 +573,144 @@ export function getHistoricalOutcomes(ticker?: string, limit = 100, dbPath?: str
     db.close();
   }
 }
+
+export type RegionalRightDbRecord = {
+  rightId: string;
+  agreementId: string;
+  drugId: string;
+  indicationId: string;
+  territoryId: string;
+  territoryCode: string;
+  territoryDisplay: string;
+  rightsHolder: string;
+  counterparty: string | null;
+  interestType: string;
+  revenueBasis: string | null;
+  costBasis: string | null;
+  exclusivity: string | null;
+  effectiveDate: string | null;
+  terminationDate: string | null;
+  precedenceRank: number;
+  reportingCurrency: string;
+  sourceDocument: string | null;
+  sourceSection: string | null;
+  evidence: string | null;
+  verificationStatus: string;
+  confidence: number | null;
+  profitSharePct: number | null;
+  profitDisclosure: string | null;
+  costSharePct: number | null;
+  costDisclosure: string | null;
+  royaltyTiers: Array<{
+    salesFloorUsd: number;
+    salesCeilingUsd: number | null;
+    rateLowPct: number | null;
+    rateHighPct: number | null;
+    rateLabel: string | null;
+    disclosureStatus: string;
+  }>;
+  sourceUrl: string | null;
+  milestones: Array<{
+    milestoneType: string;
+    direction: string;
+    amountUsd: number | null;
+    description: string | null;
+    disclosureStatus: string;
+  }>;
+};
+
+export function getRegionalEconomicsByTicker(ticker: string, dbPath?: string) {
+  const db = openPitReadOnly(dbPath);
+  if (!db) return { available: false as const, rights: [] as RegionalRightDbRecord[] };
+  try {
+    const hasTable = db
+      .prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='economic_rights'")
+      .get();
+    if (!hasTable) return { available: false as const, rights: [] as RegionalRightDbRecord[] };
+    const clean = ticker.trim().toUpperCase();
+    const rows = db
+      .prepare(
+        `SELECT r.right_id, r.agreement_id, r.drug_id, r.indication_id, r.territory_id,
+                t.territory_code, t.display_name AS territory_display,
+                r.rights_holder_id, r.counterparty_id, r.economic_interest_type,
+                r.revenue_basis, r.cost_basis, r.exclusivity, r.effective_date,
+                r.termination_date, r.precedence_rank, r.reporting_currency,
+                r.source_document, r.source_section, r.evidence, r.verification_status, r.confidence,
+                a.source_url, a.ticker AS agr_ticker
+         FROM economic_rights r
+         JOIN economic_agreements a ON a.agreement_id = r.agreement_id
+         JOIN economic_territories t ON t.territory_id = r.territory_id
+         WHERE upper(a.ticker) = ?
+         ORDER BY r.drug_id, r.precedence_rank DESC, t.territory_code`,
+      )
+      .all(clean) as Record<string, unknown>[];
+
+    const out: RegionalRightDbRecord[] = rows.map((r) => {
+      const rid = String(r.right_id);
+      const aid = String(r.agreement_id);
+      const ps = db
+        .prepare("SELECT holder_share_pct, disclosure_status FROM economic_profit_sharing WHERE right_id = ? LIMIT 1")
+        .get(rid) as Record<string, unknown> | undefined;
+      const cs = db
+        .prepare("SELECT holder_share_pct, disclosure_status FROM economic_cost_sharing WHERE right_id = ? LIMIT 1")
+        .get(rid) as Record<string, unknown> | undefined;
+      const tiers = db
+        .prepare(
+          "SELECT sales_floor_usd, sales_ceiling_usd, rate_low_pct, rate_high_pct, rate_label, disclosure_status FROM economic_royalty_tiers WHERE right_id = ? ORDER BY tier_order ASC",
+        )
+        .all(rid) as Record<string, unknown>[];
+      const mss = db
+        .prepare(
+          "SELECT milestone_type, direction, milestone_amount_usd, description, disclosure_status FROM economic_milestones WHERE agreement_id = ? AND (right_id = ? OR right_id IS NULL)",
+        )
+        .all(aid, rid) as Record<string, unknown>[];
+      return {
+        rightId: rid,
+        agreementId: aid,
+        drugId: String(r.drug_id),
+        indicationId: String(r.indication_id),
+        territoryId: String(r.territory_id),
+        territoryCode: String(r.territory_code),
+        territoryDisplay: String(r.territory_display),
+        rightsHolder: String(r.rights_holder_id),
+        counterparty: r.counterparty_id === null ? null : String(r.counterparty_id),
+        interestType: String(r.economic_interest_type),
+        revenueBasis: r.revenue_basis === null ? null : String(r.revenue_basis),
+        costBasis: r.cost_basis === null ? null : String(r.cost_basis),
+        exclusivity: r.exclusivity === null ? null : String(r.exclusivity),
+        effectiveDate: r.effective_date === null ? null : String(r.effective_date),
+        terminationDate: r.termination_date === null ? null : String(r.termination_date),
+        precedenceRank: Number(r.precedence_rank ?? 10),
+        reportingCurrency: String(r.reporting_currency ?? "USD"),
+        sourceDocument: r.source_document === null ? null : String(r.source_document),
+        sourceSection: r.source_section === null ? null : String(r.source_section),
+        evidence: r.evidence === null ? null : String(r.evidence),
+        verificationStatus: String(r.verification_status),
+        confidence: r.confidence === null ? null : Number(r.confidence),
+        profitSharePct: ps?.holder_share_pct === undefined || ps.holder_share_pct === null ? null : Number(ps.holder_share_pct),
+        profitDisclosure: ps?.disclosure_status ? String(ps.disclosure_status) : null,
+        costSharePct: cs?.holder_share_pct === undefined || cs.holder_share_pct === null ? null : Number(cs.holder_share_pct),
+        costDisclosure: cs?.disclosure_status ? String(cs.disclosure_status) : null,
+        royaltyTiers: tiers.map((t) => ({
+          salesFloorUsd: Number(t.sales_floor_usd ?? 0),
+          salesCeilingUsd: t.sales_ceiling_usd === null ? null : Number(t.sales_ceiling_usd),
+          rateLowPct: t.rate_low_pct === null ? null : Number(t.rate_low_pct),
+          rateHighPct: t.rate_high_pct === null ? null : Number(t.rate_high_pct),
+          rateLabel: t.rate_label === null ? null : String(t.rate_label),
+          disclosureStatus: String(t.disclosure_status),
+        })),
+        sourceUrl: r.source_url === null ? null : String(r.source_url),
+        milestones: mss.map((m) => ({
+          milestoneType: String(m.milestone_type),
+          direction: String(m.direction),
+          amountUsd: m.milestone_amount_usd === null ? null : Number(m.milestone_amount_usd),
+          description: m.description === null ? null : String(m.description),
+          disclosureStatus: String(m.disclosure_status),
+        })),
+      };
+    });
+    return { available: true as const, rights: out };
+  } finally {
+    db.close();
+  }
+}

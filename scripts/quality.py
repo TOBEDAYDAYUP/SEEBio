@@ -51,6 +51,8 @@ def check(before: dict, after: dict, job: str = "prices") -> list[str]:
     )
     for key, value in before.items():
         if key == "current" and after["latest"] > before["latest"]:
+            if after["current"] < value:
+                warnings.append(f"Daily current count fluctuation tolerated while latest date advanced: {value} -> {after['current']}")
             continue
         if key in ("sponsors", "trials") and reg_advancing and after[key] < value:
             # Allow natural trial completion turnover down to 98% floor while blocking upstream loss!

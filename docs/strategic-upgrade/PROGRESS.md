@@ -1,24 +1,18 @@
 # SEE BIO Strategic Upgrade — Progress Snapshot
 
-**Last Updated:** 2026-12-31T16:52:00Z
-**Active Branch:** `feat/strategic-upgrade-round4`
-**Authoritative Task Tracker:** [TASKS.json](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/reports/strategic-upgrade-round4/TASKS.json)
+**Last Updated:** 2026-12-31T23:22:00Z
+**Active Branch:** `feat/strategic-upgrade-round5`
+**Draft PR A (CI Hotfix):** `#8` (`fix/research-refresh-reliability`, CI run `53053199802` **SUCCESS 9/9**)
+**Authoritative Task Tracker:** [TASKS.json](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/reports/strategic-upgrade-round5/TASKS.json)
 
-## Separated Readiness Dimensions (Round 4 — Production Reliability, Economic Rights & 20-Company Pilot)
-
-| Dimension | Round 3 | Round 4 Measured Status | Evidence |
-| :--- | :--- | :--- | :--- |
-| **Data Quality Score (Unchanged Weights)** | `61.95 / 100` | **`62.89 / 100` (`+0.94`)** | `BEFORE_AFTER.json` (strict gates preserved; zero relaxation) |
-| **Fresh Unrestricted Cash** | `548 / 670` (`81.79%`) | **`560 / 670` (`83.58%`, `+12`)** | `FINANCIAL_BACKLOG.json` (`17` uncertain remaining) |
-| **Complete Fresh Debt** | `195 / 670` (`29.10%`) | **`221 / 670` (`32.99%`, `+26` net)** | `+30` recovered, `-4` `DEBT_UPPER_BOUND_ONLY` revoked (`ACTU, ATYR, ERNA, SNGX`) |
-| **Reliable Cash Runway** | `532 / 670` (`79.40%`) | **`542 / 670` (`80.90%`, `+10`)** | `BEFORE_AFTER.json` |
-| **Strict Equity Bridge** | `79 / 670` (`11.79%`) | **`91 / 670` (`13.58%`, `+12`)** | `BEFORE_AFTER.json` |
-| **Zero-Debt Materiality Revalidation** | `102` | **`127` audited, `0` dups, `5/5` FP ok** | `111` reconciled, `1` explicit, `11` no material, `4` revoked |
-| **SEC Shared Cache Infrastructure** | Burst HTTP `429` | **`594` docs (`104.62 MB`), `0` 429s, `100%` replay hit** | `SEC_INGESTION_HEALTH.json`, `SEC_REQUEST_EFFICIENCY.json` |
-| **82 Agreements + 20-Pilot Footnotes** | `8` structured / `82` review | **`82/82` audited (`16` rights, `35` econ) + `29` footnote rows (`14` rights, `5` econ)** | `AGREEMENT_82_AUDIT.json`, `VALUATION_ELIGIBLE_RIGHTS.json` (`ALNY` boilerplate fixed; Tier A stays `11`) |
-| **`no_active_programs` 89-Issuer Audit** | Unaudited | **`34/89` live CT.gov active missed (`0` confirmed empty)** | `NO_ACTIVE_PROGRAMS_89_AUDIT.json`, `PIPELINE_MAPPING_CORRECTIONS.json` |
-| **Instrument Lifecycle Audit** | `19` shortcut `Redeemed` | **`0` `Redeemed` (`19/19` revoked → `284` Unknown), `18` split warnings excluded** | `INSTRUMENT_REVALIDATION.json` |
-| **20-Company Pilot & Scenarios** | `0` scenarios | **`20` dossiers + `8` `INTEGRATED_SCENARIO_AVAILABLE` (`0` labeled VERIFIED)** | `COMPANY_PILOT_20.json` (strict `capitalStructureVerified=10`) |
-| **Golden Dataset (300 Cells)** | `184` PASS / `116` gaps | **`219` PASS / `0` FAIL / `81` gaps (`100.0%` acc, `95.67%` cited)** | Caught & fixed real **`PFE -$11.665B` FY2023-vs-FY2025 revenue bug** |
-| **PIT Persistence & Main CI** | `liveMainCi=false` | **`12/12` local PASS; `MAIN_CI_VERIFIED=false`** | `PIT_PERSISTENCE_VALIDATION.json` (8 consecutive `main` failures diagnosed) |
-| **Automated Tests & Build** | `127` TS / `78` py | **`127/127` TS, `85/85` py, `5/5` ledger, `2,149/2,149` ownership, Mig `003`, `build` PASS** | `TEST_RESULTS.json` |
+| Dimension | Round 4 | Round 5 Measured Status |
+| :--- | :---: | :---: |
+| **Branch CI (`BRANCH_CI_VERIFIED`)** | `false` | **`true`** (PR #8 run `53053199802` 9/9 green; `MAIN_CI_VERIFIED=false`) |
+| **670-Company Period Audit (`R5-02`)** | PFE only | **`114` companies, `230` corrections (`226` DB, `222` superseded, `128` appended)** |
+| **34-Company Pipeline Recovery (`R5-03`)** | Diagnosis only | **`10/34` repaired (`+35` trials, `371→381` sponsors, `0` auto-rights)** |
+| **Regional Economics (`R5-04`/`05`/`06`)** | Scalar only | **Migration `004` (12 tables), `ALNY` & `CGEM` real pilot, API & UI live** |
+| **8 Valuations + Formula XLSX (`R5-08`)** | Basic scenarios | **`8` `.md` + `8` live-formula `.xlsx` + `1` 9-sheet `.xlsx` (all `PARTIAL_SCENARIO`)** |
+| **`NBIX` Flagship (`R5-09`)** | Draft dossier | **12-section dossier, `rdUsd=$1.0157B`, `Self-funded (Runway N/A)`, `14` notes audited** |
+| **Browser Verification (`R5-10`)** | 8 tickers | **`21/21` distinct companies PASS (`0` console errors, `0` overflow)** |
+| **Golden Dataset (`300` Cells)** | `219/0/81` | **`220 PASS / 0 FAIL / 80 gaps` (`100.0%` accuracy, `94.0%` cited)** |
+| **Automated Tests & Build** | `127` TS / `85` py | **`133/133` TS, `89/89` py, `5/5` ledger, `2,184/2,184` ownership, Mig `004`, `build` PASS** |

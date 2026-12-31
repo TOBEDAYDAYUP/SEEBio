@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-31T23:14:56+00:00",
+  "engine": "lib/regional-economics.ts",
+  "tsUnitTestsPassed": 6,
+  "illustrativeExamples": {
+    "ALNY_zilebesiran_1B_US_500M_ExUS": {
+      "usGrossUsd": 1000000000,
+      "usNetUsd": 800000000,
+      "usEligibleProfitUsd": 500000000,
+      "alnyUsProfitShare50PctUsd": 250000000,
+      "alnySharedDev40PctUsd": 40000000,
+      "alnyUsPreTaxUsd": 210000000,
+      "alnyExUsRoyaltyRange10to14PctUsd": [
+        50000000,
+        70000000
+      ],
+      "legacyScalar50PctOfGlobalNetOverstatement": "650M vs 260M-280M (2.3x-2.5x error avoided!)"
+    },
+    "CGEM_cln081_400M_US_300M_ExUS": {
+      "usNetUsd": 400000000,
+      "usEligibleProfitUsd": 240000000,
+      "cgemUsProfitShare50PctUsd": 120000000,
+      "exUsTaihoExclusiveUsd": 0,
+      "devCostShareStatus": "UNKNOWN (not defaulted)"
+    }
+  }
+}

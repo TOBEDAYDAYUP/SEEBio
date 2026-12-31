@@ -1,0 +1,409 @@
+{
+  "generatedAt": "2026-12-31T23:15:10+00:00",
+  "rmtxInvestigation": {
+    "ticker": "RMTX",
+    "cik": 1787297,
+    "dbActualShares": 3217810.0,
+    "dbSharesOutstandingLegacy": 51127610.0,
+    "dbDilutedWeightedLegacy": 51127610.0,
+    "periodic10QShares": 3217810,
+    "periodic10QDate": "2026-11-06 (filed 2026-11-10, 0001104659-26-124783)",
+    "formS1Shares": 5201899,
+    "formS1Date": "2026-09-30 tag in S-1 filed 2026-12-18 (0001193125-26-501706)",
+    "ratioS1Vs10Q": 1.617,
+    "ratioLegacyVs10Q": 15.89,
+    "xbrlFactsHistory": {
+      "dei": [
+        {
+          "end": "2025-08-07",
+          "val": 3178710,
+          "form": "10-Q",
+          "filed": "2025-08-12",
+          "accn": "0001558370-25-011146"
+        },
+        {
+          "end": "2025-11-06",
+          "val": 3178710,
+          "form": "10-Q",
+          "filed": "2025-11-10",
+          "accn": "0001104659-25-109180"
+        },
+        {
+          "end": "2026-02-26",
+          "val": 3207810,
+          "form": "10-K",
+          "filed": "2026-03-03",
+          "accn": "0001104659-26-022549"
+        },
+        {
+          "end": "2026-05-07",
+          "val": 3207810,
+          "form": "10-Q",
+          "filed": "2026-05-12",
+          "accn": "0001104659-26-058987"
+        },
+        {
+          "end": "2026-08-05",
+          "val": 3217810,
+          "form": "10-Q",
+          "filed": "2026-08-10",
+          "accn": "0001104659-26-093021"
+        },
+        {
+          "end": "2026-11-06",
+          "val": 3217810,
+          "form": "10-Q",
+          "filed": "2026-11-10",
+          "accn": "0001104659-26-124783"
+        }
+      ],
+      "gaap_outstanding": [
+        {
+          "end": "2026-03-31",
+          "val": 3207810,
+          "form": "10-Q",
+          "filed": "2026-05-12",
+          "accn": "0001104659-26-058987"
+        },
+        {
+          "end": "2026-03-31",
+          "val": 3207810,
+          "form": "S-4",
+          "filed": "2026-07-21",
+          "accn": "0001140361-26-029162"
+        },
+        {
+          "end": "2026-06-30",
+          "val": 3217810,
+          "form": "10-Q",
+          "filed": "2026-08-10",
+          "accn": "0001104659-26-093021"
+        },
+        {
+          "end": "2026-06-30",
+          "val": 3217810,
+          "form": "S-4/A",
+          "filed": "2026-09-03",
+          "accn": "0001140361-26-035517"
+        },
+        {
+          "end": "2026-09-30",
+          "val": 3217810,
+          "form": "10-Q",
+          "filed": "2026-11-10",
+          "accn": "0001104659-26-124783"
+        },
+        {
+          "end": "2026-09-30",
+          "val": 5201899,
+          "form": "S-1",
+          "filed": "2026-12-18",
+          "accn": "0001193125-26-501706"
+        }
+      ],
+      "gaap_diluted_w": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-06-30",
+          "val": 3207313,
+          "form": "S-4/A",
+          "filed": "2026-09-03",
+          "accn": "0001140361-26-035517"
+        },
+        {
+          "start": "2026-04-01",
+          "end": "2026-06-30",
+          "val": 3208744,
+          "form": "10-Q",
+          "filed": "2026-08-10",
+          "accn": "0001104659-26-093021"
+        },
+        {
+          "start": "2026-04-01",
+          "end": "2026-06-30",
+          "val": 3208744,
+          "form": "S-4/A",
+          "filed": "2026-09-03",
+          "accn": "0001140361-26-035517"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 3210850,
+          "form": "10-Q",
+          "filed": "2026-11-10",
+          "accn": "0001104659-26-124783"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 51127610,
+          "form": "S-1",
+          "filed": "2026-12-18",
+          "accn": "0001193125-26-501706"
+        },
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 3217810,
+          "form": "10-Q",
+          "filed": "2026-11-10",
+          "accn": "0001104659-26-124783"
+        }
+      ],
+      "gaap_basic_w": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-06-30",
+          "val": 3207313,
+          "form": "S-4/A",
+          "filed": "2026-09-03",
+          "accn": "0001140361-26-035517"
+        },
+        {
+          "start": "2026-04-01",
+          "end": "2026-06-30",
+          "val": 3208744,
+          "form": "10-Q",
+          "filed": "2026-08-10",
+          "accn": "0001104659-26-093021"
+        },
+        {
+          "start": "2026-04-01",
+          "end": "2026-06-30",
+          "val": 3208744,
+          "form": "S-4/A",
+          "filed": "2026-09-03",
+          "accn": "0001140361-26-035517"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 3210850,
+          "form": "10-Q",
+          "filed": "2026-11-10",
+          "accn": "0001104659-26-124783"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "val": 7918093,
+          "form": "S-1",
+          "filed": "2026-12-18",
+          "accn": "0001193125-26-501706"
+        },
+        {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 3217810,
+          "form": "10-Q",
+          "filed": "2026-11-10",
+          "accn": "0001104659-26-124783"
+        }
+      ]
+    },
+    "s1Excerpt": "[CONDENSED CONSOLIDATED BALANCE SHEETS (UNAUDITED) (Parenthetical)] XML 36 R3.htm IDEA: XBRL DOCUMENT /* Do Not Remove This Comment */ function toggleNextSibling (e) { if (e.nextSibling.style.display=='none') { e.nextSibling.style.display='block'; } else { e.nextSibling.style.display='none'; } } v3.26.4 CONDENSED CONSOLIDATED BALANCE SHEETS (UNAUDITED) (Parenthetical) - USD ($) $ in Thousands Sep. 30, 2026 Dec. 31, 2025 Dec. 31, 2024 Convertible notes payable from | ",
+    "decision": "Keep actual_shares_outstanding = 3,217,810 (periodic 10-Q cover-page count) \u2014 do NOT auto-adopt Form S-1 5,201,899 (offering/pro forma/pre-funded conversion check required). Flag legacy shares_outstanding=51,127,610 (~15.9x, indicative of reverse stock split!) for audit."
+  },
+  "uncertainCashBasis17": {
+    "totalAudited": 17,
+    "newlyResolved": 0,
+    "remainingUncertain": 17,
+    "details": [
+      {
+        "ticker": "ACXP",
+        "accn": "0001104659-26-125761",
+        "resolved": false,
+        "reason": "Cash Flow statement does not mention restricted cash line; requires Note check before clearing uncertainty."
+      },
+      {
+        "ticker": "COCP",
+        "accn": "0001493152-26-051938",
+        "resolved": false,
+        "reason": "CF reconciliation mentions restricted cash ~2,152 \u2014 requires exact unit/scale footnote check."
+      },
+      {
+        "ticker": "EMIS",
+        "accn": "0001213900-26-120611",
+        "resolved": false,
+        "reason": "Cash Flow statement does not mention restricted cash line; requires Note check before clearing uncertainty."
+      },
+      {
+        "ticker": "ENVB",
+        "accn": "0001493152-26-051729",
+        "resolved": false,
+        "reason": "Cash Flow statement does not mention restricted cash line; requires Note check before clearing uncertainty."
+      },
+      {
+        "ticker": "ERNA",
+        "accn": "0001493152-26-050501",
+        "resolved": false,
+        "reason": "Cash Flow statement does not mention restricted cash line; requires Note check before clearing uncertainty."
+      },
+      {
+        "ticker": "GLSI",
+        "accn": "0001493152-26-052438",
+        "resolved": false,
+        "reason": "Cash Flow statement does not mention restricted cash line; requires Note check before clearing uncertainty."
+      },
+      {
+        "ticker": "JUNS",
+        "accn": "0001493152-26-052540",
+        "resolved": false,
+        "reason": "Cash Flow statement does not mention restricted cash line; requires Note check before clearing uncertainty."
+      },
+      {
+        "ticker": "LEXX",
+        "accn": "0001640334-26-001880",
+        "resolved": false,
+        "reason": "Cash Flow statement does not mention restricted cash line; requires Note check before clearing uncertainty."
+      },
+      {
+        "ticker": "LIMN",
+        "accn": "0001104659-26-131161",
+        "resolved": false,
+        "reason": "Cash Flow statement does not mention restricted cash line; requires Note check before clearing uncertainty."
+      },
+      {
+        "ticker": "NMAD",
+        "accn": "0001493152-26-052573",
+        "resolved": false,
+        "reason": "Cash Flow statement does not mention restricted cash line; requires Note check before clearing uncertainty."
+      },
+      {
+        "ticker": "ONCO",
+        "accn": "0001213900-26-120764",
+        "resolved": false,
+        "reason": "Cash Flow statement does not mention restricted cash line; requires Note check before clearing uncertainty."
+      },
+      {
+        "ticker": "OSTX",
+        "accn": "0001213900-26-120639",
+        "resolved": false,
+        "reason": "Cash Flow statement does not mention restricted cash line; requires Note check before clearing uncertainty."
+      },
+      {
+        "ticker": "PPCB",
+        "accn": "0001493152-26-051699",
+        "resolved": false,
+        "reason": "Cash Flow statement does not mention restricted cash line; requires Note check before clearing uncertainty."
+      },
+      {
+        "ticker": "SPRC",
+        "accn": "0001213900-21-018407",
+        "resolved": false,
+        "reason": "No cash-flow reconciliation table separating restricted cash found."
+      },
+      {
+        "ticker": "TVGN",
+        "accn": "0001493152-26-052607",
+        "resolved": false,
+        "reason": "Cash Flow statement does not mention restricted cash line; requires Note check before clearing uncertainty."
+      },
+      {
+        "ticker": "UPC",
+        "accn": "0001213900-26-009000",
+        "resolved": false,
+        "reason": "Cash Flow statement does not mention restricted cash line; requires Note check before clearing uncertainty."
+      },
+      {
+        "ticker": "ZYBT",
+        "accn": "0001213900-26-048584",
+        "resolved": false,
+        "reason": "CF reconciliation mentions restricted cash ~31,728 \u2014 requires exact unit/scale footnote check."
+      }
+    ]
+  },
+  "pilotDebtGaps": [
+    {
+      "ticker": "JNJ",
+      "total_debt_usd": null,
+      "debt_date": "2026-09-27",
+      "debt_completeness": "partial_component_only",
+      "debt_is_stale": 0,
+      "debt_verification_tier": null,
+      "debt_audit_note": null
+    },
+    {
+      "ticker": "BIIB",
+      "total_debt_usd": null,
+      "debt_date": "2026-09-30",
+      "debt_completeness": "partial_lt_only",
+      "debt_is_stale": 0,
+      "debt_verification_tier": null,
+      "debt_audit_note": null
+    },
+    {
+      "ticker": "REGN",
+      "total_debt_usd": null,
+      "debt_date": "2026-09-30",
+      "debt_completeness": "partial_lt_only",
+      "debt_is_stale": 0,
+      "debt_verification_tier": null,
+      "debt_audit_note": null
+    },
+    {
+      "ticker": "MRNA",
+      "total_debt_usd": null,
+      "debt_date": "2026-09-30",
+      "debt_completeness": "partial_lt_only",
+      "debt_is_stale": 0,
+      "debt_verification_tier": null,
+      "debt_audit_note": null
+    },
+    {
+      "ticker": "NBIX",
+      "total_debt_usd": null,
+      "debt_date": "2026-09-30",
+      "debt_completeness": "unavailable",
+      "debt_is_stale": 0,
+      "debt_verification_tier": "UNKNOWN",
+      "debt_audit_note": "Unclassified liabilities=$328,000,000 (Other current liabilities=61,200,000, Other noncurrent liabilities=266,800,000) or residual=$328,000,000 exceeds strict 2% tolerance ($34,974,000). Revoked from verified zero. | R5-09: Q3 2026 (0000914475-26-000054) footnote audit: OtherCurrentLiab=61200000, OtherNoncurrentLiab=266800000, OpLeaseCur=59500000, OpLeaseNC=392300000, FinLeaseNC=0.0, NotesChecked=14, ConvZeroTag=none."
+    },
+    {
+      "ticker": "IONS",
+      "total_debt_usd": null,
+      "debt_date": "2026-09-30",
+      "debt_completeness": "partial_st_only",
+      "debt_is_stale": 0,
+      "debt_verification_tier": null,
+      "debt_audit_note": null
+    },
+    {
+      "ticker": "ALNY",
+      "total_debt_usd": null,
+      "debt_date": "2026-09-30",
+      "debt_completeness": "partial_component_only",
+      "debt_is_stale": 0,
+      "debt_verification_tier": null,
+      "debt_audit_note": null
+    },
+    {
+      "ticker": "ARWR",
+      "total_debt_usd": null,
+      "debt_date": "2026-09-30",
+      "debt_completeness": "partial_component_only",
+      "debt_is_stale": 0,
+      "debt_verification_tier": null,
+      "debt_audit_note": null
+    },
+    {
+      "ticker": "RMTX",
+      "total_debt_usd": null,
+      "debt_date": "2026-09-30",
+      "debt_completeness": "unavailable",
+      "debt_is_stale": 0,
+      "debt_verification_tier": null,
+      "debt_audit_note": null
+    },
+    {
+      "ticker": "CAPR",
+      "total_debt_usd": null,
+      "debt_date": "2026-09-30",
+      "debt_completeness": "unavailable",
+      "debt_is_stale": 0,
+      "debt_verification_tier": "UNKNOWN",
+      "debt_audit_note": "Unclassified liabilities=$92,229,961 (Lease liabilities, current=1,519,196, CIRM liability, current=0, Lease liabilities, net of current=90,710,765) or residual=$92,229,961 exceeds strict 2% tolerance ($2,412,116). Revoked from verified zero."
+    }
+  ]
+}

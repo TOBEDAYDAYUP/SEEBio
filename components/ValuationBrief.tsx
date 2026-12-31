@@ -504,7 +504,7 @@ export function ValuationBrief({
 
   const runwayHeadline =
     runway.status === "net_inflow"
-      ? "Cash-generating"
+      ? "Self-funded (Runway N/A)"
       : runway.status === "uncertain_cash_basis"
         ? "Paused"
         : runway.status === "stale_ocf"
@@ -557,6 +557,31 @@ export function ValuationBrief({
 
   const sharesLabel = formatSharesKind(fin?.sharesKind);
   const cashBasisLabel = formatCashBasisLabel(fin?.cashBasis);
+
+  const exportScenarioJson = () => {
+    const payload = {
+      ticker: company.ticker,
+      asOf,
+      scenarioLabel: "INTEGRATED_SCENARIO_ESTIMATE_NOT_TARGET_PRICE",
+      cashRunwayStatus: runway.status,
+      effectiveLiquidityUsd: runway.effectiveLiquidityUsd,
+      debtValuationUsd: debtRes.valuationDebtUsd,
+      debtVerificationTier: fin?.debtVerificationTier ?? null,
+      commercialDcfUsd: mcts.commercialDcfUsd,
+      pipelineMctsMeanUsd: mcts.modelStatus === "completed" ? mcts.pipelineMctsMeanUsd : null,
+      pipelineModelStatus: mcts.modelStatus,
+      basePerShareUsd: bridgeBase.perShareUsd,
+      postFinancingPerShareUsd: bridgePostPrimary.perShareUsd,
+      financingAssumptions: { instrument, raiseM, discountPct, feePct, delayMonths, costIncreasePct },
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${company.ticker}_scenario_${asOf}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   const saveSnapshot = () => {
     const leg = dilution.convertibleLegs?.ifConverted;
@@ -806,13 +831,22 @@ export function ValuationBrief({
               <h3 className="vf-drawer-heading">
                 Financing, Dilution &amp; Trial Stress
               </h3>
-              <button
-                type="button"
-                className="secondary small"
-                onClick={saveSnapshot}
-              >
-                Save Scenario Snapshot
-              </button>
+              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                <button
+                  type="button"
+                  className="secondary small"
+                  onClick={exportScenarioJson}
+                >
+                  Export JSON
+                </button>
+                <button
+                  type="button"
+                  className="secondary small"
+                  onClick={saveSnapshot}
+                >
+                  Save Scenario Snapshot
+                </button>
+              </div>
             </div>
             <div className="vb-form-grid">
               <label className="vb-field">

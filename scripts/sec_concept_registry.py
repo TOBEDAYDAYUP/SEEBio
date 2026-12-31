@@ -248,9 +248,13 @@ def _pick_duration_fy(
 def _pick_latest_ytd(
     tax: dict, tags: list[str], as_of: str, unit: str = "USD"
 ) -> tuple[float, str, str, str] | None:
-    """Return latest YTD/duration cash flow value (end, start, val, accn)."""
-    best: tuple[str, str, float, str] | None = None
-    for tag in tags:
+    """Return latest YTD/duration cash flow value (val, end, filed, accn).
+
+    Scans ALL candidate tags and strictly picks the latest period `end` first,
+    breaking ties by tag priority (prevents stale tag[0] from shadowing tag[1]).
+    """
+    best: tuple[str, int, str, float, str] | None = None
+    for tag_idx, tag in enumerate(tags):
         arr = tax.get(tag, {}).get("units", {}).get(unit, [])
         for u in arr:
             start, end = u.get("start"), u.get("end")
@@ -264,14 +268,12 @@ def _pick_latest_ytd(
             dur = _days(start, end)
             if dur is None or dur < 70 or dur > 385:
                 continue
-            cand = (end, filed, float(val), str(u.get("accn") or ""))
-            if best is None or cand[:2] > best[:2]:
+            cand = (end, -tag_idx, filed, float(val), str(u.get("accn") or ""))
+            if best is None or cand[:3] > best[:3]:
                 best = cand
-        if best is not None:
-            break
     if best is None:
         return None
-    return best[2], best[0], best[1], best[3]
+    return best[3], best[0], best[2], best[4]
 
 
 def detect_currency_and_standard(companyfacts: dict) -> tuple[str, str]:

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { RegionalEconomicsPanel } from "./RegionalEconomicsPanel";
 
 type EvidenceRow = {
   evidenceId: string;
@@ -224,6 +225,10 @@ export function RightsAndCapitalPanel({ ticker }: { ticker: string }) {
               {histInstruments.length} older historical XBRL instrument tag{histInstruments.length === 1 ? "" : "s"} (&lt; 2024-06-30) excluded from active dilution.
             </p>
           )}
+        </div>
+
+        <div style={{ borderTop: "1px solid var(--line)", paddingTop: "14px" }}>
+          <RegionalEconomicsPanel ticker={ticker} asOf={asOfDate} compact={false} />
         </div>
 
         <div style={{ borderTop: "1px solid var(--line)", paddingTop: "14px" }}>

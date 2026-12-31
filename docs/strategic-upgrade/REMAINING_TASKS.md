@@ -1,14 +1,14 @@
-# SEE BIO Strategic Upgrade — Remaining Prioritized Tasks (Post-Round 4)
+# SEE BIO Strategic Upgrade — Remaining Prioritized Tasks (Post-Round 5)
 
-## P0 (Immediate Next Entry Points)
-1. **Merge & Verify Live `main` CI (`R4-OPEN-001`)**: Review and merge `scripts/quality.py` + `.github/workflows/refresh.yml` fixes on `feat/strategic-upgrade-round4` so `Research data` recovers from 8 consecutive failures and `MAIN_CI_VERIFIED` / `PRODUCTION_PERSISTENCE_VERIFIED` can be verified live.
-2. **Remaining `17` `UNCERTAIN_CASH_BASIS` P0 Issuers (`R4-OPEN-002`)**: Inspect cash-flow statement notes (not separated on face of balance sheet) to resolve the remaining 17 issuers.
+## P0
+1. **Merge Draft PR #8 (`R5-OPEN-001`)**: Restore live `main` CI persistence (`MAIN_CI_VERIFIED`).
+2. **Resolve `17` `UNCERTAIN_CASH_BASIS` P0 Issuers (`R5-OPEN-002`)**: Complete footnote-level restricted-cash reconciliations.
 
-## P1 (Financial, Rights & Pipeline Coverage)
-3. **Territory-Split Collaboration Modeling (`R4-OPEN-003`)**: Extend MCTS ownership schema beyond scalar global `economicShare` to support US vs ex-US profit/royalty splits (`ALNY/zilebesiran`, `CGEM/CLN-081`).
-4. **Apply Normalized CT.gov Sponsor Aliases (`R4-OPEN-004`)**: Ingest `PIPELINE_MAPPING_CORRECTIONS.json` via `refresh-trials.py` to map the `34/89` issuers whose live active studies are currently missing in `trials.sqlite`, plus check `48` `MISSING_PIPELINE_DATA` issuers with `>$1M` R&D.
-5. **`RMTX` Post-10-Q Form S-1 Share Count Review (`R4-OPEN-005`)**: Reconcile `2026-12-18` Form S-1 `5,201,899` shares vs `2026-11-10` 10-Q `3,217,810` shares and legacy `51,127,610`.
-6. **Debt & Instrument Backlog (`R4-OPEN-006`, `R4-OPEN-007`, `R4-OPEN-008`)**: Resolve remaining `449` debt gaps, `284` `Unknown Status` instruments, `18` reverse-split warnings, and `66` contract failure flags.
+## P1
+3. **Remaining `24/34` unmapped & `48` `MISSING_PIPELINE_DATA` issuers (`R5-OPEN-003`)**: Add subsidiary/partner mappings from 10-K filings.
+4. **`NBIX` `$328M` other liabilities & `CAPR` `$90.71M` leases (`R5-OPEN-004`)**.
+5. **`RMTX` reverse-split & Form S-1 share reconciliation (`R5-OPEN-005`)**.
+6. **Exhibit 10 cost-share/royalty tier extraction (`R5-OPEN-006`)** & **Terminal-value/LOE DCF option (`R5-OPEN-007`)**.
 
-## P2 (Quality & Commercial Readiness)
-7. **Golden Dataset `81` Gaps (`R4-OPEN-009`)**, **Yahoo Finance vendor replacement & `market.sqlite` offload (`R4-OPEN-010`)**, and **PoS efficacy readout labeling (`R4-OPEN-011`)**.
+## P2
+7. **Golden Dataset `80` gaps (`R5-OPEN-008`)**, **`ProductModal` drugFilter empty-state fix (`R5-OPEN-009`)**, **contract disclosure badge (`R5-OPEN-010`)**, and **licensed market data / PoS readout labeling (`R5-OPEN-011`)**.
