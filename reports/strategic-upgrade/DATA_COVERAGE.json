@@ -1,0 +1,150 @@
+{
+  "generatedAt": "2026-12-31T14:06:13+00:00",
+  "asOf": "2026-12-22",
+  "universe": {
+    "totalCompanies": 670,
+    "companiesWithFdaProducts": 74,
+    "productRows": 3933,
+    "distinctDrugNames": 2432,
+    "distinctActiveIngredients": 1537,
+    "trialsTotal": 2112,
+    "trialsMatchedCompanies": 2052,
+    "trialsActive": 1921
+  },
+  "ownershipAndRights": {
+    "trialRightsTiers": {
+      "unknown_economic_rights": 1068,
+      "verified_asset_association": 801,
+      "excluded_non_sponsor": 138,
+      "verified_economic_rights": 22,
+      "inferred_sponsor_association": 83
+    },
+    "verifiedEconomicRightsTrials": 22,
+    "verifiedRightsTrialCoveragePctOfActive": 1.15,
+    "companiesWithEligiblePipeline": 5,
+    "eligibleByTicker": {
+      "MRK": 2,
+      "JNJ": 2,
+      "BMY": 4,
+      "MRNA": 2,
+      "BNTX": 12
+    },
+    "mctsCompletedProgramsTotal": 5
+  },
+  "financialCoverage": {
+    "companiesWithFinancialRow": 594,
+    "cashNonNull": 571,
+    "cashFreshUnrestricted": 539,
+    "ocfQuarterlyVerified": 560,
+    "ocf4qComplete": 530,
+    "debtCompleteFresh": 72,
+    "debtCompletenessBreakdown": {
+      "complete": 79,
+      "partial_component_only": 19,
+      "partial_lt_only": 104,
+      "partial_st_only": 34,
+      "unavailable": 358
+    },
+    "sharesNonNull": 569,
+    "dilutedSharesCount": 62,
+    "sharesKindBreakdown": {
+      "CommonOutstanding": 507,
+      "DilutedWeightedAvg": 62,
+      "NULL": 25
+    },
+    "runwayComputableCompanies": 526,
+    "catalystFundingAnalysisComputableCompanies": 526,
+    "dilutionComputableCompanies": 569,
+    "fullEquityBridgeStrictDilutedCompanies": 14,
+    "mctsBaselineStatusBreakdown": {
+      "completed": 4,
+      "no_active_programs": 230,
+      "not_covered": 2,
+      "stale_cash": 30,
+      "unavailable_cash": 99,
+      "uncertain_cash_basis": 2,
+      "unverified_pipeline_rights": 305
+    }
+  },
+  "historicalRanges": {
+    "marketDailyBars": {
+      "min": "2024-12-03",
+      "max": "2026-12-30",
+      "totalBars": 332614,
+      "latestSessionCompanies": 666
+    },
+    "secFilings": {
+      "min": "2025-03-21",
+      "max": "2026-12-23",
+      "totalFilings": 6036
+    },
+    "trialsRegistryUpdated": {
+      "min": "2010-02-08",
+      "max": "2026-12-22"
+    }
+  },
+  "pitFoundation": {
+    "canonical_entities": 5219,
+    "entity_aliases": 3158,
+    "entity_relationships": 5996,
+    "verified_economic_rights_rels": 11,
+    "pit_facts": 4752,
+    "trial_versions": 2112,
+    "trial_diffs": 0,
+    "sources_registered": 9,
+    "earliest_pit_effective_at": "2025-03-31",
+    "earliest_pit_discovered_at": "2026-12-29T05:51:50+00:00"
+  },
+  "quarantineSummary": {
+    "byRule": {
+      "MARKET_BAR_LAGGING": 4,
+      "MISSING_CASH_MAJOR_FILER": 4,
+      "PARTIAL_DEBT_INCOMPLETE": 157,
+      "REVENUE_CASH_SCALE_OUTLIER": 1,
+      "STALE_CASH_GT_180D": 31,
+      "STALE_DEBT_GT_180D": 34,
+      "UNCERTAIN_CASH_BASIS": 2
+    },
+    "bySeverity": {
+      "P0": 3,
+      "P1": 69,
+      "P2": 161
+    }
+  },
+  "dataQualityScore": {
+    "scoreOutOf100": 50.48,
+    "formula": "100 * sum(weight_i * (numerator_i / denominator_i))",
+    "components": {
+      "daily_market_coverage": {
+        "weight": 0.15,
+        "ratio": 0.994,
+        "contribution": 14.91
+      },
+      "cash_fresh_unrestricted": {
+        "weight": 0.2,
+        "ratio": 0.8045,
+        "contribution": 16.09
+      },
+      "verified_quarterly_ocf": {
+        "weight": 0.2,
+        "ratio": 0.8358,
+        "contribution": 16.72
+      },
+      "complete_fresh_debt": {
+        "weight": 0.15,
+        "ratio": 0.1075,
+        "contribution": 1.61
+      },
+      "diluted_shares_coverage": {
+        "weight": 0.1,
+        "ratio": 0.0925,
+        "contribution": 0.93
+      },
+      "verified_economic_rights_trials": {
+        "weight": 0.2,
+        "ratio": 0.0115,
+        "contribution": 0.23
+      }
+    }
+  }
+}

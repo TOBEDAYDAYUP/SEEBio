@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-12-31T14:06:13+00:00",
+  "mctsPipelineEngine": {
+    "modelVersion": "p0-v4",
+    "baselineStatusCounts": {
+      "completed": 4,
+      "no_active_programs": 230,
+      "not_covered": 2,
+      "stale_cash": 30,
+      "unavailable_cash": 99,
+      "uncertain_cash_basis": 2,
+      "unverified_pipeline_rights": 305
+    },
+    "completedCompanies": 4,
+    "completedPrograms": 5,
+    "ledgerParityStatus": "VERIFIED (5/5 scenarios via scripts/verify_ledger_parity.py)",
+    "ownershipParityStatus": "VERIFIED (scripts/verify_ownership_parity.py)",
+    "limitation": "Only 4 companies reach completed baseline status (5 verified programs) under strict Round 4.2 SEC economic-rights verification; 305 companies are intentionally paused rather than assuming 100% ownership."
+  },
+  "probabilityOfSuccessCalibration": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "outperformsHistoricalBaseline": null,
+    "reason": "Historical readout outcome dataset (positive/negative/mixed/CRL labels linked strictly to prior PIT snapshots) has not yet been collected at scale. lib/calibration.ts provides validated Brier/ECE/walk-forward evaluators ready for future ingestion."
+  },
+  "eventStudyEngine": {
+    "status": "IMPLEMENTED_AND_TESTED",
+    "barIntegrity": "Strict expected-trading-calendar alignment (no index compression across missing bars); returns null on missing endpoints.",
+    "benchmarkAdjustment": "Supports optional SPY/XBI/IBB benchmark series; raw returns never mislabeled as abnormal returns."
+  },
+  "marketImpliedProbabilityEngine": {
+    "status": "IMPLEMENTED_AND_TESTED",
+    "identifiability": "Explicitly discloses conditional single-asset assumption when activeClinicalProgramCount > 1; never silently clamps <0% or >100% solutions."
+  }
+}

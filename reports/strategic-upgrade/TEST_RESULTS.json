@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-12-31T14:10:00Z",
+  "branch": "feat/strategic-upgrade-foundation",
+  "commands": [
+    {
+      "command": "npx next typegen && npm run check",
+      "exitCode": 0,
+      "summary": "0 TypeScript errors"
+    },
+    {
+      "command": "node --experimental-strip-types --test tests/*.test.ts",
+      "exitCode": 0,
+      "total": 119,
+      "passed": 119,
+      "failed": 0,
+      "durationMs": 579.93
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/",
+      "exitCode": 0,
+      "total": 69,
+      "passed": 69,
+      "failed": 0,
+      "durationSec": 8.83
+    },
+    {
+      "command": ".venv/bin/python scripts/verify_ledger_parity.py",
+      "exitCode": 0,
+      "passed": 5,
+      "total": 5
+    },
+    {
+      "command": ".venv/bin/python scripts/verify_ownership_parity.py",
+      "exitCode": 0,
+      "syntheticCasesChecked": 37,
+      "realTrialsChecked": 2112,
+      "totalCasesChecked": 2149,
+      "discrepancyCount": 0
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "summary": "Next.js 16.4.6 webpack production build succeeded; all 6 new /api/v1/* routes compiled"
+    },
+    {
+      "command": "Live HTTP smoke test against local next start -p 3109",
+      "exitCode": 0,
+      "checks": [
+        "GET /api/v1/companies/teva/cash-runway -> 200 (status=ok, 12Q)",
+        "GET /api/v1/companies/jnj/ownership -> 200 (14 rights entries, 23 edges)",
+        "GET /api/v1/companies/teva/history?as_of=2026-12-31 -> 200 (6 facts, gap=false)",
+        "GET /api/v1/companies/teva/history?as_of=2024-01-01 -> 200 (0 facts, gap=true)",
+        "GET /api/v1/trials/NCT06307652/changes -> 200 (1 version, 0 diffs)",
+        "GET /api/v1/sources -> 200 (9 sources, 233 quarantine flags)",
+        "POST /api/v1/scenarios/implied-probability (valid) -> 200 (feasible, 0.428571)",
+        "POST /api/v1/scenarios/implied-probability (>100%) -> 200 (inconsistent_assumptions_above_one, null)"
+      ]
+    },
+    {
+      "command": "python3 scripts/build_pit_snapshot.py (run 1 + run 2)",
+      "exitCode": 0,
+      "summary": "Run 1 built database/pit.sqlite (9.86 MB); Run 2 added 0 rows (strictly idempotent)"
+    }
+  ]
+}

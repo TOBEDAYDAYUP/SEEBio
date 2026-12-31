@@ -10,6 +10,7 @@ __pycache__/
 .pytest_cache/
 reports/*
 !reports/CURRENT_RESEARCH_REPORT.md
+!reports/strategic-upgrade/
 .agent-*
 *.pem
 *.key
@@ -32,3 +33,4 @@ database/.refresh-logs/
 !database/schema.sql
 !database/evidence.sqlite
 !database/mcts.sqlite
+!database/pit.sqlite
