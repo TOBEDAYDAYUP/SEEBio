@@ -57,7 +57,9 @@ def main():
         latest = db.execute("select max(date) from daily").fetchone()[0]
         current = db.execute("select ticker from daily where date=?",(latest,)).fetchall()
         behind = sorted(set(symbols)-{r[0] for r in current})
-        print(json.dumps(dict(latest=latest,behind=behind,failed=missing,added=db.total_changes)))
+        max_dates = dict(db.execute("select ticker, max(date) from daily group by ticker").fetchall()) if behind else {}
+        behind_last_dates = {t: max_dates.get(t) for t in behind}
+        print(json.dumps(dict(latest=latest,behind=behind,behind_last_dates=behind_last_dates,failed=missing,added=db.total_changes)))
         if len(behind) > len(symbols)*.05 or len(missing) > len(symbols)*.05 or latest < (datetime.now(NY).date()-timedelta(days=4)).isoformat():
             raise RuntimeError("Incomplete or stale batch, rolling back")
 
