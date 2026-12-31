@@ -13,9 +13,19 @@ import {
   type ModeledProduct,
 } from "../lib/valuation";
 import {
+  countActiveTrials,
+  extractConciseLead,
+  extractFocusAreas,
+  formatSectorLabel,
+  formatShortDatePreservePrecision,
+  selectCompanyMilestones,
+} from "../lib/company-overview";
+import {
   formatLiveQuoteStamp,
   shouldUseLiveQuote,
 } from "../lib/live-quotes";
+import { CompanyMark } from "./CompanyMark";
+import Icon from "./Icon";
 import { useLiveQuote } from "./IexQuote";
 import { PriceChart, move, percent, price } from "./PriceChart";
 import { ProductModal } from "./ProductModal";
@@ -708,12 +718,16 @@ export function Issuer({
   const [activeTabOverride, setActiveTabOverride] = useState<string | null>(
     null,
   );
+  const [aboutExpanded, setAboutExpanded] = useState(false);
   useEffect(() => {
     if (queryAsset) setFocusAsset(queryAsset);
   }, [queryAsset]);
   useEffect(() => {
     setActiveTabOverride(null);
   }, [tab]);
+  useEffect(() => {
+    setAboutExpanded(false);
+  }, [company.id]);
   const key = (activeTabOverride ?? tab).trim().toLowerCase();
   const aliases: Record<string, string> = {
     financials: "filings",
@@ -729,7 +743,41 @@ export function Issuer({
       t.ticker.toLowerCase() === company.ticker.toLowerCase() ||
       t.ticker === company.id,
   );
-  const updated = [...scoped].sort((a, b) => b.date.localeCompare(a.date))[0];
+  const activeTrialCount = useMemo(() => countActiveTrials(scoped), [scoped]);
+  const focusAreas = useMemo(() => extractFocusAreas(scoped, 4), [scoped]);
+  const milestones = useMemo(
+    () => selectCompanyMilestones(company.id, scoped, asOf, 4),
+    [company.id, scoped, asOf],
+  );
+  const recentFilings = useMemo(
+    () =>
+      [...(company.filings ?? [])]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, 4),
+    [company.filings],
+  );
+  const keyProducts = useMemo(() => {
+    const seen = new Set<string>();
+    const out: typeof company.drugs = [];
+    const sorted = [...company.drugs].sort((a, b) =>
+      (b.approvalDate || "").localeCompare(a.approvalDate || ""),
+    );
+    for (const d of sorted) {
+      const k = d.name.trim().toLowerCase();
+      if (!k || seen.has(k)) continue;
+      seen.add(k);
+      out.push(d);
+      if (out.length >= 4) break;
+    }
+    return out;
+  }, [company.drugs]);
+  const sectorLabel = formatSectorLabel(company.profile?.industry);
+  const aboutSummary = useMemo(
+    () => extractConciseLead(company.profile?.description, 155),
+    [company.profile?.description],
+  );
+  const refYear = Number((asOf || "2026").slice(0, 4)) || 2026;
+  const fin = company.financials;
   const latestClose = prices.at(-1);
   const dailyMove = move(prices);
   const { quote: liveQuote } = useLiveQuote(company.ticker);
@@ -748,24 +796,34 @@ export function Issuer({
   };
   return (
     <article className={styles.issuer}>
-      <Link className={styles.back} href="/workspace?view=overview">
-        ← Back to Overview
-      </Link>
       <header className={styles.header}>
-        <div>
-          <div className={styles.headerMeta}>
-            <span className="ticker-tag">{company.ticker}</span>
-            {company.exchange && (
-              <span className="badge badge-neutral">{company.exchange}</span>
-            )}
-            <Source href={company.source}>
-              {sourceName(company.source)} ↗
-            </Source>
+        <div className={styles.headerIdentity}>
+          <CompanyMark ticker={company.ticker} size={42} />
+          <div className={styles.headerCopy}>
+            <div className={styles.headerMeta}>
+              <span className={styles.metaTicker}>{company.ticker}</span>
+              {company.exchange && (
+                <>
+                  <span className={styles.metaDot} aria-hidden="true">·</span>
+                  <span>{company.exchange}</span>
+                </>
+              )}
+              {company.profile?.region && (
+                <>
+                  <span className={styles.metaDot} aria-hidden="true">·</span>
+                  <span>{company.profile.region}</span>
+                </>
+              )}
+              <span className={styles.metaDot} aria-hidden="true">·</span>
+              <Source href={company.source}>
+                {sourceName(company.source)} ↗
+              </Source>
+            </div>
+            <h1>{company.name}</h1>
           </div>
-          <h1>{company.name}</h1>
         </div>
         <div className={styles.headerRight}>
-          {shownPrice && (
+          {selected !== "overview" && shownPrice && (
             <div className={styles.priceQuote}>
               <strong>{shownPrice}</strong>
               <small>
@@ -800,7 +858,7 @@ export function Issuer({
             aria-pressed={followed}
             onClick={toggle}
           >
-            {followed ? "✓ Following" : "+ Follow company"}
+            {followed ? "✓ Following" : "+ Follow"}
           </button>
         </div>
       </header>
@@ -819,73 +877,223 @@ export function Issuer({
         ))}
       </nav>
       {selected === "overview" && (
-        <div className={styles.stack}>
-          <div className={styles.metrics}>
-            {[
-              ["products", "Referenced products", company.drugs.length],
-              ["pipeline", "Linked clinical studies", scoped.length],
-              ["filings", "Indexed filings", company.filings?.length ?? 0],
-            ].map(([id, label, value]) => (
-              <Link
-                key={id}
-                className="panel"
-                href={issuerLink(company.id, String(id))}
-                onClick={() => setActiveTabOverride(String(id))}
-              >
-                <span>{label}</span>
-                <strong>{value || "No match"}</strong>
-              </Link>
-            ))}
-          </div>
+        <div className={styles.overviewFlow}>
           <PriceChart points={prices} ticker={company.ticker} />
-          {company.profile && (
-            <section className={"panel " + styles.card}>
-              <div className="eyebrow">
-                {[company.profile.industry, company.profile.region]
-                  .filter(Boolean)
-                  .join(" · ")}
+
+          {/* Open hairline key snapshot (replaces 3 giant empty counting boxes) */}
+          <div className={styles.keyStrip} aria-label="Key financial and portfolio snapshot">
+            <div className={styles.keyCell}>
+              <span>Revenue</span>
+              <strong>{compactUsd(fin?.revenueUsd)}</strong>
+              <small>{fin?.period || "SEC"}</small>
+            </div>
+            <div className={styles.keyCell}>
+              <span>Cash</span>
+              <strong>{compactUsd(fin?.cashAvailableUsd ?? fin?.cashUsd)}</strong>
+              <small>{fin?.cashDate || fin?.period || "SEC"}</small>
+            </div>
+            <div className={styles.keyCell}>
+              <span>R&amp;D spend</span>
+              <strong>{compactUsd(fin?.rdUsd)}</strong>
+              <small>
+                {fin?.revenueUsd && fin?.rdUsd != null && fin.revenueUsd > 0
+                  ? `${((fin.rdUsd / fin.revenueUsd) * 100).toFixed(0)}% of sales`
+                  : fin?.period || "SEC"}
+              </small>
+            </div>
+            <Link
+              className={styles.keyCellLink}
+              href={issuerLink(company.id, "products")}
+              onClick={() => setActiveTabOverride("products")}
+            >
+              <span>FDA products</span>
+              <strong>{company.drugs.length}</strong>
+              <small>View list →</small>
+            </Link>
+            <Link
+              className={styles.keyCellLink}
+              href={issuerLink(company.id, "pipeline")}
+              onClick={() => setActiveTabOverride("pipeline")}
+            >
+              <span>Active trials</span>
+              <strong>{activeTrialCount}</strong>
+              <small>{scoped.length} total →</small>
+            </Link>
+          </div>
+
+          {/* Concise At-a-Glance About (open editorial, no wall of text) */}
+          {(sectorLabel || focusAreas.length > 0 || keyProducts.length > 0 || aboutSummary.lead) && (
+            <section className={styles.openSection} aria-labelledby="co-about-heading">
+              <div className={styles.sectionHead}>
+                <h2 id="co-about-heading" className={styles.sectionHeading}>
+                  About
+                </h2>
+                {company.profile?.source && (
+                  <span className={styles.sectionLink}>
+                    <Source href={company.profile.source}>
+                      Nasdaq profile ↗
+                    </Source>
+                  </span>
+                )}
               </div>
-              <h2>Company profile</h2>
-              <p>{company.profile.description}</p>
-              <Source href={company.profile.source}>
-                Nasdaq company profile ↗
-              </Source>
+
+              {(sectorLabel || focusAreas.length > 0 || keyProducts.length > 0) && (
+                <div className={styles.factGrid}>
+                  {sectorLabel && (
+                    <div className={styles.factRow}>
+                      <span className={styles.factLabel}>Sector</span>
+                      <span className={styles.factValue}>{sectorLabel}</span>
+                    </div>
+                  )}
+                  {focusAreas.length > 0 && (
+                    <div className={styles.factRow}>
+                      <span className={styles.factLabel}>Focus areas</span>
+                      <div className={styles.tagList}>
+                        {focusAreas.map((area) => (
+                          <span key={area} className={styles.quietTag}>
+                            {area}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {keyProducts.length > 0 && (
+                    <div className={styles.factRow}>
+                      <span className={styles.factLabel}>Recent products</span>
+                      <div className={styles.tagList}>
+                        {keyProducts.map((d) => (
+                          <Link
+                            key={d.application + d.name}
+                            href={
+                              "/workspace?" +
+                              new URLSearchParams({
+                                view: "companies",
+                                id: company.id,
+                                tab: "products",
+                                drug: d.name,
+                              }).toString()
+                            }
+                            onClick={() => setActiveTabOverride("products")}
+                            className={styles.productChip}
+                          >
+                            {d.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {aboutSummary.lead && (
+                <div className={styles.aboutCopyWrap}>
+                  <p className={styles.aboutLead}>
+                    {aboutExpanded && company.profile?.description
+                      ? company.profile.description.trim().replace(/\s+/g, " ")
+                      : aboutSummary.lead}
+                  </p>
+                  {aboutSummary.hasMore && (
+                    <button
+                      type="button"
+                      className={styles.expandBtn}
+                      aria-expanded={aboutExpanded}
+                      onClick={() => setAboutExpanded((v) => !v)}
+                    >
+                      {aboutExpanded ? "Show less" : "Read more"}
+                    </button>
+                  )}
+                </div>
+              )}
             </section>
           )}
-          {(company.filings[0] || updated) && (
-            <div className="grid2">
-              {company.filings[0] && (
-                <section className={"panel " + styles.card}>
-                  <div className="eyebrow">
-                    Latest indexed disclosure · {company.filings[0].date}
-                  </div>
-                  <h2>
-                    <Source href={company.filings[0].source}>
-                      {company.filings[0].title}
-                    </Source>
-                  </h2>
+
+          {/* Clinical pipeline (open hairline list matching Home Upcoming catalysts) */}
+          {milestones.length > 0 && (
+            <section className={styles.openSection} aria-labelledby="co-pipeline-heading">
+              <div className={styles.sectionHead}>
+                <h2 id="co-pipeline-heading" className={styles.sectionHeading}>
+                  Clinical pipeline
+                </h2>
+                <Link
+                  className={styles.sectionLink}
+                  href={issuerLink(company.id, "pipeline")}
+                  onClick={() => setActiveTabOverride("pipeline")}
+                >
+                  <span>View all {scoped.length}</span>
+                  <Icon name="arrowUpRight" size={14} />
+                </Link>
+              </div>
+              <div className={styles.openList} role="list">
+                {milestones.map((m) => (
                   <Link
-                    href={issuerLink(company.id, "filings")}
-                    onClick={() => setActiveTabOverride("filings")}
+                    key={m.id}
+                    role="listitem"
+                    href={m.href}
+                    className={styles.openRow}
+                    onClick={() => setActiveTabOverride("pipeline")}
                   >
-                    View all {company.filings.length} filings →
+                    <span className={styles.rowDate}>{m.dateLabel}</span>
+                    <span className={styles.rowCopy}>
+                      <span className={styles.rowTitle}>{m.title}</span>
+                      <small className={styles.rowMeta}>
+                        {m.phaseLabel}
+                        {m.primaryAsset ? ` · ${m.primaryAsset}` : ""}
+                        {m.condition ? ` · ${m.condition}` : ""}
+                      </small>
+                    </span>
+                    <span className={styles.rowCode}>{m.id}</span>
+                    <span className={styles.rowArrow} aria-hidden="true">
+                      <Icon name="chevron" size={15} />
+                    </span>
                   </Link>
-                </section>
-              )}
-              {updated && (
-                <section className={"panel " + styles.card}>
-                  <div className="eyebrow">
-                    Latest registry update · {updated.date}
-                  </div>
-                  <h2>{updated.title}</h2>
-                  <p>{updated.conditions.join(" · ")}</p>
-                  <Source href={updated.source}>
-                    {updated.id} · {displayStatus(updated.phase)} ·{" "}
-                    {displayStatus(updated.status)}
-                  </Source>
-                </section>
-              )}
-            </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Recent SEC filings (open hairline list replacing empty Form 6-K box) */}
+          {recentFilings.length > 0 && (
+            <section className={styles.openSection} aria-labelledby="co-filings-heading">
+              <div className={styles.sectionHead}>
+                <h2 id="co-filings-heading" className={styles.sectionHeading}>
+                  Recent filings
+                </h2>
+                <Link
+                  className={styles.sectionLink}
+                  href={issuerLink(company.id, "filings")}
+                  onClick={() => setActiveTabOverride("filings")}
+                >
+                  <span>View all {company.filings.length}</span>
+                  <Icon name="arrowUpRight" size={14} />
+                </Link>
+              </div>
+              <div className={styles.openList} role="list">
+                {recentFilings.map((item) => (
+                  <a
+                    key={item.source + item.date}
+                    role="listitem"
+                    href={item.source}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={styles.openRow}
+                  >
+                    <span className={styles.rowDate}>
+                      {formatShortDatePreservePrecision(item.date, refYear)}
+                    </span>
+                    <span className={styles.rowCopy}>
+                      <span className={styles.rowTitle}>{item.title}</span>
+                      <small className={styles.rowMeta}>
+                        {filingForm(item.title)}
+                      </small>
+                    </span>
+                    <span className={styles.rowCode}>{sourceName(item.source)}</span>
+                    <span className={styles.rowArrow} aria-hidden="true">
+                      <Icon name="arrowUpRight" size={14} />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
           )}
         </div>
       )}
