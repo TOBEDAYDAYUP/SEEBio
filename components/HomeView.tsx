@@ -15,10 +15,15 @@ import {
   shouldHandleRowKeyActivation,
   summarizeWatchlistQuote,
 } from "../lib/home-helpers";
+import {
+  formatLiveQuoteStamp,
+  shouldUseLiveQuote,
+} from "../lib/live-quotes";
 import { useAccountSummary } from "./ClerkShell";
 import { CompanyMark } from "./CompanyMark";
 import { HeroGlobalSearch } from "./GlobalSearch";
 import Icon from "./Icon";
+import { useLiveQuotes } from "./IexQuote";
 import { MolecularArt } from "./MolecularArt";
 import { price } from "./PriceChart";
 
@@ -96,6 +101,7 @@ export function HomeView({
   const account = useAccountSummary();
   const [greeting, setGreeting] = useState("Good morning.");
   const [todayIso, setTodayIso] = useState(data.asOf);
+  const [nowMs, setNowMs] = useState<number | null>(null);
   const [addOpen, setAddOpen] = useState(false);
   const [addQuery, setAddQuery] = useState("");
   const [historyMap, setHistoryMap] = useState<Record<string, ClosePoint[]>>({});
@@ -106,6 +112,7 @@ export function HomeView({
     setGreeting(getGreetingHeadline(now.getHours(), account.firstName));
     const localIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
     setTodayIso(localIso);
+    setNowMs(now.getTime());
   }, [account.firstName]);
 
   useEffect(() => {
@@ -121,6 +128,17 @@ export function HomeView({
 
   const visibleWatchlist = followedCompanies.slice(0, 6);
   const watchIdsKey = visibleWatchlist.map((c) => c.id).join(",");
+  const watchTickers = useMemo(
+    () => visibleWatchlist.map((c) => c.ticker),
+    [visibleWatchlist],
+  );
+  const { quotes: liveQuotes } = useLiveQuotes(watchTickers);
+
+  useEffect(() => {
+    if (Object.keys(liveQuotes).length > 0) {
+      setNowMs(Date.now());
+    }
+  }, [liveQuotes]);
 
   useEffect(() => {
     if (!watchIdsKey) return;
@@ -215,11 +233,34 @@ export function HomeView({
     };
   }, [visibleWatchlist, data.companies, data.prices, historyMap, todayIso]);
 
+  const activeLiveStamp = useMemo(() => {
+    if (nowMs === null) return null;
+    let newest: (typeof liveQuotes)[string] | null = null;
+    for (const c of visibleWatchlist) {
+      const pts = historyMap[c.id] || data.prices[c.id];
+      const histDate = pts?.at(-1)?.date ?? null;
+      const live = liveQuotes[c.ticker.toUpperCase()];
+      if (!shouldUseLiveQuote(live, histDate)) continue;
+      if (!newest || Date.parse(live.time) > Date.parse(newest.time)) {
+        newest = live;
+      }
+    }
+    if (!newest) return null;
+    const stamp = formatLiveQuoteStamp(newest, nowMs);
+    return {
+      isLive: stamp.isLive,
+      shortTime: stamp.shortTime,
+      sessionDate: newest.sessionDate,
+      isStale: stamp.freshness === "stale",
+    };
+  }, [visibleWatchlist, liveQuotes, historyMap, data.prices, nowMs]);
+
   const marketMetaLabel = formatWatchlistMarketMeta({
     latestDate: marketMeta.latestDate,
     isStale: marketMeta.isStale,
     sparkSessions: marketMeta.sparkSessions,
     hasSparklines: visibleWatchlist.length > 0 && marketMeta.sparkSessions !== null,
+    liveStamp: activeLiveStamp,
   });
 
   return (
@@ -267,6 +308,9 @@ export function HomeView({
           </div>
         </div>
         <p className="ws-section-sub" data-testid="watchlist-market-meta">
+          {activeLiveStamp?.isLive && (
+            <span className="ws-live-dot" aria-hidden="true" />
+          )}
           {marketMetaLabel}
         </p>
 
@@ -357,11 +401,19 @@ export function HomeView({
             {visibleWatchlist.map((c) => {
               const pts = historyMap[c.id] || data.prices[c.id];
               const q = summarizeWatchlistQuote(pts, todayIso);
+              const live = liveQuotes[c.ticker.toUpperCase()];
+              const useLive = shouldUseLiveQuote(live, q.latestDate);
               const href = companyResearchUrl(c.id, "overview");
+              const displayPct = useLive ? live.changePct : q.change1dPct;
               const pctText =
-                q.change1dPct === null
+                displayPct === null
                   ? "—"
-                  : `${q.change1dPct > 0 ? "+" : q.change1dPct < 0 ? "−" : ""}${Math.abs(q.change1dPct).toFixed(2)}%`;
+                  : `${displayPct > 0 ? "+" : displayPct < 0 ? "−" : ""}${Math.abs(displayPct).toFixed(2)}%`;
+              const changeTitle = useLive
+                ? `Alpaca IEX · ${nowMs !== null ? formatLiveQuoteStamp(live, nowMs).shortTime : live.time}${live.prevClose !== null ? ` · Prev close $${live.prevClose.toFixed(2)}` : ""}`
+                : q.latestDate
+                  ? `1D close change as of ${q.latestDate}${q.isStale ? " (delayed historical close)" : ""}`
+                  : "Market data unavailable";
               return (
                 <div
                   key={c.id}
@@ -387,22 +439,22 @@ export function HomeView({
                     <WatchSparkline points={pts} />
                   </div>
                   <div className="ws-watch-price">
-                    {q.latestPrice !== null ? price(q.latestPrice, q.currency) : "—"}
+                    {useLive
+                      ? price(live.price, "USD")
+                      : q.latestPrice !== null
+                        ? price(q.latestPrice, q.currency)
+                        : "—"}
                   </div>
                   <div
                     className={
                       "ws-watch-change " +
-                      (q.change1dPct === null
+                      (displayPct === null
                         ? "is-flat"
-                        : q.change1dPct >= 0
+                        : displayPct >= 0
                           ? "is-up"
                           : "is-down")
                     }
-                    title={
-                      q.latestDate
-                        ? `1D close change as of ${q.latestDate}${q.isStale ? " (delayed historical close)" : ""}`
-                        : "Market data unavailable"
-                    }
+                    title={changeTitle}
                   >
                     {pctText}
                   </div>

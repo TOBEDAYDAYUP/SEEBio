@@ -12,6 +12,11 @@ import {
   type HorizonFilter,
   type ModeledProduct,
 } from "../lib/valuation";
+import {
+  formatLiveQuoteStamp,
+  shouldUseLiveQuote,
+} from "../lib/live-quotes";
+import { useLiveQuote } from "./IexQuote";
 import { PriceChart, move, percent, price } from "./PriceChart";
 import { ProductModal } from "./ProductModal";
 import { SpotIllustration } from "./SpotIllustration";
@@ -727,6 +732,15 @@ export function Issuer({
   const updated = [...scoped].sort((a, b) => b.date.localeCompare(a.date))[0];
   const latestClose = prices.at(-1);
   const dailyMove = move(prices);
+  const { quote: liveQuote } = useLiveQuote(company.ticker);
+  const useLive = shouldUseLiveQuote(liveQuote, latestClose?.date ?? null);
+  const liveStamp = useLive ? formatLiveQuoteStamp(liveQuote) : null;
+  const shownPrice = useLive
+    ? price(liveQuote.price, "USD")
+    : latestClose
+      ? price(latestClose.close, latestClose.currency)
+      : null;
+  const shownMove = useLive ? liveQuote.changePct : dailyMove;
   const tabCounts: Record<string, number | undefined> = {
     products: company.drugs.length,
     pipeline: scoped.length,
@@ -751,22 +765,33 @@ export function Issuer({
           <h1>{company.name}</h1>
         </div>
         <div className={styles.headerRight}>
-          {latestClose && (
+          {shownPrice && (
             <div className={styles.priceQuote}>
-              <strong>{price(latestClose.close, latestClose.currency)}</strong>
+              <strong>{shownPrice}</strong>
               <small>
                 <span
                   className={
-                    dailyMove == null
+                    shownMove == null
                       ? "badge badge-neutral"
-                      : dailyMove >= 0
+                      : shownMove >= 0
                         ? "badge badge-up"
                         : "badge badge-down"
                   }
                 >
-                  {percent(dailyMove)}
+                  {percent(shownMove)}
                 </span>{" "}
-                <span className="muted">{latestClose.date}</span>
+                <span className="muted ws-live-inline">
+                  {liveStamp ? (
+                    <>
+                      {liveStamp.isLive && (
+                        <span className="ws-live-dot" aria-hidden="true" />
+                      )}
+                      {liveStamp.label}
+                    </>
+                  ) : (
+                    latestClose?.date
+                  )}
+                </span>
               </small>
             </div>
           )}

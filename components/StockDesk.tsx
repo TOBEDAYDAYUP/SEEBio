@@ -5,6 +5,11 @@ import { useRouter } from "next/navigation";
 import type { PublicCompany } from "../lib/public-types";
 import type { Coverage, RegistryTrial } from "../lib/coverage-types";
 import Icon from "./Icon";
+import {
+  formatLiveQuoteStamp,
+  shouldUseLiveQuote,
+} from "../lib/live-quotes";
+import { useLiveQuotes } from "./IexQuote";
 import { PriceChart, price, move, percent } from "./PriceChart";
 import { ResearchFeed } from "./ResearchFeed";
 import { PublicRecords } from "./PublicRecords";
@@ -1577,6 +1582,23 @@ export default function StockDesk({
     setSnapshotFeedback(null);
   }, [storage]);
   const followed = data.companies.filter((c) => follow.includes(c.id));
+  const isWatchlistView =
+    !((view === "companies" || view === "overview") && id) &&
+    view !== "overview" &&
+    view !== "companies" &&
+    view !== "screener" &&
+    view !== "compare" &&
+    view !== "mcts" &&
+    view !== "ai" &&
+    view !== "opportunity";
+  const watchQuoteTickers = useMemo(
+    () => (isWatchlistView ? followed.map((c) => c.ticker) : []),
+    [isWatchlistView, followed],
+  );
+  const { quotes: liveQuotes } = useLiveQuotes(
+    watchQuoteTickers,
+    isWatchlistView && watchTab === "monitor",
+  );
 
   if ((view === "companies" || view === "overview") && id) {
     const c = data.companies.find((x) => x.id === id);
@@ -1628,15 +1650,35 @@ export default function StockDesk({
   );
   const active = cohort.find((c) => c.id === selected) || cohort[0];
   const holdings = cohort.filter((c) => Number(units[c.id]) > 0);
-  const valued = holdings.filter(
-    (c) => data.prices[c.id]?.at(-1)?.currency === "USD",
-  );
-  const value = valued.reduce(
-    (total, c) => total + units[c.id] * data.prices[c.id].at(-1)!.close,
-    0,
-  );
+  const valued = holdings.filter((c) => {
+    const p = data.prices[c.id]?.at(-1);
+    const live = liveQuotes[c.ticker.toUpperCase()];
+    return (
+      shouldUseLiveQuote(live, p?.date ?? null) || p?.currency === "USD"
+    );
+  });
+  let anyHoldingLive = false;
+  const value = valued.reduce((total, c) => {
+    const p = data.prices[c.id]?.at(-1);
+    const live = liveQuotes[c.ticker.toUpperCase()];
+    if (shouldUseLiveQuote(live, p?.date ?? null)) {
+      anyHoldingLive = true;
+      return total + units[c.id] * live.price;
+    }
+    return total + units[c.id] * p!.close;
+  }, 0);
   const dates = [
-    ...new Set(valued.map((c) => data.prices[c.id].at(-1)!.date)),
+    ...new Set(
+      valued
+        .map((c) => {
+          const p = data.prices[c.id]?.at(-1);
+          const live = liveQuotes[c.ticker.toUpperCase()];
+          return shouldUseLiveQuote(live, p?.date ?? null)
+            ? live.sessionDate || p?.date || ""
+            : p?.date || "";
+        })
+        .filter(Boolean),
+    ),
   ].sort();
 
   return (
@@ -1901,7 +1943,11 @@ export default function StockDesk({
 
           {holdings.length > 0 && (
             <div className="panel holdings-value">
-              <span className="eyebrow">Tracked holdings (USD closes)</span>
+              <span className="eyebrow">
+                {anyHoldingLive
+                  ? "Tracked holdings (USD · live IEX where available)"
+                  : "Tracked holdings (USD closes)"}
+              </span>
               <h2>{valued.length ? price(value) : "Unavailable"}</h2>
               <small>
                 {valued.length} of {holdings.length} positions valued
@@ -1929,20 +1975,38 @@ export default function StockDesk({
               <Table
                 heads={[
                   "Stock",
-                  "Last close",
+                  "Price",
                   "1D change",
-                  "Close date",
+                  "As of",
                   "Shares held",
                   "Actions",
                 ]}
                 rows={cohort.map((c) => {
                   const history = data.prices[c.id] || [],
                     p = history.at(-1);
+                  const live = liveQuotes[c.ticker.toUpperCase()];
+                  const useLive = shouldUseLiveQuote(live, p?.date ?? null);
+                  const stamp = useLive ? formatLiveQuoteStamp(live) : null;
                   return [
                     link(c),
-                    p ? price(p.close, p.currency) : "Unavailable",
-                    deltaBadge(move(history)),
-                    p?.date || "—",
+                    useLive
+                      ? price(live.price, "USD")
+                      : p
+                        ? price(p.close, p.currency)
+                        : "Unavailable",
+                    useLive
+                      ? deltaBadge(live.changePct)
+                      : deltaBadge(move(history)),
+                    stamp ? (
+                      <span className="ws-live-inline">
+                        {stamp.isLive && (
+                          <span className="ws-live-dot" aria-hidden="true" />
+                        )}
+                        {stamp.label}
+                      </span>
+                    ) : (
+                      p?.date || "—"
+                    ),
                     <input
                       aria-label={"Shares held in " + c.ticker}
                       style={{ width: "92px" }}

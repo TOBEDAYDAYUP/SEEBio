@@ -4586,3 +4586,39 @@ dialog.ws-search-modal::backdrop {
   flex: none;
   accent-color: var(--forest);
 }
+
+/* ================================================================
+   Live Alpaca IEX Quote Status Indicator
+   ================================================================ */
+.ws-live-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ws-live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--positive-ink);
+  margin-right: 5px;
+  vertical-align: middle;
+  animation: ws-live-pulse 2s ease-in-out infinite;
+}
+
+.ws-live-inline .ws-live-dot {
+  margin-right: 0;
+}
+
+@keyframes ws-live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-live-dot {
+    animation: none;
+  }
+}

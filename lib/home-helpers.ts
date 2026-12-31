@@ -500,6 +500,20 @@ export function formatIsoDateReadable(isoDate: string): string {
 }
 
 /**
+ * Formats an ISO YYYY-MM-DD date as e.g. "Dec 21" without timezone drift.
+ */
+function formatIsoMonthDay(isoDate: string): string {
+  const raw = (isoDate || "").trim();
+  const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return raw;
+  const monthIdx = Number(match[2]) - 1;
+  const day = Number(match[3]);
+  const month = MONTHS_TITLE[monthIdx];
+  if (!month || !Number.isFinite(day) || day < 1 || day > 31) return raw;
+  return `${month} ${day}`;
+}
+
+/**
  * Formats the concise watchlist market-context caption shown directly under
  * "My watchlist" so users see that sparkline period and 1D change differ.
  * Never hardcodes dates, session counts, or freshness labels.
@@ -509,7 +523,40 @@ export function formatWatchlistMarketMeta(options: {
   isStale: boolean;
   sparkSessions?: number | null;
   hasSparklines?: boolean;
+  liveStamp?: {
+    isLive: boolean;
+    shortTime: string;
+    sessionDate: string | null;
+    isStale?: boolean;
+  } | null;
 }): string {
+  if (options.liveStamp) {
+    const segments: string[] = [];
+    if (
+      options.hasSparklines !== false &&
+      typeof options.sparkSessions === "number" &&
+      Number.isFinite(options.sparkSessions) &&
+      options.sparkSessions >= 5
+    ) {
+      const sparkSuffix =
+        options.latestDate &&
+        options.liveStamp.sessionDate &&
+        options.latestDate < options.liveStamp.sessionDate
+          ? ` (to ${formatIsoMonthDay(options.latestDate)})`
+          : "";
+      segments.push(`${Math.floor(options.sparkSessions)}-session trend${sparkSuffix}`);
+    }
+    segments.push("1D change");
+    if (options.liveStamp.isLive) {
+      segments.push(`Live IEX · ${options.liveStamp.shortTime}`);
+    } else {
+      segments.push(
+        `IEX ${options.liveStamp.shortTime}${options.liveStamp.isStale ? " · Delayed" : ""}`,
+      );
+    }
+    return segments.join(" · ");
+  }
+
   if (!options.latestDate) return "Market closes unavailable";
   const segments: string[] = [];
   if (

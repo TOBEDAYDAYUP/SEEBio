@@ -19,6 +19,11 @@ const {
 const { isNonspecificIntervention, searchWorkspace, trialResearchUrl } = req(
   "../lib/global-search.ts",
 ) as typeof import("../lib/global-search");
+const {
+  classifyLiveQuoteFreshness,
+  formatLiveQuoteStamp,
+  shouldUseLiveQuote,
+} = req("../lib/live-quotes.ts") as typeof import("../lib/live-quotes");
 const { buildCatalystTimeline } = req(
   "../lib/catalysts.ts",
 ) as typeof import("../lib/catalysts");
@@ -558,4 +563,68 @@ test("formatCompanyDisplayName applies generic corporate suffix normalization wi
   assert.equal(formatCompanyDisplayName("Company"), "Company");
   assert.equal(formatCompanyDisplayName("The Company Inc."), "The Company");
   assert.equal(formatCompanyDisplayName(""), "");
+});
+
+test("live quote helpers classify freshness, reject stale/invalid quotes, and format watchlist meta truthfully", () => {
+  const now = Date.parse("2026-12-30T19:00:00Z"); // 2:00 PM EST
+  assert.equal(classifyLiveQuoteFreshness("2026-12-30T18:59:15Z", now), "live");
+  assert.equal(classifyLiveQuoteFreshness("2026-12-30T18:50:00Z", now), "recent");
+  assert.equal(classifyLiveQuoteFreshness("2026-12-20T18:50:00Z", now), "stale");
+
+  const liveStamp = formatLiveQuoteStamp({ time: "2026-12-30T18:59:15Z" }, now);
+  assert.equal(liveStamp.isLive, true);
+  assert.ok(liveStamp.label.startsWith("Live · IEX · "));
+
+  const closedStamp = formatLiveQuoteStamp({ time: "2026-12-30T20:59:59Z" }, Date.parse("2026-12-31T03:00:00Z"));
+  assert.equal(closedStamp.isLive, false);
+  assert.equal(closedStamp.freshness, "recent");
+  assert.ok(closedStamp.label.startsWith("IEX · "));
+
+  const validLive = {
+    symbol: "JNJ",
+    price: 257.91,
+    time: "2026-12-30T20:59:59Z",
+    prevClose: 259.82,
+    changePct: -0.735,
+    changeUsd: -1.91,
+    dailyOpen: 259,
+    dailyHigh: 260,
+    dailyLow: 257,
+    dailyVolume: 1000,
+    sessionDate: "2026-12-30",
+    feed: "iex" as const,
+  };
+  assert.equal(shouldUseLiveQuote(validLive, "2026-12-21"), true);
+  assert.equal(shouldUseLiveQuote(validLive, "2026-12-31"), false);
+  assert.equal(shouldUseLiveQuote({ ...validLive, price: 0 }, "2026-12-21"), false);
+  assert.equal(shouldUseLiveQuote(null, "2026-12-21"), false);
+
+  assert.equal(
+    formatWatchlistMarketMeta({
+      latestDate: "2026-12-21",
+      isStale: true,
+      sparkSessions: 30,
+      liveStamp: {
+        isLive: false,
+        shortTime: "Dec 30, 3:59 PM EST",
+        sessionDate: "2026-12-30",
+        isStale: false,
+      },
+    }),
+    "30-session trend (to Dec 21) · 1D change · IEX Dec 30, 3:59 PM EST",
+  );
+
+  assert.equal(
+    formatWatchlistMarketMeta({
+      latestDate: "2026-12-30",
+      isStale: false,
+      sparkSessions: 30,
+      liveStamp: {
+        isLive: true,
+        shortTime: "1:59:15 PM EST",
+        sessionDate: "2026-12-30",
+      },
+    }),
+    "30-session trend · 1D change · Live IEX · 1:59:15 PM EST",
+  );
 });
