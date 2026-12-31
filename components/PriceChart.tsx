@@ -4,7 +4,11 @@ import { useWorkspaceStorage } from "./WorkspaceSync";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent, ReactNode } from "react";
 import type { ClosePoint } from "../lib/coverage-types";
-import { IexQuote } from "./IexQuote";
+import {
+  formatLiveQuoteStamp,
+  shouldUseLiveQuote,
+} from "../lib/live-quotes";
+import { useLiveQuote } from "./IexQuote";
 import styles from "./PriceChart.module.css";
 
 export function price(value: number, currency = "USD") {
@@ -308,6 +312,10 @@ function InteractiveChart({
   const clipId = useId().replace(/:/g, "");
   const history = useHistory(ticker, points);
   const comparison = useHistory(defaultPeer);
+  const { quote: liveQuote } = useLiveQuote(
+    ticker,
+    process.env.NEXT_PUBLIC_STATIC_COVERAGE !== "1" && !compact,
+  );
 
   const [period, setPeriod] = useState<Period>("6M");
   const [style, setStyle] = useState<"line" | "candles">("candles");
@@ -948,6 +956,15 @@ function InteractiveChart({
     range: "Price Range",
   };
 
+  const showLiveHeadline =
+    !compact &&
+    !isInspecting &&
+    !pinnedDate &&
+    shouldUseLiveQuote(liveQuote, latest.date);
+  const liveHeadlineStamp = showLiveHeadline
+    ? formatLiveQuoteStamp(liveQuote)
+    : null;
+
   return (
     <section
       ref={containerRef}
@@ -963,22 +980,52 @@ function InteractiveChart({
             </span>
             {eyebrowExtra}
           </div>
-          {process.env.NEXT_PUBLIC_STATIC_COVERAGE !== "1" && !compact && <IexQuote ticker={ticker} />}
-          <h2>{price(current.close, current.currency)}</h2>
+          <h2>
+            {showLiveHeadline
+              ? price(liveQuote.price, "USD")
+              : price(current.close, current.currency)}
+          </h2>
           <span className={styles.asof}>
-            {current.date}{" "}
-            <b className={(sessionReturn ?? 0) >= 0 ? styles.up : styles.down}>
-              {percent(sessionReturn)}
-            </b>{" "}
-            vs previous close
-            {pinnedDate && (
-              <button
-                type="button"
-                className={styles.unpin}
-                onClick={() => setPinnedDate(null)}
-              >
-                Unpin
-              </button>
+            {showLiveHeadline && liveHeadlineStamp ? (
+              <>
+                <span className="ws-live-inline">
+                  {liveHeadlineStamp.isLive && (
+                    <span className="ws-live-dot" aria-hidden="true" />
+                  )}
+                  <span>{liveHeadlineStamp.label}</span>
+                </span>
+                {" · "}
+                {liveQuote.changeUsd !== null
+                  ? `${liveQuote.changeUsd > 0 ? "+" : liveQuote.changeUsd < 0 ? "−" : ""}$${Math.abs(liveQuote.changeUsd).toFixed(2)} (`
+                  : ""}
+                <b
+                  className={
+                    (liveQuote.changePct ?? 0) >= 0 ? styles.up : styles.down
+                  }
+                >
+                  {percent(liveQuote.changePct)}
+                </b>
+                {liveQuote.changeUsd !== null ? ")" : ""} vs prev close
+              </>
+            ) : (
+              <>
+                {current.date}{" "}
+                <b
+                  className={(sessionReturn ?? 0) >= 0 ? styles.up : styles.down}
+                >
+                  {percent(sessionReturn)}
+                </b>{" "}
+                vs previous close
+                {pinnedDate && (
+                  <button
+                    type="button"
+                    className={styles.unpin}
+                    onClick={() => setPinnedDate(null)}
+                  >
+                    Unpin
+                  </button>
+                )}
+              </>
             )}
           </span>
         </div>
