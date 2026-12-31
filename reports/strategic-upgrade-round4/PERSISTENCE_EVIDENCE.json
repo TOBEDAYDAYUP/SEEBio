@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-31T15:08:17+00:00",
+  "LOCAL_REFRESH_VERIFIED": true,
+  "BRANCH_CI_VERIFIED": false,
+  "MAIN_CI_VERIFIED": false,
+  "PRODUCTION_PERSISTENCE_VERIFIED": false,
+  "lastSuccessfulMainCi": {
+    "runId": 51779935820,
+    "createdAt": "2026-12-25T11:45:25Z",
+    "branch": "main"
+  },
+  "note": "Branch not merged to main per safety constraints; MAIN_CI_VERIFIED remains false until PR merge & live CI pass."
+}

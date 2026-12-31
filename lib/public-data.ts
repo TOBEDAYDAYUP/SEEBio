@@ -157,6 +157,12 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
                 debtMethod: finCols.has("debt_method")
                   ? strOrNull(f.debt_method)
                   : null,
+                debtVerificationTier: finCols.has("debt_verification_tier")
+                  ? strOrNull(f.debt_verification_tier)
+                  : null,
+                debtAuditNote: finCols.has("debt_audit_note")
+                  ? strOrNull(f.debt_audit_note)
+                  : null,
                 debtIsStale: finCols.has("debt_is_stale")
                   ? f.debt_is_stale === 1
                     ? true

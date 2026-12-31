@@ -18,6 +18,7 @@ import {
   formatCashBasisLabel,
   formatCatalystKind,
   formatDebtCompleteness,
+  formatDebtVerificationTier,
   formatInstrumentLabel,
   formatModelStatusExplanation,
   formatModelStatusLabel,
@@ -309,6 +310,8 @@ export function ValuationBrief({
             ? "verified_zero"
             : "verified";
   const stressAllowed = mcts.modelStatus === "completed";
+  const missingPipelineMapping =
+    mcts.modelStatus === "no_active_programs" && (fin?.rdUsd ?? 0) > 1_000_000;
 
   const bridgeBase = useMemo(
     () =>
@@ -723,10 +726,19 @@ export function ValuationBrief({
               <strong>
                 {mcts.modelStatus === "completed"
                   ? usd(mcts.pipelineMctsMeanUsd)
-                  : formatModelStatusLabel(mcts.modelStatus)}
+                  : missingPipelineMapping
+                    ? "Missing pipeline mapping"
+                    : formatModelStatusLabel(mcts.modelStatus)}
               </strong>
             </div>
           </div>
+          {missingPipelineMapping && (
+            <p className="vf-note" style={{ marginTop: "6px", color: "var(--down, #b45309)" }}>
+              <strong>Missing Pipeline Mapping:</strong> {usd(fin?.rdUsd)} R&amp;D
+              expense reported, but 0 active trials are linked to this ticker in
+              the registry index. Do not interpret this as zero pipeline value.
+            </p>
+          )}
           <p className="vf-pillar-meta">
             {fin?.revenueUsd
               ? `SEC revenue: ${usd(fin.revenueUsd)}`
@@ -1378,9 +1390,9 @@ export function ValuationBrief({
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "8px", fontSize: "12px" }}>
             <div><strong>Liquidity (Cash):</strong> <ProvBadge p={runway.effectiveLiquidityUsd !== null && !isCashStale && !fin?.cashBasisUncertain ? "verified" : isCashStale ? "stale" : "unavailable"} /></div>
-            <div><strong>Financial Debt:</strong> <ProvBadge p={debtRes.provenance} /></div>
+            <div><strong>Financial Debt:</strong> <ProvBadge p={debtRes.provenance} />{fin?.debtVerificationTier && <span className="muted" style={{ marginLeft: "6px", fontSize: "11px" }}>{formatDebtVerificationTier(fin.debtVerificationTier)}</span>}</div>
             <div><strong>Capital Structure:</strong> <span className="badge badge-neutral">{fin?.actualSharesOutstanding ? "Actual + Lifecycle Audit" : "Unverified"}</span></div>
-            <div><strong>Drug Ownership Rights:</strong> <span className={`badge ${mcts.modelStatus === "completed" ? "badge-up" : "badge-neutral"}`}>{mcts.modelStatus === "completed" ? "Active Programs Verified" : "Unverified / Paused"}</span></div>
+            <div><strong>Drug Ownership Rights:</strong> <span className={`badge ${mcts.modelStatus === "completed" ? "badge-up" : missingPipelineMapping ? "badge-down" : "badge-neutral"}`}>{mcts.modelStatus === "completed" ? "Active Programs Verified" : missingPipelineMapping ? "Missing Pipeline Mapping" : "Unverified / Paused"}</span></div>
             <div><strong>Drug-Level Revenues:</strong> <span className="badge badge-neutral">Model Estimate</span></div>
             <div><strong>Calculation Parity:</strong> <span className="badge badge-up">Calculated (Math)</span></div>
             <div><strong>Reporting Currency:</strong> <span className={`badge ${fin?.reportingCurrency && fin.reportingCurrency !== "USD" ? "badge-down" : "badge-neutral"}`}>{fin?.reportingCurrency || "USD"}</span></div>
@@ -1428,12 +1440,20 @@ export function ValuationBrief({
               <dt>Debt disclosure</dt>
               <dd>
                 {formatDebtCompleteness(fin?.debtCompleteness)}
+                {fin?.debtVerificationTier
+                  ? ` · ${formatDebtVerificationTier(fin.debtVerificationTier)}`
+                  : ""}
                 {fin?.debtDate ? ` · ${fin.debtDate}` : ""}
                 {fin?.debtCompleteness && (
                   <>
                     {" "}
                     <code className="vf-code">{fin.debtCompleteness}</code>
                   </>
+                )}
+                {fin?.debtAuditNote && (
+                  <div className="muted" style={{ fontSize: "11px", marginTop: "2px" }}>
+                    {fin.debtAuditNote}
+                  </div>
                 )}
               </dd>
             </div>

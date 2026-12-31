@@ -36,14 +36,19 @@ jobs:
           if [ -f database/mcts.sqlite ]; then cp database/mcts.sqlite "$RUNNER_TEMP/before/"; fi
           if [ -f database/pit.sqlite ]; then cp database/pit.sqlite "$RUNNER_TEMP/before/"; fi
           case "$JOB" in
-            prices|'37 22 * * 1-5') python3 scripts/daily.py ;;
-            filings|'17 1 * * 2-6') python3 scripts/filings.py && python3 scripts/build_pit_snapshot.py ;;
-            trials|'37 4 * * 2-6') python3 scripts/refresh-trials.py && python3 scripts/build_pit_snapshot.py ;;
-            fda|'17 7 * * 6') python3 scripts/refresh-public.py --fda-only && python3 scripts/build_pit_snapshot.py ;;
-            audit) python3 -c "import sqlite3; c=sqlite3.connect('database/pit.sqlite'); assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'; print('pit_facts', c.execute('SELECT count(*) FROM pit_facts').fetchone()[0])" ;;
+            prices|'37 22 * * 1-5') JOB_NAME=prices; python3 scripts/daily.py ;;
+            filings|'17 1 * * 2-6') JOB_NAME=filings; python3 scripts/filings.py && python3 scripts/build_pit_snapshot.py ;;
+            trials|'37 4 * * 2-6') JOB_NAME=trials; python3 scripts/refresh-trials.py && python3 scripts/build_pit_snapshot.py ;;
+            fda|'17 7 * * 6') JOB_NAME=fda; python3 scripts/refresh-public.py --fda-only && python3 scripts/build_pit_snapshot.py ;;
+            audit) JOB_NAME=audit; python3 -c "import sqlite3; c=sqlite3.connect('database/pit.sqlite'); assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'; print('pit_facts', c.execute('SELECT count(*) FROM pit_facts').fetchone()[0])" ;;
             *) exit 1 ;;
           esac
-          python3 scripts/quality.py "$RUNNER_TEMP/before" database | tee -a "$GITHUB_STEP_SUMMARY"
+          if ! python3 scripts/quality.py "$RUNNER_TEMP/before" database --job "$JOB_NAME" | tee -a "$GITHUB_STEP_SUMMARY"; then
+            cp "$RUNNER_TEMP/before/"*.sqlite database/
+            echo "::error::Quality gate failed for $JOB_NAME; preserved last known-good snapshot."
+            exit 1
+          fi
+          python3 scripts/refresh_health.py --db-dir database --job "$JOB_NAME" --status ok --consecutive-failures 0 || true
           git add -u -- database/{market,public,trials,mcts,pit}.sqlite
           git diff --cached --quiet && exit 0
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

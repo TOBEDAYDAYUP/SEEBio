@@ -49,6 +49,8 @@ export type CompanyFinancials = {
   debtStUsd?: number | null;
   debtCompleteness?: string | null;
   debtMethod?: string | null;
+  debtVerificationTier?: string | null;
+  debtAuditNote?: string | null;
   debtIsStale?: boolean | null;
   debtFilingAccn?: string | null;
   debtFilingForm?: string | null;

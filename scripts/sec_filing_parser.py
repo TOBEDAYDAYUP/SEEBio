@@ -14,43 +14,14 @@ import threading
 import time
 import xml.etree.ElementTree as ET
 
-UA = "SEEBIO-ForensicAudit/3.0 (contact@seebio.local)"
-_RATE_LOCK = threading.Lock()
-_LAST_REQ = 0.0
+import sec_client
+
+UA = sec_client.UA
 
 
-def _pace(min_interval: float = 0.25) -> None:
-    """Global polite rate limiter (<= 4 req/sec, well under SEC EDGAR's 10 req/sec policy)."""
-    global _LAST_REQ
-    with _RATE_LOCK:
-        now = time.monotonic()
-        wait = min_interval - (now - _LAST_REQ)
-        if wait > 0:
-            time.sleep(wait)
-        _LAST_REQ = time.monotonic()
-
-
-def curl_get(url: str, max_time: int = 20, retries: int = 2, max_bytes: int | None = None) -> str | None:
-    for attempt in range(retries + 1):
-        _pace(0.25)
-        try:
-            proc = subprocess.run(
-                ["curl", "-sS", "-f", "-L", "--max-time", str(max_time), "-H", f"User-Agent: {UA}", url],
-                capture_output=True,
-                text=False,
-            )
-            if proc.returncode == 0 and proc.stdout:
-                raw = proc.stdout[:max_bytes] if max_bytes else proc.stdout
-                return raw.decode("utf-8", errors="ignore")
-            err = (proc.stderr or b"").decode("utf-8", errors="ignore")
-            if "404" in err or "22" in str(proc.returncode) and "404" in err:
-                return None
-            if attempt < retries:
-                time.sleep(0.6 * (attempt + 1))
-        except Exception:
-            if attempt < retries:
-                time.sleep(0.5 * (attempt + 1))
-    return None
+def curl_get(url: str, max_time: int = 20, retries: int = 2, max_bytes: int | None = None, offline_only: bool = False) -> str | None:
+    """Delegate all SEC EDGAR HTTP traffic through the shared cached sec_client layer."""
+    return sec_client.fetch_url(url, max_time=max_time, retries=retries, max_bytes=max_bytes, offline_only=offline_only)
 
 
 def fetch_json(url: str, max_time: int = 20) -> dict | None:

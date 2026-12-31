@@ -216,9 +216,14 @@ def _pick_instant_meta(
 def _pick_duration_fy(
     tax: dict, tags: list[str], as_of: str, unit: str = "USD"
 ) -> tuple[float, str, str, str] | None:
-    """Return (val, end, filed, accn) for latest full-year (345..385d) fact."""
-    best: tuple[str, str, float, str] | None = None
-    for tag in tags:
+    """Return (val, end, filed, accn) for latest full-year (345..385d) fact.
+
+    Strictly prioritizes the most recent fiscal year `end` across ALL candidate
+    tags before breaking ties by tag priority (prevents FY2023 on tag[0] from
+    shadowing FY2025 on tag[1], e.g. PFE $50.914B vs $62.579B).
+    """
+    best: tuple[str, int, str, float, str] | None = None
+    for tag_idx, tag in enumerate(tags):
         arr = tax.get(tag, {}).get("units", {}).get(unit, [])
         for u in arr:
             start, end = u.get("start"), u.get("end")
@@ -232,14 +237,12 @@ def _pick_duration_fy(
             dur = _days(start, end)
             if dur is None or not (345 <= dur <= 385):
                 continue
-            cand = (end, filed, float(val), str(u.get("accn") or ""))
-            if best is None or cand[:2] > best[:2]:
+            cand = (end, -tag_idx, filed, float(val), str(u.get("accn") or ""))
+            if best is None or cand[:3] > best[:3]:
                 best = cand
-        if best is not None:
-            break
     if best is None:
         return None
-    return best[2], best[0], best[1], best[3]
+    return best[3], best[0], best[2], best[4]
 
 
 def _pick_latest_ytd(

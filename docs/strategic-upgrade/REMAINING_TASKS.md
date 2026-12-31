@@ -1,14 +1,14 @@
-# SEE BIO Strategic Upgrade — Remaining Prioritized Tasks (Post-Round 3)
+# SEE BIO Strategic Upgrade — Remaining Prioritized Tasks (Post-Round 4)
 
 ## P0 (Immediate Next Entry Points)
-1. **SEC `www.sec.gov` Cooldown Retry (`R4-01`)**: Retry `15` `R3-01` fetch misses, `132` `R3-02` `Missing Standard Tag` candidates, `29` `R3-07` cash-basis P0 issuers (`12/29` resolved on Pass 1), and the `20`-issuer Collaboration Footnote scan at `workers=2` with `_pace(0.35)`.
-2. **Fix `main` CI `Research data` Failures (`R4-02`)**: Diagnose the 3 consecutive failed `refresh.yml` runs on `main` (`2026-12-31T03:01Z / 07:57Z / 12:40Z`) before merging PIT persistence.
-3. **Verbatim Economic Rights Promotion (`R4-03`)**: Human/LLM-assisted review of the `8` newly structured + `82` `REQUIRES_REVIEW` drug agreements in `pit.sqlite` `verified_agreements` to expand Tier A `data/verified_asset_rights.json`.
+1. **Merge & Verify Live `main` CI (`R4-OPEN-001`)**: Review and merge `scripts/quality.py` + `.github/workflows/refresh.yml` fixes on `feat/strategic-upgrade-round4` so `Research data` recovers from 8 consecutive failures and `MAIN_CI_VERIFIED` / `PRODUCTION_PERSISTENCE_VERIFIED` can be verified live.
+2. **Remaining `17` `UNCERTAIN_CASH_BASIS` P0 Issuers (`R4-OPEN-002`)**: Inspect cash-flow statement notes (not separated on face of balance sheet) to resolve the remaining 17 issuers.
 
-## P1 (Financial & Platform Integrity)
-4. **Remaining Partial/Unclassified Debt (`123` unclassified, `99` partial, `29` stale)** + `18` reverse-split instrument warnings.
-5. **Integrate `lib/fx.ts` + `multicurrency_financials`** into `SNY`, `NVO`, `ASND`, `GMAB` UI & APIs.
-6. **Replace Yahoo Finance bars & index/offload `market.sqlite` (`52.38 MiB`)** before paid launch.
+## P1 (Financial, Rights & Pipeline Coverage)
+3. **Territory-Split Collaboration Modeling (`R4-OPEN-003`)**: Extend MCTS ownership schema beyond scalar global `economicShare` to support US vs ex-US profit/royalty splits (`ALNY/zilebesiran`, `CGEM/CLN-081`).
+4. **Apply Normalized CT.gov Sponsor Aliases (`R4-OPEN-004`)**: Ingest `PIPELINE_MAPPING_CORRECTIONS.json` via `refresh-trials.py` to map the `34/89` issuers whose live active studies are currently missing in `trials.sqlite`, plus check `48` `MISSING_PIPELINE_DATA` issuers with `>$1M` R&D.
+5. **`RMTX` Post-10-Q Form S-1 Share Count Review (`R4-OPEN-005`)**: Reconcile `2026-12-18` Form S-1 `5,201,899` shares vs `2026-11-10` 10-Q `3,217,810` shares and legacy `51,127,610`.
+6. **Debt & Instrument Backlog (`R4-OPEN-006`, `R4-OPEN-007`, `R4-OPEN-008`)**: Resolve remaining `449` debt gaps, `284` `Unknown Status` instruments, `18` reverse-split warnings, and `66` contract failure flags.
 
-## P2 (Statistical Moat)
-7. **Clinical Efficacy Readout Labeling (`8-K EX-99.1` positive/negative/mixed/CRL)** across both surviving and failed/delisted issuers to lift PoS beyond `INSUFFICIENT_EVIDENCE`.
+## P2 (Quality & Commercial Readiness)
+7. **Golden Dataset `81` Gaps (`R4-OPEN-009`)**, **Yahoo Finance vendor replacement & `market.sqlite` offload (`R4-OPEN-010`)**, and **PoS efficacy readout labeling (`R4-OPEN-011`)**.

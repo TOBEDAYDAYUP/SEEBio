@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-12-31T15:09:01+00:00",
+  "beforeRound4": {
+    "tierARegistryMcts": 11,
+    "structuredEvidenceRound3": 8,
+    "requiresReview": 82
+  },
+  "afterRound4": {
+    "tierARegistryMcts": 11,
+    "rightsVerifiedFrom82": 16,
+    "economicTermsVerifiedFrom82": 35,
+    "footnoteRightsVerified": 14,
+    "footnoteEconomicTermsVerified": 5,
+    "totalDistinctStructuredRightsEvidence": 38
+  },
+  "disclosure": "No redacted royalty rates were fabricated. Numeric economicShare promotion to MCTS data/verified_asset_rights.json requires explicit verbatim numeric ownership split."
+}

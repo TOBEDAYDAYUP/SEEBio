@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-12-31T18:13:00+00:00",
+  "url": "http://localhost:3104/workspace",
+  "viewport": "1440x900",
+  "hostVerifiedOrigin": "http://localhost:3104",
+  "blockedOrigins": "none",
+  "latestScreenshot": "/Users/tommy123/.gemini/antigravity/brain/b49703d3-efd8-4385-bd2d-926fd81dcd15/browser_evidence/300d13e0-2bfb-438b-be7c-eb57e253b5c9/final_step_24.png",
+  "consoleErrors": 0,
+  "horizontalOverflow": false,
+  "overallResult": "PASS (8/8 interactive browser checks + 13/13 HTTP 200 API checks)",
+  "apiSmokeChecks": [
+    {"endpoint": "/api/v1/companies/BMY/ownership", "status": 200},
+    {"endpoint": "/api/v1/companies/BMY/capital-structure", "status": 200},
+    {"endpoint": "/api/v1/companies/BMY/history?as_of=2022-12-31&mode=PUBLIC_INFORMATION_AS_OF", "status": 200, "rows": 58},
+    {"endpoint": "/api/v1/companies/BMY/history?as_of=2022-12-31&mode=SYSTEM_KNOWLEDGE_AS_OF", "status": 200, "rows": 0},
+    {"endpoint": "/api/v1/companies/BMY/cash-runway", "status": 200},
+    {"endpoint": "/api/v1/sources", "status": 200},
+    {"endpoint": "/api/mcts/BMY", "status": 200, "modelStatus": "completed"},
+    {"endpoint": "/api/mcts/PFE", "status": 200, "modelStatus": "unverified_pipeline_rights"},
+    {"endpoint": "/api/mcts/AARD", "status": 200, "modelStatus": "no_active_programs"},
+    {"endpoint": "/api/mcts/IOVA", "status": 200, "modelStatus": "unverified_pipeline_rights"},
+    {"endpoint": "/api/research?id=PFE", "status": 200},
+    {"endpoint": "/api/research?id=IOVA", "status": 200},
+    {"endpoint": "/api/research?id=SNY", "status": 200}
+  ],
+  "browserChecks": [
+    {
+      "ticker": "BMY",
+      "passed": true,
+      "observations": "Baseline Scenario Value/Share $6.819 (MCTS $944.52M ±$75.93M, 4096 rollouts); +$500M planned raise -> $7.017 (+9.91M sh, $475M net proceeds); reset to $0 -> $6.819. RightsAndCapitalPanel showed 7 rows incl. pumitamig & milvexian 50/50. Dual-clock @ 2022-12-31: Public=12 assets_usd rows vs System=0 rows. Debt: Complete SEC total debt · Verified Positive Debt · 2026-09-30 complete (-$42.88B)."
+    },
+    {
+      "ticker": "PFE",
+      "passed": true,
+      "observations": "SEC revenue confirmed '$62.58B' (NOT stale FY2023 '$50.91B'); Debt disclosure 'Complete SEC total debt · Verified Positive Debt · 2026-09-27 complete' (-$62.67B)."
+    },
+    {
+      "ticker": "TEVA",
+      "passed": true,
+      "observations": "Approved drugs DCF $7.23B, SEC revenue $17.26B, Cash $4.09B, Total Debt -$16.72B (Verified Positive Debt)."
+    },
+    {
+      "ticker": "JNJ",
+      "passed": true,
+      "observations": "RightsAndCapitalPanel showed 12 rows incl. TIER A EXECUTED cilta-cel (50%/50%), ibrutinib (50%/60%), milvexian (50%/50%), plus stock options 93.07M @ $151.14."
+    },
+    {
+      "ticker": "AARD",
+      "passed": true,
+      "observations": "Amber warning visibly rendered: 'Missing Pipeline Mapping: $48.94M R&D expense reported, but 0 active trials are linked to this ticker in the registry index. Do not interpret this as zero pipeline value.'"
+    },
+    {
+      "ticker": "IOVA",
+      "passed": true,
+      "observations": "Debt confirmed non-zero '-$1M' ('Note payable - current=1,000,000', Verified Positive Debt), proving R3 false-positive propagation."
+    },
+    {
+      "ticker": "SNY",
+      "passed": true,
+      "observations": "Non-USD reporting currency (EUR) IFRS disclosure rendered cleanly; cash/debt stale/unavailable safely suppressed scenario value."
+    },
+    {
+      "ticker": "NSRX",
+      "passed": true,
+      "observations": "No $1.2B revenue displayed; stale cash (>180d) and historical debt safely excluded, Scenario Value/Share suppressed."
+    }
+  ],
+  "scopeLimitationNote": "Interactive browser verification covered 8 stratified representative pilot/edge-case tickers in depth (plus 20/20 dossier & Golden Dataset API/DB validation); remaining 12 pilot tickers were not individually clicked in browser."
+}

@@ -1,0 +1,95 @@
+{
+  "generatedAt": "2026-12-31T16:52:00+00:00",
+  "branch": "feat/strategic-upgrade-round4",
+  "summary": {
+    "p0ResolvedInRound4": [
+      "PFE FY2023-vs-FY2025 revenue bug (-$11.665B) fixed in sec_concept_registry._pick_duration_fy and public.sqlite",
+      "12/29 UNCERTAIN_CASH_BASIS P0 issuers atomically resolved from primary SEC balance sheets",
+      "4 DEBT_UPPER_BOUND_ONLY small-caps (ACTU, ATYR, ERNA, SNGX) revoked from default $0 debt",
+      "19 unverified Redeemed convertible_debt rows revoked to Unknown Status (0 remaining Redeemed shortcut labels)",
+      "Main CI Research data root causes (3 distinct failure modes across 8 runs) fixed in scripts/quality.py and .github/workflows/refresh.yml"
+    ],
+    "openP0": 2,
+    "openP1": 6,
+    "openP2": 3
+  },
+  "issues": [
+    {
+      "id": "R4-OPEN-001",
+      "severity": "P0",
+      "category": "ci_persistence",
+      "title": "Live main GitHub Actions Research data CI remains unmerged",
+      "detail": "Last successful main run is #51779935820 (2026-12-25T11:45:25Z); 8 consecutive failures due to monotonic checks & stale market.sqlite gating unrelated jobs. Fixes are verified locally on feat/strategic-upgrade-round4 only; MAIN_CI_VERIFIED=false and PRODUCTION_PERSISTENCE_VERIFIED=false until PR merge."
+    },
+    {
+      "id": "R4-OPEN-002",
+      "severity": "P0",
+      "category": "cash_basis",
+      "title": "17 UNCERTAIN_CASH_BASIS issuers remain unresolved",
+      "detail": "Down from 29 in Round 3 after resolving 12 atomically from primary Balance Sheet HTML. Remaining 17 filings do not cleanly separate restricted vs unrestricted cash on the face of the Balance Sheet and require cash-flow note review."
+    },
+    {
+      "id": "R4-OPEN-003",
+      "severity": "P1",
+      "category": "economic_rights",
+      "title": "Scalar global MCTS cannot model territory-split collaborations (ALNY/zilebesiran, CGEM/CLN-081)",
+      "detail": "ALNY/zilebesiran (0001193125-23-194715) has US 50/50 P&L, 40/60 global approval dev costs, and ex-US Roche low double-digit royalties. CGEM/CLN-081 (0001193125-22-182838) has US 50/50 profit share only with missing verbatim costShare and unchecked post-2022 amendments. Neither was promoted into data/verified_asset_rights.json (stays at 11 global Tier A entries)."
+    },
+    {
+      "id": "R4-OPEN-004",
+      "severity": "P1",
+      "category": "pipeline_mapping",
+      "title": "34/89 no_active_programs issuers have live active ClinicalTrials.gov v2 studies unmapped",
+      "detail": "25 KNOWN_PROGRAMS_NOT_MAPPED + 9 TRIAL_MAPPING_INCOMPLETE, plus 48 MISSING_PIPELINE_DATA with >$1M R&D spend. 0 CONFIRMED_NO_ACTIVE_PROGRAMS. Proposed normalized sponsor queries exported in PIPELINE_MAPPING_CORRECTIONS.json; ingestion deferred to dedicated refresh-trials.py run."
+    },
+    {
+      "id": "R4-OPEN-005",
+      "severity": "P1",
+      "category": "share_count_discrepancy",
+      "title": "RMTX post-10-Q Form S-1 share count (+61.7%) and legacy shares_outstanding mismatch",
+      "detail": "Periodic 2026-11-10 Form 10-Q dei:EntityCommonStockSharesOutstanding reports 3,217,810 shares (in DB actual_shares_outstanding). Post-10-Q 2026-12-18 Form S-1 (0001193125-26-501706) reports us-gaap:CommonStockSharesOutstanding = 5,201,899 (as of 2026-09-30), and legacy DB shares_outstanding = 51,127,610. Requires manual offering/reverse-split review."
+    },
+    {
+      "id": "R4-OPEN-006",
+      "severity": "P1",
+      "category": "debt_coverage",
+      "title": "449/670 issuers lack complete fresh debt (134 partial, 282 unavailable/unknown, plus stale)",
+      "detail": "Complete fresh debt rose from 195 (29.10%) to 221 (32.99%) net of revoking 4 >2% mcap DEBT_UPPER_BOUND_ONLY small-caps (ACTU, ATYR, ERNA, SNGX)."
+    },
+    {
+      "id": "R4-OPEN-007",
+      "severity": "P1",
+      "category": "capital_structure",
+      "title": "284 Unknown Status instruments (incl. 19 revoked Redeemed) and 18 reverse-split warnings",
+      "detail": "8,689,646,394 raw unverified units excluded from confirmed/max contractual dilution until manual footnote & split-factor verification."
+    },
+    {
+      "id": "R4-OPEN-008",
+      "severity": "P1",
+      "category": "agreements_queue",
+      "title": "66 agreement failure flags across 82 audited contracts (29 entity, 19 drug alias, 12 redacted, 6 amendment)",
+      "detail": "Structured verbatim evidence expanded to 38 distinct entries (16 rights + 35 econ terms from 82 agreements; 14 rights + 5 econ from 20-pilot footnotes), but non-numeric/redacted/territory-split terms remain gated out of default MCTS."
+    },
+    {
+      "id": "R4-OPEN-009",
+      "severity": "P2",
+      "category": "golden_dataset_gaps",
+      "title": "81/300 Golden Dataset cells remain INSUFFICIENT_EVIDENCE",
+      "detail": "Improved from 116 in Round 3 to 81 (219 PASS, 0 FAIL, 100.0% verified accuracy). Gaps: Ownership 15, Debt 13, EV 13, Equity Bridge 13, Instruments 10, Funding Gap 6, STI 4, OCF 2, Catalyst 2, Runway 2, Revenue 1 (NSRX)."
+    },
+    {
+      "id": "R4-OPEN-010",
+      "severity": "P2",
+      "category": "market_data_licensing",
+      "title": "Yahoo Finance daily bars and market.sqlite (~52 MiB) require commercial vendor & DB offload before paid launch",
+      "detail": "Prototype-only unofficial chart feed; 4 lagging tickers remain in market.sqlite (666/670 on 2026-12-30)."
+    },
+    {
+      "id": "R4-OPEN-011",
+      "severity": "P2",
+      "category": "pos_calibration",
+      "title": "PoS Predictive Calibration remains INSUFFICIENT_EVIDENCE",
+      "detail": "Requires clinical efficacy readout labeling (8-K EX-99.1 positive/negative/mixed/CRL) across both surviving and failed/delisted issuers."
+    }
+  ]
+}
