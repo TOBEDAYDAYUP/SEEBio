@@ -42,12 +42,12 @@ function fmtPerShare(v: number | null | undefined) {
 }
 
 const PROV_META: Record<ValueProvenance, { label: string; cls: string }> = {
-  verified: { label: "Verified", cls: "badge badge-up" },
-  verified_zero: { label: "Verified 0", cls: "badge badge-neutral" },
+  verified: { label: "Disclosed (SEC)", cls: "badge badge-up" },
+  verified_zero: { label: "Audited $0", cls: "badge badge-neutral" },
   model_estimate: { label: "Model Estimate", cls: "badge badge-neutral" },
   stale: { label: "Stale (>180d)", cls: "badge badge-down" },
   unavailable: { label: "Unavailable", cls: "badge badge-down" },
-  user_assumption: { label: "Assumption", cls: "badge badge-accent" },
+  user_assumption: { label: "User Assumption", cls: "badge badge-accent" },
   not_applicable: { label: "N/A", cls: "badge badge-neutral" },
 };
 
@@ -1310,6 +1310,12 @@ export function ValuationBrief({
         </div>
 
         <div className="vf-disclosures">
+          {fin?.reportingCurrency && fin.reportingCurrency !== "USD" && (
+            <p className="vf-note">
+              <strong>Non-USD reporting currency ({fin.reportingCurrency}):</strong>{" "}
+              Original-currency IFRS figures are preserved separately and not mixed directly into USD columns without historical period-end/average FX conversion.
+            </p>
+          )}
           {bridgeBase.status === "suppressed" && (
             <p className="vf-alert-copy">
               Per-share value suppressed:{" "}
@@ -1364,6 +1370,23 @@ export function ValuationBrief({
               </p>
             )}
         </div>
+
+        <details className="vf-audit-details">
+          <summary>Verification dependencies &amp; data confidence</summary>
+          <p className="muted" style={{ fontSize: "12px", margin: "8px 0 10px" }}>
+            Disclosed SEC facts, mathematical calculations, model estimates, and user assumptions are tracked separately. A composite scenario valuation is never labeled fully verified unless every dependency below passes.
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "8px", fontSize: "12px" }}>
+            <div><strong>Liquidity (Cash):</strong> <ProvBadge p={runway.effectiveLiquidityUsd !== null && !isCashStale && !fin?.cashBasisUncertain ? "verified" : isCashStale ? "stale" : "unavailable"} /></div>
+            <div><strong>Financial Debt:</strong> <ProvBadge p={debtRes.provenance} /></div>
+            <div><strong>Capital Structure:</strong> <span className="badge badge-neutral">{fin?.actualSharesOutstanding ? "Actual + Lifecycle Audit" : "Unverified"}</span></div>
+            <div><strong>Drug Ownership Rights:</strong> <span className={`badge ${mcts.modelStatus === "completed" ? "badge-up" : "badge-neutral"}`}>{mcts.modelStatus === "completed" ? "Active Programs Verified" : "Unverified / Paused"}</span></div>
+            <div><strong>Drug-Level Revenues:</strong> <span className="badge badge-neutral">Model Estimate</span></div>
+            <div><strong>Calculation Parity:</strong> <span className="badge badge-up">Calculated (Math)</span></div>
+            <div><strong>Reporting Currency:</strong> <span className={`badge ${fin?.reportingCurrency && fin.reportingCurrency !== "USD" ? "badge-down" : "badge-neutral"}`}>{fin?.reportingCurrency || "USD"}</span></div>
+            <div><strong>Integrated Valuation:</strong> <span className="badge badge-neutral">Scenario Estimate (Not Target)</span></div>
+          </div>
+        </details>
 
         <details className="vf-audit-details">
           <summary>Sources &amp; audit details</summary>

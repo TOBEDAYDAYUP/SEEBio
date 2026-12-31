@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-12-31T14:50:35+00:00",
+  "companiesCount": 20,
+  "overallVerdictCounts": {
+    "PASS": 184,
+    "INSUFFICIENT_EVIDENCE": 116
+  },
+  "independentPrimarySecChecks": {
+    "metrics": [
+      "Cash",
+      "Short-term Investments",
+      "Total Financial Debt",
+      "Cash Runway"
+    ],
+    "pass": 48,
+    "fail": 0,
+    "passRatePct": 100.0
+  },
+  "byMetric": {
+    "Cash": {
+      "PASS": 20
+    },
+    "Short-term Investments": {
+      "PASS": 16,
+      "INSUFFICIENT_EVIDENCE": 4
+    },
+    "Total Financial Debt": {
+      "INSUFFICIENT_EVIDENCE": 14,
+      "PASS": 6
+    },
+    "Operating Cash Flow (Q)": {
+      "PASS": 18,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "Revenue": {
+      "PASS": 19,
+      "INSUFFICIENT_EVIDENCE": 1
+    },
+    "Shares Outstanding": {
+      "PASS": 20
+    },
+    "Diluted EPS Shares": {
+      "PASS": 20
+    },
+    "Market Capitalization": {
+      "PASS": 20
+    },
+    "Enterprise Value": {
+      "INSUFFICIENT_EVIDENCE": 12,
+      "PASS": 8
+    },
+    "Outstanding Financing Instruments": {
+      "INSUFFICIENT_EVIDENCE": 20
+    },
+    "Ownership (Verified Rights)": {
+      "PASS": 5,
+      "INSUFFICIENT_EVIDENCE": 15
+    },
+    "Catalyst": {
+      "PASS": 18,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "Cash Runway": {
+      "INSUFFICIENT_EVIDENCE": 14,
+      "PASS": 6
+    },
+    "Funding Gap": {
+      "INSUFFICIENT_EVIDENCE": 20
+    },
+    "Equity Value Bridge": {
+      "INSUFFICIENT_EVIDENCE": 12,
+      "PASS": 8
+    }
+  },
+  "failures": []
+}

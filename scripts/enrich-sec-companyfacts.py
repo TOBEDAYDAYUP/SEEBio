@@ -1239,8 +1239,12 @@ def apply_enrichment_result(
     sti_update_sql = ""
     sti_params: list = []
     if res.get("sti_usd_v2") is not None and "short_term_inv_usd" in existing_cols:
-        sti_update_sql = ", short_term_inv_usd = ?"
-        sti_params = [res.get("sti_usd_v2")]
+        if res.get("sti_date_v2") and "short_term_inv_date" in existing_cols:
+            sti_update_sql = ", short_term_inv_usd = ?, short_term_inv_date = ?"
+            sti_params = [res.get("sti_usd_v2"), res.get("sti_date_v2")]
+        else:
+            sti_update_sql = ", short_term_inv_usd = ?"
+            sti_params = [res.get("sti_usd_v2")]
 
     v2_sql = ""
     v2_params: list = []

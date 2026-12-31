@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-31T14:49:35+00:00",
+  "totalRecords": 1174,
+  "rawCountsBySourceType": {
+    "fda_approval": 987,
+    "registry_status_completed": 124,
+    "registry_status_terminated": 59,
+    "registry_status_withdrawn": 4
+  },
+  "strictElevenLabelTaxonomy": {
+    "REGULATORY_APPROVAL": 987,
+    "REGULATORY_REJECTION": 0,
+    "TRIAL_COMPLETION": 124,
+    "TRIAL_TERMINATION": 59,
+    "TRIAL_WITHDRAWAL": 4,
+    "POSITIVE_PUBLIC_READOUT": 0,
+    "NEGATIVE_PUBLIC_READOUT": 0,
+    "MIXED_PUBLIC_READOUT": 0,
+    "COMMERCIAL_DISCONTINUATION": 0,
+    "UNDETERMINED": 0,
+    "RIGHT_CENSORED": 0
+  },
+  "duplicateKeyEventsDetected": 20,
+  "recordsByYearSample": {
+    "2015": 39,
+    "2016": 31,
+    "2017": 34,
+    "2018": 40,
+    "2019": 37,
+    "2020": 32,
+    "2021": 40,
+    "2022": 29,
+    "2023": 62,
+    "2024": 53,
+    "2025": 52,
+    "2026": 100
+  },
+  "posPredictiveCalibrationStatus": "INSUFFICIENT_EVIDENCE",
+  "clinicalEfficacyReadoutLabelsCount": 0,
+  "biasAudit": {
+    "Selection Bias": "Active 670-issuer universe selects surviving public US-listed biopharma only.",
+    "Survivorship Bias": "HIGH \u2014 delisted, bankrupt, liquidated, and acquired clinical-stage biotechs are absent from public.sqlite.",
+    "Reporting Bias": "HIGH \u2014 FDA publishes approvals publicly; Complete Response Letters (CRLs) and negative readouts rely on company 8-K/PR disclosure.",
+    "Missing Outcome Bias": "HIGH \u2014 124 TRIAL_COMPLETION records lack structured efficacy topline verdicts (completion != success).",
+    "Temporal Leakage": "MITIGATED in pit.sqlite via source_published_at vs discovered_at separation; NOT yet validated against historical efficacy cohorts.",
+    "Duplicate Events": "20 exact-key duplicate rows detected."
+  },
+  "disclosure": "DO NOT combine REGULATORY_APPROVAL (987) with TRIAL_COMPLETION (124) or TRIAL_TERMINATION (59) to train a clinical PoS model. Real timestamped readout labels (positive/negative/mixed/CRL) across both surviving and failed issuers are required."
+}

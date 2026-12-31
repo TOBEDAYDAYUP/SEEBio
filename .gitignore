@@ -12,6 +12,7 @@ reports/*
 !reports/CURRENT_RESEARCH_REPORT.md
 !reports/strategic-upgrade/
 !reports/strategic-upgrade-round2/
+!reports/strategic-upgrade-round3/
 .agent-*
 *.pem
 *.key

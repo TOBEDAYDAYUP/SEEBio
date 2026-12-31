@@ -1,0 +1,671 @@
+ticker,name,wasRound2VerifiedBridge,mctsModelStatus,activeTrials,verifiedTrials,debtClassification,ACCOUNTING_VERIFIED,LIQUIDITY_VERIFIED,DEBT_VERIFIED,CAPITAL_STRUCTURE_VERIFIED,FINANCIAL_BRIDGE_VERIFIED,ECONOMIC_RIGHTS_VERIFIED,DRUG_VALUATION_INPUTS_VERIFIED,MODEL_CALCULATION_VERIFIED,INTEGRATED_VALUATION_VERIFIED
+AAPG,Ascentage Pharma Group International American Depository Shares,False,stale_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+AARD,Aardvark Therapeutics Inc.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+ABBV,AbbVie Inc.,False,unverified_pipeline_rights,30,0,VERIFIED_POSITIVE_DEBT,False,True,True,False,False,False,False,False,False
+ABCL,AbCellera Biologics Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+ABEO,Abeona Therapeutics Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ABOS,Acumen Pharmaceuticals Inc.,False,unverified_pipeline_rights,1,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+ABT,Abbott Laboratories,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,False,True,True,True,False,False,False,False,False
+ABUS,Arbutus Biopharma Corporation,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ABVC,ABVC BioPharma Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+ABVX,Abivax SA,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+ACAD,ACADIA Pharmaceuticals Inc.,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+ACET,Adicet Bio Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ACIU,AC Immune SA,False,unavailable_cash,5,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+ACRS,Aclaris Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ACRV,Acrivon Therapeutics Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ACTU,Actuate Therapeutics Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ACXP,Acurx Pharmaceuticals Inc.,False,uncertain_cash_basis,1,0,VERIFIED_RECONCILED_ZERO,True,False,True,False,False,False,False,False,False
+ADAG,Adagene Inc.,False,stale_cash,2,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+ADCT,ADC Therapeutics SA,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ADMA,ADMA Biologics Inc,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+ADPT,Adaptive Biotechnologies Corporation,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+ADRX,ADARx Pharmaceuticals Inc.,False,unverified_pipeline_rights,9,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ADXN,Addex Therapeutics Ltd,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+AEON,AEON Biopharma Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+AGEN,Agenus Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+AGIO,Agios Pharmaceuticals Inc.,False,unverified_pipeline_rights,15,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+AGMB,AgomAb Therapeutics NV,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+AIM,AIM ImmunoTech Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+AKBA,Akebia Therapeutics Inc.,False,unverified_pipeline_rights,3,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+AKTS,Aktis Oncology Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+AKTX,Akari Therapeutics plc ADS,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+ALDX,Aldeyra Therapeutics Inc.,False,uncertain_cash_basis,1,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+ALEC,Alector Inc.,True,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+ALGS,Aligos Therapeutics Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+ALKS,Alkermes plc,False,unverified_pipeline_rights,8,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+ALLO,Allogene Therapeutics Inc.,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ALLR,Allarity Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+ALMS,Alumis Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+ALNY,Alnylam Pharmaceuticals Inc.,False,unverified_pipeline_rights,26,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+ALT,Altimmune Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ALVO,Alvotech,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+ALXO,ALX Oncology Holdings Inc.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+ALZN,Alzamend Neuro Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+AMGN,Amgen Inc.,False,unverified_pipeline_rights,30,0,VERIFIED_POSITIVE_DEBT,False,True,True,True,False,False,False,False,False
+AMLX,Amylyx Pharmaceuticals Inc.,False,unverified_pipeline_rights,3,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+AMPH,Amphastar Pharmaceuticals Inc.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+AMRN,Amarin Corporation plc,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+AMRX,Amneal Pharmaceuticals Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_POSITIVE_DEBT,False,True,True,True,False,False,False,False,False
+ANAB,AnaptysBio Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+ANIP,ANI Pharmaceuticals Inc.,True,no_active_programs,1,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+ANIX,Anixa Biosciences Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+ANL,Adlai Nortye Group Ltd.,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+ANNX,Annexon Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ANRO,Alto Neuroscience Inc.,False,unverified_pipeline_rights,4,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+ANTX,AN2 Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ANVS,Annovis Bio Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+APLM,Apollomics Inc. Class A,False,stale_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+APMD,Apnimed Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+APRE,Aprea Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+APUS,Apimeds Pharmaceuticals US Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+APVO,Aptevo Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+AQST,Aquestive Therapeutics Inc.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+ARCT,Arcturus Therapeutics Holdings Inc.,True,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ARDX,Ardelyx Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ARGX,argenx SE,False,stale_cash,30,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+ARMP,Armata Pharmaceuticals Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+ARQT,Arcutis Biotherapeutics Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+ARTL,Artelo Biosciences Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+ARTV,Artiva Biotherapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+ARVN,Arvinas Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+ARWR,Arrowhead Pharmaceuticals Inc.,False,unverified_pipeline_rights,12,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+ASBP,Aspire-Lakewood Holdings Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+ASMB,Assembly Biosciences Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ASND,Ascendis Pharma A/S Ordinary Share,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+ASPE,Aspen Neuroscience Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+ATHE,Alterity Therapeutics Limited,False,unavailable_cash,1,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+ATNM,Actinium Pharmaceuticals Inc. (Delaware),False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+ATOS,Atossa Therapeutics Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ATRA,Atara Biotherapeutics Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ATTO,Attovia Therapeutics Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ATYR,aTyr Pharma Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+AUPH,Aurinia Pharmaceuticals Inc,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+AURA,Aura Biosciences Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+AUTL,Autolus Therapeutics plc,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+AVBP,ArriVent BioPharma Inc.,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+AVIR,Atea Pharmaceuticals Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+AVLN,Avalyn Pharma Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+AVRX,Avere Therapeutics Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+AVTX,Avalo Therapeutics Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+AVXL,Anavex Life Sciences Corp.,True,no_active_programs,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+AVZO,Avenzo Therapeutics Inc.,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+AXSM,Axsome Therapeutics Inc.,False,unverified_pipeline_rights,12,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+AYTU,Aytu BioPharma Inc. ,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+AZN,AstraZeneca PLC,False,stale_cash,30,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+AZR,Azora Therapeutics Inc.,False,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,False,True,True,False,False,False,False,False,False
+AZTR,Azitra Inc,False,unverified_pipeline_rights,1,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+BBIO,BridgeBio Pharma Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+BBOT,BridgeBio Oncology Therapeutics Inc.,False,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+BBTX,Bambusa Therapeutics Inc.,False,unverified_pipeline_rights,6,0,VERIFIED_RECONCILED_ZERO,False,True,True,True,False,False,False,False,False
+BCAX,Bicara Therapeutics Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+BCDA,BioCardia Inc.,False,no_active_programs,3,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+BCRX,BioCryst Pharmaceuticals Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+BCTX,BriaCell Therapeutics Corp.,False,unverified_pipeline_rights,3,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+BCYC,Bicycle Therapeutics plc,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+BDRX,Biodexa Pharmaceuticals plc,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+BDTX,Black Diamond Therapeutics Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+BEAM,Beam Therapeutics Inc.,False,unverified_pipeline_rights,6,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+BFRG,Bullfrog AI Holdings Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+BFRI,Biofrontera Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+BGM,BGM Group Ltd. Class A,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+BGMS,Bio Green Med Solution Inc.,True,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+BHC,Bausch Health Companies Inc.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,False,True,True,False,False,False,False,False,False
+BHVN,Biohaven Ltd.,False,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+BIIB,Biogen Inc.,False,unverified_pipeline_rights,30,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+BIOA,BioAge Labs Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+BIVI,BioVie Inc.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+BLRX,BioLineRx Ltd.,False,stale_cash,1,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+BLSM,BlossomHill Therapeutics Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+BLTE,Belite Bio Inc,False,stale_cash,2,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+BLUWU,Blue Water Acquisition Corp. III Unit.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+BMEA,Biomea Fusion Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+BMRN,BioMarin Pharmaceutical Inc.,False,unverified_pipeline_rights,24,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+BMY,Bristol-Myers Squibb Company,True,completed,30,4,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,True,False
+BNTC,Benitec Biopharma Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+BNTX,BioNTech SE,False,unavailable_cash,30,12,UNKNOWN,False,False,False,False,False,False,False,False,False
+BOLD,Boundless Bio Inc.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+BOLT,Bolt Biotherapeutics Inc.,False,unverified_pipeline_rights,1,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+BRVE,Braveheart Bio Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+BSEM,BioStem Technologies Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+BTTC,Black Titan Corporation,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+BYSI,BeyondSpring Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+CABA,Cabaletta Bio Inc.,False,unverified_pipeline_rights,6,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+CADL,Candel Therapeutics Inc.,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+CAH,Cardinal Health Inc.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,False,True,True,False,False,False,False,False,False
+CALC,CalciMedica Inc.,False,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+CAMP,CAMP4 Therapeutics Corporation,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+CANF,Can-Fite Biopharma Ltd,False,stale_cash,4,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+CAPR,Capricor Therapeutics Inc.,True,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+CAPS,Capstone Holding Corp.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+CATX,Perspective Therapeutics Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+CBIO,Crescent Biopharma Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+CCCC,C4 Therapeutics Inc.,False,unverified_pipeline_rights,3,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+CDT,CDT Equity Inc.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+CELU,Celularity Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+CELZ,Creative Medical Technology Holdings Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+CGEM,Cullinan Therapeutics Inc.,False,unverified_pipeline_rights,9,0,VERIFIED_RECONCILED_ZERO,False,True,True,True,False,False,False,False,False
+CGEN,Compugen Ltd.,False,stale_cash,2,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+CGON,CG Oncology Inc.,False,unverified_pipeline_rights,3,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+CGTX,Cognition Therapeutics Inc.,True,no_active_programs,1,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+CHRS,Coherus Oncology Inc.,False,unverified_pipeline_rights,6,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+CING,Cingulate Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+CLDI,Calidi Biotherapeutics Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+CLLS,Cellectis S.A.,False,stale_cash,3,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+CLNN,Clene Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+CLRB,Cellectar Biosciences Inc. ,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+CLYM,Climb Bio Inc.,False,unverified_pipeline_rights,5,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+CMMB,Chemomab Therapeutics Ltd.,False,stale_cash,0,0,UNKNOWN,True,False,False,True,False,False,False,False,False
+CMND,Clearmind Medicine Inc.,False,stale_cash,1,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+CMPS,COMPASS Pathways Plc American Depository Shares,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+CMPX,Compass Therapeutics Inc.,False,unverified_pipeline_rights,4,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+CNSP,CNS Pharmaceuticals Inc.,False,unverified_pipeline_rights,1,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+CNTB,Connect Biopharma Holdings Limited,True,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+CNTN,Canton Strategic Holdings Inc.,True,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+CNTX,Context Therapeutics Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+COAG,Hemab Therapeutics Holdings Inc.,True,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+COCP,Cocrystal Pharma Inc.,False,uncertain_cash_basis,0,0,VERIFIED_RECONCILED_ZERO,True,False,True,True,False,False,False,False,False
+COGT,Cogent Biosciences Inc.,False,unverified_pipeline_rights,6,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+COLL,Collegium Pharmaceutical Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+COR,Cencora Inc.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,False,True,True,True,False,False,False,False,False
+CORT,Corcept Therapeutics Incorporated,False,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+COSM,Cosmos Health Inc.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+COYA,Coya Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+CPHI,China Pharma Holdings Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+CPIX,Cumberland Pharmaceuticals Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+CRBP,Corbus Pharmaceuticals Holdings Inc.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+CRBU,Caribou Biosciences Inc.,True,no_active_programs,1,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+CRDF,Cardiff Oncology Inc.,True,no_active_programs,1,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+CRDL,Cardiol Therapeutics Inc.,False,unavailable_cash,1,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+CRIS,Curis Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+CRMD,CorMedix Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+CRSP,CRISPR Therapeutics AG,False,unverified_pipeline_rights,7,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+CRVO,CervoMed Inc.,False,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+CRVS,Corvus Pharmaceuticals Inc.,False,unverified_pipeline_rights,4,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+CSBR,Champions Oncology Inc.,False,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+CTMX,CytomX Therapeutics Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+CTNM,Contineum Therapeutics Inc.,False,unverified_pipeline_rights,1,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+CTOR,Citius Oncology Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+CTXR,Citius Pharmaceuticals Inc.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,False,True,True,True,False,False,False,False,False
+CTY,City Therapeutics Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+CUE,Cue Biopharma Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+CURX,Curanex Pharmaceuticals Inc,True,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+CUVL,Clinuvel Pharmaceuticals Limited,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+CVKD,Cadrenal Therapeutics Inc.,True,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+CVM,Cel-Sci Corporation,False,uncertain_cash_basis,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+CYPH,Cypherpunk Technologies Inc.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+CYRX,CryoPort Inc.,False,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+CYTK,Cytokinetics Incorporated,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+DARE,Dare Bioscience Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+DBVT,DBV Technologies S.A.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+DCOY,Decoy Therapeutics Inc.,False,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+DERM,Journey Medical Corporation,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+DMAC,DiaMedica Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+DMRA,Damora Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+DNA,Ginkgo Bioworks Holdings Inc.,True,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+DNLI,Denali Therapeutics Inc.,False,unverified_pipeline_rights,9,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+DNTH,Dianthus Therapeutics Inc.,False,unverified_pipeline_rights,4,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+DRUG,Bright Minds Biosciences Inc.,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+DSGN,Design Therapeutics Inc.,False,unverified_pipeline_rights,3,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+DTIL,Precision BioSciences Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+DWTX,Dogwood Therapeutics Inc.,True,no_active_programs,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+DYAI,Dyadic International Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+DYN,Dyne Therapeutics Inc.,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+EBS,Emergent BioSolutions Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+EDIT,Editas Medicine Inc.,False,unverified_pipeline_rights,3,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+EDSA,Edesa Biotech Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+EIKN,Eikon Therapeutics Inc.,False,unverified_pipeline_rights,6,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+ELAB,PMGC Holdings Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+ELAN,Elanco Animal Health Incorporated,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+ELDN,Eledon Pharmaceuticals Inc.,False,unverified_pipeline_rights,3,0,VERIFIED_RECONCILED_ZERO,False,True,True,True,False,False,False,False,False
+ELOX,Eloxx Pharmaceuticals Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+ELTX,Elicio Therapeutics Inc.,False,unverified_pipeline_rights,1,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+ELUT,Elutia Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+ELVN,Enliven Therapeutics Inc.,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+EMIS,Emmis Acquisition Corp. Class A,False,uncertain_cash_basis,0,0,VERIFIED_RECONCILED_ZERO,False,False,True,False,False,False,False,False,False
+ENGN,enGene Therapeutics Inc.,False,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+ENLV,Enlivex Ltd.,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+ENSC,Ensysce Biosciences Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+ENTA,Enanta Pharmaceuticals Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ENTX,Entera Bio Ltd.,False,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+ENVB,Enveric Biosciences Inc.,False,uncertain_cash_basis,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+EOCN,Eocene Ltd.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+EOLS,Evolus Inc.,False,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+EPRX,Eupraxia Pharmaceuticals Inc.,False,stale_cash,1,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+EQ,Equillium Inc.,False,unverified_pipeline_rights,1,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+ERAS,Erasca Inc.,False,unverified_pipeline_rights,4,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+ERNA,Ernexa Therapeutics Inc.,False,uncertain_cash_basis,0,0,VERIFIED_RECONCILED_ZERO,True,False,True,False,False,False,False,False,False
+ESLA,Estrella Immunopharma Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ESYN,EnerSyn Global Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+ETON,Eton Pharmaceuticals Inc.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+ETRA,Electra Therapeutics Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+EVAX,Evaxion A/S,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+EVMN,Evommune Inc.,False,unverified_pipeline_rights,1,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+EVO,Evotec SE,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+EWTX,Edgewise Therapeutics Inc.,False,unverified_pipeline_rights,6,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+EXEL,Exelixis Inc.,False,unverified_pipeline_rights,22,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+EXOZ,eXoZymes Inc.,False,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+FATE,Fate Therapeutics Inc.,False,unverified_pipeline_rights,6,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+FBIO,Fortress Biotech Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+FBLG,FibroBiologics Inc.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+FDMT,4D Molecular Therapeutics Inc.,False,unverified_pipeline_rights,10,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+FENC,Fennec Pharmaceuticals Inc.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+FHTX,Foghorn Therapeutics Inc.,False,unverified_pipeline_rights,1,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+FLNA,Filana Therapeutics Inc.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+FTH,Faeth Therapeutics Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+GALT,Galectin Therapeutics Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+GANX,Gain Therapeutics Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+GDTC,CytoMed Therapeutics Limited,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+GELS,Gelteq Limited,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+GENB,Generate Biomedicines Inc.,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+GERN,Geron Corporation,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+GHRS,GH Research PLC,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+GILD,Gilead Sciences Inc.,False,unverified_pipeline_rights,30,0,VERIFIED_POSITIVE_DEBT,False,True,True,True,False,False,False,False,False
+GLSI,Greenwich LifeSciences Inc.,False,uncertain_cash_basis,1,0,VERIFIED_RECONCILED_ZERO,True,False,True,True,False,False,False,False,False
+GLUE,Monte Rosa Therapeutics Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+GMAB,Genmab A/S ADS,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+GNLX,Genelux Corporation,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+GNPX,Genprex Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+GOSS,Gossamer Bio Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+GOVX,GeoVax Labs Inc.,False,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+GPCR,Structure Therapeutics Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+GRCE,Grace Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+GRFS,Grifols S.A.,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+GRI,GRI Bio Inc.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+GRML,Greenland Mines Ltd.,False,uncertain_cash_basis,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+GSK,GSK plc,False,unavailable_cash,30,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+GTBP,GT Biopharma Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+GYRE,Gyre Therapeutics Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+HALO,Halozyme Therapeutics Inc.,False,unverified_pipeline_rights,1,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+HCM,HUTCHMED (China) Limited,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+HCWB,HCW Biologics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+HELP,Helus Pharma Inc.,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+HIND,Vyome Holdings Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+HKPD,Cellyan Biotechnology Co. Ltd Class A,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+HLF,Herbalife Ltd.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+HOWL,Werewolf Therapeutics Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+HRMY,Harmony Biosciences Holdings Inc.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+HROW,Harrow Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+HRTX,Heron Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+HUMA,Humacyte Inc.,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+HURA,TuHURA Biosciences Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+HYFT,MindWalk Holdings Corp.,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+IAM,Iambic Therapeutics Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+IBIO,iBio Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+IBRX,ImmunityBio Inc.,False,unverified_pipeline_rights,20,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+IDYA,IDEAYA Biosciences Inc.,False,unverified_pipeline_rights,11,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+IFRX,InflaRx N.V.,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+IGC,IGC Pharma Inc.,False,no_active_programs,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+IKT,Inhibikase Therapeutics Inc.,False,uncertain_cash_basis,2,0,VERIFIED_RECONCILED_ZERO,True,False,True,False,False,False,False,False,False
+IMA,ImageneBio Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+IMCR,Immunocore Holdings plc,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+IMMP,Immutep Limited,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+IMMX,Immix Biopharma Inc.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+IMNM,Immunome Inc.,False,unverified_pipeline_rights,6,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+IMNN,Imunon Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+IMRN,Immuron Limited,False,stale_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+IMRX,Immuneering Corporation,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+IMTX,Immatics N.V.,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+IMUX,Immunic Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+IMVT,Immunovant Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+INAB,IN8bio Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+INBX,Inhibrx Biosciences Inc.,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+INCR,Intercure Ltd.,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+INDP,Indaptus Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+INKT,MiNK Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+INMB,INmune Bio Inc.,False,uncertain_cash_basis,0,0,VERIFIED_RECONCILED_ZERO,True,False,True,False,False,False,False,False,False
+INO,Inovio Pharmaceuticals Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+INSM,Insmed Incorporated,False,unverified_pipeline_rights,9,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+INTS,Intensity Therapeutics Inc.,False,unverified_pipeline_rights,1,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+INVA,Innoviva Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+IONS,Ionis Pharmaceuticals Inc.,False,unverified_pipeline_rights,21,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+IOVA,Iovance Biotherapeutics Inc.,False,unverified_pipeline_rights,8,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+IPHA,Innate Pharma S.A. ADS,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+IPSC,Century Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+IRD,Opus Genetics Inc.,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+IRLA,IRulya Therapeutics Inc.,False,no_active_programs,2,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+IRON,Disc Medicine Inc.,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+IRWD,Ironwood Pharmaceuticals Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+IVA,Inventiva S.A. American Depository Shares,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+IVVD,Invivyd Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+IXHL,Incannex Healthcare Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+JAGX,Jaguar Health Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+JANX,Janux Therapeutics Inc.,False,unverified_pipeline_rights,5,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+JAZZ,Jazz Pharmaceuticals plc,False,unverified_pipeline_rights,24,0,VERIFIED_POSITIVE_DEBT,False,True,True,True,False,False,False,False,False
+JBIO,Jade Biosciences Inc.,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+JNJ,Johnson & Johnson,False,completed,30,2,UNKNOWN,True,True,False,True,False,False,False,True,False
+JSPR,Jasper Therapeutics Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+JUNS,Jupiter Neurosciences Inc.,False,uncertain_cash_basis,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+KALA,KALA BIO Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+KAPA,Kairos Pharma Ltd.,True,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+KARD,Kardigan Inc.,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+KLRA,Kailera Therapeutics Inc.,True,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+KLRS,Kalaris Therapeutics Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+KMDA,Kamada Ltd.,False,stale_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+KNSA,Kiniksa Pharmaceuticals International plc Class A,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+KOD,Kodiak Sciences Inc,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+KPRX,Kiora Pharmaceuticals Inc. ,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+KROS,Keros Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+KRRO,Korro Bio Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+KRSA,Korsana Biosciences Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+KRYS,Krystal Biotech Inc.,False,unverified_pipeline_rights,9,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+KTTA,Pasithea Therapeutics Corp.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+KURA,Kura Oncology Inc.,False,unverified_pipeline_rights,7,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+KYMR,Kymera Therapeutics Inc.,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+KYNB,Kyntra Bio Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+KYTX,Kyverna Therapeutics Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+KZIA,Kazia Therapeutics Limited,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+LABT,Lakewood-Amedex Biotherapeutics Inc.,True,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+LBRX,LB Pharmaceuticals Inc,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+LCTX,Lineage Cell Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+LEGN,Legend Biotech Corporation,False,stale_cash,3,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+LENZ,LENZ Therapeutics Inc.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+LEXX,Lexaria Bioscience Corp.,False,uncertain_cash_basis,0,0,UNKNOWN,True,False,False,True,False,False,False,False,False
+LFCR,Lifecore Biomedical Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+LFVN,Lifevantage Corporation,False,uncertain_cash_basis,0,0,UNKNOWN,True,False,False,True,False,False,False,False,False
+LGND,Ligand Pharmaceuticals Incorporated,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+LGVN,Longeveron Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+LIMN,Liminatus Pharma Inc.,False,uncertain_cash_basis,0,0,UNKNOWN,True,False,False,True,False,False,False,False,False
+LITS,Lite Strategy Inc.,True,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+LKFT,Lakefront Biotherapeutics,False,stale_cash,1,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+LLY,Eli Lilly and Company,False,unverified_pipeline_rights,30,0,VERIFIED_POSITIVE_DEBT,False,True,True,True,False,False,False,False,False
+LONA,LeonaBio Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+LPCN,Lipocine Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+LQDA,Liquidia Corporation,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+LRMR,Larimar Therapeutics Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+LSTA,Lisata Therapeutics Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+LTGO,Latigo Biotherapeutics Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+LTRN,Lantern Pharma Inc.,False,unverified_pipeline_rights,3,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+LXEO,Lexeo Therapeutics Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+LXRX,Lexicon Pharmaceuticals Inc.,False,unverified_pipeline_rights,1,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+LYCA,Lycia Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+LYEL,Lyell Immunopharma Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+MAIA,MAIA Biotechnology Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+MANE,Veradermics Incorporated,True,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+MAZE,Maze Therapeutics Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+MBIO,Mustang Bio Inc.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+MBRX,Moleculin Biotech Inc.,False,no_active_programs,1,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+MBX,MBX Biosciences Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+MCK,McKesson Corporation,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,False,True,True,False,False,False,False,False,False
+MCRB,Seres Therapeutics Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+MDCX,Medicus Pharma Ltd.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+MDGL,Madrigal Pharmaceuticals Inc.,False,unverified_pipeline_rights,7,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+MEDS,DataMeds AI Inc.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,False,True,True,False,False,False,False,False,False
+MENS,Jyong Biotech Ltd.,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+MESO,Mesoblast Limited,False,stale_cash,2,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+MGNX,MacroGenics Inc.,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+MGTX,MeiraGTx Holdings plc,False,no_active_programs,0,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+MGX,Metagenomi Therapeutics Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+MIRA,MIRA Pharmaceuticals Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+MIRM,Mirum Pharmaceuticals Inc.,False,unverified_pipeline_rights,11,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+MIST,Milestone Pharmaceuticals Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+MLTX,MoonLake Immunotherapeutics Class A,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+MLYS,Mineralys Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+MNKD,MannKind Corporation,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+MNOV,Medicinova Inc,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+MNPR,Monopar Therapeutics Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+MOLN,Molecular Partners AG,False,unavailable_cash,1,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+MPLT,MapLight Therapeutics Inc.,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+MREO,Mereo BioPharma Group plc,True,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+MRK,Merck & Company Inc.,True,completed,30,2,VERIFIED_POSITIVE_DEBT,False,True,True,True,False,False,False,True,False
+MRKR,Marker Therapeutics Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+MRNA,Moderna Inc.,False,completed,30,2,UNKNOWN,True,True,False,False,False,False,False,True,False
+MRVI,Maravai LifeSciences Holdings Inc.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,False,True,True,False,False,False,False,False,False
+MSLE,Satellos Bioscience Inc.,False,stale_cash,3,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+MTNB,Matinas Biopharma Holdings Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+MTRI,Mentari Therapeutics Inc.,False,uncertain_cash_basis,0,0,VERIFIED_RECONCILED_ZERO,True,False,True,False,False,False,False,False,False
+MTVA,MetaVia Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+NAMS,NewAmsterdam Pharma Company N.V.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+NATR,Nature's Sunshine Products Inc.,False,no_active_programs,1,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+NBIX,Neurocrine Biosciences Inc.,False,unverified_pipeline_rights,20,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+NBP,NovaBridge Biosciences,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+NBTX,Nanobiotix S.A.,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+NCEL,NewcelX Ltd.,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+NCNA,NuCana plc,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+NERV,Minerva Neurosciences Inc,False,unverified_pipeline_rights,1,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+NEUP,Neuphoria Therapeutics Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+NGEN,NervGen Pharma Corp.,False,unavailable_cash,1,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+NGNE,Neurogene Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+NKTR,Nektar Therapeutics ,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+NKTX,Nkarta Inc.,False,unverified_pipeline_rights,4,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+NMAD,Nomad Power Solutions Inc.,False,uncertain_cash_basis,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+NMRA,Neumora Therapeutics Inc.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+NNVC,NanoViricides Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+NRIX,Nurix Therapeutics Inc.,False,unverified_pipeline_rights,6,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+NRSN,NeuroSense Therapeutics Ltd.,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+NRXP,NRX Pharmaceuticals Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+NSRX,Nasus Pharma Ltd.,False,stale_cash,3,0,UNKNOWN,False,False,False,True,False,False,False,False,False
+NTHI,NeOnc Technologies Holdings Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+NUS,Nu Skin Enterprises Inc.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+NUVB,Nuvation Bio Inc.,False,unverified_pipeline_rights,9,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+NVAX,Novavax Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+NVCT,Nuvectis Pharma Inc.,False,unverified_pipeline_rights,3,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+NVO,Novo Nordisk A/S,False,unavailable_cash,30,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+NVS,Novartis AG,False,stale_cash,30,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+OBX,Obsidian Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+OCGN,Ocugen Inc.,False,unverified_pipeline_rights,6,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+OCS,Oculis Holding AG,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+OCUL,Ocular Therapeutix Inc.,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+ODTX,Odyssey Therapeutics Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+OGEN,Oragenics Inc.,False,no_active_programs,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+OGI,Organigram Global Inc.,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+OKUR,OnKure Therapeutics Inc.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+OKYO,OKYO Pharma Limited,False,stale_cash,1,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+OLMA,Olema Oncology Inc.,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+OMER,Omeros Corporation,False,unverified_pipeline_rights,1,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+ONC,BeOne Medicines Ltd.,False,unverified_pipeline_rights,30,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+ONCO,Onconetix Inc.,False,uncertain_cash_basis,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+ONCY,Oncolytics Biotech Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+OPK,OPKO Health Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+OPTH,Optimi Health Corp.,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+ORGO,Organogenesis Holdings Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+ORIC,Oric Pharmaceuticals Inc.,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ORMP,Oramed Pharmaceuticals Inc.,False,uncertain_cash_basis,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+OSTX,OS Therapies Incorporated,False,uncertain_cash_basis,0,0,UNKNOWN,False,False,False,True,False,False,False,False,False
+OTLK,Outlook Therapeutics Inc.,False,no_active_programs,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+OVID,Ovid Therapeutics Inc.,True,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+PAHC,Phibro Animal Health Corporation,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+PALI,Palisade Bio Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+PBH,Prestige Consumer Healthcare Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+PBLS,Parabilis Medicines Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+PBM,Psyence Biomedical Ltd.,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+PBYI,Puma Biotechnology Inc,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+PCSA,Processa Pharmaceuticals Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+PCVX,Vaxcyte Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+PDSB,PDS Biotechnology Corporation,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+PEPG,PepGen Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+PFE,Pfizer Inc.,False,unverified_pipeline_rights,30,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+PGEN,Precigen Inc.,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+PHAR,Pharming Group N.V. ADS each representing 10,False,stale_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+PHAT,Phathom Pharmaceuticals Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+PHIO,Phio Pharmaceuticals Corp.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+PHVS,Pharvaris N.V.,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+PLRX,Pliant Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+PLUR,Pluri Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+PLX,Protalix BioTherapeutics Inc. (DE),False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+PLYX,Polaryx Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+PMCB,PharmaCyte  Biotech Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+PMN,ProMIS Neurosciences Inc.,False,unverified_pipeline_rights,1,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+PMVP,PMV Pharmaceuticals Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+PPBT,Purple Biotech Ltd.,False,stale_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+PPCB,Propanc Biopharma Inc.,False,uncertain_cash_basis,0,0,UNKNOWN,True,False,False,True,False,False,False,False,False
+PRAX,Praxis Precision Medicines Inc.,False,unverified_pipeline_rights,8,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+PRFX,PRF Technologies Ltd.,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+PRGO,Perrigo Company plc,False,uncertain_cash_basis,0,0,VERIFIED_POSITIVE_DEBT,True,False,True,True,False,False,False,False,False
+PRLD,Prelude Therapeutics Incorporated,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+PRME,Prime Medicine Inc.,False,unverified_pipeline_rights,3,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+PROK,ProKidney Corp. Class A,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+PRQR,ProQR Therapeutics N.V.,False,stale_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+PRTA,Prothena Corporation plc,True,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+PTCT,PTC Therapeutics Inc.,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+PTGX,Protagonist Therapeutics Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+PTHS,Pelthos Therapeutics Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+PTN,Palatin Technologies Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+PULM,Pulmatrix Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+PVLA,Palvella Therapeutics Inc.,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+PYXS,Pyxis Oncology Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+QGEN,Qiagen N.V.,False,stale_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+QNRX,Quoin Pharmaceuticals Ltd.,False,unverified_pipeline_rights,5,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+QNTM,Quantum Biopharma Ltd. Class B Subordinate Voting Shares,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+QTTB,Q32 Bio Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+QUCY,Quantum Cyber N.V.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+QURE,uniQure N.V.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+RADX,Radiopharm Theranostics Limited,False,stale_cash,7,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+RANI,Rani Therapeutics Holdings Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+RAPP,Rapport Therapeutics Inc.,False,unverified_pipeline_rights,4,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+RARE,Ultragenyx Pharmaceutical Inc.,False,unverified_pipeline_rights,16,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+RCKT,Rocket Pharmaceuticals Inc.,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+RCUS,Arcus Biosciences Inc.,False,unverified_pipeline_rights,7,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+RDHL,Redhill Biopharma Ltd.,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+RDY,Dr. Reddy's Laboratories Ltd,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+REGN,Regeneron Pharmaceuticals Inc.,False,unverified_pipeline_rights,30,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+REPL,Replimune Group Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+REVB,Revelation Biosciences Inc.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+RFL,Rafael Holdings Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+RGEN,Repligen Corporation,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+RGNX,REGENXBIO Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+RIGL,Rigel Pharmaceuticals Inc.,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+RKTO,Rocket One Inc.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+RLAY,Relay Therapeutics Inc.,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+RLMD,Relmada Therapeutics Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+RMTI,Rockwell Medical Inc.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+RMTX,Remix Therapeutics Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+RNA,Atrium Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+RNAC,Cartesian Therapeutics Inc.,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+RNAZ,TransCode Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+RNTX,Rein Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+RNXT,RenovoRx Inc.,False,no_active_programs,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+ROIV,Roivant Sciences Ltd.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+RPRX,Royalty Pharma plc Class A,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,False,True,True,False,False,False,False,False,False
+RTSN,Retension Pharmaceuticals Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+RVMD,Revolution Medicines Inc.,False,unverified_pipeline_rights,15,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+RXRX,Recursion Pharmaceuticals Inc.,False,unverified_pipeline_rights,3,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+RYTM,Rhythm Pharmaceuticals Inc.,False,unverified_pipeline_rights,6,0,VERIFIED_POSITIVE_DEBT,False,True,True,True,False,False,False,False,False
+RZLT,Rezolute Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+SABS,SAB Biotherapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+SAEN,Genenta Science S.p.A.,False,stale_cash,0,0,UNKNOWN,False,False,False,True,False,False,False,False,False
+SANA,Sana Biotechnology Inc.,False,no_active_programs,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+SBFM,Sunshine Biopharma Inc.,True,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+SCLX,Scilex Holding Company,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+SCNI,Scinai Immunotherapeutics Ltd.,False,stale_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+SCNX,Scienture Holdings Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+SCTX,Scribe Therapeutics Inc.,True,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+SCYX,SCYNEXIS Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+SDEV,Stablecoin Development Corporation,True,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+SDGR,Schrodinger Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+SEPN,Septerna Inc.,True,no_active_programs,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+SER,Serina Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+SGMT,Sagimet Biosciences Inc. Series A,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+SHPH,Shuttle Pharmaceuticals Holdings Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+SIGA,SIGA Technologies Inc.,True,no_active_programs,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+SILO,Silo Pharma Inc.,True,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+SION,Sionna Therapeutics Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+SKYE,Skye Bioscience Inc.,False,unverified_pipeline_rights,1,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+SLBT,SL Science Holding Limited,False,stale_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+SLDB,Solid Biosciences Inc.,False,unverified_pipeline_rights,4,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+SLGL,Sol-Gel Technologies Ltd.,False,stale_cash,0,0,UNKNOWN,True,False,False,True,False,False,False,False,False
+SLN,Silence Therapeutics Plc American Depository Share,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+SLS,SELLAS Life Sciences Group Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+SLXN,Silexion Therapeutics Corp,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+SMMT,Summit Therapeutics Inc.,False,unverified_pipeline_rights,7,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+SNDX,Syndax Pharmaceuticals Inc.,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+SNGX,Soligenix Inc.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+SNTI,Senti Biosciences Holdings Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+SNY,Sanofi ADS,False,unavailable_cash,30,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+SPRB,Spruce Biosciences Inc.,False,unverified_pipeline_rights,1,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+SPRC,SciSparc Ltd.,False,uncertain_cash_basis,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+SPRO,Spero Therapeutics Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+SPRY,ARS Pharmaceuticals Inc.,False,no_active_programs,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+SPTX,Seaport Therapeutics Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+SRPT,Sarepta Therapeutics Inc.,False,unverified_pipeline_rights,12,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+SRRK,Scholar Rock Holding Corporation,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+SRZN,Surrozen Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+STOK,Stoke Therapeutics Inc.,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+STRO,Sutro Biopharma Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+STTK,Shattuck Labs Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+SUPN,Supernus Inc.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+SVRA,Savara Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+SXTP,60 Degrees Pharmaceuticals Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+SYRE,Spyre Therapeutics Inc.,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+TAK,Takeda Pharmaceutical Company Limited,False,unavailable_cash,30,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+TARA,Protara Therapeutics Inc. ,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+TARS,Tarsus Pharmaceuticals Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+TCRT,Alaunos Therapeutics Inc.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+TCRX,TScan Therapeutics Inc.,False,unverified_pipeline_rights,3,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+TECX,Tectonic Therapeutic Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+TELO,Telomir Pharmaceuticals Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+TENX,Tenax Therapeutics Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+TEVA,Teva Pharmaceutical Industries Limited,False,unverified_pipeline_rights,9,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+TGTX,TG Therapeutics Inc.,False,unverified_pipeline_rights,8,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+TIL,Instil Bio Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+TLPH,Talphera Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+TLSA,Tiziana Life Sciences Ltd.,False,stale_cash,3,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+TLWR,Talawar Tx Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+TLX,Telix Pharmaceuticals Limited,False,stale_cash,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+TNGX,Tango Therapeutics Inc.,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+TNXP,Tonix Pharmaceuticals Holding Corp.,True,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+TNYA,Tenaya Therapeutics Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+TOVX,Theriva Biologics Inc.,False,no_active_programs,1,0,VERIFIED_POSITIVE_DEBT,False,True,True,False,False,False,False,False,False
+TPST,Tempest Therapeutics Inc.,False,unverified_pipeline_rights,1,0,VERIFIED_EXPLICIT_ZERO,True,True,True,True,True,False,False,False,False
+TRAW,Traws Pharma Inc.,False,uncertain_cash_basis,3,0,VERIFIED_RECONCILED_ZERO,False,False,True,False,False,False,False,False,False
+TRAX,First Tracks Biotherapeutics Inc.,True,no_active_programs,0,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+TRDA,Entrada Therapeutics Inc.,False,unverified_pipeline_rights,3,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+TRVI,Trevi Therapeutics Inc.,True,no_active_programs,4,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+TRXB,TRex Bio Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,False,True,False,True,False,False,False,False,False
+TSHA,Taysha Gene Therapies Inc.,False,unverified_pipeline_rights,3,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+TTRX,Turn Therapeutics Inc.,False,unverified_pipeline_rights,1,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+TVGN,Tevogen Inc.,False,uncertain_cash_basis,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+TVRD,Tvardi Therapeutics Inc.,True,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+TVTX,Travere Therapeutics Inc.,False,unverified_pipeline_rights,5,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+TWST,Twist Bioscience Corporation,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+TXMD,TherapeuticsMD Inc.,False,uncertain_cash_basis,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+TYRA,Tyra Biosciences Inc.,False,unverified_pipeline_rights,7,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+UNCY,Unicycive Therapeutics Inc.,False,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+UPB,Upstream Bio Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+UPC,Universe Pharmaceuticals Inc. Class A,False,uncertain_cash_basis,0,0,UNKNOWN,True,False,False,False,False,False,False,False,False
+URGN,UroGen Pharma Ltd.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+UTHR,United Therapeutics Corporation,False,unverified_pipeline_rights,9,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+VALN,Valneva SE,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+VCEL,Vericel Corporation,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+VCRE,Vicore Pharma Holding AB,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+VERA,Vera Therapeutics Inc.,False,unverified_pipeline_rights,4,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+VERU,Veru Inc.,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+VESI,Vesicor Therapeutics Holdings Inc.,False,no_active_programs,0,0,UNKNOWN,False,True,False,False,False,False,False,False,False
+VIR,Vir Biotechnology Inc.,False,unverified_pipeline_rights,6,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+VIVS,VivoSim Labs Inc.,True,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+VKTX,Viking Therapeutics Inc.,False,unverified_pipeline_rights,6,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+VNDA,Vanda Pharmaceuticals Inc.,False,unverified_pipeline_rights,13,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+VOGX,Vogenx Inc,False,unverified_pipeline_rights,1,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+VOR,Vor Biopharma Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+VRCA,Verrica Pharmaceuticals Inc.,False,unverified_pipeline_rights,4,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+VRDN,Viridian Therapeutics Inc.,False,unverified_pipeline_rights,5,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+VRTX,Vertex Pharmaceuticals Incorporated,False,unverified_pipeline_rights,29,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+VRXA,Veraxa Biotech AG,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+VSTM,Verastem Inc.,False,unverified_pipeline_rights,11,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+VTGN,Vistagen Therapeutics Inc.,False,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+VTRS,Viatris Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_POSITIVE_DEBT,False,True,True,True,False,False,False,False,False
+VTVT,vTv Therapeutics Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+VYGR,Voyager Therapeutics Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+WHWK,Whitehawk Therapeutics Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+WVE,Wave Life Sciences Inc.,False,unverified_pipeline_rights,4,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+WWB,Windward Bio Group AG,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+XBIO,Xenetic Biosciences Inc.,True,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,True,True,True,False,False,False,False,False,False
+XBIT,XBiotech Inc.,False,unverified_pipeline_rights,2,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+XCUR,Exicure Inc.,False,uncertain_cash_basis,0,0,VERIFIED_RECONCILED_ZERO,True,False,True,False,False,False,False,False,False
+XENE,Xenon Pharmaceuticals Inc.,False,unverified_pipeline_rights,8,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+XERS,Xeris Biopharma Holdings Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+XFOR,X4 Pharmaceuticals Inc.,False,unverified_pipeline_rights,2,0,VERIFIED_POSITIVE_DEBT,True,True,True,False,False,False,False,False,False
+XLO,Xilio Therapeutics Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+XNCR,Xencor Inc.,False,unverified_pipeline_rights,8,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+XRTX,XORTX Therapeutics Inc.,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+XTLB,XTL Biopharmaceuticals Ltd.,False,stale_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+YARW,Yarrow Bioscience Inc.,False,unverified_pipeline_rights,1,0,VERIFIED_RECONCILED_ZERO,True,True,True,True,True,False,False,False,False
+ZBIO,Zenas BioPharma Inc.,False,unverified_pipeline_rights,6,0,UNKNOWN,True,True,False,False,False,False,False,False,False
+ZLAB,Zai Lab Limited,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ZNTL,Zentalis Pharmaceuticals Inc.,True,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ZOAR,Zoar Limited,False,unavailable_cash,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+ZTS,Zoetis Inc.,True,no_active_programs,0,0,VERIFIED_POSITIVE_DEBT,True,True,True,True,True,False,False,False,False
+ZURA,Zura Bio Limited Class A,False,no_active_programs,0,0,VERIFIED_RECONCILED_ZERO,False,True,True,False,False,False,False,False,False
+ZVRA,Zevra Therapeutics Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,True,False,False,False,False,False
+ZYBT,Zhengye Biotechnology Holding Limited Class A,False,uncertain_cash_basis,0,0,UNKNOWN,False,False,False,False,False,False,False,False,False
+ZYME,Zymeworks Inc.,False,no_active_programs,0,0,UNKNOWN,True,True,False,False,False,False,False,False,False

@@ -1,16 +1,21 @@
 # SEE BIO Strategic Upgrade — Progress Snapshot
 
-**Last Updated:** 2026-12-31T14:32:00Z
-**Active Branch:** `feat/strategic-upgrade-round2`
-**Authoritative Task Tracker:** [TASKS.json](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/reports/strategic-upgrade-round2/TASKS.json)
+**Last Updated:** 2026-12-31T14:52:00Z
+**Active Branch:** `feat/strategic-upgrade-round3`
+**Authoritative Task Tracker:** [TASKS.json](file:///Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/reports/strategic-upgrade-round3/TASKS.json)
 
-## Separated Readiness Dimensions (No Blended Vanity Percentage)
+## Separated Readiness Dimensions (Round 3 Forensic Audit)
 
-| Dimension | Round 1 Baseline | Round 2 Measured Status | Evidence / Basis |
+| Dimension | Round 2 | Round 3 Measured Status | Evidence |
 | :--- | :--- | :--- | :--- |
-| **Engineering Completion** | `13/21` foundation tasks | **Round 2 `16/16` tasks complete** (SEC Concept Registry, R2-03/04/05/06/07/08/09/10/11/12/13/14/15) | `reports/strategic-upgrade-round2/TASKS.json` |
-| **Real Data Coverage** | DQ Score **`50.48 / 100`** | DQ Score **`62.83 / 100` (`+12.35`)** (`631` cash, `234` complete fresh debt / `162` verified zero, `651` actual shares, `636` diluted EPS shares, `91` strict bridge, `324` SEC rights evidence rows, `936` capital instruments, `19,510` PIT facts) | `reports/strategic-upgrade-round2/BEFORE_AFTER.json` |
-| **Financial Accuracy Validation** | Ledger `5/5`, Ownership `2,149/2,149` | **Ledger `5/5`, Ownership `2,149/2,149` (0 diffs)**; **60-issuer live SEC audit** (BS `58/59` PASS, Cash `49/49` USD exact match, CF `39/43` PASS); `NSRX` typo & `GILD`/`BIIB` missing cash resolved | `reports/strategic-upgrade-round2/FINANCIAL_RECONCILIATION.json` |
-| **Statistical Model Validation** | `INSUFFICIENT_EVIDENCE` | **`INSUFFICIENT_EVIDENCE`** (`1,174` official FDA/CT.gov records collected separately; efficacy readout labeling pending) | `reports/strategic-upgrade-round2/DATA_COVERAGE.json` |
-| **Frontend Integration** | Round 2 APIs not wired in UI | **All 4 editorial panels wired & browser-verified** (`CashBudgetPanel`, `ImpliedPosPanel`, `RightsAndCapitalPanel`, `TrialHistoryPanel`); `8/8` HTTP `200`, `24/24` viewport × ticker overflow checks PASS, `0` console/hydration errors | `reports/strategic-upgrade-round2/FRONTEND_VALIDATION.md` |
-| **Commercial Readiness** | NOT READY | **NOT READY for paid redistribution** (Yahoo bars non-commercial; vendor quotes documented in `COMMERCIAL_DATA_PROVIDERS.md`; `1.15%` verified active-trial rights; `market.sqlite` `52.38 MiB`) | `reports/strategic-upgrade-round2/COMMERCIAL_DATA_PROVIDERS.md` |
+| **Data Quality Score (Unchanged Weights)** | `62.83 / 100` | **`61.95 / 100` (`-0.88`)** | Strictly revoked `83` unverified zero-debt + `5` false positives |
+| **Complete Fresh Debt** | `234 / 670` (`34.93%`) | **`195 / 670` (`29.10%`)** | `ZERO_DEBT_AUDIT.json`, `DEBT_COVERAGE.json` |
+| **9-Dim Verification Matrix** | `91` overloaded `VERIFIED_BRIDGE` | **`26/91` `FINANCIAL_BRIDGE`, `0/91` `ECONOMIC_RIGHTS`, `0/670` `INTEGRATED`** | `EQUITY_BRIDGE_91_AUDIT.json` |
+| **SEC Agreements Funnel** | `221` raw unparsed leads | **`221/221` parsed**: `131` rejected non-drug, `90` drug-related (`8` newly structured verbatim evidence) | `AGREEMENT_PROCESSING_FUNNEL.json` |
+| **Capital Instruments Lifecycle** | `583` claimed active | **`466` Outstanding**, `265` Unknown, `168` Expired, `19` Redeemed, `18` Superseded (`18` split warnings) | `INSTRUMENT_LIFECYCLE_AUDIT.json` |
+| **IFRS Multi-Currency & ADR** | None | **`40` ECB/Frankfurter FX rates, `199` rows (`33` issuers), `10` ADR ratios** | `FOREIGN_CURRENCY_VALIDATION.json` |
+| **Independent Golden Dataset** | None | **`48/48` (`100%`) raw SEC checks PASS** (caught & fixed `ARWR` STI date bug) | `GOLDEN_DATASET_RESULTS.json` |
+| **Deep Pilot Dossiers** | None | **`20 / 20` source-linked dossiers** | `COMPANY_DEEP_COVERAGE.json` |
+| **Live `main` CI PIT Persistence** | Unverified | **`FALSE`** — `refresh.yml` PIT is unmerged & last 3 `main` runs failed | `PIT_PERSISTENCE_VALIDATION.json` |
+| **PoS Predictive Calibration** | `INSUFFICIENT_EVIDENCE` | **`INSUFFICIENT_EVIDENCE`** (`1,174` records strictly separated into 11 labels) | `HISTORICAL_OUTCOMES.json` |
+| **Automated Tests & Build** | `125` TS / `74` py | **`127/127` TS, `78/78` py, `5/5` ledger, `2,149/2,149` ownership, Mig `003` round-trip, `build` PASS** | `TEST_RESULTS.json` |

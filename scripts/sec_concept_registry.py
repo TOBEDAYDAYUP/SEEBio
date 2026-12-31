@@ -538,12 +538,14 @@ def prove_verified_zero_debt(gaap: dict, period: str, as_of: str) -> dict | None
                 if sm is not None and sm[0] >= 0:
                     op_liab += sm[0]
 
-    # Require >= 90% of total liabilities explicitly accounted for as non-debt operating items
-    if op_liab >= 0.90 * liab:
+    # Round 3 tightening (R3-01): require >= 98% of total liabilities explicitly accounted for
+    # as non-debt operating items (<= 2% residual, matching primary FilingSummary audit rule).
+    # Ordinary accounting identity alone can NEVER prove zero financial debt.
+    if op_liab >= 0.98 * liab and (liab - op_liab) <= max(500_000.0, 0.02 * liab):
         return {
             "total_debt_usd": 0.0, "debt_lt_usd": 0.0, "debt_st_usd": 0.0,
             "debt_completeness": "complete",
-            "debt_method": "verified_zero:balance_sheet_reconciled",
+            "debt_method": "verified_zero:balance_sheet_reconciled_strict_2pct",
             "debt_filing_accn": assets_m[4] or None, "debt_filing_form": assets_m[3] or None,
         }
     return None
@@ -710,10 +712,20 @@ def extract_balance_and_income_extended(companyfacts: dict, as_of: str, std: str
                 return m[0]
         return None
 
+    def inst_meta(tags: list[str]):
+        if currency != "USD":
+            return None
+        for t in tags:
+            m = _pick_instant_meta(tax, t, as_of, target_period, unit="USD")
+            if m is not None:
+                return m
+        return None
+
     assets = inst(["Assets"])
     liab = inst(["Liabilities"])
     eq = inst(["StockholdersEquity", "Equity", "EquityAttributableToOwnersOfParent"])
-    sti = inst(CONCEPT_REGISTRY["short_term_investments"].get(std, []))
+    sti_m = inst_meta(CONCEPT_REGISTRY["short_term_investments"].get(std, []))
+    sti = sti_m[0] if sti_m else None
 
     rev_t = _pick_duration_fy(tax, CONCEPT_REGISTRY["revenue"].get(std, []), as_of, unit="USD") if currency == "USD" else None
     rd_t = _pick_duration_fy(tax, CONCEPT_REGISTRY["rd_expense"].get(std, []), as_of, unit="USD") if currency == "USD" else None
@@ -758,6 +770,7 @@ def extract_balance_and_income_extended(companyfacts: dict, as_of: str, std: str
         "liabilities_usd": liab,
         "equity_usd": eq,
         "sti_usd_v2": sti,
+        "sti_date_v2": sti_m[1] if sti_m else None,
         "revenue_usd_v2": revenue_val,
         "rd_usd_v2": rd_t[0] if rd_t else None,
         "sga_usd": sga_t[0] if sga_t else None,

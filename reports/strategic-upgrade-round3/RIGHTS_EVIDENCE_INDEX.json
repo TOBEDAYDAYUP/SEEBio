@@ -1,0 +1,1995 @@
+{
+  "generatedAt": "2026-12-31T14:45:52+00:00",
+  "totalRecords": 221,
+  "index": [
+    {
+      "agreementId": "agr:bbeafff1e8ad9cc5a6d1c3",
+      "ticker": "AMGN",
+      "category": "Collaboration Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": "IMDELLTRA",
+      "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000010/exhibit10197-fourthamendme.htm",
+      "accn": "0000318154-26-000010"
+    },
+    {
+      "agreementId": "agr:1f38fadd0a6cc6bfd70ac4",
+      "ticker": "AMGN",
+      "category": "Collaboration Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000010/exhibit10196-thirdamendmen.htm",
+      "accn": "0000318154-26-000010"
+    },
+    {
+      "agreementId": "agr:874d2970e54296dc773a20",
+      "ticker": "AMGN",
+      "category": "Collaboration Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000126/ex-10247amendmentno10tothe.htm",
+      "accn": "0000318154-26-000126"
+    },
+    {
+      "agreementId": "agr:9a031dfafc846343561a1b",
+      "ticker": "AMGN",
+      "category": "Employment Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000010/exhibit102-formofgrantofst.htm",
+      "accn": "0000318154-26-000010"
+    },
+    {
+      "agreementId": "agr:26ad8b260357f4dd51c7a4",
+      "ticker": "AMGN",
+      "category": "Collaboration Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815425000056/ex10226-amendmentno9tothea.htm",
+      "accn": "0000318154-25-000056"
+    },
+    {
+      "agreementId": "agr:05c7c2da2fc4e14490bf47",
+      "ticker": "ARWR",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000057/exhibit103madrigallicensea.htm",
+      "accn": "0000879407-26-000057"
+    },
+    {
+      "agreementId": "agr:233bc5b43e99f97829807b",
+      "ticker": "DNLI",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000064/exhibit102denali_royaltyph.htm",
+      "accn": "0001714899-26-000064"
+    },
+    {
+      "agreementId": "agr:81aae6ad72250ccdbc0292",
+      "ticker": "BNTX",
+      "category": "Collaboration Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1776985/000177698524000027/exhibit454autoluslicensean.htm",
+      "accn": "0001776985-24-000027"
+    },
+    {
+      "agreementId": "agr:0545a7d11f6ab46a0dd5b6",
+      "ticker": "ARWR",
+      "category": "Collaboration Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000029/projectauckland-licensecol.htm",
+      "accn": "0000879407-25-000029"
+    },
+    {
+      "agreementId": "agr:2584e29aa2bfda95f6cabb",
+      "ticker": "ONC",
+      "category": "Royalty Purchase Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1651308/000162828025049824/exhibit101-beonexrpxroyalt.htm",
+      "accn": "0001628280-25-049824"
+    },
+    {
+      "agreementId": "agr:49afa988ceeae4eab1d470",
+      "ticker": "GILD",
+      "category": "Employment Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209525000032/gildq22025ex10202025non-ee.htm",
+      "accn": "0000882095-25-000032"
+    },
+    {
+      "agreementId": "agr:d7a39c2e088e4d27ebf0e2",
+      "ticker": "JAZZ",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1232524/000123252425000063/jazzq22025ex101b.htm",
+      "accn": "0001232524-25-000063"
+    },
+    {
+      "agreementId": "agr:182598766ffae6748d4b55",
+      "ticker": "JAZZ",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1232524/000123252425000063/jazzq22025ex101a.htm",
+      "accn": "0001232524-25-000063"
+    },
+    {
+      "agreementId": "agr:a1191123891c7c6ea0f36a",
+      "ticker": "REGN",
+      "category": "Collaboration Agreement",
+      "stage": "ECONOMIC_TERMS_VERIFIED",
+      "drug": "DUPIXENT, DUPILUMAB",
+      "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-ex_104x09302026x10xq.htm",
+      "accn": "0000872589-26-000034"
+    },
+    {
+      "agreementId": "agr:b7578bb34f5666eb85762d",
+      "ticker": "AGIO",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1439222/000119312524147583/d717537d8k.htm",
+      "accn": "0001193125-24-147583"
+    },
+    {
+      "agreementId": "agr:3826f99b4140dc1b2977c5",
+      "ticker": "AGIO",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1439222/000119312522270979/d409394d8k.htm",
+      "accn": "0001193125-22-270979"
+    },
+    {
+      "agreementId": "agr:6e21d3605851546c049d23",
+      "ticker": "ABBV",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1551152/000110465923037749/tm2310687d1_8k.htm",
+      "accn": "0001104659-23-037749"
+    },
+    {
+      "agreementId": "agr:4b341512a6eb1849df2d63",
+      "ticker": "ALKS",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526047682/d43532d8k.htm",
+      "accn": "0001193125-26-047682"
+    },
+    {
+      "agreementId": "agr:139a29cfb45f69ad08865d",
+      "ticker": "ALKS",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": "LYBALVI",
+      "url": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "accn": "0001193125-26-456888"
+    },
+    {
+      "agreementId": "agr:fe98c907423069cc6655e9",
+      "ticker": "ALKS",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526345901/alks-20260812.htm",
+      "accn": "0001193125-26-345901"
+    },
+    {
+      "agreementId": "agr:8a42f361b005f1e51b5f11",
+      "ticker": "ALKS",
+      "category": "Amendment",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1520262/000119312525286909/d858713d8k.htm",
+      "accn": "0001193125-25-286909"
+    },
+    {
+      "agreementId": "agr:159986c9e883eda69aa14a",
+      "ticker": "ALNY",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1178670/000119312525202366/d949176d8k.htm",
+      "accn": "0001193125-25-202366"
+    },
+    {
+      "agreementId": "agr:b2d73bc48ee3146e2f9f07",
+      "ticker": "ALNY",
+      "category": "Co-development Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "accn": "0001193125-23-194715"
+    },
+    {
+      "agreementId": "agr:cabb3c164c79667005582a",
+      "ticker": "ALNY",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1178670/000119312525230201/d19737d8k.htm",
+      "accn": "0001193125-25-230201"
+    },
+    {
+      "agreementId": "agr:c1481ef3335d66263c04cc",
+      "ticker": "ALNY",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1178670/000119312522246487/d386201d8k.htm",
+      "accn": "0001193125-22-246487"
+    },
+    {
+      "agreementId": "agr:6734bfbedc49bd0b87faae",
+      "ticker": "AMGN",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/318154/000119312526059490/d106293d8k.htm",
+      "accn": "0001193125-26-059490"
+    },
+    {
+      "agreementId": "agr:303daa98030dd65107550f",
+      "ticker": "ALKS",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1520262/000119312525245852/d946576d8k.htm",
+      "accn": "0001193125-25-245852"
+    },
+    {
+      "agreementId": "agr:48a3f3303c3ceb96f10fd6",
+      "ticker": "AMGN",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/318154/000119312523066144/d466407d8k.htm",
+      "accn": "0001193125-23-066144"
+    },
+    {
+      "agreementId": "agr:3214ddd8d9a12ab64368b0",
+      "ticker": "AMGN",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/318154/000119312523058235/d448346d8k.htm",
+      "accn": "0001193125-23-058235"
+    },
+    {
+      "agreementId": "agr:7d952fda67ddc8e0573d5c",
+      "ticker": "AMGN",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/318154/000119312523040753/d424593d8k.htm",
+      "accn": "0001193125-23-040753"
+    },
+    {
+      "agreementId": "agr:74be46c09041b4dee9bd05",
+      "ticker": "ARWR",
+      "category": "Asset Purchase Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000086/arwr-20261214.htm",
+      "accn": "0000879407-26-000086"
+    },
+    {
+      "agreementId": "agr:39824fefe108118cf5be49",
+      "ticker": "AMGN",
+      "category": "Collaboration Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/318154/000119312526504465/amgn-20261219.htm",
+      "accn": "0001193125-26-504465"
+    },
+    {
+      "agreementId": "agr:8ea00821d743039bf03271",
+      "ticker": "ARWR",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000063/arwr-20261104.htm",
+      "accn": "0000879407-26-000063"
+    },
+    {
+      "agreementId": "agr:25abe533a73247046715ec",
+      "ticker": "ARWR",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/879407/000119312526010582/d19865d8k.htm",
+      "accn": "0001193125-26-010582"
+    },
+    {
+      "agreementId": "agr:6cc9ba1fa868ebd559f976",
+      "ticker": "ARWR",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/879407/000119312526007971/d94918d8k.htm",
+      "accn": "0001193125-26-007971"
+    },
+    {
+      "agreementId": "agr:d6e418b69ecc4919eb741a",
+      "ticker": "ARWR",
+      "category": "Collaboration Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "accn": "0000879407-25-000004"
+    },
+    {
+      "agreementId": "agr:5a311199c759f13e13531c",
+      "ticker": "AXSM",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1579428/000095017024110957/axsm-20240930.htm",
+      "accn": "0000950170-24-110957"
+    },
+    {
+      "agreementId": "agr:c9821ffb0a4d8fdc8fc71e",
+      "ticker": "AXSM",
+      "category": "License Agreement",
+      "stage": "RIGHTS_VERIFIED",
+      "drug": "SUNOSI",
+      "url": "https://www.sec.gov/Archives/edgar/data/1579428/000095017023003568/axsm-20230221.htm",
+      "accn": "0000950170-23-003568"
+    },
+    {
+      "agreementId": "agr:c08cd979da51f03eac6659",
+      "ticker": "AXSM",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1579428/000095017025069785/axsm-20250508.htm",
+      "accn": "0000950170-25-069785"
+    },
+    {
+      "agreementId": "agr:96a291732516d9e1efe06f",
+      "ticker": "BIIB",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/875045/000119312526134889/d14986d8k.htm",
+      "accn": "0001193125-26-134889"
+    },
+    {
+      "agreementId": "agr:3f2b1d4450e6fe6fe3bf27",
+      "ticker": "BIIB",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/875045/000119312526222908/d109852d8k.htm",
+      "accn": "0001193125-26-222908"
+    },
+    {
+      "agreementId": "agr:d483c214592d91b9615dc6",
+      "ticker": "AXSM",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1579428/000095017023000427/axsm-20230109.htm",
+      "accn": "0000950170-23-000427"
+    },
+    {
+      "agreementId": "agr:891608308992601193ca76",
+      "ticker": "BIIB",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/875045/000119312524200660/d867868d8k.htm",
+      "accn": "0001193125-24-200660"
+    },
+    {
+      "agreementId": "agr:3c1a42d3c856071a92aa50",
+      "ticker": "AXSM",
+      "category": "Asset Purchase Agreement",
+      "stage": "RIGHTS_VERIFIED",
+      "drug": "SUNOSI",
+      "url": "https://www.sec.gov/Archives/edgar/data/1579428/000095017022004722/axsm-20220325.htm",
+      "accn": "0000950170-22-004722"
+    },
+    {
+      "agreementId": "agr:bb04c6b15504dccd93d80f",
+      "ticker": "BIIB",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/875045/000119312523227692/d540978d8k.htm",
+      "accn": "0001193125-23-227692"
+    },
+    {
+      "agreementId": "agr:b9caac115fa24099ed2099",
+      "ticker": "BIIB",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/875045/000119312523198542/d454539d8k.htm",
+      "accn": "0001193125-23-198542"
+    },
+    {
+      "agreementId": "agr:95b3ff31937cceb4028372",
+      "ticker": "BMRN",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1048477/000162828026063981/bmrn-20260924.htm",
+      "accn": "0001628280-26-063981"
+    },
+    {
+      "agreementId": "agr:18056a87653d95d02faded",
+      "ticker": "BMRN",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1048477/000119312526179243/d113922d8k.htm",
+      "accn": "0001193125-26-179243"
+    },
+    {
+      "agreementId": "agr:62700c8c565e2ca782855b",
+      "ticker": "BMRN",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1048477/000119312526354780/d172628d8k.htm",
+      "accn": "0001193125-26-354780"
+    },
+    {
+      "agreementId": "agr:fc98e0affb14514aa58f28",
+      "ticker": "BMY",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/14272/000114036122007493/ny20002727x6_8k.htm",
+      "accn": "0001140361-22-007493"
+    },
+    {
+      "agreementId": "agr:a58af5df60ac69ee8e3abf",
+      "ticker": "BMY",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/14272/000114036122006206/ny20002727x5_8k.htm",
+      "accn": "0001140361-22-006206"
+    },
+    {
+      "agreementId": "agr:a6340ac5de52b9934b11b0",
+      "ticker": "BMRN",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1048477/000119312526048736/d63881d8k.htm",
+      "accn": "0001193125-26-048736"
+    },
+    {
+      "agreementId": "agr:5975b84214350e57614a03",
+      "ticker": "CGEM",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1789972/000095017024044593/cgem-20240415.htm",
+      "accn": "0000950170-24-044593"
+    },
+    {
+      "agreementId": "agr:64457abd57fa575c63b55c",
+      "ticker": "BMRN",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1048477/000119312526375275/d110137d8k.htm",
+      "accn": "0001193125-26-375275"
+    },
+    {
+      "agreementId": "agr:a2eed60881ff6c2dfe842a",
+      "ticker": "CGEM",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1789972/000095017025081601/cgem-20250604.htm",
+      "accn": "0000950170-25-081601"
+    },
+    {
+      "agreementId": "agr:7c27f9c4bce44ce67a081c",
+      "ticker": "CGEM",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1789972/000119312522267965/d390289d8k.htm",
+      "accn": "0001193125-22-267965"
+    },
+    {
+      "agreementId": "agr:055d2f452a73be338c27a8",
+      "ticker": "CGEM",
+      "category": "Co-development Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1789972/000119312522182838/d278047d8k.htm",
+      "accn": "0001193125-22-182838"
+    },
+    {
+      "agreementId": "agr:7aa076ae322460bc924d97",
+      "ticker": "CGEM",
+      "category": "Collaboration Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1789972/000119312523036285/d436936d8k.htm",
+      "accn": "0001193125-23-036285"
+    },
+    {
+      "agreementId": "agr:c1e46ad37548cb302c458e",
+      "ticker": "CRSP",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1674416/000095017025074428/crsp-20250519.htm",
+      "accn": "0000950170-25-074428"
+    },
+    {
+      "agreementId": "agr:38cf21596277a0e3327ca6",
+      "ticker": "CRSP",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1674416/000119312524033973/d788919d8k.htm",
+      "accn": "0001193125-24-033973"
+    },
+    {
+      "agreementId": "agr:1d3cec6b75fd6c13cc5bd5",
+      "ticker": "CRSP",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1674416/000095017023009861/crsp-20230323.htm",
+      "accn": "0000950170-23-009861"
+    },
+    {
+      "agreementId": "agr:9dcfe2f6d42843e142fb24",
+      "ticker": "CRSP",
+      "category": "Co-development Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1674416/000095017023069892/crsp-20231212.htm",
+      "accn": "0000950170-23-069892"
+    },
+    {
+      "agreementId": "agr:9925d74321fe05c4bba9c7",
+      "ticker": "CRSP",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1674416/000119312526108333/crsp-20260316.htm",
+      "accn": "0001193125-26-108333"
+    },
+    {
+      "agreementId": "agr:2d026e19581d9c3a8daaff",
+      "ticker": "DNLI",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1714899/000162828025056363/dnli-20251209.htm",
+      "accn": "0001628280-25-056363"
+    },
+    {
+      "agreementId": "agr:e3e6a99c22844429d5fa78",
+      "ticker": "DNLI",
+      "category": "Asset Purchase Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "accn": "0001714899-26-000081"
+    },
+    {
+      "agreementId": "agr:ddd67a0b5638a5276fc846",
+      "ticker": "DNLI",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1714899/000171489925000208/dnli-20251204.htm",
+      "accn": "0001714899-25-000208"
+    },
+    {
+      "agreementId": "agr:b011daf8f3669166558b4e",
+      "ticker": "FDMT",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1650648/000119312526286880/d146057d8k.htm",
+      "accn": "0001193125-26-286880"
+    },
+    {
+      "agreementId": "agr:d5312da48393846a846464",
+      "ticker": "DNLI",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1714899/000171489925000067/dnli-20250227.htm",
+      "accn": "0001714899-25-000067"
+    },
+    {
+      "agreementId": "agr:7d67e9635ea220c102d6be",
+      "ticker": "DNLI",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1714899/000171489925000128/dnli-20250603.htm",
+      "accn": "0001714899-25-000128"
+    },
+    {
+      "agreementId": "agr:5555eaf2dbd8440c0f2617",
+      "ticker": "FDMT",
+      "category": "Collaboration Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1650648/000119312525259302/d41653d8k.htm",
+      "accn": "0001193125-25-259302"
+    },
+    {
+      "agreementId": "agr:c840007117698fa83f0dab",
+      "ticker": "FDMT",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1650648/000119312524157521/d835355d8k.htm",
+      "accn": "0001193125-24-157521"
+    },
+    {
+      "agreementId": "agr:d39766255930395b6b6727",
+      "ticker": "FDMT",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1650648/000119312523184867/d466246d8k.htm",
+      "accn": "0001193125-23-184867"
+    },
+    {
+      "agreementId": "agr:96ffabc88deec5e4b5fb23",
+      "ticker": "GILD",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/882095/000110465924121025/tm2426602d4_8k.htm",
+      "accn": "0001104659-24-121025"
+    },
+    {
+      "agreementId": "agr:0d45a5df3c6b8434809c01",
+      "ticker": "GILD",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/882095/000110465926064518/tm2615045d1_8k.htm",
+      "accn": "0001104659-26-064518"
+    },
+    {
+      "agreementId": "agr:3d9d656eebcaa851450a43",
+      "ticker": "GILD",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/882095/000095010324002027/dp206638_8k.htm",
+      "accn": "0000950103-24-002027"
+    },
+    {
+      "agreementId": "agr:cbcd6f880caa577c56922a",
+      "ticker": "GILD",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/882095/000110465923100638/tm2324696d5_8k.htm",
+      "accn": "0001104659-23-100638"
+    },
+    {
+      "agreementId": "agr:7883dbd87aa6aab1903ff1",
+      "ticker": "IBRX",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1326110/000119312526483057/d194503d8k.htm",
+      "accn": "0001193125-26-483057"
+    },
+    {
+      "agreementId": "agr:cf14b5b199b36fc096cfa2",
+      "ticker": "GILD",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/882095/000110465926018314/tm267044d1_8k.htm",
+      "accn": "0001104659-26-018314"
+    },
+    {
+      "agreementId": "agr:edb5f10395b67322d099a1",
+      "ticker": "IBRX",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1326110/000119312526470955/d286740d8k.htm",
+      "accn": "0001193125-26-470955"
+    },
+    {
+      "agreementId": "agr:28fb40fc7c56d3ec32fb8c",
+      "ticker": "IBRX",
+      "category": "Supply Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1326110/000119312526229153/d75270d8k.htm",
+      "accn": "0001193125-26-229153"
+    },
+    {
+      "agreementId": "agr:d4f5b79bf6f885a8fc11cd",
+      "ticker": "IBRX",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1326110/000132611026000014/ibrx-20260123.htm",
+      "accn": "0001326110-26-000014"
+    },
+    {
+      "agreementId": "agr:066b5eb53231bcd0a503e9",
+      "ticker": "IDYA",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1676725/000119312525193238/d800731d8k.htm",
+      "accn": "0001193125-25-193238"
+    },
+    {
+      "agreementId": "agr:3c100611dbcb1f7fc1c8b2",
+      "ticker": "IDYA",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "accn": "0001193125-24-286169"
+    },
+    {
+      "agreementId": "agr:97b77de5f63ccc444c5b85",
+      "ticker": "IBRX",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1326110/000119312526133363/d139829d8k.htm",
+      "accn": "0001193125-26-133363"
+    },
+    {
+      "agreementId": "agr:908cff15de5a0b2df168e4",
+      "ticker": "IDYA",
+      "category": "Supply Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1676725/000095017024029619/idya-20240308.htm",
+      "accn": "0000950170-24-029619"
+    },
+    {
+      "agreementId": "agr:db8b15c6ff1cba8aa12cac",
+      "ticker": "IDYA",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1676725/000095017024088200/idya-20240730.htm",
+      "accn": "0000950170-24-088200"
+    },
+    {
+      "agreementId": "agr:0414b675f19680d5368657",
+      "ticker": "IDYA",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524011346/d581989d8k.htm",
+      "accn": "0001193125-24-011346"
+    },
+    {
+      "agreementId": "agr:9984797a70ba8a6c06259c",
+      "ticker": "INSM",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1104506/000114036124044703/ef20037942_8k.htm",
+      "accn": "0001140361-24-044703"
+    },
+    {
+      "agreementId": "agr:5e96909fbbef27ff3d9d6a",
+      "ticker": "INSM",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1104506/000114036124008937/ef20022087_8k.htm",
+      "accn": "0001140361-24-008937"
+    },
+    {
+      "agreementId": "agr:6c3ee797c38b0a4e8c8af6",
+      "ticker": "INSM",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1104506/000114036122037727/ny20005570x2_8k.htm",
+      "accn": "0001140361-22-037727"
+    },
+    {
+      "agreementId": "agr:472d08c301506511a21fd4",
+      "ticker": "IONS",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/874015/000119312525284609/d31230d8k.htm",
+      "accn": "0001193125-25-284609"
+    },
+    {
+      "agreementId": "agr:0390ff05f1a3432e14457c",
+      "ticker": "IONS",
+      "category": "Collaboration Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/874015/000114036126049478/ef20088499_8k.htm",
+      "accn": "0001140361-26-049478"
+    },
+    {
+      "agreementId": "agr:55a104e40a6ee61648d2c0",
+      "ticker": "INSM",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1104506/000114036126045364/ef20086426_8-k.htm",
+      "accn": "0001140361-26-045364"
+    },
+    {
+      "agreementId": "agr:0a8ab5cbb4d0fc04b00b90",
+      "ticker": "IONS",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/874015/000114036124030447/ef20031301_8k.htm",
+      "accn": "0001140361-24-030447"
+    },
+    {
+      "agreementId": "agr:cf19ded3d4d8556bd0c6d4",
+      "ticker": "IOVA",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1425205/000110465925081953/tm2524060d1_8k.htm",
+      "accn": "0001104659-25-081953"
+    },
+    {
+      "agreementId": "agr:f71a7a178e4d1ed9fdd435",
+      "ticker": "IONS",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/874015/000114036125008178/ef20045255_8k.htm",
+      "accn": "0001140361-25-008178"
+    },
+    {
+      "agreementId": "agr:f1f1820c3c10093afa9593",
+      "ticker": "IONS",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/874015/000114036124010288/ef20022767_8k.htm",
+      "accn": "0001140361-24-010288"
+    },
+    {
+      "agreementId": "agr:e3af5a246ab62398123f21",
+      "ticker": "IOVA",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1425205/000110465924121612/tm2429156d1_8k.htm",
+      "accn": "0001104659-24-121612"
+    },
+    {
+      "agreementId": "agr:31b7bd65ac88132413da38",
+      "ticker": "IOVA",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1425205/000110465924025617/tm246746d1_8k.htm",
+      "accn": "0001104659-24-025617"
+    },
+    {
+      "agreementId": "agr:2b33cfcaf725df0f8eb393",
+      "ticker": "IOVA",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1425205/000110465923080013/tm2320915d5_8k.htm",
+      "accn": "0001104659-23-080013"
+    },
+    {
+      "agreementId": "agr:3d9087262a706babd8e38a",
+      "ticker": "JAZZ",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1232524/000119312526399425/d163027d8k.htm",
+      "accn": "0001193125-26-399425"
+    },
+    {
+      "agreementId": "agr:910392c8afe1366559a55c",
+      "ticker": "JAZZ",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1232524/000119312526377073/d127542d8k.htm",
+      "accn": "0001193125-26-377073"
+    },
+    {
+      "agreementId": "agr:b0e6635d7a29273e04cb81",
+      "ticker": "IOVA",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1425205/000110465923072308/tm2318914d1_8k.htm",
+      "accn": "0001104659-23-072308"
+    },
+    {
+      "agreementId": "agr:afdb41e0085284eb83a7a2",
+      "ticker": "JAZZ",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1232524/000119312526342667/d151973d8k.htm",
+      "accn": "0001193125-26-342667"
+    },
+    {
+      "agreementId": "agr:256a5abefebc0276d94a76",
+      "ticker": "JAZZ",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1232524/000119312525075871/d901769d8k.htm",
+      "accn": "0001193125-25-075871"
+    },
+    {
+      "agreementId": "agr:4d733c6772cd3c4495cd35",
+      "ticker": "JAZZ",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1232524/000119312525046226/d927269d8k.htm",
+      "accn": "0001193125-25-046226"
+    },
+    {
+      "agreementId": "agr:2af18273c3ea77f3c61cc3",
+      "ticker": "JNJ",
+      "category": "Employment Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/200406/000119312523138287/d301195d8k.htm",
+      "accn": "0001193125-23-138287"
+    },
+    {
+      "agreementId": "agr:3f7d4747509dacb6c6607d",
+      "ticker": "JNJ",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/200406/000119312522274491/d395813d8k.htm",
+      "accn": "0001193125-22-274491"
+    },
+    {
+      "agreementId": "agr:6bbda05ab9f6d62f6d1203",
+      "ticker": "JNJ",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/200406/000119312522311072/d428734d8k.htm",
+      "accn": "0001193125-22-311072"
+    },
+    {
+      "agreementId": "agr:f9f9bdd980ab2f7385c06f",
+      "ticker": "KRYS",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1711279/000171127923000039/krys-20230522.htm",
+      "accn": "0001711279-23-000039"
+    },
+    {
+      "agreementId": "agr:6705da852de8934166a819",
+      "ticker": "KRYS",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1711279/000119312523137744/d431837d8k.htm",
+      "accn": "0001193125-23-137744"
+    },
+    {
+      "agreementId": "agr:56c1ae909cad2df3098952",
+      "ticker": "KURA",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1422143/000119312525006197/d875953d8k.htm",
+      "accn": "0001193125-25-006197"
+    },
+    {
+      "agreementId": "agr:81f24c1b30da7edc73fe80",
+      "ticker": "KURA",
+      "category": "Collaboration Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1422143/000119312524262641/d902118d8k.htm",
+      "accn": "0001193125-24-262641"
+    },
+    {
+      "agreementId": "agr:3109951d279f7dfc7ffda2",
+      "ticker": "KURA",
+      "category": "Collaboration Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1422143/000119312525153393/d911089d8k.htm",
+      "accn": "0001193125-25-153393"
+    },
+    {
+      "agreementId": "agr:8433774d24a7ff8f5519b6",
+      "ticker": "KURA",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1422143/000119312524016715/d642740d8k.htm",
+      "accn": "0001193125-24-016715"
+    },
+    {
+      "agreementId": "agr:89c528f40df8af1363242b",
+      "ticker": "KURA",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1422143/000119312523227632/d541151d8k.htm",
+      "accn": "0001193125-23-227632"
+    },
+    {
+      "agreementId": "agr:859330c2d8fc01eb57768e",
+      "ticker": "MDGL",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1157601/000119312524133196/d815387d8k.htm",
+      "accn": "0001193125-24-133196"
+    },
+    {
+      "agreementId": "agr:545e4049c6e8ecdb08fc92",
+      "ticker": "MDGL",
+      "category": "Commercialization Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1157601/000110465926008698/tm264540d1_8k.htm",
+      "accn": "0001104659-26-008698"
+    },
+    {
+      "agreementId": "agr:0328269269a970006d66ce",
+      "ticker": "MDGL",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1157601/000162828025035506/mdgl-20250717.htm",
+      "accn": "0001628280-25-035506"
+    },
+    {
+      "agreementId": "agr:7aac55fb627cbdcbdd7a40",
+      "ticker": "MIRM",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1759425/000119312526228902/d113366d8k.htm",
+      "accn": "0001193125-26-228902"
+    },
+    {
+      "agreementId": "agr:bba8257f7889acd402e48a",
+      "ticker": "MIRM",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1759425/000119312525325825/d53644d8k.htm",
+      "accn": "0001193125-25-325825"
+    },
+    {
+      "agreementId": "agr:738050781918b6bad00362",
+      "ticker": "MDGL",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1157601/000119312524072706/d774533d8k.htm",
+      "accn": "0001193125-24-072706"
+    },
+    {
+      "agreementId": "agr:a5a293f4357126f944cd20",
+      "ticker": "MIRM",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1759425/000119312525310611/d46722d8k.htm",
+      "accn": "0001193125-25-310611"
+    },
+    {
+      "agreementId": "agr:48d17e993b070190ac1042",
+      "ticker": "MIRM",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1759425/000119312523103622/d487416d8k.htm",
+      "accn": "0001193125-23-103622"
+    },
+    {
+      "agreementId": "agr:b5145ee93bed620f37e11c",
+      "ticker": "MIRM",
+      "category": "Asset Purchase Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1759425/000119312523187712/d462385d8k.htm",
+      "accn": "0001193125-23-187712"
+    },
+    {
+      "agreementId": "agr:d81759e341132c00701efb",
+      "ticker": "MRNA",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000208/mrna-20261109.htm",
+      "accn": "0001682852-26-000208"
+    },
+    {
+      "agreementId": "agr:44dae67deac1505f6c9183",
+      "ticker": "MRNA",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000047/mrna-20260303.htm",
+      "accn": "0001682852-26-000047"
+    },
+    {
+      "agreementId": "agr:8753cff52fa0994dbcd9ac",
+      "ticker": "MDGL",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1157601/000119312523249192/d485845d8k.htm",
+      "accn": "0001193125-23-249192"
+    },
+    {
+      "agreementId": "agr:ae3e54ffc6eb74c0b7eb38",
+      "ticker": "MRNA",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1682852/000162828025053816/mrna-20251119.htm",
+      "accn": "0001628280-25-053816"
+    },
+    {
+      "agreementId": "agr:6d84cb9c5c5f43bae69d67",
+      "ticker": "MRNA",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1682852/000119312526378505/d108896d8k.htm",
+      "accn": "0001193125-26-378505"
+    },
+    {
+      "agreementId": "agr:bdee0f09862358d262e7fa",
+      "ticker": "NBIX",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/914475/000119312526142904/d110123d8k.htm",
+      "accn": "0001193125-26-142904"
+    },
+    {
+      "agreementId": "agr:98bcffc780f2b7d94188e1",
+      "ticker": "NBIX",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/914475/000119312526228013/d94926d8k.htm",
+      "accn": "0001193125-26-228013"
+    },
+    {
+      "agreementId": "agr:3ee61119c8a42e3f24e43c",
+      "ticker": "NBIX",
+      "category": "Collaboration Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/914475/000091447523000003/nbix-20230108.htm",
+      "accn": "0000914475-23-000003"
+    },
+    {
+      "agreementId": "agr:bfcc557ba35a43a01da4b6",
+      "ticker": "NUVB",
+      "category": "Collaboration Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1811063/000119312526009826/d947742d8k.htm",
+      "accn": "0001193125-26-009826"
+    },
+    {
+      "agreementId": "agr:f24967df7e97fddadcce21",
+      "ticker": "NBIX",
+      "category": "License Agreement",
+      "stage": "RIGHTS_VERIFIED",
+      "drug": "NBI-1065845, NBI-1065846",
+      "url": "https://www.sec.gov/Archives/edgar/data/914475/000091447525000006/nbix-20250124.htm",
+      "accn": "0000914475-25-000006"
+    },
+    {
+      "agreementId": "agr:4a0d1a5ba4a2199ef7c4f5",
+      "ticker": "NUVB",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1811063/000119312526290823/d81296d8k.htm",
+      "accn": "0001193125-26-290823"
+    },
+    {
+      "agreementId": "agr:b45a0c50ec50e77c33a00b",
+      "ticker": "ONC",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130825000148/bgne-20251113.htm",
+      "accn": "0001651308-25-000148"
+    },
+    {
+      "agreementId": "agr:230f637acfa7ebe5d52641",
+      "ticker": "NUVB",
+      "category": "Supply Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1811063/000119312525047165/d876513d8k.htm",
+      "accn": "0001193125-25-047165"
+    },
+    {
+      "agreementId": "agr:0b7c4f8aa1f73e85d8e365",
+      "ticker": "NUVB",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1811063/000119312525045568/d918004d8k.htm",
+      "accn": "0001193125-25-045568"
+    },
+    {
+      "agreementId": "agr:fe3a4400012a75448198e1",
+      "ticker": "ONC",
+      "category": "Royalty Purchase Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1651308/000162828025041082/bgne-20250825.htm",
+      "accn": "0001628280-25-041082"
+    },
+    {
+      "agreementId": "agr:aa7dc500e141d27020673a",
+      "ticker": "ONC",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130823000125/bgne-20230801.htm",
+      "accn": "0001651308-23-000125"
+    },
+    {
+      "agreementId": "agr:d6205586a8b89e4698914e",
+      "ticker": "ONC",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130824000164/bgne-20241209.htm",
+      "accn": "0001651308-24-000164"
+    },
+    {
+      "agreementId": "agr:42815cb4f0f7298034f999",
+      "ticker": "NUVB",
+      "category": "Supply Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1811063/000119312525062031/d908716d8k.htm",
+      "accn": "0001193125-25-062031"
+    },
+    {
+      "agreementId": "agr:8ee5cbf9e59dc2f1752a0d",
+      "ticker": "ONC",
+      "category": "Amendment",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130823000025/bgne-20230130.htm",
+      "accn": "0001651308-23-000025"
+    },
+    {
+      "agreementId": "agr:e7b1f9fbe17bc7d2232a54",
+      "ticker": "PFE",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000119312523068538/d408093d8k.htm",
+      "accn": "0001193125-23-068538"
+    },
+    {
+      "agreementId": "agr:4c46ee9d5c03bad4e635d9",
+      "ticker": "RARE",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526416251/rare-20261006.htm",
+      "accn": "0001193125-26-416251"
+    },
+    {
+      "agreementId": "agr:393ceefbcb0a30af263853",
+      "ticker": "RARE",
+      "category": "Asset Purchase Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526421079/rare-20261008.htm",
+      "accn": "0001193125-26-421079"
+    },
+    {
+      "agreementId": "agr:ced772faa9c19836888e7c",
+      "ticker": "PRAX",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1689548/000110465923124348/tm2332391d1_8k.htm",
+      "accn": "0001104659-23-124348"
+    },
+    {
+      "agreementId": "agr:b73ff63ada6bc5f501a6fc",
+      "ticker": "RCUS",
+      "category": "Amendment",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "accn": "0001724521-25-000122"
+    },
+    {
+      "agreementId": "agr:0a614971fe151efecb7be8",
+      "ticker": "RCUS",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1724521/000172452124000144/rcus-20240827.htm",
+      "accn": "0001724521-24-000144"
+    },
+    {
+      "agreementId": "agr:4f3d5f5f9aa8418a453a3c",
+      "ticker": "RCUS",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1724521/000172452124000034/rcus-20240129.htm",
+      "accn": "0001724521-24-000034"
+    },
+    {
+      "agreementId": "agr:d1684df4b20aa6fe9f00cd",
+      "ticker": "RARE",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312524162003/d785247d8k.htm",
+      "accn": "0001193125-24-162003"
+    },
+    {
+      "agreementId": "agr:3cab428bc2ff9dc3e5bd25",
+      "ticker": "RARE",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312523260305/d524225d8k.htm",
+      "accn": "0001193125-23-260305"
+    },
+    {
+      "agreementId": "agr:0bfc3afa8bd791bfd1e898",
+      "ticker": "RARE",
+      "category": "Royalty Purchase Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312525264707/rare-20251103.htm",
+      "accn": "0001193125-25-264707"
+    },
+    {
+      "agreementId": "agr:4fda4c7b5ea6a9cbe0bed8",
+      "ticker": "RCUS",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1724521/000095017023030273/rcus-20230627.htm",
+      "accn": "0000950170-23-030273"
+    },
+    {
+      "agreementId": "agr:7c35df25654d6d15354021",
+      "ticker": "REGN",
+      "category": "Co-development Agreement",
+      "stage": "RIGHTS_VERIFIED",
+      "drug": "DUPIXENT, DUPILUMAB",
+      "url": "https://www.sec.gov/Archives/edgar/data/872589/000110465926113895/tm2627077d1_8k.htm",
+      "accn": "0001104659-26-113895"
+    },
+    {
+      "agreementId": "agr:27d937ae451dc1f7438412",
+      "ticker": "REGN",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/872589/000110465923038299/tm2310647d1_8k.htm",
+      "accn": "0001104659-23-038299"
+    },
+    {
+      "agreementId": "agr:26d6605c9843801447c646",
+      "ticker": "REGN",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/872589/000110465922128613/tm2233051d1_8k.htm",
+      "accn": "0001104659-22-128613"
+    },
+    {
+      "agreementId": "agr:b3f03772004ee964400a19",
+      "ticker": "RCUS",
+      "category": "Co-development Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1724521/000095017023021988/rcus-20230515.htm",
+      "accn": "0000950170-23-021988"
+    },
+    {
+      "agreementId": "agr:38e33e2c8db502a8672d6a",
+      "ticker": "REGN",
+      "category": "Collaboration Agreement",
+      "stage": "RIGHTS_VERIFIED",
+      "drug": "LIBTAYO",
+      "url": "https://www.sec.gov/Archives/edgar/data/872589/000110465922067375/tm2217255d1_8k.htm",
+      "accn": "0001104659-22-067375"
+    },
+    {
+      "agreementId": "agr:ddd9a5a71a8c703f7af92a",
+      "ticker": "REGN",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/872589/000110465922031232/tm222431d2_8k.htm",
+      "accn": "0001104659-22-031232"
+    },
+    {
+      "agreementId": "agr:9338e1aece82356cb06fa4",
+      "ticker": "RVMD",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1628171/000119312526377362/rvmd-20260827.htm",
+      "accn": "0001193125-26-377362"
+    },
+    {
+      "agreementId": "agr:3898574f054581c907e373",
+      "ticker": "RVMD",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1628171/000119312526161800/d19920d8k.htm",
+      "accn": "0001193125-26-161800"
+    },
+    {
+      "agreementId": "agr:5df074025679a98653eb84",
+      "ticker": "RVMD",
+      "category": "Royalty Purchase Agreement",
+      "stage": "RIGHTS_VERIFIED",
+      "drug": "DARAXONRASIB",
+      "url": "https://www.sec.gov/Archives/edgar/data/1628171/000119312525145242/d838043d8k.htm",
+      "accn": "0001193125-25-145242"
+    },
+    {
+      "agreementId": "agr:0c88b02497a20341f4e05f",
+      "ticker": "RVMD",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1628171/000119312523199907/d534121d8k.htm",
+      "accn": "0001193125-23-199907"
+    },
+    {
+      "agreementId": "agr:a73ec03dd5f293b91fc940",
+      "ticker": "SMMT",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1599298/000119312526314214/d143170d8k.htm",
+      "accn": "0001193125-26-314214"
+    },
+    {
+      "agreementId": "agr:d32b051d39bc84307bf5c9",
+      "ticker": "SMMT",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1599298/000119312526405776/d178892d8k.htm",
+      "accn": "0001193125-26-405776"
+    },
+    {
+      "agreementId": "agr:9b2e0b1406558a2fa9bd02",
+      "ticker": "SMMT",
+      "category": "Employment Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1599298/000119312525245790/d274712d8k.htm",
+      "accn": "0001193125-25-245790"
+    },
+    {
+      "agreementId": "agr:e7b61d274e08e151e39ff0",
+      "ticker": "SMMT",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1599298/000119312525178022/d56029d8k.htm",
+      "accn": "0001193125-25-178022"
+    },
+    {
+      "agreementId": "agr:3833f8c540c79e95a42b0f",
+      "ticker": "SMMT",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1599298/000159929825000120/smmt-20250616.htm",
+      "accn": "0001599298-25-000120"
+    },
+    {
+      "agreementId": "agr:900f884adf47a425c38a28",
+      "ticker": "SRPT",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/873303/000119312525326969/d32354d8k.htm",
+      "accn": "0001193125-25-326969"
+    },
+    {
+      "agreementId": "agr:610d5859e70e15a223ea4c",
+      "ticker": "SRPT",
+      "category": "Collaboration Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/873303/000119312524265627/d856104d8k.htm",
+      "accn": "0001193125-24-265627"
+    },
+    {
+      "agreementId": "agr:409716cfd2886f31b043e5",
+      "ticker": "SRPT",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/873303/000119312526399416/srpt-20260923.htm",
+      "accn": "0001193125-26-399416"
+    },
+    {
+      "agreementId": "agr:abed390dd6a11d3d44d7d4",
+      "ticker": "SRPT",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/873303/000119312525192794/d945054d8k.htm",
+      "accn": "0001193125-25-192794"
+    },
+    {
+      "agreementId": "agr:0bfda894ec210e1bf1bd69",
+      "ticker": "SRPT",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/873303/000119312525026683/d875089d8k.htm",
+      "accn": "0001193125-25-026683"
+    },
+    {
+      "agreementId": "agr:b582038eb5684d40ee691e",
+      "ticker": "TEVA",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/818686/000119312526393116/d155511d8k.htm",
+      "accn": "0001193125-26-393116"
+    },
+    {
+      "agreementId": "agr:24a4bdecca38419e697a28",
+      "ticker": "TEVA",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/818686/000119312524167489/d839417d8k.htm",
+      "accn": "0001193125-24-167489"
+    },
+    {
+      "agreementId": "agr:942609b605751a286d551f",
+      "ticker": "TEVA",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/818686/000119312525129488/d918164d8k.htm",
+      "accn": "0001193125-25-129488"
+    },
+    {
+      "agreementId": "agr:7a275d1a259883abfd6348",
+      "ticker": "TEVA",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/818686/000119312525316063/d46386d8k.htm",
+      "accn": "0001193125-25-316063"
+    },
+    {
+      "agreementId": "agr:3b4a5e1574286b7eb2715f",
+      "ticker": "TEVA",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/818686/000119312523219539/d479429d8k.htm",
+      "accn": "0001193125-23-219539"
+    },
+    {
+      "agreementId": "agr:0b94f9fc3b74e23e994b91",
+      "ticker": "TGTX",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1001316/000143774926009253/tgtx20260319_8k.htm",
+      "accn": "0001437749-26-009253"
+    },
+    {
+      "agreementId": "agr:788cd9e499e0d647290762",
+      "ticker": "TGTX",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924024718/tgtx20240805_8k.htm",
+      "accn": "0001437749-24-024718"
+    },
+    {
+      "agreementId": "agr:b66b664fe14dd984ba5bbd",
+      "ticker": "TGTX",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "accn": "0001437749-24-001061"
+    },
+    {
+      "agreementId": "agr:e20c413b891ee2015ca00e",
+      "ticker": "TGTX",
+      "category": "Commercialization Agreement",
+      "stage": "RIGHTS_VERIFIED",
+      "drug": "BRIUMVI",
+      "url": "https://www.sec.gov/Archives/edgar/data/1001316/000155837023012631/tgtx-20230728x8k.htm",
+      "accn": "0001558370-23-012631"
+    },
+    {
+      "agreementId": "agr:45d30f52fda7ae0090d8f3",
+      "ticker": "TGTX",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1001316/000155837022000026/tgtx-20211230x8k.htm",
+      "accn": "0001558370-22-000026"
+    },
+    {
+      "agreementId": "agr:a99628662938579e7beec9",
+      "ticker": "TYRA",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1863127/000119312524023367/d620082d8k.htm",
+      "accn": "0001193125-24-023367"
+    },
+    {
+      "agreementId": "agr:40f0a02b3e25d135d837a8",
+      "ticker": "TYRA",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1863127/000119312522256710/d378227d8k.htm",
+      "accn": "0001193125-22-256710"
+    },
+    {
+      "agreementId": "agr:d3a7992d66bc5fcf92a2df",
+      "ticker": "UTHR",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1082554/000110465926025331/tm268321d1_8k.htm",
+      "accn": "0001104659-26-025331"
+    },
+    {
+      "agreementId": "agr:c4785e27d34a8f0960cde5",
+      "ticker": "UTHR",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1082554/000110465926105953/tm2624887d1_8k.htm",
+      "accn": "0001104659-26-105953"
+    },
+    {
+      "agreementId": "agr:6ebc7daba7ec6102817daa",
+      "ticker": "UTHR",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1082554/000110465925073163/tm2522276d1_8k.htm",
+      "accn": "0001104659-25-073163"
+    },
+    {
+      "agreementId": "agr:e7dd77c54b3293492cc52d",
+      "ticker": "UTHR",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1082554/000110465925039710/tm2512890d1_8k.htm",
+      "accn": "0001104659-25-039710"
+    },
+    {
+      "agreementId": "agr:c119cba1413391714ba23b",
+      "ticker": "UTHR",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1082554/000110465924041160/tm249556d2_8k.htm",
+      "accn": "0001104659-24-041160"
+    },
+    {
+      "agreementId": "agr:86a82e8c65124e9b993475",
+      "ticker": "VKTX",
+      "category": "Supply Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1607678/000095017025036820/vktx-20250310.htm",
+      "accn": "0000950170-25-036820"
+    },
+    {
+      "agreementId": "agr:1d0597bff3aab2a3238391",
+      "ticker": "VKTX",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1607678/000119312526405580/vktx-20260923.htm",
+      "accn": "0001193125-26-405580"
+    },
+    {
+      "agreementId": "agr:2569b2b60d2c80135a6dad",
+      "ticker": "VKTX",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1607678/000095017024023838/vktx-20240228.htm",
+      "accn": "0000950170-24-023838"
+    },
+    {
+      "agreementId": "agr:fc66c7ad8b1c8d879b90fe",
+      "ticker": "VKTX",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1607678/000095017023011443/vktx-20230329.htm",
+      "accn": "0000950170-23-011443"
+    },
+    {
+      "agreementId": "agr:b1fbb4b86c9e183a852b98",
+      "ticker": "VNDA",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1347178/000119312526493922/d194220d8k.htm",
+      "accn": "0001193125-26-493922"
+    },
+    {
+      "agreementId": "agr:60d6bb231cbeb908c0e5b4",
+      "ticker": "VNDA",
+      "category": "Amendment",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1347178/000119312524196481/d862724d8k.htm",
+      "accn": "0001193125-24-196481"
+    },
+    {
+      "agreementId": "agr:53c32bf463226cc415e051",
+      "ticker": "VNDA",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": "HETLIOZ, TASIMELTEON, HETLIOZ LQ",
+      "url": "https://www.sec.gov/Archives/edgar/data/1347178/000162828026075166/vnda-20261116.htm",
+      "accn": "0001628280-26-075166"
+    },
+    {
+      "agreementId": "agr:fa9462d08a40a6f936f6dd",
+      "ticker": "VNDA",
+      "category": "Amendment",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1347178/000119312524130668/d833979d8k.htm",
+      "accn": "0001193125-24-130668"
+    },
+    {
+      "agreementId": "agr:bb3a7410cfd06cb87d2762",
+      "ticker": "VNDA",
+      "category": "Employment Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1347178/000119312524099251/d795618d8k.htm",
+      "accn": "0001193125-24-099251"
+    },
+    {
+      "agreementId": "agr:5a29de2fa6e0dda6a521cb",
+      "ticker": "VRTX",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532024000207/vrtx-20240815.htm",
+      "accn": "0000875320-24-000207"
+    },
+    {
+      "agreementId": "agr:0d85c674a3cf31ddbd154d",
+      "ticker": "VRTX",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/875320/000119312526296710/d113650d8k.htm",
+      "accn": "0001193125-26-296710"
+    },
+    {
+      "agreementId": "agr:8c448f23cc2b9352a8841d",
+      "ticker": "VRTX",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532022000019/vrtx-20220701.htm",
+      "accn": "0000875320-22-000019"
+    },
+    {
+      "agreementId": "agr:77eaf2953cf1ef172acf1a",
+      "ticker": "VSTM",
+      "category": "Amendment",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1526119/000110465926092216/tm2622452d1_8k.htm",
+      "accn": "0001104659-26-092216"
+    },
+    {
+      "agreementId": "agr:dfe24b2de35e1e72c8a034",
+      "ticker": "VSTM",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1526119/000110465925002859/tm253090d1_8k.htm",
+      "accn": "0001104659-25-002859"
+    },
+    {
+      "agreementId": "agr:ea2c55ecf44c080c623922",
+      "ticker": "VSTM",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1526119/000110465925039098/tm2513177d1_8k.htm",
+      "accn": "0001104659-25-039098"
+    },
+    {
+      "agreementId": "agr:1e909100436a806a1f4939",
+      "ticker": "XENE",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1582313/000119312526104199/d97906d8k.htm",
+      "accn": "0001193125-26-104199"
+    },
+    {
+      "agreementId": "agr:e5130d5aecc8a4ca93fcb4",
+      "ticker": "VSTM",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1526119/000110465924002227/tm242257d1_8k.htm",
+      "accn": "0001104659-24-002227"
+    },
+    {
+      "agreementId": "agr:d51bf532e69d4a86134b48",
+      "ticker": "VRTX",
+      "category": "Acquisition Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/875320/000119312524092475/d752930d8k.htm",
+      "accn": "0001193125-24-092475"
+    },
+    {
+      "agreementId": "agr:8b768d33d56c56519b7bd1",
+      "ticker": "VSTM",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1526119/000110465923006382/tm234327d2_8k.htm",
+      "accn": "0001104659-23-006382"
+    },
+    {
+      "agreementId": "agr:918e34deb911f3d4bf705c",
+      "ticker": "XENE",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1582313/000095017023067040/xene-20231129.htm",
+      "accn": "0000950170-23-067040"
+    },
+    {
+      "agreementId": "agr:dbc4e458afb98ac322850b",
+      "ticker": "XENE",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1582313/000156459022008072/xene-8k_20220301.htm",
+      "accn": "0001564590-22-008072"
+    },
+    {
+      "agreementId": "agr:6a85746529e2b0ef9f9320",
+      "ticker": "XNCR",
+      "category": "Collaboration Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673223000044/xncr-20231114.htm",
+      "accn": "0001326732-23-000044"
+    },
+    {
+      "agreementId": "agr:732f7699632cc13da6338d",
+      "ticker": "XNCR",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1326732/000121390024077934/ea0214325-8k_xencor.htm",
+      "accn": "0001213900-24-077934"
+    },
+    {
+      "agreementId": "agr:979e8dc91c7fb539f94a3e",
+      "ticker": "XNCR",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673226000049/xncr-20260729.htm",
+      "accn": "0001326732-26-000049"
+    },
+    {
+      "agreementId": "agr:4e8b56e747caf6c9f01cc9",
+      "ticker": "XNCR",
+      "category": "Royalty Purchase Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673223000038/xncr-20231103.htm",
+      "accn": "0001326732-23-000038"
+    },
+    {
+      "agreementId": "agr:0edb407ff1f1c6a2bc6450",
+      "ticker": "XNCR",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1326732/000162828023005593/xncr-20230228.htm",
+      "accn": "0001628280-23-005593"
+    },
+    {
+      "agreementId": "agr:3668c2557f6d1f9f2caac7",
+      "ticker": "ZBIO",
+      "category": "Unrelated Material Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1953926/000110465925085982/tm2524961d1_8k.htm",
+      "accn": "0001104659-25-085982"
+    },
+    {
+      "agreementId": "agr:cbc38cc8f75a50f247995a",
+      "ticker": "ZBIO",
+      "category": "Financing Agreement",
+      "stage": "UNRELATED",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1953926/000110465926037821/tm2610711d1_8k.htm",
+      "accn": "0001104659-26-037821"
+    },
+    {
+      "agreementId": "agr:5d45cf5a7d2afc3171ced7",
+      "ticker": "ZBIO",
+      "category": "License Agreement",
+      "stage": "REQUIRES_REVIEW",
+      "drug": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1953926/000110465925097663/tm2528075d1_8k.htm",
+      "accn": "0001104659-25-097663"
+    }
+  ]
+}
