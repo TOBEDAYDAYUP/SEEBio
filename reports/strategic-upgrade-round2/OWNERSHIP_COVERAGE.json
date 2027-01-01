@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-12-31T14:27:14+00:00",
+  "companiesScanned": 62,
+  "batch1Major": [
+    "TEVA",
+    "BMY",
+    "NBIX",
+    "PFE",
+    "MRNA",
+    "VRTX",
+    "REGN",
+    "GILD",
+    "BIIB",
+    "AMGN",
+    "JNJ",
+    "LLY",
+    "MRK",
+    "ABBV",
+    "AZN",
+    "NVS",
+    "GSK",
+    "SNY"
+  ],
+  "batch2ClinicalCount": 44,
+  "evidenceRowsByTier": {
+    "TIER_A_EXECUTED_VERIFIED": 11,
+    "TIER_B_REGULATORY_FILING": 14,
+    "TIER_C_COMPANY_DISCLOSED": 207,
+    "TIER_D_INFERRED": 47,
+    "TIER_E_UNKNOWN": 45
+  },
+  "evidenceRowsByReviewStatus": {
+    "excluded_insufficient_economic_proof": 47,
+    "pending_human_review": 221,
+    "unverified_downgraded": 45,
+    "verified": 11
+  },
+  "sevenSeparateCoverageMetrics": {
+    "1_company_evidence_coverage": {
+      "num": 52,
+      "den": 670,
+      "pct": 7.76
+    },
+    "2_active_trial_verified_economic_rights": {
+      "num": 22,
+      "den": 1921,
+      "pct": 1.15
+    },
+    "3_verified_asset_association_trials": {
+      "num": 690,
+      "den": 1921,
+      "pct": 35.92
+    },
+    "4_disclosed_agreement_leads_ex10_8k": {
+      "num": 221,
+      "den": null,
+      "note": "Real SEC EX-10 contracts & 8-K Item 1.01 disclosures pending verbatim term extraction"
+    },
+    "5_verified_economic_share_records": {
+      "num": 11,
+      "den": null
+    },
+    "6_verified_territory_records": {
+      "num": 11,
+      "den": null
+    },
+    "7_pipeline_mcts_completed_vs_paused": {
+      "completed": 4,
+      "paused_unverified_rights": 305,
+      "totalCompanies": 670
+    }
+  },
+  "integrityNote": "Zero synthetic ownership shares created. EX-10/8-K/CT.gov discoveries remain excluded from default proprietary valuation until verbatim contract terms are verified."
+}

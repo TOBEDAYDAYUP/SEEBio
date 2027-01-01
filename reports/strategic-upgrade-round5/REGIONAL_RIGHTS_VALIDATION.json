@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-31T23:14:56+00:00",
+  "migrationApplied": "004_r5_regional_economics",
+  "counts": {
+    "economic_agreements": 13,
+    "economic_rights": 15,
+    "economic_territories": 13,
+    "economic_evidence": 15,
+    "tierASeeded": 11
+  },
+  "pilotCases": {
+    "ALNY_zilebesiran": {
+      "us": "50/50 profit/loss (CONTRACT_DISCLOSED)",
+      "devCost": "40% ALNY / 60% Roche (CONTRACT_DISCLOSED)",
+      "exUs": "low double-digit royalty (ESTIMATED_RANGE)",
+      "scalarEligible": false
+    },
+    "CGEM_cln081": {
+      "us": "50/50 future profits (CONTRACT_DISCLOSED)",
+      "devCost": "UNKNOWN (missing in EX-99.2)",
+      "exUs": "Taiho exclusive",
+      "status": "ACTIVE_PENDING_EXACT_COST_SHARE",
+      "scalarEligible": false
+    }
+  },
+  "tierAGlobalScalarUnchanged": 11,
+  "note": "Regional schema populated with 2 real multi-territory pilot contracts + 11 Tier A entries; neither ALNY nor CGEM promoted to global scalar MCTS."
+}

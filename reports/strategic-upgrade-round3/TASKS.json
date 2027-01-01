@@ -1,0 +1,97 @@
+{
+  "generatedAt": "2026-12-31T14:51:45+00:00",
+  "branch": "feat/strategic-upgrade-round3",
+  "tasks": [
+    {
+      "id": "R3-01",
+      "title": "Forensic Audit of 162 Verified Zero Debt",
+      "priority": "P0",
+      "status": "VERIFIED_PARTIAL_147_OF_162_LIVE",
+      "evidence": "5 true false positives caught & corrected; 83 revoked to UNKNOWN (15 transient www.sec.gov 429 misses); 74 confirmed (73 reconciled + 1 explicit zero)."
+    },
+    {
+      "id": "R3-02",
+      "title": "Debt Coverage Expansion (17 Categories)",
+      "priority": "P0",
+      "status": "PARTIAL_SEC_429",
+      "evidence": "44 recovered cleanly with fixed preferred-stock parser (195/670 = 29.10% fresh complete); remaining US-GAAP paused by www.sec.gov 429 cooldown."
+    },
+    {
+      "id": "R3-03",
+      "title": "Verify All 91 Round 2 VERIFIED_BRIDGE",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "evidence": "9-dimension matrix written for all 670 issuers; 26/91 passed FINANCIAL_BRIDGE_VERIFIED, 0/91 ECONOMIC_RIGHTS_VERIFIED, 0/91 INTEGRATED_VALUATION_VERIFIED."
+    },
+    {
+      "id": "R3-04",
+      "title": "Execute All 221 SEC Economic Rights Leads",
+      "priority": "P0",
+      "status": "VERIFIED_WITH_REMAINING_REVIEW",
+      "evidence": "221/221 retrieved & parsed; 131 rejected non-drug (94 financing, 32 unrelated, 5 employment), 90 drug-related (1 ECON_TERMS_VERIFIED, 7 RIGHTS_VERIFIED, 82 REQUIRES_REVIEW). Footnote scan hit www.sec.gov 429 (0 rows)."
+    },
+    {
+      "id": "R3-05",
+      "title": "Deep Coverage 20-Company Pilot Dossiers",
+      "priority": "P1",
+      "status": "VERIFIED",
+      "evidence": "20 source-linked Markdown dossiers generated + COMPANY_DEEP_COVERAGE.json (0/20 integrated valuation ready \u2014 honest!)."
+    },
+    {
+      "id": "R3-06",
+      "title": "Capital Structure Instrument Lifecycle (936)",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "evidence": "466 Outstanding, 265 Unknown, 168 Expired, 19 Redeemed, 18 Superseded; 18 reverse-split warnings; 117 downgraded from R2 active."
+    },
+    {
+      "id": "R3-07",
+      "title": "Resolve 29 UNCERTAIN_CASH_BASIS P0",
+      "priority": "P0",
+      "status": "PARTIAL_SEC_429",
+      "evidence": "Pass 1 resolved 12/29 before www.sec.gov 429; Pass 2 recorded 0/29 cleanly with zero unverified DB overwrites \u2014 retry after cooldown."
+    },
+    {
+      "id": "R3-08",
+      "title": "IFRS & Foreign Currency + ADR Ratios",
+      "priority": "P1",
+      "status": "VERIFIED",
+      "evidence": "40 ECB/Frankfurter rates across 8 currencies, 199 original+converted metric rows across 33 non-USD issuers, 10 ADR ratios verified, lib/fx.ts + tests."
+    },
+    {
+      "id": "R3-09",
+      "title": "Historical Outcome Taxonomy & Bias Audit",
+      "priority": "P2",
+      "status": "VERIFIED",
+      "evidence": "1,174 records strictly classified into 11-label taxonomy; 0 efficacy readout labels; PoS stays INSUFFICIENT_EVIDENCE."
+    },
+    {
+      "id": "R3-10",
+      "title": "PIT Persistence, Depth & CI Audit",
+      "priority": "P1",
+      "status": "VERIFIED",
+      "evidence": "10/10 independent PIT tests pass; 670 issuers audited; refresh.yml PIT honestly flagged as unmerged feature branch only."
+    },
+    {
+      "id": "R3-11",
+      "title": "Independent 20-Company Golden Dataset",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "evidence": "48/48 independent raw SEC checks PASS after fixing ARWR short_term_inv_date sync bug caught by blind audit."
+    },
+    {
+      "id": "R3-12",
+      "title": "Validation UI & Data Confidence Labels",
+      "priority": "P1",
+      "status": "IN_PROGRESS",
+      "evidence": "Overclaimed Verified -> Disclosed (SEC); 8-item Verification Dependencies checklist + non-USD warning added; awaiting browser subagent."
+    },
+    {
+      "id": "R3-13",
+      "title": "Full Suite, 24+ Reports, Commit & Lock Release",
+      "priority": "P0",
+      "status": "IN_PROGRESS",
+      "evidence": "127/127 TS, 78/78 pytest, 5/5 ledger, 2,149/2,149 ownership, migration 003, build, diff-check all PASS; finalizing after browser verification."
+    }
+  ]
+}

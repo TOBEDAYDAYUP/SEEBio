@@ -1,0 +1,456 @@
+{
+  "generatedAt": "2026-12-31T23:15:19+00:00",
+  "round1DqScore": 62.89,
+  "round2DqScore": 62.89,
+  "dqScoreDelta": 0.0,
+  "comparison": [
+    {
+      "metric": "daily_market_coverage",
+      "round1": 666,
+      "round2": 666,
+      "absoluteImprovement": 0,
+      "denominator": 670,
+      "round1Pct": 99.4,
+      "round2Pct": 99.4,
+      "percentagePointImprovement": 0.0,
+      "remainingGap": 4,
+      "eligibility": "daily bar on max(date)"
+    },
+    {
+      "metric": "cash_nonnull",
+      "round1": 631,
+      "round2": 631,
+      "absoluteImprovement": 0,
+      "denominator": 670,
+      "round1Pct": 94.18,
+      "round2Pct": 94.18,
+      "percentagePointImprovement": 0.0,
+      "remainingGap": 39,
+      "eligibility": "cash_usd IS NOT NULL"
+    },
+    {
+      "metric": "cash_fresh_unrestricted",
+      "round1": 560,
+      "round2": 560,
+      "absoluteImprovement": 0,
+      "denominator": 670,
+      "round1Pct": 83.58,
+      "round2Pct": 83.58,
+      "percentagePointImprovement": 0.0,
+      "remainingGap": 110,
+      "eligibility": "cash_usd nonnull, not uncertain, cash_date >= 2026-06-25"
+    },
+    {
+      "metric": "ocf_q_verified",
+      "round1": 556,
+      "round2": 556,
+      "absoluteImprovement": 0,
+      "denominator": 670,
+      "round1Pct": 82.99,
+      "round2Pct": 82.99,
+      "percentagePointImprovement": 0.0,
+      "remainingGap": 114,
+      "eligibility": "standalone fresh Q OCF (excludes annual_div4_proxy & stale)"
+    },
+    {
+      "metric": "ocf_4q_complete",
+      "round1": 528,
+      "round2": 528,
+      "absoluteImprovement": 0,
+      "denominator": 670,
+      "round1Pct": 78.81,
+      "round2Pct": 78.81,
+      "percentagePointImprovement": 0.0,
+      "remainingGap": 142,
+      "eligibility": "4 consecutive fresh standalone quarters"
+    },
+    {
+      "metric": "debt_complete_fresh",
+      "round1": 221,
+      "round2": 221,
+      "absoluteImprovement": 0,
+      "denominator": 670,
+      "round1Pct": 32.99,
+      "round2Pct": 32.99,
+      "percentagePointImprovement": 0.0,
+      "remainingGap": 449,
+      "eligibility": "debt_completeness='complete' AND debt_is_stale=0 (incl. verified zero)"
+    },
+    {
+      "metric": "debt_verified_zero_fresh",
+      "round1": 123,
+      "round2": 123,
+      "absoluteImprovement": 0,
+      "denominator": 670,
+      "round1Pct": 18.36,
+      "round2Pct": 18.36,
+      "percentagePointImprovement": 0.0,
+      "remainingGap": 547,
+      "eligibility": "accounting-verified zero debt, fresh"
+    },
+    {
+      "metric": "shares_nonnull",
+      "round1": 662,
+      "round2": 662,
+      "absoluteImprovement": 0,
+      "denominator": 670,
+      "round1Pct": 98.81,
+      "round2Pct": 98.81,
+      "percentagePointImprovement": 0.0,
+      "remainingGap": 8,
+      "eligibility": "shares_outstanding > 0"
+    },
+    {
+      "metric": "actual_shares_nonnull",
+      "round1": 651,
+      "round2": 651,
+      "absoluteImprovement": 0,
+      "denominator": 670,
+      "round1Pct": 97.16,
+      "round2Pct": 97.16,
+      "percentagePointImprovement": 0.0,
+      "remainingGap": 19,
+      "eligibility": "actual common shares outstanding > 0"
+    },
+    {
+      "metric": "diluted_shares_strict_field",
+      "round1": 636,
+      "round2": 636,
+      "absoluteImprovement": 0,
+      "denominator": 670,
+      "round1Pct": 94.93,
+      "round2Pct": 94.93,
+      "percentagePointImprovement": 0.0,
+      "remainingGap": 34,
+      "eligibility": "shares_kind != 'CommonOutstanding'"
+    },
+    {
+      "metric": "diluted_eps_shares_available",
+      "round1": 636,
+      "round2": 636,
+      "absoluteImprovement": 0,
+      "denominator": 670,
+      "round1Pct": 94.93,
+      "round2Pct": 94.93,
+      "percentagePointImprovement": 0.0,
+      "remainingGap": 34,
+      "eligibility": "diluted_weighted_shares > 0"
+    },
+    {
+      "metric": "runway_computable",
+      "round1": 542,
+      "round2": 542,
+      "absoluteImprovement": 0,
+      "denominator": 670,
+      "round1Pct": 80.9,
+      "round2Pct": 80.9,
+      "percentagePointImprovement": 0.0,
+      "remainingGap": 128,
+      "eligibility": "fresh unrestricted cash AND verified Q OCF"
+    },
+    {
+      "metric": "strict_equity_bridge",
+      "round1": 91,
+      "round2": 85,
+      "absoluteImprovement": -6,
+      "denominator": 670,
+      "round1Pct": 13.58,
+      "round2Pct": 12.69,
+      "percentagePointImprovement": -0.89,
+      "remainingGap": 585,
+      "eligibility": "fresh cash + complete fresh debt + non-basic diluted shares + MCTS completed/no_active"
+    },
+    {
+      "metric": "mcts_completed",
+      "round1": 4,
+      "round2": 4,
+      "absoluteImprovement": 0,
+      "denominator": 670,
+      "round1Pct": 0.6,
+      "round2Pct": 0.6,
+      "percentagePointImprovement": 0.0,
+      "remainingGap": 666,
+      "eligibility": "baseline MCTS model_status='completed'"
+    },
+    {
+      "metric": "mcts_paused_unverified_rights",
+      "round1": 314,
+      "round2": 324,
+      "absoluteImprovement": 10,
+      "denominator": 670,
+      "round1Pct": 46.87,
+      "round2Pct": 48.36,
+      "percentagePointImprovement": 1.49,
+      "remainingGap": 346,
+      "eligibility": "baseline MCTS model_status='unverified_pipeline_rights'"
+    },
+    {
+      "metric": "verified_economic_rights_trials",
+      "round1": 22,
+      "round2": 22,
+      "absoluteImprovement": 0,
+      "denominator": 1956,
+      "round1Pct": 1.12,
+      "round2Pct": 1.12,
+      "percentagePointImprovement": 0.0,
+      "remainingGap": 1934,
+      "eligibility": "trialRightsTier='verified_economic_rights'"
+    },
+    {
+      "metric": "verified_economic_rights_rels",
+      "round1": 11,
+      "round2": 11,
+      "absoluteImprovement": 0,
+      "denominator": null,
+      "round1Pct": null,
+      "round2Pct": null,
+      "percentagePointImprovement": null,
+      "remainingGap": null,
+      "eligibility": "pit.entity_relationships verified_economic_rights"
+    },
+    {
+      "metric": "economic_rights_evidence_rows",
+      "round1": 324,
+      "round2": 324,
+      "absoluteImprovement": 0,
+      "denominator": null,
+      "round1Pct": null,
+      "round2Pct": null,
+      "percentagePointImprovement": null,
+      "remainingGap": null,
+      "eligibility": "pit.economic_rights_evidence rows"
+    },
+    {
+      "metric": "capital_structure_instruments",
+      "round1": 936,
+      "round2": 936,
+      "absoluteImprovement": 0,
+      "denominator": null,
+      "round1Pct": null,
+      "round2Pct": null,
+      "percentagePointImprovement": null,
+      "remainingGap": null,
+      "eligibility": "pit.capital_structure_instruments rows"
+    },
+    {
+      "metric": "historical_clinical_outcomes",
+      "round1": 1174,
+      "round2": 1174,
+      "absoluteImprovement": 0,
+      "denominator": null,
+      "round1Pct": null,
+      "round2Pct": null,
+      "percentagePointImprovement": null,
+      "remainingGap": null,
+      "eligibility": "pit.historical_clinical_outcomes rows"
+    },
+    {
+      "metric": "pit_facts_total",
+      "round1": 19761,
+      "round2": 19995,
+      "absoluteImprovement": 234,
+      "denominator": null,
+      "round1Pct": null,
+      "round2Pct": null,
+      "percentagePointImprovement": null,
+      "remainingGap": null,
+      "eligibility": "pit.pit_facts append-only rows"
+    },
+    {
+      "metric": "quarantine_open_total",
+      "round1": 308,
+      "round2": 308,
+      "absoluteImprovement": 0,
+      "denominator": null,
+      "round1Pct": null,
+      "round2Pct": null,
+      "percentagePointImprovement": null,
+      "remainingGap": null,
+      "eligibility": "pit.data_quality_quarantine status='open'"
+    },
+    {
+      "metric": "quarantine_p0",
+      "round1": 17,
+      "round2": 17,
+      "absoluteImprovement": 0,
+      "denominator": null,
+      "round1Pct": null,
+      "round2Pct": null,
+      "percentagePointImprovement": null,
+      "remainingGap": null,
+      "eligibility": "open P0 quarantine"
+    },
+    {
+      "metric": "quarantine_p1",
+      "round1": 153,
+      "round2": 153,
+      "absoluteImprovement": 0,
+      "denominator": null,
+      "round1Pct": null,
+      "round2Pct": null,
+      "percentagePointImprovement": null,
+      "remainingGap": null,
+      "eligibility": "open P1 quarantine"
+    },
+    {
+      "metric": "quarantine_p2",
+      "round1": 138,
+      "round2": 138,
+      "absoluteImprovement": 0,
+      "denominator": null,
+      "round1Pct": null,
+      "round2Pct": null,
+      "percentagePointImprovement": null,
+      "remainingGap": null,
+      "eligibility": "open P2 quarantine"
+    }
+  ],
+  "round2Snapshot": {
+    "generatedAt": "2026-12-31T23:15:19+00:00",
+    "universe": {
+      "total_companies": 670,
+      "financial_rows": 670,
+      "distinct_drug_names": 2432,
+      "distinct_ingredients": 1537,
+      "trials_total": 2147,
+      "trials_active": 1956,
+      "market_latest_date": "2026-12-30"
+    },
+    "metrics": {
+      "daily_market_coverage": {
+        "num": 666,
+        "den": 670,
+        "eligibility": "daily bar on max(date)"
+      },
+      "cash_nonnull": {
+        "num": 631,
+        "den": 670,
+        "eligibility": "cash_usd IS NOT NULL"
+      },
+      "cash_fresh_unrestricted": {
+        "num": 560,
+        "den": 670,
+        "eligibility": "cash_usd nonnull, not uncertain, cash_date >= 2026-06-25"
+      },
+      "ocf_q_verified": {
+        "num": 556,
+        "den": 670,
+        "eligibility": "standalone fresh Q OCF (excludes annual_div4_proxy & stale)"
+      },
+      "ocf_4q_complete": {
+        "num": 528,
+        "den": 670,
+        "eligibility": "4 consecutive fresh standalone quarters"
+      },
+      "debt_complete_fresh": {
+        "num": 221,
+        "den": 670,
+        "eligibility": "debt_completeness='complete' AND debt_is_stale=0 (incl. verified zero)"
+      },
+      "debt_verified_zero_fresh": {
+        "num": 123,
+        "den": 670,
+        "eligibility": "accounting-verified zero debt, fresh"
+      },
+      "shares_nonnull": {
+        "num": 662,
+        "den": 670,
+        "eligibility": "shares_outstanding > 0"
+      },
+      "actual_shares_nonnull": {
+        "num": 651,
+        "den": 670,
+        "eligibility": "actual common shares outstanding > 0"
+      },
+      "diluted_shares_strict_field": {
+        "num": 636,
+        "den": 670,
+        "eligibility": "shares_kind != 'CommonOutstanding'"
+      },
+      "diluted_eps_shares_available": {
+        "num": 636,
+        "den": 670,
+        "eligibility": "diluted_weighted_shares > 0"
+      },
+      "runway_computable": {
+        "num": 542,
+        "den": 670,
+        "eligibility": "fresh unrestricted cash AND verified Q OCF"
+      },
+      "strict_equity_bridge": {
+        "num": 85,
+        "den": 670,
+        "eligibility": "fresh cash + complete fresh debt + non-basic diluted shares + MCTS completed/no_active"
+      },
+      "mcts_completed": {
+        "num": 4,
+        "den": 670,
+        "eligibility": "baseline MCTS model_status='completed'"
+      },
+      "mcts_paused_unverified_rights": {
+        "num": 324,
+        "den": 670,
+        "eligibility": "baseline MCTS model_status='unverified_pipeline_rights'"
+      },
+      "verified_economic_rights_trials": {
+        "num": 22,
+        "den": 1956,
+        "eligibility": "trialRightsTier='verified_economic_rights'"
+      },
+      "verified_economic_rights_rels": {
+        "num": 11,
+        "den": null,
+        "eligibility": "pit.entity_relationships verified_economic_rights"
+      },
+      "economic_rights_evidence_rows": {
+        "num": 324,
+        "den": null,
+        "eligibility": "pit.economic_rights_evidence rows"
+      },
+      "capital_structure_instruments": {
+        "num": 936,
+        "den": null,
+        "eligibility": "pit.capital_structure_instruments rows"
+      },
+      "historical_clinical_outcomes": {
+        "num": 1174,
+        "den": null,
+        "eligibility": "pit.historical_clinical_outcomes rows"
+      },
+      "pit_facts_total": {
+        "num": 19995,
+        "den": null,
+        "eligibility": "pit.pit_facts append-only rows"
+      },
+      "quarantine_open_total": {
+        "num": 308,
+        "den": null,
+        "eligibility": "pit.data_quality_quarantine status='open'"
+      },
+      "quarantine_p0": {
+        "num": 17,
+        "den": null,
+        "eligibility": "open P0 quarantine"
+      },
+      "quarantine_p1": {
+        "num": 153,
+        "den": null,
+        "eligibility": "open P1 quarantine"
+      },
+      "quarantine_p2": {
+        "num": 138,
+        "den": null,
+        "eligibility": "open P2 quarantine"
+      }
+    },
+    "dataQualityScoreOutOf100": 62.89,
+    "dataQualityWeights": {
+      "daily_market_coverage": 0.15,
+      "cash_fresh_unrestricted": 0.2,
+      "verified_quarterly_ocf": 0.2,
+      "complete_fresh_debt": 0.15,
+      "diluted_shares_coverage": 0.1,
+      "verified_economic_rights_trials": 0.2
+    }
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "agreementId": "agr:e3e6a99c22844429d5fa78",
+  "ticker": "DNLI",
+  "category": "Asset Purchase Agreement",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+  "exhibitUrlsChecked": [
+    "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/pressreleasedatedjune182026.htm",
+    "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.xsd",
+    "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612_lab.xml"
+  ],
+  "accessionNumber": "0001714899-26-000081",
+  "documentHash": "3bd5af5cbc41",
+  "docsCached": 3,
+  "partiesVerified": false,
+  "drugVerified": true,
+  "territoryVerified": true,
+  "rightsVerified": false,
+  "economicTermsVerified": false,
+  "currentAgreementStatusVerified": true,
+  "valuationEligible": false,
+  "failureReason": "Entity Mapping Failure",
+  "matchedAssets": [
+    "AVLAYAH",
+    "TIVIDENOFUSP ALFA-EKNM",
+    "tividenofusp alfa",
+    "DNL126"
+  ],
+  "matchedDevCodes": [],
+  "partner": null,
+  "territory": "UNITED STATES",
+  "upfront": "UNKNOWN",
+  "royaltyQualitative": "UNKNOWN",
+  "profitShare": "UNKNOWN",
+  "fields": {
+    "legalParties": {
+      "extractedValue": "DNLI",
+      "disclosureStatus": "partial",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "licensor": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "licensee": {
+      "extractedValue": "DNLI",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "high",
+      "verificationMethod": "filing_issuer",
+      "verifiedDate": "2026-12-31"
+    },
+    "assetName": {
+      "extractedValue": "AVLAYAH, TIVIDENOFUSP ALFA-EKNM, tividenofusp alfa, DNL126",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "medium",
+      "verificationMethod": "alias_match",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentCode": {
+      "extractedValue": null,
+      "disclosureStatus": "not_disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "low",
+      "verificationMethod": "regex_dev_code",
+      "verifiedDate": "2026-12-31"
+    },
+    "territory": {
+      "extractedValue": "UNITED STATES",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "indication": {
+      "extractedValue": "Alzheimer",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "exclusivity": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentRights": {
+      "extractedValue": null,
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "commercializationRights": {
+      "extractedValue": "disclosed_in_agreement",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "manufacturingRights": {
+      "extractedValue": "disclosed_in_agreement",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "effectiveDate": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "contractTerm": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown_requires_full_exhibit",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "low",
+      "verificationMethod": "not_parsed",
+      "verifiedDate": "2026-12-31"
+    },
+    "amendmentHistory": {
+      "extractedValue": null,
+      "disclosureStatus": "unchecked",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "medium",
+      "verificationMethod": "category",
+      "verifiedDate": "2026-12-31"
+    },
+    "terminationHistory": {
+      "extractedValue": null,
+      "disclosureStatus": "unchecked",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "medium",
+      "verificationMethod": "category",
+      "verifiedDate": "2026-12-31"
+    },
+    "upfrontPayment": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentMilestones": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "regulatoryMilestones": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "salesMilestones": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "royaltyRates": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "profitSharing": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "costSharing": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "sublicensingEconomics": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown_requires_full_exhibit",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000081/dnli-20260612.htm",
+      "documentHash": "3bd5af5cbc41",
+      "confidence": "low",
+      "verificationMethod": "not_parsed",
+      "verifiedDate": "2026-12-31"
+    }
+  },
+  "evidenceExcerpt": "dnli-20260612 0001714899 FALSE 0001714899 2026-06-12 2026-06-12 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 8-K CURRENT REPORT Pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934 Date of Report (Date of earliest event reported): June 12, 2026 Denali Therapeutics Inc. (Exact name of registrant as specified in its charter) Delaware 001-38311 46-3872213 (State or other jurisdiction of (Commission (I.R.S. Employer incorporation) File Number) Identification No.) 161 Oyster Point Blvd. South San Francisco , California 94080 (Address of principal ex"
+}

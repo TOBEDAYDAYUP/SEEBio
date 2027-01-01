@@ -31,6 +31,7 @@ import { PriceChart, move, percent, price } from "./PriceChart";
 import { ProductModal } from "./ProductModal";
 import { SpotIllustration } from "./SpotIllustration";
 import { StudyModal } from "./StudyModal";
+import { TrialHistoryPanel } from "./TrialHistoryPanel";
 import { CompanyValuationDesk } from "./ValuationModel";
 import styles from "./Issuer.module.css";
 
@@ -565,6 +566,7 @@ function Pipeline({ trials }: { trials: RegistryTrial[] }) {
                         Protocol details →
                       </button>
                     </small>
+                    <TrialHistoryPanel nctId={t.id} />
                   </td>
                   <td>{t.interventions.join(", ") || "Unspecified"}</td>
                   <td>{t.conditions.join(", ") || "Unspecified"}</td>

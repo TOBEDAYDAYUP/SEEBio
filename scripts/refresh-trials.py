@@ -118,6 +118,22 @@ EXTRA_ALIASES = {
         "Teva Branded Pharmaceutical Products R&D LLC",
         "Teva Branded Pharmaceutical Products R&D, Inc.",
     ],
+    # Round 5 verified CT.gov v2 INDUSTRY leadSponsor aliases (R5-03)
+    "alxo": ["ALX Oncology Inc."],
+    "arct": ["Arcturus Therapeutics, Inc."],
+    "crbp": ["Corbus Pharmaceuticals Inc."],
+    "cytk": ["Cytokinetics"],
+    "hrmy": ["Harmony Biosciences Management, Inc."],
+    "mane": ["Veradermics, Inc."],
+    "supn": [
+        "Supernus Pharmaceuticals, Inc.",
+        "MDD US Operations, LLC a subsidiary of Supernus Pharmaceuticals",
+    ],
+    "tnxp": ["Tonix Pharmaceuticals, Inc."],
+    "tvrd": ["Tvardi Therapeutics, Incorporated"],
+    "zntl": [
+        "K-Group, Beta, Inc., a wholly owned subsidiary of Zentalis Pharmaceuticals, Inc",
+    ],
 }
 
 BACKBONE_COMPARATORS = {

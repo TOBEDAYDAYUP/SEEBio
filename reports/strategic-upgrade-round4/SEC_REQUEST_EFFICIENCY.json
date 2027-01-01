@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-31T16:51:35+00:00",
+  "sessionMetrics": {
+    "http_requests": 0,
+    "cache_hits": 48,
+    "http_429": 0,
+    "http_404": 0,
+    "http_other_errors": 0,
+    "circuit_breaker_skips": 0
+  },
+  "cacheHitRatePct": 100.0,
+  "downloadOnceParseMany": true
+}

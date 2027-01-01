@@ -1,0 +1,118 @@
+{
+  "generatedAt": "2026-12-31T14:30:24+00:00",
+  "branch": "feat/strategic-upgrade-round2",
+  "tasks": [
+    {
+      "id": "R2-00",
+      "title": "Independent Baseline Reproduction",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "evidence": "BASELINE.json matches Round 1 DQ score 50.48 exactly; unchanged weights preserved."
+    },
+    {
+      "id": "R2-01",
+      "title": "Resolve P0/P1 Financial Issues",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "evidence": "NSRX XBRL scale typo quarantined; GILD/BIIB/ARWR/EPRX/RMTX recovered; 47 stale quarantine rows resolved."
+    },
+    {
+      "id": "R2-02",
+      "title": "Financial Extraction Overhaul (Concept Registry)",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "evidence": "665/670 enriched; 631 cash, 234 complete fresh debt (162 verified zero), 651 actual shares, 636 diluted EPS shares, 598 us-gaap / 67 ifrs-full."
+    },
+    {
+      "id": "R2-03",
+      "title": "Full Independent Financial Reconciliation",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "evidence": "60 stratified live SEC audits + 24 primary filing audits: BS 58/59 PASS, Cash 49/49 USD exact match, CF 39/43 PASS."
+    },
+    {
+      "id": "R2-04",
+      "title": "Scalable Economic Rights Extraction Pipeline",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "evidence": "62 issuers scanned; 324 real evidence rows (11 Tier A, 14 Tier B EX-10, 207 Tier C 8-K Item 1.01, 47 Tier D, 45 Tier E); 0 synthetic shares."
+    },
+    {
+      "id": "R2-05",
+      "title": "Continuous PIT Collection Integration",
+      "priority": "P1",
+      "status": "IMPLEMENTED",
+      "evidence": "refresh.yml updated to run build_pit_snapshot.py & stage pit.sqlite on filings/trials/fda jobs."
+    },
+    {
+      "id": "R2-06",
+      "title": "5-10Y SEC Historical Backfill & Dual Backtest Modes",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "evidence": "235 companies 2018-2026 (17,757 pit_facts, 0 look-ahead violations); PUBLIC_INFORMATION_AS_OF vs SYSTEM_KNOWLEDGE_AS_OF verified."
+    },
+    {
+      "id": "R2-07",
+      "title": "Cash Budget Validation & UI Timeline",
+      "priority": "P1",
+      "status": "VERIFIED",
+      "evidence": "CashBudgetPanel wired to /api/v1/companies/[id]/cash-runway; GILD returns 12Q schedule."
+    },
+    {
+      "id": "R2-08",
+      "title": "Capital Structure & Dilutive Instruments",
+      "priority": "P1",
+      "status": "VERIFIED",
+      "evidence": "936 real SEC XBRL rows (583 active, 353 historical_stale) across 521 issuers; lib/capital-structure.ts + API + 3/3 tests."
+    },
+    {
+      "id": "R2-09",
+      "title": "Equity Value Bridge Diagnostics (670 Companies)",
+      "priority": "P1",
+      "status": "VERIFIED",
+      "evidence": "VERIFIED_BRIDGE rose 14 -> 91 (6.5x); full blocker counts saved in EQUITY_BRIDGE_DIAGNOSTICS.json."
+    },
+    {
+      "id": "R2-10",
+      "title": "Frontend Integration & Multi-Res Browser Check",
+      "priority": "P1",
+      "status": "IN_PROGRESS",
+      "evidence": "All 4 editorial panels wired & API-aligned (8/8 200 OK); awaiting browser subagent final report."
+    },
+    {
+      "id": "R2-11",
+      "title": "Commercial Market Data Licensing Evaluation",
+      "priority": "P1",
+      "status": "VERIFIED",
+      "evidence": "COMMERCIAL_DATA_PROVIDERS.md covers Massive/Polygon, Tiingo, FMP, EODHD, Twelve Data, Intrinio, Databento, Nasdaq Data Link."
+    },
+    {
+      "id": "R2-12",
+      "title": "Database Storage Strategy & Latency Benchmarks",
+      "priority": "P1",
+      "status": "VERIFIED",
+      "evidence": "DATABASE_STORAGE_STRATEGY.md records real sizes (94.56 MiB), latencies (0.03-29.32 ms), backup/restore ok."
+    },
+    {
+      "id": "R2-13",
+      "title": "Independent Round 2 Regression Tests",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "evidence": "125/125 TS tests, 74/74 pytest, 5/5 ledger parity, 2,149/2,149 ownership parity."
+    },
+    {
+      "id": "R2-14",
+      "title": "Real Public Historical Clinical/Regulatory Outcomes",
+      "priority": "P2",
+      "status": "VERIFIED",
+      "evidence": "1,174 public records collected (987 FDA approvals, 124 CT.gov COMPLETED, 59 TERMINATED, 4 WITHDRAWN); PoS remains INSUFFICIENT_EVIDENCE."
+    },
+    {
+      "id": "R2-15",
+      "title": "Round 2 Reports, Commit & Safe Lock Release",
+      "priority": "P0",
+      "status": "IN_PROGRESS",
+      "evidence": "Final reports being assembled; commit & lock release after browser verification."
+    }
+  ]
+}

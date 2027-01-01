@@ -1,0 +1,440 @@
+{
+  "generatedAt": "2026-12-31T23:13:43+00:00",
+  "totalChecked": 48,
+  "candidatesFoundOnCleanQuery": 0,
+  "stillUnresolved": 48,
+  "records": [
+    {
+      "ticker": "AARD",
+      "legalName": "Aardvark Therapeutics Inc.",
+      "rdUsd": 48936000.0,
+      "cleanQuery": "Aardvark Therapeutics",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "ADMA",
+      "legalName": "ADMA Biologics Inc",
+      "rdUsd": 4762000.0,
+      "cleanQuery": "ADMA Biologics",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "AKTX",
+      "legalName": "Akari Therapeutics plc ADS",
+      "rdUsd": 2815000.0,
+      "cleanQuery": "Akari Therapeutics",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "AMPH",
+      "legalName": "Amphastar Pharmaceuticals Inc.",
+      "rdUsd": 85844000.0,
+      "cleanQuery": "Amphastar Pharmaceuticals",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "AQST",
+      "legalName": "Aquestive Therapeutics Inc.",
+      "rdUsd": 17192000.0,
+      "cleanQuery": "Aquestive Therapeutics",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "AYTU",
+      "legalName": "Aytu BioPharma Inc. ",
+      "rdUsd": 0.0,
+      "cleanQuery": "Aytu BioPharma",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "BHC",
+      "legalName": "Bausch Health Companies Inc.",
+      "rdUsd": null,
+      "cleanQuery": "Bausch Health Companies",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "BIVI",
+      "legalName": "BioVie Inc.",
+      "rdUsd": 13962360.0,
+      "cleanQuery": "BioVie",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "BOLD",
+      "legalName": "Boundless Bio Inc.",
+      "rdUsd": 44845000.0,
+      "cleanQuery": "Boundless Bio",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "CAPR",
+      "legalName": "Capricor Therapeutics Inc.",
+      "rdUsd": 84454595.0,
+      "cleanQuery": "Capricor Therapeutics",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "CAPS",
+      "legalName": "Capstone Holding Corp.",
+      "rdUsd": null,
+      "cleanQuery": "Capstone",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "CDT",
+      "legalName": "CDT Equity Inc.",
+      "rdUsd": 5054000.0,
+      "cleanQuery": "CDT Equity",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "CMPS",
+      "legalName": "COMPASS Pathways Plc American Depository Shares",
+      "rdUsd": 118436000.0,
+      "cleanQuery": "COMPASS Pathways American Depository Shares",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "CNTB",
+      "legalName": "Connect Biopharma Holdings Limited",
+      "rdUsd": 37798000.0,
+      "cleanQuery": "Connect Biopharma",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "CNTN",
+      "legalName": "Canton Strategic Holdings Inc.",
+      "rdUsd": 3073964.0,
+      "cleanQuery": "Canton Strategic",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "COR",
+      "legalName": "Cencora Inc.",
+      "rdUsd": null,
+      "cleanQuery": "Cencora",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "COSM",
+      "legalName": "Cosmos Health Inc.",
+      "rdUsd": 519363.0,
+      "cleanQuery": "Cosmos Health",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "CTXR",
+      "legalName": "Citius Pharmaceuticals Inc.",
+      "rdUsd": 9156474.0,
+      "cleanQuery": "Citius Pharmaceuticals",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "CURX",
+      "legalName": "Curanex Pharmaceuticals Inc",
+      "rdUsd": 2985873.0,
+      "cleanQuery": "Curanex Pharmaceuticals",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "CVKD",
+      "legalName": "Cadrenal Therapeutics Inc.",
+      "rdUsd": 4100168.0,
+      "cleanQuery": "Cadrenal Therapeutics",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "CYPH",
+      "legalName": "Cypherpunk Technologies Inc.",
+      "rdUsd": 25670000.0,
+      "cleanQuery": "Cypherpunk Technologies",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "DNA",
+      "legalName": "Ginkgo Bioworks Holdings Inc.",
+      "rdUsd": 243773000.0,
+      "cleanQuery": "Ginkgo Bioworks",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "ELAN",
+      "legalName": "Elanco Animal Health Incorporated",
+      "rdUsd": 368000000.0,
+      "cleanQuery": "Elanco Animal Health",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "ETON",
+      "legalName": "Eton Pharmaceuticals Inc.",
+      "rdUsd": 7765000.0,
+      "cleanQuery": "Eton Pharmaceuticals",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "FLNA",
+      "legalName": "Filana Therapeutics Inc.",
+      "rdUsd": 26590000.0,
+      "cleanQuery": "Filana Therapeutics",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "GRI",
+      "legalName": "GRI Bio Inc.",
+      "rdUsd": 6819000.0,
+      "cleanQuery": "GRI Bio",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "HLF",
+      "legalName": "Herbalife Ltd.",
+      "rdUsd": null,
+      "cleanQuery": "Herbalife",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "LABT",
+      "legalName": "Lakewood-Amedex Biotherapeutics Inc.",
+      "rdUsd": 1255266.0,
+      "cleanQuery": "Lakewood-Amedex Biotherapeutics",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "LENZ",
+      "legalName": "LENZ Therapeutics Inc.",
+      "rdUsd": 18670000.0,
+      "cleanQuery": "LENZ Therapeutics",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "LGND",
+      "legalName": "Ligand Pharmaceuticals Incorporated",
+      "rdUsd": 81182000.0,
+      "cleanQuery": "Ligand Pharmaceuticals",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "MCK",
+      "legalName": "McKesson Corporation",
+      "rdUsd": null,
+      "cleanQuery": "McKesson",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "MEDS",
+      "legalName": "DataMeds AI Inc.",
+      "rdUsd": null,
+      "cleanQuery": "DataMeds AI",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "MRVI",
+      "legalName": "Maravai LifeSciences Holdings Inc.",
+      "rdUsd": 17402000.0,
+      "cleanQuery": "Maravai LifeSciences",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "NAMS",
+      "legalName": "NewAmsterdam Pharma Company N.V.",
+      "rdUsd": 141832000.0,
+      "cleanQuery": "NewAmsterdam Pharma N V",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "NMRA",
+      "legalName": "Neumora Therapeutics Inc.",
+      "rdUsd": 176065000.0,
+      "cleanQuery": "Neumora Therapeutics",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "OKUR",
+      "legalName": "OnKure Therapeutics Inc.",
+      "rdUsd": 48260000.0,
+      "cleanQuery": "OnKure Therapeutics",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "OVID",
+      "legalName": "Ovid Therapeutics Inc.",
+      "rdUsd": 25582000.0,
+      "cleanQuery": "Ovid Therapeutics",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "PAHC",
+      "legalName": "Phibro Animal Health Corporation",
+      "rdUsd": 24551000.0,
+      "cleanQuery": "Phibro Animal Health",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "REVB",
+      "legalName": "Revelation Biosciences Inc.",
+      "rdUsd": 4063857.0,
+      "cleanQuery": "Revelation Biosciences",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "RKTO",
+      "legalName": "Rocket One Inc.",
+      "rdUsd": 5946360.0,
+      "cleanQuery": "Rocket One",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "RPRX",
+      "legalName": "Royalty Pharma plc Class A",
+      "rdUsd": 452000000.0,
+      "cleanQuery": "Royalty Pharma Class A",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "SBFM",
+      "legalName": "Sunshine Biopharma Inc.",
+      "rdUsd": 604308.0,
+      "cleanQuery": "Sunshine Biopharma",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "SILO",
+      "legalName": "Silo Pharma Inc.",
+      "rdUsd": 2160829.0,
+      "cleanQuery": "Silo Pharma",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "SNGX",
+      "legalName": "Soligenix Inc.",
+      "rdUsd": 7485813.0,
+      "cleanQuery": "Soligenix",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "TRAX",
+      "legalName": "First Tracks Biotherapeutics Inc.",
+      "rdUsd": 139614000.0,
+      "cleanQuery": "First Tracks Biotherapeutics",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "VIVS",
+      "legalName": "VivoSim Labs Inc.",
+      "rdUsd": 4189000.0,
+      "cleanQuery": "VivoSim Labs",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "XBIO",
+      "legalName": "Xenetic Biosciences Inc.",
+      "rdUsd": 3065484.0,
+      "cleanQuery": "Xenetic Biosciences",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    },
+    {
+      "ticker": "ZTS",
+      "legalName": "Zoetis Inc.",
+      "rdUsd": null,
+      "cleanQuery": "Zoetis",
+      "ctgovMatchedCount": 0,
+      "sampleNcts": [],
+      "status": "STILL_UNRESOLVED_CHECK_10K_SUBSIDIARIES"
+    }
+  ]
+}

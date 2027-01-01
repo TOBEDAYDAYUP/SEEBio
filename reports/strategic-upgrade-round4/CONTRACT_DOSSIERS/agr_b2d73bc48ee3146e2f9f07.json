@@ -1,0 +1,272 @@
+{
+  "agreementId": "agr:b2d73bc48ee3146e2f9f07",
+  "ticker": "ALNY",
+  "category": "Co-development Agreement",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+  "exhibitUrlsChecked": [
+    "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/alny-20230721.xsd",
+    "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/alny-20230721_lab.xml"
+  ],
+  "accessionNumber": "0001193125-23-194715",
+  "documentHash": "eaa3aa201498",
+  "docsCached": 3,
+  "partiesVerified": true,
+  "drugVerified": true,
+  "territoryVerified": true,
+  "rightsVerified": true,
+  "economicTermsVerified": true,
+  "currentAgreementStatusVerified": true,
+  "valuationEligible": false,
+  "failureReason": null,
+  "matchedAssets": [
+    "zilebesiran",
+    "AGT01-RVR"
+  ],
+  "matchedDevCodes": [],
+  "partner": "F. Hoffmann-La Roche Ltd.",
+  "territory": "UNITED STATES",
+  "upfront": "$310 million",
+  "royaltyQualitative": "low double digit royalties",
+  "profitShare": "50/50",
+  "fields": {
+    "legalParties": {
+      "extractedValue": "ALNY / F. Hoffmann-La Roche Ltd.",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "high",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "licensor": {
+      "extractedValue": "F. Hoffmann-La Roche Ltd.",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "licensee": {
+      "extractedValue": "ALNY",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "high",
+      "verificationMethod": "filing_issuer",
+      "verifiedDate": "2026-12-31"
+    },
+    "assetName": {
+      "extractedValue": "zilebesiran (AGT01-RVR)",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "medium",
+      "verificationMethod": "alias_match",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentCode": {
+      "extractedValue": null,
+      "disclosureStatus": "not_disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "low",
+      "verificationMethod": "regex_dev_code",
+      "verifiedDate": "2026-12-31"
+    },
+    "territory": {
+      "extractedValue": "UNITED STATES",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "indication": {
+      "extractedValue": "hypertension",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "exclusivity": {
+      "extractedValue": "exclusive",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentRights": {
+      "extractedValue": "disclosed_in_agreement",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "commercializationRights": {
+      "extractedValue": "disclosed_in_agreement",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "manufacturingRights": {
+      "extractedValue": "disclosed_in_agreement",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "effectiveDate": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "contractTerm": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown_requires_full_exhibit",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "low",
+      "verificationMethod": "not_parsed",
+      "verifiedDate": "2026-12-31"
+    },
+    "amendmentHistory": {
+      "extractedValue": null,
+      "disclosureStatus": "unchecked",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "medium",
+      "verificationMethod": "category",
+      "verifiedDate": "2026-12-31"
+    },
+    "terminationHistory": {
+      "extractedValue": null,
+      "disclosureStatus": "unchecked",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "medium",
+      "verificationMethod": "category",
+      "verifiedDate": "2026-12-31"
+    },
+    "upfrontPayment": {
+      "extractedValue": "$310 million",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentMilestones": {
+      "extractedValue": "$310 million",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "regulatoryMilestones": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "salesMilestones": {
+      "extractedValue": "$310 Million",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "royaltyRates": {
+      "extractedValue": "low double digit royalties",
+      "disclosureStatus": "qualitative_disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "profitSharing": {
+      "extractedValue": "50/50",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "costSharing": {
+      "extractedValue": "40% ALNY / 60% Roche (global approval activities)",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "sublicensingEconomics": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown_requires_full_exhibit",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+      "documentHash": "eaa3aa201498",
+      "confidence": "low",
+      "verificationMethod": "not_parsed",
+      "verifiedDate": "2026-12-31"
+    }
+  },
+  "evidenceExcerpt": "8-K false 0001178670 0001178670 2023-07-21 2023-07-21 UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 FORM 8-K CURRENT REPORT Pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934 Date of report (Date of earliest event reported): July 26, 2023 ( July 21, 2023 ) Alnylam Pharmaceuticals, Inc. (Exact name of registrant as specified in its charter) Delaware 001-36407 77-0602661 (State or other jurisdiction of incorporation) (Commission File Number) (I.R.S. Employer Identification No.) 675 West Kendall Street , Henri A. Termeer Square Cambridge , Massachuset",
+  "rejectedBoilerplateMatches": [
+    "ONPATTRO",
+    "GIVLAARI",
+    "OXLUMO",
+    "AMVUTTRA"
+  ],
+  "forensicReviewNote": "Round 4 plan review rejected boilerplate commercial drug matches and retained territory_split_required_for_mcts (US 50/50 vs ex-US royalty)."
+}

@@ -18,6 +18,7 @@ import {
   formatCashBasisLabel,
   formatCatalystKind,
   formatDebtCompleteness,
+  formatDebtVerificationTier,
   formatInstrumentLabel,
   formatModelStatusExplanation,
   formatModelStatusLabel,
@@ -42,12 +43,12 @@ function fmtPerShare(v: number | null | undefined) {
 }
 
 const PROV_META: Record<ValueProvenance, { label: string; cls: string }> = {
-  verified: { label: "Verified", cls: "badge badge-up" },
-  verified_zero: { label: "Verified 0", cls: "badge badge-neutral" },
+  verified: { label: "Disclosed (SEC)", cls: "badge badge-up" },
+  verified_zero: { label: "Audited $0", cls: "badge badge-neutral" },
   model_estimate: { label: "Model Estimate", cls: "badge badge-neutral" },
   stale: { label: "Stale (>180d)", cls: "badge badge-down" },
   unavailable: { label: "Unavailable", cls: "badge badge-down" },
-  user_assumption: { label: "Assumption", cls: "badge badge-accent" },
+  user_assumption: { label: "User Assumption", cls: "badge badge-accent" },
   not_applicable: { label: "N/A", cls: "badge badge-neutral" },
 };
 
@@ -309,6 +310,8 @@ export function ValuationBrief({
             ? "verified_zero"
             : "verified";
   const stressAllowed = mcts.modelStatus === "completed";
+  const missingPipelineMapping =
+    mcts.modelStatus === "no_active_programs" && (fin?.rdUsd ?? 0) > 1_000_000;
 
   const bridgeBase = useMemo(
     () =>
@@ -501,7 +504,7 @@ export function ValuationBrief({
 
   const runwayHeadline =
     runway.status === "net_inflow"
-      ? "Cash-generating"
+      ? "Self-funded (Runway N/A)"
       : runway.status === "uncertain_cash_basis"
         ? "Paused"
         : runway.status === "stale_ocf"
@@ -554,6 +557,31 @@ export function ValuationBrief({
 
   const sharesLabel = formatSharesKind(fin?.sharesKind);
   const cashBasisLabel = formatCashBasisLabel(fin?.cashBasis);
+
+  const exportScenarioJson = () => {
+    const payload = {
+      ticker: company.ticker,
+      asOf,
+      scenarioLabel: "INTEGRATED_SCENARIO_ESTIMATE_NOT_TARGET_PRICE",
+      cashRunwayStatus: runway.status,
+      effectiveLiquidityUsd: runway.effectiveLiquidityUsd,
+      debtValuationUsd: debtRes.valuationDebtUsd,
+      debtVerificationTier: fin?.debtVerificationTier ?? null,
+      commercialDcfUsd: mcts.commercialDcfUsd,
+      pipelineMctsMeanUsd: mcts.modelStatus === "completed" ? mcts.pipelineMctsMeanUsd : null,
+      pipelineModelStatus: mcts.modelStatus,
+      basePerShareUsd: bridgeBase.perShareUsd,
+      postFinancingPerShareUsd: bridgePostPrimary.perShareUsd,
+      financingAssumptions: { instrument, raiseM, discountPct, feePct, delayMonths, costIncreasePct },
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${company.ticker}_scenario_${asOf}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   const saveSnapshot = () => {
     const leg = dilution.convertibleLegs?.ifConverted;
@@ -723,10 +751,19 @@ export function ValuationBrief({
               <strong>
                 {mcts.modelStatus === "completed"
                   ? usd(mcts.pipelineMctsMeanUsd)
-                  : formatModelStatusLabel(mcts.modelStatus)}
+                  : missingPipelineMapping
+                    ? "Missing pipeline mapping"
+                    : formatModelStatusLabel(mcts.modelStatus)}
               </strong>
             </div>
           </div>
+          {missingPipelineMapping && (
+            <p className="vf-note" style={{ marginTop: "6px", color: "var(--down, #b45309)" }}>
+              <strong>Missing Pipeline Mapping:</strong> {usd(fin?.rdUsd)} R&amp;D
+              expense reported, but 0 active trials are linked to this ticker in
+              the registry index. Do not interpret this as zero pipeline value.
+            </p>
+          )}
           <p className="vf-pillar-meta">
             {fin?.revenueUsd
               ? `SEC revenue: ${usd(fin.revenueUsd)}`
@@ -794,13 +831,22 @@ export function ValuationBrief({
               <h3 className="vf-drawer-heading">
                 Financing, Dilution &amp; Trial Stress
               </h3>
-              <button
-                type="button"
-                className="secondary small"
-                onClick={saveSnapshot}
-              >
-                Save Scenario Snapshot
-              </button>
+              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                <button
+                  type="button"
+                  className="secondary small"
+                  onClick={exportScenarioJson}
+                >
+                  Export JSON
+                </button>
+                <button
+                  type="button"
+                  className="secondary small"
+                  onClick={saveSnapshot}
+                >
+                  Save Scenario Snapshot
+                </button>
+              </div>
             </div>
             <div className="vb-form-grid">
               <label className="vb-field">
@@ -1310,6 +1356,12 @@ export function ValuationBrief({
         </div>
 
         <div className="vf-disclosures">
+          {fin?.reportingCurrency && fin.reportingCurrency !== "USD" && (
+            <p className="vf-note">
+              <strong>Non-USD reporting currency ({fin.reportingCurrency}):</strong>{" "}
+              Original-currency IFRS figures are preserved separately and not mixed directly into USD columns without historical period-end/average FX conversion.
+            </p>
+          )}
           {bridgeBase.status === "suppressed" && (
             <p className="vf-alert-copy">
               Per-share value suppressed:{" "}
@@ -1366,6 +1418,23 @@ export function ValuationBrief({
         </div>
 
         <details className="vf-audit-details">
+          <summary>Verification dependencies &amp; data confidence</summary>
+          <p className="muted" style={{ fontSize: "12px", margin: "8px 0 10px" }}>
+            Disclosed SEC facts, mathematical calculations, model estimates, and user assumptions are tracked separately. A composite scenario valuation is never labeled fully verified unless every dependency below passes.
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "8px", fontSize: "12px" }}>
+            <div><strong>Liquidity (Cash):</strong> <ProvBadge p={runway.effectiveLiquidityUsd !== null && !isCashStale && !fin?.cashBasisUncertain ? "verified" : isCashStale ? "stale" : "unavailable"} /></div>
+            <div><strong>Financial Debt:</strong> <ProvBadge p={debtRes.provenance} />{fin?.debtVerificationTier && <span className="muted" style={{ marginLeft: "6px", fontSize: "11px" }}>{formatDebtVerificationTier(fin.debtVerificationTier)}</span>}</div>
+            <div><strong>Capital Structure:</strong> <span className="badge badge-neutral">{fin?.actualSharesOutstanding ? "Actual + Lifecycle Audit" : "Unverified"}</span></div>
+            <div><strong>Drug Ownership Rights:</strong> <span className={`badge ${mcts.modelStatus === "completed" ? "badge-up" : missingPipelineMapping ? "badge-down" : "badge-neutral"}`}>{mcts.modelStatus === "completed" ? "Active Programs Verified" : missingPipelineMapping ? "Missing Pipeline Mapping" : "Unverified / Paused"}</span></div>
+            <div><strong>Drug-Level Revenues:</strong> <span className="badge badge-neutral">Model Estimate</span></div>
+            <div><strong>Calculation Parity:</strong> <span className="badge badge-up">Calculated (Math)</span></div>
+            <div><strong>Reporting Currency:</strong> <span className={`badge ${fin?.reportingCurrency && fin.reportingCurrency !== "USD" ? "badge-down" : "badge-neutral"}`}>{fin?.reportingCurrency || "USD"}</span></div>
+            <div><strong>Integrated Valuation:</strong> <span className="badge badge-neutral">Scenario Estimate (Not Target)</span></div>
+          </div>
+        </details>
+
+        <details className="vf-audit-details">
           <summary>Sources &amp; audit details</summary>
           <dl className="vf-audit-grid">
             <div>
@@ -1405,12 +1474,20 @@ export function ValuationBrief({
               <dt>Debt disclosure</dt>
               <dd>
                 {formatDebtCompleteness(fin?.debtCompleteness)}
+                {fin?.debtVerificationTier
+                  ? ` · ${formatDebtVerificationTier(fin.debtVerificationTier)}`
+                  : ""}
                 {fin?.debtDate ? ` · ${fin.debtDate}` : ""}
                 {fin?.debtCompleteness && (
                   <>
                     {" "}
                     <code className="vf-code">{fin.debtCompleteness}</code>
                   </>
+                )}
+                {fin?.debtAuditNote && (
+                  <div className="muted" style={{ fontSize: "11px", marginTop: "2px" }}>
+                    {fin.debtAuditNote}
+                  </div>
                 )}
               </dd>
             </div>

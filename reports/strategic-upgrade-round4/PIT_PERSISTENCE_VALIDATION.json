@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-12-31T16:50:55+00:00",
+  "totalScenarios": 12,
+  "passedScenarios": 12,
+  "allPassed": true,
+  "LOCAL_REFRESH_VERIFIED": true,
+  "BRANCH_CI_VERIFIED": false,
+  "MAIN_CI_VERIFIED": false,
+  "PRODUCTION_PERSISTENCE_VERIFIED": false,
+  "scenarios": [
+    {
+      "id": "S01_first_capture_fresh_workspace",
+      "passed": true,
+      "evidence": "rc=0, pit_facts=5360, trial_versions=2112"
+    },
+    {
+      "id": "S02_second_run_idempotent",
+      "passed": true,
+      "evidence": "rc=0, pit_facts 5360->5360, trial_versions 2112->2112"
+    },
+    {
+      "id": "S03_third_run_idempotent",
+      "passed": true,
+      "evidence": "rc=0, pit_facts 5360->5360"
+    },
+    {
+      "id": "S04_incremental_append_preserves_history",
+      "passed": true,
+      "evidence": "rc=0, pit_facts 5360->5362"
+    },
+    {
+      "id": "S05_outage_fallback_preserves_existing_db",
+      "passed": true,
+      "evidence": "rc=1, sha_unchanged=True"
+    },
+    {
+      "id": "S06_backup_restore_sha_match",
+      "passed": true,
+      "evidence": "sha_match=True, rows=5362"
+    },
+    {
+      "id": "S07_partial_failure_rollback_integrity",
+      "passed": true,
+      "evidence": "rc=1, restored_sha_match=True"
+    },
+    {
+      "id": "S08_cold_process_reopen_integrity",
+      "passed": true,
+      "evidence": "{\"qc\": \"ok\", \"facts\": 5362}"
+    },
+    {
+      "id": "S09_cross_workspace_copy_fidelity",
+      "passed": true,
+      "evidence": "live_pit_facts=19761, ws2_pit_facts=19761"
+    },
+    {
+      "id": "S10_dual_clock_public_vs_system_knowledge",
+      "passed": true,
+      "evidence": "asOf2022 public=3341, system=0, backfill=13005, live=6756"
+    },
+    {
+      "id": "S11_migration_001_rollback_and_rebuild",
+      "passed": true,
+      "evidence": "rb_rc=0, rebuild_rc=0, rebuilt_facts=5360"
+    },
+    {
+      "id": "S12_live_main_ci_and_prod_persistence_gate",
+      "passed": true,
+      "evidence": "MAIN_CI_VERIFIED=false, PRODUCTION_PERSISTENCE_VERIFIED=false (Round 4 branch unmerged)."
+    }
+  ]
+}

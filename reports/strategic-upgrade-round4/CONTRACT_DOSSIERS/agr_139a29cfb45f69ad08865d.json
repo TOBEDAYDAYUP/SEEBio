@@ -1,0 +1,263 @@
+{
+  "agreementId": "agr:139a29cfb45f69ad08865d",
+  "ticker": "ALKS",
+  "category": "License Agreement",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+  "exhibitUrlsChecked": [
+    "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.xsd"
+  ],
+  "accessionNumber": "0001193125-26-456888",
+  "documentHash": "b39c042448d6",
+  "docsCached": 2,
+  "partiesVerified": true,
+  "drugVerified": true,
+  "territoryVerified": true,
+  "rightsVerified": true,
+  "economicTermsVerified": false,
+  "currentAgreementStatusVerified": true,
+  "valuationEligible": false,
+  "failureReason": null,
+  "matchedAssets": [
+    "LYBALVI",
+    "Olanzapine"
+  ],
+  "matchedDevCodes": [],
+  "partner": "Teva Pharmaceuticals",
+  "territory": "UNITED STATES",
+  "upfront": "UNKNOWN",
+  "royaltyQualitative": "UNKNOWN",
+  "profitShare": "UNKNOWN",
+  "fields": {
+    "legalParties": {
+      "extractedValue": "ALKS / Teva Pharmaceuticals",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "high",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "licensor": {
+      "extractedValue": "Teva Pharmaceuticals",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "licensee": {
+      "extractedValue": "ALKS",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "high",
+      "verificationMethod": "filing_issuer",
+      "verifiedDate": "2026-12-31"
+    },
+    "assetName": {
+      "extractedValue": "LYBALVI, Olanzapine",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "medium",
+      "verificationMethod": "alias_match",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentCode": {
+      "extractedValue": null,
+      "disclosureStatus": "not_disclosed",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "low",
+      "verificationMethod": "regex_dev_code",
+      "verifiedDate": "2026-12-31"
+    },
+    "territory": {
+      "extractedValue": "UNITED STATES",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "indication": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "exclusivity": {
+      "extractedValue": "exclusive",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentRights": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "commercializationRights": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "manufacturingRights": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "effectiveDate": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "contractTerm": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown_requires_full_exhibit",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "low",
+      "verificationMethod": "not_parsed",
+      "verifiedDate": "2026-12-31"
+    },
+    "amendmentHistory": {
+      "extractedValue": null,
+      "disclosureStatus": "unchecked",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "medium",
+      "verificationMethod": "category",
+      "verifiedDate": "2026-12-31"
+    },
+    "terminationHistory": {
+      "extractedValue": null,
+      "disclosureStatus": "unchecked",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "medium",
+      "verificationMethod": "category",
+      "verifiedDate": "2026-12-31"
+    },
+    "upfrontPayment": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentMilestones": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "regulatoryMilestones": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "salesMilestones": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "royaltyRates": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "profitSharing": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "costSharing": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "sublicensingEconomics": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown_requires_full_exhibit",
+      "evidenceSection": "8-K (2 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm",
+      "documentHash": "b39c042448d6",
+      "confidence": "low",
+      "verificationMethod": "not_parsed",
+      "verifiedDate": "2026-12-31"
+    }
+  },
+  "evidenceExcerpt": "8-K False 0001520262 Alkermes plc. 0001520262 2026-11-06 2026-11-06 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 8-K CURRENT REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 Date of Report (Date of earliest event reported): November 6, 2026 ALKERMES PUBLIC LIMITED COMPANY (Exact name of registrant as specified in its charter) Ireland 001-35299 98-1007018 (State or other jurisdiction (Commission (IRS Employer of incorporation) File Number) Identification No.) Connaught House , 1 Burlington Road Dublin 4 , Ireland D04 C5Y6 (Address of "
+}

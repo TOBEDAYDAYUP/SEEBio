@@ -1,0 +1,493 @@
+{
+  "generatedAt": "2026-12-31T14:47:09+00:00",
+  "count": 5,
+  "falsePositives": [
+    {
+      "ticker": "ADPT",
+      "cik": 1478320,
+      "legalName": "Adaptive Biotechnologies Corporation",
+      "filingDate": "2026-09-30",
+      "accessionNumber": "0001193125-26-447411",
+      "form": "10-Q",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1478320/000119312526447411/0001193125-26-447411-index.htm",
+      "originalDebtClassification": "LongTermDebtNoncurrent+LongTermDebtCurrent",
+      "originalTotalDebtUsd": 0.0,
+      "originalLiabilitiesUsd": 499229000.0,
+      "totalLiabilities": 499229000.0,
+      "identifiedNonDebtLiabilities": 163830000.0,
+      "identifiedFinancialDebt": 335379000.0,
+      "identifiedFinanceLease": 0,
+      "identifiedOperatingLease": 73592000.0,
+      "unclassifiedLiabilities": 20000.0,
+      "residual": 20000.0,
+      "debtNoteFound": true,
+      "debtNoteExcerpt": "XML 26 R17.htm IDEA: XBRL DOCUMENT v3.26.3 Convertible Senior Notes and Capped Call Transactions 9 Months Ended Sep. 30, 2026 Debt Disclosure [Abstract] Convertible Senior Notes and Capped Call Transactions 8. Convertible Senior Notes and Capped Call Transactions 0% Convertible Senior Notes Due 2031 On June 22, 2026, we issued $ 345.0 million in aggregate principal amount of 0 % convertible senior notes due 2031 (the \u201cNotes\u201d). We issued the Notes pursuant to an indenture (the \u201cIndenture\u201d), dated",
+      "debtLineItems": [
+        {
+          "label": "Convertible senior notes, net",
+          "rawValue": 335379.0,
+          "value": 335379000.0,
+          "classification": "financial_debt"
+        }
+      ],
+      "unclassifiedLineItems": [
+        {
+          "label": "Current portion of revenue interest liability, net",
+          "rawValue": 0.0,
+          "value": 0.0,
+          "classification": "unclassified_or_other"
+        },
+        {
+          "label": "Revenue interest liability, net, less current portion",
+          "rawValue": 0.0,
+          "value": 0.0,
+          "classification": "unclassified_or_other"
+        },
+        {
+          "label": "Other long-term liabilities",
+          "rawValue": 20.0,
+          "value": 20000.0,
+          "classification": "unclassified_or_other"
+        }
+      ],
+      "allLiabilityLineItems": [
+        {
+          "label": "Accounts payable",
+          "rawValue": 6527.0,
+          "value": 6527000.0,
+          "classification": "non_debt_operating"
+        },
+        {
+          "label": "Accrued liabilities",
+          "rawValue": 8201.0,
+          "value": 8201000.0,
+          "classification": "non_debt_operating"
+        },
+        {
+          "label": "Accrued compensation and benefits",
+          "rawValue": 15107.0,
+          "value": 15107000.0,
+          "classification": "non_debt_operating"
+        },
+        {
+          "label": "Current portion of operating lease liabilities",
+          "rawValue": 9137.0,
+          "value": 9137000.0,
+          "classification": "operating_lease"
+        },
+        {
+          "label": "Current portion of deferred revenue",
+          "rawValue": 59995.0,
+          "value": 59995000.0,
+          "classification": "non_debt_operating"
+        },
+        {
+          "label": "Current portion of revenue interest liability, net",
+          "rawValue": 0.0,
+          "value": 0.0,
+          "classification": "unclassified_or_other"
+        },
+        {
+          "label": "Operating lease liabilities, less current portion",
+          "rawValue": 64455.0,
+          "value": 64455000.0,
+          "classification": "operating_lease"
+        },
+        {
+          "label": "Deferred revenue, less current portion",
+          "rawValue": 408.0,
+          "value": 408000.0,
+          "classification": "non_debt_operating"
+        },
+        {
+          "label": "Revenue interest liability, net, less current portion",
+          "rawValue": 0.0,
+          "value": 0.0,
+          "classification": "unclassified_or_other"
+        },
+        {
+          "label": "Convertible senior notes, net",
+          "rawValue": 335379.0,
+          "value": 335379000.0,
+          "classification": "financial_debt"
+        },
+        {
+          "label": "Other long-term liabilities",
+          "rawValue": 20.0,
+          "value": 20000.0,
+          "classification": "unclassified_or_other"
+        }
+      ],
+      "xbrlPositiveDebtTagsFound": [],
+      "revisedDebtClassification": "VERIFIED_POSITIVE_DEBT",
+      "revisedDebtUsd": 335379000.0,
+      "verificationMethod": "primary_sec_filing_summary_audit",
+      "confidence": "high",
+      "reviewerStatus": "false_positive_revoked_positive_debt",
+      "evidence": "Primary Balance Sheet reveals positive debt/finance lease lines: Convertible senior notes, net=335,379,000."
+    },
+    {
+      "ticker": "IOVA",
+      "cik": 1425205,
+      "legalName": "Iovance Biotherapeutics Inc.",
+      "filingDate": "2026-09-30",
+      "accessionNumber": "0001193125-26-448809",
+      "form": "10-Q",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1425205/000119312526448809/0001193125-26-448809-index.htm",
+      "originalDebtClassification": "verified_zero:balance_sheet_reconciled",
+      "originalTotalDebtUsd": 0.0,
+      "originalLiabilitiesUsd": 178552000.0,
+      "totalLiabilities": 178552000.0,
+      "identifiedNonDebtLiabilities": 178552000.0,
+      "identifiedFinancialDebt": 1000000.0,
+      "identifiedFinanceLease": 0,
+      "identifiedOperatingLease": 45210000.0,
+      "unclassifiedLiabilities": 0,
+      "residual": -1000000.0,
+      "debtNoteFound": false,
+      "debtNoteExcerpt": null,
+      "debtLineItems": [
+        {
+          "label": "Note payable - current",
+          "rawValue": 1000.0,
+          "value": 1000000.0,
+          "classification": "financial_debt"
+        }
+      ],
+      "unclassifiedLineItems": [],
+      "allLiabilityLineItems": [
+        {
+          "label": "Accounts payable",
+          "rawValue": 21645.0,
+          "value": 21645000.0,
+          "classification": "non_debt_operating"
+        },
+        {
+          "label": "Accrued expenses and other liabilities",
+          "rawValue": 81685.0,
+          "value": 81685000.0,
+          "classification": "non_debt_operating"
+        },
+        {
+          "label": "Note payable - current",
+          "rawValue": 1000.0,
+          "value": 1000000.0,
+          "classification": "financial_debt"
+        },
+        {
+          "label": "Operating lease liabilities",
+          "rawValue": 2444.0,
+          "value": 2444000.0,
+          "classification": "operating_lease"
+        },
+        {
+          "label": "Operating lease liabilities - non-current",
+          "rawValue": 42766.0,
+          "value": 42766000.0,
+          "classification": "operating_lease"
+        },
+        {
+          "label": "Deferred tax liabilities",
+          "rawValue": 30012.0,
+          "value": 30012000.0,
+          "classification": "non_debt_operating"
+        }
+      ],
+      "xbrlPositiveDebtTagsFound": [],
+      "revisedDebtClassification": "VERIFIED_POSITIVE_DEBT",
+      "revisedDebtUsd": 1000000.0,
+      "verificationMethod": "primary_sec_filing_summary_audit",
+      "confidence": "high",
+      "reviewerStatus": "false_positive_revoked_positive_debt",
+      "evidence": "Primary Balance Sheet reveals positive debt/finance lease lines: Note payable - current=1,000,000."
+    },
+    {
+      "ticker": "CDT",
+      "cik": 1896212,
+      "legalName": "CDT Equity Inc.",
+      "filingDate": "2026-09-30",
+      "accessionNumber": "0001493152-26-052618",
+      "form": "10-Q",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1896212/000149315226052618/0001493152-26-052618-index.htm",
+      "originalDebtClassification": "verified_zero:balance_sheet_reconciled",
+      "originalTotalDebtUsd": 0.0,
+      "originalLiabilitiesUsd": 22334000.0,
+      "totalLiabilities": 22334000.0,
+      "identifiedNonDebtLiabilities": 15025000.0,
+      "identifiedFinancialDebt": 1201000.0,
+      "identifiedFinanceLease": 0,
+      "identifiedOperatingLease": 9000.0,
+      "unclassifiedLiabilities": 6108000.0,
+      "residual": 6108000.0,
+      "debtNoteFound": true,
+      "debtNoteExcerpt": "XML 26 R15.htm IDEA: XBRL DOCUMENT v3.26.3 Convertible Notes Payable 9 Months Ended Sep. 30, 2026 Convertible Notes Payable Convertible Notes Payable 7. Convertible Notes Payable A.G.P. Convertible Note A.G.P was a financial advisor to both Murphy Canyon Acquisition Corp. (\u201cMURF\u201d) and Old Conduit in connection with the merger transaction (the \u201cmerger\u201d). Upon the completion of the Merger, A.G.P.: (i) received a cash fee of $ 6.5 million, less than one share of Common Stock, and warrants to purcha",
+      "debtLineItems": [
+        {
+          "label": "Convertible promissory notes payable at fair value",
+          "rawValue": 1201.0,
+          "value": 1201000.0,
+          "classification": "financial_debt"
+        }
+      ],
+      "unclassifiedLineItems": [
+        {
+          "label": "Investment payable",
+          "rawValue": 6108.0,
+          "value": 6108000.0,
+          "classification": "unclassified_or_other"
+        }
+      ],
+      "allLiabilityLineItems": [
+        {
+          "label": "Accounts payable",
+          "rawValue": 4514.0,
+          "value": 4514000.0,
+          "classification": "non_debt_operating"
+        },
+        {
+          "label": "Investment payable",
+          "rawValue": 6108.0,
+          "value": 6108000.0,
+          "classification": "unclassified_or_other"
+        },
+        {
+          "label": "Accrued expenses and other current liabilities",
+          "rawValue": 689.0,
+          "value": 689000.0,
+          "classification": "non_debt_operating"
+        },
+        {
+          "label": "Accrued litigation liability",
+          "rawValue": 9626.0,
+          "value": 9626000.0,
+          "classification": "non_debt_operating"
+        },
+        {
+          "label": "Operating lease liability, current portion",
+          "rawValue": 9.0,
+          "value": 9000.0,
+          "classification": "operating_lease"
+        },
+        {
+          "label": "Convertible promissory notes payable at fair value",
+          "rawValue": 1201.0,
+          "value": 1201000.0,
+          "classification": "financial_debt"
+        },
+        {
+          "label": "Derivative warrant liability",
+          "rawValue": 187.0,
+          "value": 187000.0,
+          "classification": "non_debt_operating"
+        }
+      ],
+      "xbrlPositiveDebtTagsFound": [],
+      "revisedDebtClassification": "VERIFIED_POSITIVE_DEBT",
+      "revisedDebtUsd": 1201000.0,
+      "verificationMethod": "primary_sec_filing_summary_audit",
+      "confidence": "high",
+      "reviewerStatus": "false_positive_revoked_positive_debt",
+      "evidence": "Primary Balance Sheet reveals positive debt/finance lease lines: Convertible promissory notes payable at fair value=1,201,000."
+    },
+    {
+      "ticker": "AKTX",
+      "cik": 1541157,
+      "legalName": "Akari Therapeutics plc ADS",
+      "filingDate": "2026-09-30",
+      "accessionNumber": "0001493152-26-051372",
+      "form": "10-Q",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1541157/000149315226051372/0001493152-26-051372-index.htm",
+      "originalDebtClassification": "verified_zero:balance_sheet_reconciled",
+      "originalTotalDebtUsd": 0.0,
+      "originalLiabilitiesUsd": 19077000.0,
+      "totalLiabilities": 19077000.0,
+      "identifiedNonDebtLiabilities": 19253000.0,
+      "identifiedFinancialDebt": 754000.0,
+      "identifiedFinanceLease": 0,
+      "identifiedOperatingLease": 0,
+      "unclassifiedLiabilities": 85000.0,
+      "residual": -930000.0,
+      "debtNoteFound": true,
+      "debtNoteExcerpt": "XML 24 R13.htm IDEA: XBRL DOCUMENT v3.26.3 Convertible Notes and Notes Payable 9 Months Ended Sep. 30, 2026 Debt Disclosure [Abstract] Convertible Notes and Notes Payable Note 5. Convertible Notes and Notes Payable September 2024 Note Payable In November 2024, the Company assumed a promissory note originally issued by Peak Bio Inc. (\u201cPeak Bio\u201d) in September 2024 in the amount of $ 0.3 million (the \u201cSeptember 2024 Note\u201d) to its former California landlord. Due to the short-term nature of the Septe",
+      "debtLineItems": [
+        {
+          "label": "Convertible notes, net",
+          "rawValue": 673.0,
+          "value": 673000.0,
+          "classification": "financial_debt"
+        },
+        {
+          "label": "Notes payable, net",
+          "rawValue": 81.0,
+          "value": 81000.0,
+          "classification": "financial_debt"
+        }
+      ],
+      "unclassifiedLineItems": [
+        {
+          "label": "Other current liabilities",
+          "rawValue": 54.0,
+          "value": 54000.0,
+          "classification": "unclassified_or_other"
+        },
+        {
+          "label": "Other non-current liabilities",
+          "rawValue": 31.0,
+          "value": 31000.0,
+          "classification": "unclassified_or_other"
+        }
+      ],
+      "allLiabilityLineItems": [
+        {
+          "label": "Accounts payable",
+          "rawValue": 9050.0,
+          "value": 9050000.0,
+          "classification": "non_debt_operating"
+        },
+        {
+          "label": "Accrued expenses",
+          "rawValue": 3792.0,
+          "value": 3792000.0,
+          "classification": "non_debt_operating"
+        },
+        {
+          "label": "Convertible notes, net",
+          "rawValue": 673.0,
+          "value": 673000.0,
+          "classification": "financial_debt"
+        },
+        {
+          "label": "Notes payable, net",
+          "rawValue": 81.0,
+          "value": 81000.0,
+          "classification": "financial_debt"
+        },
+        {
+          "label": "Warrant liabilities",
+          "rawValue": 88.0,
+          "value": 88000.0,
+          "classification": "non_debt_operating"
+        },
+        {
+          "label": "Other current liabilities",
+          "rawValue": 54.0,
+          "value": 54000.0,
+          "classification": "unclassified_or_other"
+        },
+        {
+          "label": "Derivative liability",
+          "rawValue": 230.0,
+          "value": 230000.0,
+          "classification": "non_debt_operating"
+        },
+        {
+          "label": "Other non-current liabilities",
+          "rawValue": 31.0,
+          "value": 31000.0,
+          "classification": "unclassified_or_other"
+        },
+        {
+          "label": "Deferred tax liability",
+          "rawValue": 6093.0,
+          "value": 6093000.0,
+          "classification": "non_debt_operating"
+        }
+      ],
+      "xbrlPositiveDebtTagsFound": [],
+      "revisedDebtClassification": "VERIFIED_POSITIVE_DEBT",
+      "revisedDebtUsd": 754000.0,
+      "verificationMethod": "primary_sec_filing_summary_audit",
+      "confidence": "high",
+      "reviewerStatus": "false_positive_revoked_positive_debt",
+      "evidence": "Primary Balance Sheet reveals positive debt/finance lease lines: Convertible notes, net=673,000, Notes payable, net=81,000."
+    },
+    {
+      "ticker": "SKYE",
+      "cik": 1516551,
+      "legalName": "Skye Bioscience Inc.",
+      "filingDate": "2026-09-30",
+      "accessionNumber": "0001628280-26-073810",
+      "form": "10-Q",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1516551/000162828026073810/0001628280-26-073810-index.htm",
+      "originalDebtClassification": "verified_zero:balance_sheet_reconciled",
+      "originalTotalDebtUsd": 0.0,
+      "originalLiabilitiesUsd": 3712182.0,
+      "totalLiabilities": 3712182.0,
+      "identifiedNonDebtLiabilities": 2592582.0,
+      "identifiedFinancialDebt": 35763.0,
+      "identifiedFinanceLease": 0,
+      "identifiedOperatingLease": 9452.0,
+      "unclassifiedLiabilities": 1083837.0,
+      "residual": 1083837.0,
+      "debtNoteFound": true,
+      "debtNoteExcerpt": "XML 34 R15.htm IDEA: XBRL DOCUMENT v3.26.3 Debt 9 Months Ended Sep. 30, 2026 Debt Disclosure [Abstract] Debt Debt Insurance premium loan payable On February 1, 2026, the Company entered into an annual financing arrangement for a portion of its Directors and Officers Insurance Policy (the \u201cD&O Insurance\u201d) with First Insurance Funding whereby the Company borrowed $321,863. The loan is payable in equal monthly installments of $35,763, matures on October 13, 2026, and bears an interest at a rate 4.1",
+      "debtLineItems": [
+        {
+          "label": "Insurance premium loan payable",
+          "rawValue": 35763.0,
+          "value": 35763.0,
+          "classification": "financial_debt"
+        }
+      ],
+      "unclassifiedLineItems": [
+        {
+          "label": "Other current liabilities",
+          "rawValue": 1083837.0,
+          "value": 1083837.0,
+          "classification": "unclassified_or_other"
+        }
+      ],
+      "allLiabilityLineItems": [
+        {
+          "label": "Accounts payable",
+          "rawValue": 2448444.0,
+          "value": 2448444.0,
+          "classification": "non_debt_operating"
+        },
+        {
+          "label": "Accrued payroll liabilities",
+          "rawValue": 134686.0,
+          "value": 134686.0,
+          "classification": "non_debt_operating"
+        },
+        {
+          "label": "Other current liabilities",
+          "rawValue": 1083837.0,
+          "value": 1083837.0,
+          "classification": "unclassified_or_other"
+        },
+        {
+          "label": "Estimate for accrued legal contingencies and related expenses",
+          "rawValue": 0.0,
+          "value": 0.0,
+          "classification": "non_debt_operating"
+        },
+        {
+          "label": "Insurance premium loan payable",
+          "rawValue": 35763.0,
+          "value": 35763.0,
+          "classification": "financial_debt"
+        },
+        {
+          "label": "Operating lease liability, current portion",
+          "rawValue": 9452.0,
+          "value": 9452.0,
+          "classification": "operating_lease"
+        },
+        {
+          "label": "Operating lease liability, net of current portion",
+          "rawValue": 0.0,
+          "value": 0.0,
+          "classification": "operating_lease"
+        }
+      ],
+      "xbrlPositiveDebtTagsFound": [],
+      "revisedDebtClassification": "VERIFIED_POSITIVE_DEBT",
+      "revisedDebtUsd": 35763.0,
+      "verificationMethod": "primary_sec_filing_summary_audit",
+      "confidence": "high",
+      "reviewerStatus": "false_positive_revoked_positive_debt",
+      "evidence": "Primary Balance Sheet reveals positive debt/finance lease lines: Insurance premium loan payable=35,763."
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "generatedAt": "2026-12-31T23:07:21+00:00",
+  "universe": {
+    "total_companies": 670,
+    "financial_rows": 670,
+    "distinct_drug_names": 2432,
+    "distinct_ingredients": 1537,
+    "trials_total": 2112,
+    "trials_active": 1921,
+    "market_latest_date": "2026-12-30"
+  },
+  "metrics": {
+    "daily_market_coverage": {
+      "num": 666,
+      "den": 670,
+      "eligibility": "daily bar on max(date)"
+    },
+    "cash_nonnull": {
+      "num": 631,
+      "den": 670,
+      "eligibility": "cash_usd IS NOT NULL"
+    },
+    "cash_fresh_unrestricted": {
+      "num": 560,
+      "den": 670,
+      "eligibility": "cash_usd nonnull, not uncertain, cash_date >= 2026-06-25"
+    },
+    "ocf_q_verified": {
+      "num": 556,
+      "den": 670,
+      "eligibility": "standalone fresh Q OCF (excludes annual_div4_proxy & stale)"
+    },
+    "ocf_4q_complete": {
+      "num": 528,
+      "den": 670,
+      "eligibility": "4 consecutive fresh standalone quarters"
+    },
+    "debt_complete_fresh": {
+      "num": 221,
+      "den": 670,
+      "eligibility": "debt_completeness='complete' AND debt_is_stale=0 (incl. verified zero)"
+    },
+    "debt_verified_zero_fresh": {
+      "num": 123,
+      "den": 670,
+      "eligibility": "accounting-verified zero debt, fresh"
+    },
+    "shares_nonnull": {
+      "num": 662,
+      "den": 670,
+      "eligibility": "shares_outstanding > 0"
+    },
+    "actual_shares_nonnull": {
+      "num": 651,
+      "den": 670,
+      "eligibility": "actual common shares outstanding > 0"
+    },
+    "diluted_shares_strict_field": {
+      "num": 636,
+      "den": 670,
+      "eligibility": "shares_kind != 'CommonOutstanding'"
+    },
+    "diluted_eps_shares_available": {
+      "num": 636,
+      "den": 670,
+      "eligibility": "diluted_weighted_shares > 0"
+    },
+    "runway_computable": {
+      "num": 542,
+      "den": 670,
+      "eligibility": "fresh unrestricted cash AND verified Q OCF"
+    },
+    "strict_equity_bridge": {
+      "num": 91,
+      "den": 670,
+      "eligibility": "fresh cash + complete fresh debt + non-basic diluted shares + MCTS completed/no_active"
+    },
+    "mcts_completed": {
+      "num": 4,
+      "den": 670,
+      "eligibility": "baseline MCTS model_status='completed'"
+    },
+    "mcts_paused_unverified_rights": {
+      "num": 314,
+      "den": 670,
+      "eligibility": "baseline MCTS model_status='unverified_pipeline_rights'"
+    },
+    "verified_economic_rights_trials": {
+      "num": 22,
+      "den": 1921,
+      "eligibility": "trialRightsTier='verified_economic_rights'"
+    },
+    "verified_economic_rights_rels": {
+      "num": 11,
+      "den": null,
+      "eligibility": "pit.entity_relationships verified_economic_rights"
+    },
+    "economic_rights_evidence_rows": {
+      "num": 324,
+      "den": null,
+      "eligibility": "pit.economic_rights_evidence rows"
+    },
+    "capital_structure_instruments": {
+      "num": 936,
+      "den": null,
+      "eligibility": "pit.capital_structure_instruments rows"
+    },
+    "historical_clinical_outcomes": {
+      "num": 1174,
+      "den": null,
+      "eligibility": "pit.historical_clinical_outcomes rows"
+    },
+    "pit_facts_total": {
+      "num": 19761,
+      "den": null,
+      "eligibility": "pit.pit_facts append-only rows"
+    },
+    "quarantine_open_total": {
+      "num": 308,
+      "den": null,
+      "eligibility": "pit.data_quality_quarantine status='open'"
+    },
+    "quarantine_p0": {
+      "num": 17,
+      "den": null,
+      "eligibility": "open P0 quarantine"
+    },
+    "quarantine_p1": {
+      "num": 153,
+      "den": null,
+      "eligibility": "open P1 quarantine"
+    },
+    "quarantine_p2": {
+      "num": 138,
+      "den": null,
+      "eligibility": "open P2 quarantine"
+    }
+  },
+  "dataQualityScoreOutOf100": 62.89,
+  "dataQualityWeights": {
+    "daily_market_coverage": 0.15,
+    "cash_fresh_unrestricted": 0.2,
+    "verified_quarterly_ocf": 0.2,
+    "complete_fresh_debt": 0.15,
+    "diluted_shares_coverage": 0.1,
+    "verified_economic_rights_trials": 0.2
+  }
+}

@@ -1,0 +1,4987 @@
+{
+  "generatedAt": "2026-12-31T14:27:48+00:00",
+  "totalCompanies": 670,
+  "tierCounts": {
+    "BLOCKED": 124,
+    "VERIFIED_BRIDGE": 91,
+    "PARTIAL_BRIDGE": 452,
+    "DISCLOSED_INPUT_SCENARIO": 3
+  },
+  "blockerCounts": {
+    "Missing Ownership (Unverified Pipeline Rights)": 311,
+    "Missing/Partial Debt (unavailable)": 251,
+    "Missing/Partial Debt (partial_lt_only)": 104,
+    "Stale Data (Cash >180d)": 57,
+    "Model Status: stale_cash": 54,
+    "Missing Cash": 39,
+    "Model Status: unavailable_cash": 39,
+    "Missing/Partial Debt (partial_st_only)": 34,
+    "Stale Data (Debt >180d)": 29,
+    "Uncertain Cash Basis": 29,
+    "Model Status: uncertain_cash_basis": 29,
+    "Basic Shares Only (Proxy Opt-in Required)": 26,
+    "Missing/Partial Debt (partial_component_only)": 18,
+    "Missing Shares": 8,
+    "XBRL Scale Anomaly Quarantined": 1
+  },
+  "companies": [
+    {
+      "ticker": "AAPG",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "AARD",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "ABBV",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ABCL",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ABEO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ABOS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ABT",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "ABUS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "ABVC",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)"
+      ]
+    },
+    {
+      "ticker": "ABVX",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "ACAD",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ACET",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "ACIU",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "ACRS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ACRV",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ACTU",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ACXP",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "ADAG",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "ADCT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_component_only)"
+      ]
+    },
+    {
+      "ticker": "ADMA",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "ADPT",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "ADRX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ADXN",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "AEON",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "AGEN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_component_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "AGIO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "AGMB",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Missing Shares",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "AIM",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "AKBA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "AKTS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "AKTX",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "ALDX",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Missing/Partial Debt (partial_st_only)",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "ALEC",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "ALGS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ALKS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ALLO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ALLR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ALMS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ALNY",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_component_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ALT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ALVO",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "ALXO",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "ALZN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "AMGN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "AMLX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "AMPH",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "AMRN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "AMRX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ANAB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ANIP",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "ANIX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "ANL",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "ANNX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ANRO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ANTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ANVS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "APLM",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "APMD",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "APRE",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "APUS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "APVO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "AQST",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "ARCT",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "ARDX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ARGX",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "ARMP",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_component_only)"
+      ]
+    },
+    {
+      "ticker": "ARQT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ARTL",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "ARTV",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ARVN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ARWR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_component_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ASBP",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_component_only)"
+      ]
+    },
+    {
+      "ticker": "ASMB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ASND",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "ASPE",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ATHE",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "ATNM",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "ATOS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ATRA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "ATTO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ATYR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "AUPH",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "AURA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "AUTL",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "AVBP",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "AVIR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "AVLN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "AVRX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "AVTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "AVXL",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "AVZO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "AXSM",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "AYTU",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "AZN",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "AZR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "AZTR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "BBIO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "BBOT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "BBTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "BCAX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "BCDA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "BCRX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "BCTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "BCYC",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "BDRX",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "BDTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "BEAM",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "BFRG",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)"
+      ]
+    },
+    {
+      "ticker": "BFRI",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "BGM",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (partial_st_only)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "BGMS",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "BHC",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "BHVN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "BIIB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "BIOA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "BIVI",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "BLRX",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (partial_st_only)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "BLSM",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "BLTE",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "BLUWU",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Shares"
+      ]
+    },
+    {
+      "ticker": "BMEA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "BMRN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "BMY",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "BNTC",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "BNTX",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "BOLD",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "BOLT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "BRVE",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "BSEM",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "BTTC",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_component_only)"
+      ]
+    },
+    {
+      "ticker": "BYSI",
+      "tier": "DISCLOSED_INPUT_SCENARIO",
+      "blockers": [
+        "Basic Shares Only (Proxy Opt-in Required)"
+      ]
+    },
+    {
+      "ticker": "CABA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CADL",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CAH",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "CALC",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "CAMP",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CANF",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "CAPR",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "CAPS",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "CATX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CBIO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CCCC",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CDT",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "CELU",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "CELZ",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CGEM",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CGEN",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "CGON",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CGTX",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "CHRS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CING",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)"
+      ]
+    },
+    {
+      "ticker": "CLDI",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "CLLS",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "CLNN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "CLRB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CLYM",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CMMB",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "CMND",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "CMPS",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "CMPX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CNSP",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CNTB",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "CNTN",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "CNTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "COAG",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "COCP",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "COGT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "COLL",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "COR",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "CORT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "COSM",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "COYA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CPHI",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)"
+      ]
+    },
+    {
+      "ticker": "CPIX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CRBP",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "CRBU",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "CRDF",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "CRDL",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "CRIS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CRMD",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "CRSP",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CRVO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "CRVS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CSBR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "CTMX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CTNM",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CTOR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "CTXR",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "CTY",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "CUE",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "CURX",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "CUVL",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "CVKD",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "CVM",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "CYPH",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "CYRX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_component_only)"
+      ]
+    },
+    {
+      "ticker": "CYTK",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "DARE",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "DBVT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "DCOY",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "DERM",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "DMAC",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "DMRA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "DNA",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "DNLI",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "DNTH",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "DRUG",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "DSGN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "DTIL",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "DWTX",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "DYAI",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "DYN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "EBS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "EDIT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "EDSA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "EIKN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ELAB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)",
+        "Basic Shares Only (Proxy Opt-in Required)"
+      ]
+    },
+    {
+      "ticker": "ELAN",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "ELDN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ELOX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ELTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ELUT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "ELVN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "EMIS",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "ENGN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_component_only)"
+      ]
+    },
+    {
+      "ticker": "ENLV",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "ENSC",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ENTA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ENTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "ENVB",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "EOCN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "EOLS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "EPRX",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "EQ",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ERAS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ERNA",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "ESLA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ESYN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)"
+      ]
+    },
+    {
+      "ticker": "ETON",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "ETRA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "EVAX",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "EVMN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "EVO",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "EWTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "EXEL",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "EXOZ",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "FATE",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "FBIO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "FBLG",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "FDMT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "FENC",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "FHTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "FLNA",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "FTH",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "GALT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "GANX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "GDTC",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "GELS",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "GENB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "GERN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "GHRS",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "GILD",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "GLSI",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "GLUE",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "GMAB",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "GNLX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "GNPX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "GOSS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "GOVX",
+      "tier": "DISCLOSED_INPUT_SCENARIO",
+      "blockers": [
+        "Basic Shares Only (Proxy Opt-in Required)"
+      ]
+    },
+    {
+      "ticker": "GPCR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "GRCE",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "GRFS",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "GRI",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "GRML",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "GSK",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "GTBP",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "GYRE",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "HALO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "HCM",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "HCWB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "HELP",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "HIND",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "HKPD",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "HLF",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "HOWL",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)"
+      ]
+    },
+    {
+      "ticker": "HRMY",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "HROW",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "HRTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "HUMA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "HURA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "HYFT",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "IAM",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "IBIO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "IBRX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "IDYA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "IFRX",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "IGC",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "IKT",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "IMA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "IMCR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "IMMP",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "IMMX",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "IMNM",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "IMNN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_component_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "IMRN",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "IMRX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "IMTX",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "IMUX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "IMVT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "INAB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "INBX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "INCR",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "INDP",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "INKT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "INMB",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "INO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "INSM",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "INTS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "INVA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "IONS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "IOVA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "IPHA",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "IPSC",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "IRD",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "IRLA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)"
+      ]
+    },
+    {
+      "ticker": "IRON",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "IRWD",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "IVA",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "IVVD",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "IXHL",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "JAGX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_component_only)"
+      ]
+    },
+    {
+      "ticker": "JANX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "JAZZ",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "JBIO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "JNJ",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_component_only)"
+      ]
+    },
+    {
+      "ticker": "JSPR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)"
+      ]
+    },
+    {
+      "ticker": "JUNS",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "KALA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "KAPA",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "KARD",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "KLRA",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "KLRS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "KMDA",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "KNSA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "KOD",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "KPRX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "KROS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "KRRO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "KRSA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "KRYS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "KTTA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "KURA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "KYMR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "KYNB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "KYTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "KZIA",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "LABT",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "LBRX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "LCTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "LEGN",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "LENZ",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "LEXX",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "LFCR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "LFVN",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "LGND",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "LGVN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "LIMN",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Missing/Partial Debt (partial_st_only)",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "LITS",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "LKFT",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "LLY",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "LONA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "LPCN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "LQDA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "LRMR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "LSTA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "LTGO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "LTRN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "LXEO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "LXRX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "LYCA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "LYEL",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "MAIA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "MANE",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "MAZE",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "MBIO",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "MBRX",
+      "tier": "DISCLOSED_INPUT_SCENARIO",
+      "blockers": [
+        "Basic Shares Only (Proxy Opt-in Required)"
+      ]
+    },
+    {
+      "ticker": "MBX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "MCK",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "MCRB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "MDCX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "MDGL",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "MEDS",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "MENS",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "MESO",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "MGNX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "MGTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "MGX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "MIRA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "MIRM",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "MIST",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Basic Shares Only (Proxy Opt-in Required)"
+      ]
+    },
+    {
+      "ticker": "MLTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "MLYS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "MNKD",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "MNOV",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "MNPR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "MOLN",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "MPLT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "MREO",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "MRK",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "MRKR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "MRNA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "MRVI",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "MSLE",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "MTNB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "MTRI",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "MTVA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "NAMS",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "NATR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "NBIX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "NBP",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "NBTX",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "NCEL",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (partial_st_only)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "NCNA",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "NERV",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "NEUP",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "NGEN",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "NGNE",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "NKTR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "NKTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "NMAD",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Missing/Partial Debt (partial_st_only)",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "NMRA",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "NNVC",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "NRIX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "NRSN",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "NRXP",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "NSRX",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash",
+        "XBRL Scale Anomaly Quarantined"
+      ]
+    },
+    {
+      "ticker": "NTHI",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "NUS",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "NUVB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "NVAX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "NVCT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "NVO",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "NVS",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "OBX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "OCGN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "OCS",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "OCUL",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ODTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "OGEN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)"
+      ]
+    },
+    {
+      "ticker": "OGI",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "OKUR",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "OKYO",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "OLMA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "OMER",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_component_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ONC",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ONCO",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Missing/Partial Debt (partial_st_only)",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "ONCY",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "OPK",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "OPTH",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Missing Shares",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "ORGO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "ORIC",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ORMP",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "OSTX",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Missing/Partial Debt (partial_st_only)",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "OTLK",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "OVID",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "PAHC",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "PALI",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PBH",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_component_only)"
+      ]
+    },
+    {
+      "ticker": "PBLS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PBM",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "PBYI",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PCSA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "PCVX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PDSB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "PEPG",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PFE",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PGEN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PHAR",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "PHAT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PHIO",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "PHVS",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "PLRX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PLUR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)"
+      ]
+    },
+    {
+      "ticker": "PLX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "PLYX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PMCB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "PMN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PMVP",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PPBT",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "PPCB",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "PRAX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PRFX",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "PRGO",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "PRLD",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PRME",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PROK",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "PRQR",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "PRTA",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "PTCT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PTGX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PTHS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "PTN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PULM",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "PVLA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "PYXS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "QGEN",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "QNRX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "QNTM",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "QTTB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_component_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "QUCY",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "QURE",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "RADX",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "RANI",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "RAPP",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "RARE",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "RCKT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "RCUS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "RDHL",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "RDY",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "REGN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "REPL",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "REVB",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "RFL",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "RGEN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "RGNX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "RIGL",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "RKTO",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "RLAY",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "RLMD",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "RMTI",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "RMTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "RNA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "RNAC",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "RNAZ",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "RNTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "RNXT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "ROIV",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "RPRX",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "RTSN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "RVMD",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "RXRX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "RYTM",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "RZLT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "SABS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "SAEN",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "SANA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "SBFM",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "SCLX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_component_only)"
+      ]
+    },
+    {
+      "ticker": "SCNI",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "SCNX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "SCTX",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "SCYX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "SDEV",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "SDGR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "SEPN",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "SER",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "SGMT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "SHPH",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Stale Data (Debt >180d)"
+      ]
+    },
+    {
+      "ticker": "SIGA",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "SILO",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "SION",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "SKYE",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "SLBT",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "SLDB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "SLGL",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "SLN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "SLS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "SLXN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "SMMT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "SNDX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_component_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "SNGX",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "SNTI",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)"
+      ]
+    },
+    {
+      "ticker": "SNY",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "SPRB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "SPRC",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Uncertain Cash Basis",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "SPRO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "SPRY",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "SPTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "SRPT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "SRRK",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "SRZN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "STOK",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "STRO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "STTK",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "SUPN",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "SVRA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "SXTP",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "SYRE",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "TAK",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "TARA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "TARS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "TCRT",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "TCRX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "TECX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "TELO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "TENX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "TEVA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "TGTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "TIL",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "TLPH",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "TLSA",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Missing/Partial Debt (unavailable)",
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "TLWR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "TLX",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "TNGX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "TNXP",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "TNYA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "TOVX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "TPST",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "TRAW",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "TRAX",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "TRDA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "TRVI",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "TRXB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "TSHA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "TTRX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "TVGN",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Missing/Partial Debt (partial_st_only)",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "TVRD",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "TVTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_component_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "TWST",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "TXMD",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "TYRA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "UNCY",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "UPB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "UPC",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Uncertain Cash Basis",
+        "Missing/Partial Debt (partial_st_only)",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "URGN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "UTHR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "VALN",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "VCEL",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "VCRE",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Missing Shares",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "VERA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "VERU",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "VESI",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Basic Shares Only (Proxy Opt-in Required)"
+      ]
+    },
+    {
+      "ticker": "VIR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "VIVS",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "VKTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "VNDA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "VOGX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "VOR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "VRCA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "VRDN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "VRTX",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "VRXA",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Missing Shares",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "VSTM",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "VTGN",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)"
+      ]
+    },
+    {
+      "ticker": "VTRS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "VTVT",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Shares",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "VYGR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "WHWK",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "WVE",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "WWB",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Missing Shares",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "XBIO",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "XBIT",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "XCUR",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Uncertain Cash Basis",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "XENE",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "XERS",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "XFOR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "XLO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)",
+        "Basic Shares Only (Proxy Opt-in Required)"
+      ]
+    },
+    {
+      "ticker": "XNCR",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "XRTX",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Basic Shares Only (Proxy Opt-in Required)",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "XTLB",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Stale Data (Debt >180d)",
+        "Model Status: stale_cash"
+      ]
+    },
+    {
+      "ticker": "YARW",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ZBIO",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)",
+        "Missing Ownership (Unverified Pipeline Rights)"
+      ]
+    },
+    {
+      "ticker": "ZLAB",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_st_only)"
+      ]
+    },
+    {
+      "ticker": "ZNTL",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "ZOAR",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Missing Cash",
+        "Missing/Partial Debt (unavailable)",
+        "Missing Shares",
+        "Model Status: unavailable_cash"
+      ]
+    },
+    {
+      "ticker": "ZTS",
+      "tier": "VERIFIED_BRIDGE",
+      "blockers": []
+    },
+    {
+      "ticker": "ZURA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (unavailable)"
+      ]
+    },
+    {
+      "ticker": "ZVRA",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    },
+    {
+      "ticker": "ZYBT",
+      "tier": "BLOCKED",
+      "blockers": [
+        "Stale Data (Cash >180d)",
+        "Uncertain Cash Basis",
+        "Stale Data (Debt >180d)",
+        "Model Status: uncertain_cash_basis"
+      ]
+    },
+    {
+      "ticker": "ZYME",
+      "tier": "PARTIAL_BRIDGE",
+      "blockers": [
+        "Missing/Partial Debt (partial_lt_only)"
+      ]
+    }
+  ]
+}

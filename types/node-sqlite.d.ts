@@ -4,7 +4,7 @@ declare module "node:sqlite" {
     constructor(path: string, options: { readOnly: boolean });
     prepare(sql: string): {
       all(...params: string[]): Record<string, string | number | null>[];
-      get(): Record<string, string | number | null> | undefined;
+      get(...params: string[]): Record<string, string | number | null> | undefined;
     };
     close(): void;
   }
