@@ -9,6 +9,7 @@ import {
   type ModeledProduct,
 } from "../lib/valuation";
 import Icon from "./Icon";
+import { RegionalEconomicsPanel } from "./RegionalEconomicsPanel";
 
 function drugTypeLabel(drug: PublicDrug) {
   if (drug.regulatoryPathway) return drug.regulatoryPathway;
@@ -292,6 +293,26 @@ export function ProductModal({
               current ClinicalTrials.gov snapshot.
             </p>
           )}
+        </section>
+
+        <section className="study-section">
+          <RegionalEconomicsPanel
+            ticker={company.ticker}
+            drugQuery={{
+              companyId: company.ticker,
+              drugId: drug.application || undefined,
+              drugName: drug.name,
+              activeIngredient: drug.ingredient || undefined,
+              aliases: [
+                drug.name,
+                ...(drug.ingredient ? drug.ingredient.split(/[;,+/]/) : []),
+              ]
+                .map((s) => s.trim())
+                .filter((s) => s.length >= 3),
+            }}
+            asOf={asOf}
+            compact
+          />
         </section>
       </div>
 

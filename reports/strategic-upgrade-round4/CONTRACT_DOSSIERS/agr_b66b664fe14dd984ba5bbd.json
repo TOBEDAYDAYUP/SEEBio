@@ -1,0 +1,266 @@
+{
+  "agreementId": "agr:b66b664fe14dd984ba5bbd",
+  "ticker": "TGTX",
+  "category": "License Agreement",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+  "exhibitUrlsChecked": [
+    "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/ex_613911.htm",
+    "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx-20240107.xsd",
+    "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx-20240107_def.xml"
+  ],
+  "accessionNumber": "0001437749-24-001061",
+  "documentHash": "ea8c282c7acf",
+  "docsCached": 3,
+  "partiesVerified": true,
+  "drugVerified": true,
+  "territoryVerified": true,
+  "rightsVerified": true,
+  "economicTermsVerified": true,
+  "currentAgreementStatusVerified": true,
+  "valuationEligible": false,
+  "failureReason": null,
+  "matchedAssets": [
+    "BRIUMVI",
+    "UBLITUXIMAB-XIIY",
+    "Ublituximab"
+  ],
+  "matchedDevCodes": [],
+  "partner": "Precision BioSciences, Inc.",
+  "territory": "UNITED STATES",
+  "upfront": "$7.5 million",
+  "royaltyQualitative": "high-single-digit to low-double-digit royalties",
+  "profitShare": "UNKNOWN",
+  "fields": {
+    "legalParties": {
+      "extractedValue": "TGTX / Precision BioSciences, Inc.",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "high",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "licensor": {
+      "extractedValue": "Precision BioSciences, Inc.",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "licensee": {
+      "extractedValue": "TGTX",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "high",
+      "verificationMethod": "filing_issuer",
+      "verifiedDate": "2026-12-31"
+    },
+    "assetName": {
+      "extractedValue": "BRIUMVI, UBLITUXIMAB-XIIY, Ublituximab",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "medium",
+      "verificationMethod": "alias_match",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentCode": {
+      "extractedValue": null,
+      "disclosureStatus": "not_disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "low",
+      "verificationMethod": "regex_dev_code",
+      "verifiedDate": "2026-12-31"
+    },
+    "territory": {
+      "extractedValue": "UNITED STATES",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "indication": {
+      "extractedValue": "oncology",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "exclusivity": {
+      "extractedValue": "exclusive",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentRights": {
+      "extractedValue": null,
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "commercializationRights": {
+      "extractedValue": "disclosed_in_agreement",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "manufacturingRights": {
+      "extractedValue": "disclosed_in_agreement",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "effectiveDate": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "contractTerm": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown_requires_full_exhibit",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "low",
+      "verificationMethod": "not_parsed",
+      "verifiedDate": "2026-12-31"
+    },
+    "amendmentHistory": {
+      "extractedValue": null,
+      "disclosureStatus": "unchecked",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "medium",
+      "verificationMethod": "category",
+      "verifiedDate": "2026-12-31"
+    },
+    "terminationHistory": {
+      "extractedValue": null,
+      "disclosureStatus": "unchecked",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "medium",
+      "verificationMethod": "category",
+      "verifiedDate": "2026-12-31"
+    },
+    "upfrontPayment": {
+      "extractedValue": "$7.5 million",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentMilestones": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "regulatoryMilestones": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "salesMilestones": {
+      "extractedValue": "$288 million",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "royaltyRates": {
+      "extractedValue": "high-single-digit to low-double-digit royalties",
+      "disclosureStatus": "qualitative_disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "profitSharing": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "costSharing": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "sublicensingEconomics": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown_requires_full_exhibit",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1001316/000143774924001061/tgtx20240109_8k.htm",
+      "documentHash": "ea8c282c7acf",
+      "confidence": "low",
+      "verificationMethod": "not_parsed",
+      "verifiedDate": "2026-12-31"
+    }
+  },
+  "evidenceExcerpt": "tgtx20240109_8k.htm false 0001001316 0001001316 2024-01-07 2024-01-07 \u200b\u200b UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 FORM 8-K CURRENT REPORT Pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934 Date of report (Date of earliest event reported): January 7, 2024 TG Therapeutics, Inc. (Exact Name of Registrant as Specified in Charter) \u200b \u200b \u200b Delaware 001-32639 36-3898269 (State or Other Jurisdiction (Commission File Number) (IRS Employer Identification No.) of Incorporation) \u200b \u200b \u200b 3020 Carrington Mill Blvd, Suite 475 Morrisville , North Carolina 27560 ("
+}

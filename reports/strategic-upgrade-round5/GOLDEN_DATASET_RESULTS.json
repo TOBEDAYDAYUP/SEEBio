@@ -1,0 +1,3452 @@
+{
+  "generatedAt": "2026-12-31T23:15:18+00:00",
+  "totalCells": 300,
+  "r4Before": {
+    "PASS": 219,
+    "INSUFFICIENT_EVIDENCE": 81
+  },
+  "r5After": {
+    "PASS": 220,
+    "INSUFFICIENT_EVIDENCE": 80
+  },
+  "verificationCoveragePct": 73.33,
+  "evidenceCoveragePct": 94.0,
+  "verifiedAccuracyPct": 100.0,
+  "target240Reached": false,
+  "remainingGaps": {
+    "Cash Runway": 2,
+    "Catalyst": 2,
+    "Enterprise Value": 13,
+    "Equity Value Bridge": 13,
+    "Funding Gap": 6,
+    "Operating Cash Flow (Q)": 2,
+    "Outstanding Financing Instruments": 10,
+    "Ownership (Verified Rights)": 14,
+    "Revenue": 1,
+    "Short-term Investments": 4,
+    "Total Financial Debt": 13
+  },
+  "failures": [],
+  "companies": [
+    {
+      "ticker": "JNJ",
+      "cik": 200406,
+      "metrics": {
+        "Cash": {
+          "expected": 16910000000.0,
+          "actual": 16910000000.0,
+          "diff": 0.0,
+          "tolerance": 338200000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/0000200406-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": 318000000.0,
+          "actual": 318000000.0,
+          "diff": 0.0,
+          "tolerance": 15900000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/0000200406-26-000197-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/0000200406-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": 7720000000.0,
+          "actual": 7720000000.0,
+          "diff": 0.0,
+          "tolerance": 154400000.0,
+          "status": "PASS",
+          "evidenceType": "db_freshness_verified",
+          "citation": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/0000200406-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 94193000000.0,
+          "actual": 94193000000.0,
+          "diff": 0.0,
+          "tolerance": 2825790000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/0000200406-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 2407310266.0,
+          "actual": 2407310266.0,
+          "diff": 0.0,
+          "tolerance": 48146205.32,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/0000200406-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 2445800000.0,
+          "actual": 2445800000.0,
+          "diff": 0.0,
+          "tolerance": 48916000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/0000200406-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 620917519277.71,
+          "actual": 620917519277.71,
+          "diff": 0.0,
+          "tolerance": 12418350385.55,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:JNJ",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/0000200406-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": "AUDITED:2",
+          "actual": "AUDITED:2",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "instrument_lifecycle_audit",
+          "citation": "0001193125-12-075565",
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": "VERIFIED",
+          "actual": "VERIFIED",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "regional_or_tier_a_sec_rights",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": "NCT06741969:2027-02-04",
+          "actual": "NCT06741969:2027-02-04",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "clinicaltrials_v2",
+          "citation": "https://clinicaltrials.gov/study/NCT06741969",
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": "SELF_FUNDED",
+          "actual": "SELF_FUNDED",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "derived_model_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/0000200406-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 2000000.0,
+          "status": "PASS",
+          "evidenceType": "derived_constant_burn_model",
+          "citation": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/0000200406-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/0000200406-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "PFE",
+      "cik": 78003,
+      "metrics": {
+        "Cash": {
+          "expected": 1824000000.0,
+          "actual": 1824000000.0,
+          "diff": 0.0,
+          "tolerance": 36480000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/0000078003-26-000127-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": 9118000000.0,
+          "actual": 9118000000.0,
+          "diff": 0.0,
+          "tolerance": 455900000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/0000078003-26-000127-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": 62671000000.0,
+          "actual": 62671000000.0,
+          "diff": 0.0,
+          "tolerance": 1880130000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/0000078003-26-000127-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": 5375000000.0,
+          "actual": 5375000000.0,
+          "diff": 0.0,
+          "tolerance": 107500000.0,
+          "status": "PASS",
+          "evidenceType": "db_freshness_verified",
+          "citation": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/0000078003-26-000127-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 62579000000.0,
+          "actual": 62579000000.0,
+          "diff": 0.0,
+          "tolerance": 1877370000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/0000078003-26-000127-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 5699853733.0,
+          "actual": 5699853733.0,
+          "diff": 0.0,
+          "tolerance": 113997074.66,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/0000078003-26-000127-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 5739000000.0,
+          "actual": 5739000000.0,
+          "diff": 0.0,
+          "tolerance": 114780000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/0000078003-26-000127-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 151331112262.51,
+          "actual": 151331112262.51,
+          "diff": 0.0,
+          "tolerance": 3026622245.25,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:PFE",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": 212178112262.51,
+          "actual": 212178112262.51,
+          "diff": 0.0,
+          "tolerance": 6365343367.88,
+          "status": "PASS",
+          "evidenceType": "derived_from_sec_and_market",
+          "citation": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/0000078003-26-000127-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": "AUDITED:1",
+          "actual": "AUDITED:1",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "instrument_lifecycle_audit",
+          "citation": "0000078003-26-000026",
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": null,
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": "NCT05909397:2027-06-30",
+          "actual": "NCT05909397:2027-06-30",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "clinicaltrials_v2",
+          "citation": "https://clinicaltrials.gov/study/NCT05909397",
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": "SELF_FUNDED",
+          "actual": "SELF_FUNDED",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "derived_model_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/0000078003-26-000127-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 2000000.0,
+          "status": "PASS",
+          "evidenceType": "derived_constant_burn_model",
+          "citation": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/0000078003-26-000127-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": 212178112262.51,
+          "actual": 212178112262.51,
+          "diff": 0.0,
+          "tolerance": 6365343367.88,
+          "status": "PASS",
+          "evidenceType": "strict_bridge_ev_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/0000078003-26-000127-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "BMY",
+      "cik": 14272,
+      "metrics": {
+        "Cash": {
+          "expected": 9574000000.0,
+          "actual": 9574000000.0,
+          "diff": 0.0,
+          "tolerance": 191480000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/0000014272-26-000024-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": 3007000000.0,
+          "actual": 3007000000.0,
+          "diff": 0.0,
+          "tolerance": 150350000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/0000014272-26-000024-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": 42877000000.0,
+          "actual": 42877000000.0,
+          "diff": 0.0,
+          "tolerance": 1286310000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/0000014272-26-000024-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": 4181000000.0,
+          "actual": 4181000000.0,
+          "diff": 0.0,
+          "tolerance": 83620000.0,
+          "status": "PASS",
+          "evidenceType": "db_freshness_verified",
+          "citation": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/0000014272-26-000024-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 48194000000.0,
+          "actual": 48194000000.0,
+          "diff": 0.0,
+          "tolerance": 1445820000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/0000014272-26-000024-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 2044085831.0,
+          "actual": 2044085831.0,
+          "diff": 0.0,
+          "tolerance": 40881716.62,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/0000014272-26-000024-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 2049000000.0,
+          "actual": 2049000000.0,
+          "diff": 0.0,
+          "tolerance": 40980000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/0000014272-26-000024-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 114550571840.66,
+          "actual": 114550571840.66,
+          "diff": 0.0,
+          "tolerance": 2291011436.81,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:BMY",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": 147853571840.66,
+          "actual": 147853571840.66,
+          "diff": 0.0,
+          "tolerance": 4435607155.22,
+          "status": "PASS",
+          "evidenceType": "derived_from_sec_and_market",
+          "citation": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/0000014272-26-000024-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": "AUDITED:1",
+          "actual": "AUDITED:1",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "instrument_lifecycle_audit",
+          "citation": "0001193125-13-061678",
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": "VERIFIED",
+          "actual": "VERIFIED",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "regional_or_tier_a_sec_rights",
+          "citation": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/bmy-20260930.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": "NCT05519085:2027-01-10",
+          "actual": "NCT05519085:2027-01-10",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "clinicaltrials_v2",
+          "citation": "https://clinicaltrials.gov/study/NCT05519085",
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": "SELF_FUNDED",
+          "actual": "SELF_FUNDED",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "derived_model_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/0000014272-26-000024-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 2000000.0,
+          "status": "PASS",
+          "evidenceType": "derived_constant_burn_model",
+          "citation": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/0000014272-26-000024-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": 147853571840.66,
+          "actual": 147853571840.66,
+          "diff": 0.0,
+          "tolerance": 4435607155.22,
+          "status": "PASS",
+          "evidenceType": "strict_bridge_ev_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/0000014272-26-000024-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "MRK",
+      "cik": 310158,
+      "metrics": {
+        "Cash": {
+          "expected": 9550000000.0,
+          "actual": 9550000000.0,
+          "diff": 0.0,
+          "tolerance": 191000000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/0000310158-26-000248-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": 100000000.0,
+          "actual": 100000000.0,
+          "diff": 0.0,
+          "tolerance": 5000000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/0000310158-26-000248-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": 53777000000.0,
+          "actual": 53777000000.0,
+          "diff": 0.0,
+          "tolerance": 1613310000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/0000310158-26-000248-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": 6558000000.0,
+          "actual": 6558000000.0,
+          "diff": 0.0,
+          "tolerance": 131160000.0,
+          "status": "PASS",
+          "evidenceType": "db_freshness_verified",
+          "citation": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/0000310158-26-000248-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 65011000000.0,
+          "actual": 65011000000.0,
+          "diff": 0.0,
+          "tolerance": 1950330000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/0000310158-26-000248-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 2465245688.0,
+          "actual": 2465245688.0,
+          "diff": 0.0,
+          "tolerance": 49304913.76,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/0000310158-26-000248-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 2471000000.0,
+          "actual": 2471000000.0,
+          "diff": 0.0,
+          "tolerance": 49420000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/0000310158-26-000248-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 338231700870.27,
+          "actual": 338231700870.27,
+          "diff": 0.0,
+          "tolerance": 6764634017.41,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:MRK",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": 382458700870.27,
+          "actual": 382458700870.27,
+          "diff": 0.0,
+          "tolerance": 11473761026.11,
+          "status": "PASS",
+          "evidenceType": "derived_from_sec_and_market",
+          "citation": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/0000310158-26-000248-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": "AUDITED:1",
+          "actual": "AUDITED:1",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "instrument_lifecycle_audit",
+          "citation": "0000310158-26-000063",
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": "VERIFIED",
+          "actual": "VERIFIED",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "regional_or_tier_a_sec_rights",
+          "citation": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/mrk-20260930.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": "NCT06430801:2027-05-30",
+          "actual": "NCT06430801:2027-05-30",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "clinicaltrials_v2",
+          "citation": "https://clinicaltrials.gov/study/NCT06430801",
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": "SELF_FUNDED",
+          "actual": "SELF_FUNDED",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "derived_model_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/0000310158-26-000248-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 2000000.0,
+          "status": "PASS",
+          "evidenceType": "derived_constant_burn_model",
+          "citation": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/0000310158-26-000248-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": 382458700870.27,
+          "actual": 382458700870.27,
+          "diff": 0.0,
+          "tolerance": 11473761026.11,
+          "status": "PASS",
+          "evidenceType": "strict_bridge_ev_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/0000310158-26-000248-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "ABBV",
+      "cik": 1551152,
+      "metrics": {
+        "Cash": {
+          "expected": 10774000000.0,
+          "actual": 10774000000.0,
+          "diff": 0.0,
+          "tolerance": 215480000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/0001551152-26-000037-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/0001551152-26-000037-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": null,
+          "actual": 80903000000.0,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/0001551152-26-000037-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": 7606000000.0,
+          "actual": 7606000000.0,
+          "diff": 0.0,
+          "tolerance": 152120000.0,
+          "status": "PASS",
+          "evidenceType": "db_freshness_verified",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/0001551152-26-000037-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 61160000000.0,
+          "actual": 61160000000.0,
+          "diff": 0.0,
+          "tolerance": 1834800000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/0001551152-26-000037-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 1767616306.0,
+          "actual": 1767616306.0,
+          "diff": 0.0,
+          "tolerance": 35352326.12,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/0001551152-26-000037-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 1772000000.0,
+          "actual": 1772000000.0,
+          "diff": 0.0,
+          "tolerance": 35440000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/0001551152-26-000037-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 516126267927.06,
+          "actual": 516126267927.06,
+          "diff": 0.0,
+          "tolerance": 10322525358.54,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:ABBV",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": null,
+          "actual": 586255267927.062,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "derived_from_sec_and_market",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/0001551152-26-000037-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": null,
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": "VERIFIED",
+          "actual": "VERIFIED",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "regional_or_tier_a_sec_rights",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": "NCT04777357:2027-03",
+          "actual": "NCT04777357:2027-03",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "clinicaltrials_v2",
+          "citation": "https://clinicaltrials.gov/study/NCT04777357",
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": "SELF_FUNDED",
+          "actual": "SELF_FUNDED",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "derived_model_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/0001551152-26-000037-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 2000000.0,
+          "status": "PASS",
+          "evidenceType": "derived_constant_burn_model",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/0001551152-26-000037-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": null,
+          "actual": 586255267927.062,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "strict_bridge_ev_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/0001551152-26-000037-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "GILD",
+      "cik": 882095,
+      "metrics": {
+        "Cash": {
+          "expected": 6437000000.0,
+          "actual": 6437000000.0,
+          "diff": 0.0,
+          "tolerance": 128740000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000039/0000882095-26-000039-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 1000000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000039/0000882095-26-000039-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": 26231000000.0,
+          "actual": 26231000000.0,
+          "diff": 0.0,
+          "tolerance": 786930000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000039/0000882095-26-000039-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": 5035000000.0,
+          "actual": 5035000000.0,
+          "diff": 0.0,
+          "tolerance": 100700000.0,
+          "status": "PASS",
+          "evidenceType": "db_freshness_verified",
+          "citation": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000039/0000882095-26-000039-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 29443000000.0,
+          "actual": 29443000000.0,
+          "diff": 0.0,
+          "tolerance": 883290000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000039/0000882095-26-000039-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 1240338614.0,
+          "actual": 1240338614.0,
+          "diff": 0.0,
+          "tolerance": 24806772.28,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000039/0000882095-26-000039-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 1242000000.0,
+          "actual": 1242000000.0,
+          "diff": 0.0,
+          "tolerance": 24840000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000039/0000882095-26-000039-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 204147327936.0,
+          "actual": 204147327936.0,
+          "diff": 0.0,
+          "tolerance": 4082946558.72,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:GILD",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": 223941327936.0,
+          "actual": 223941327936.0,
+          "diff": 0.0,
+          "tolerance": 6718239838.08,
+          "status": "PASS",
+          "evidenceType": "derived_from_sec_and_market",
+          "citation": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000039/0000882095-26-000039-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": "AUDITED:2",
+          "actual": "AUDITED:2",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "instrument_lifecycle_audit",
+          "citation": "0001193125-12-075335",
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": null,
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": "NCT05382286:2027-02",
+          "actual": "NCT05382286:2027-02",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "clinicaltrials_v2",
+          "citation": "https://clinicaltrials.gov/study/NCT05382286",
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": "SELF_FUNDED",
+          "actual": "SELF_FUNDED",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "derived_model_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000039/0000882095-26-000039-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 2000000.0,
+          "status": "PASS",
+          "evidenceType": "derived_constant_burn_model",
+          "citation": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000039/0000882095-26-000039-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": 223941327936.0,
+          "actual": 223941327936.0,
+          "diff": 0.0,
+          "tolerance": 6718239838.08,
+          "status": "PASS",
+          "evidenceType": "strict_bridge_ev_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000039/0000882095-26-000039-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "BIIB",
+      "cik": 875045,
+      "metrics": {
+        "Cash": {
+          "expected": 1303900000.0,
+          "actual": 1303900000.0,
+          "diff": 0.0,
+          "tolerance": 26078000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000096/0000875045-26-000096-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 1000000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000096/0000875045-26-000096-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000096/0000875045-26-000096-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": 640800000.0,
+          "actual": 640800000.0,
+          "diff": 0.0,
+          "tolerance": 12816000.0,
+          "status": "PASS",
+          "evidenceType": "db_freshness_verified",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000096/0000875045-26-000096-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 9890600000.0,
+          "actual": 9890600000.0,
+          "diff": 0.0,
+          "tolerance": 296718000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000096/0000875045-26-000096-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 147820223.0,
+          "actual": 147820223.0,
+          "diff": 0.0,
+          "tolerance": 2956404.46,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000096/0000875045-26-000096-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 148900000.0,
+          "actual": 148900000.0,
+          "diff": 0.0,
+          "tolerance": 2978000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000096/0000875045-26-000096-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 44993520198.52,
+          "actual": 44993520198.52,
+          "diff": 0.0,
+          "tolerance": 899870403.97,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:BIIB",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000096/0000875045-26-000096-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": "AUDITED:1",
+          "actual": "AUDITED:1",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "instrument_lifecycle_audit",
+          "citation": "0000875045-26-000013",
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": null,
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": "NCT07225517:2027-02-02",
+          "actual": "NCT07225517:2027-02-02",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "clinicaltrials_v2",
+          "citation": "https://clinicaltrials.gov/study/NCT07225517",
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": "SELF_FUNDED",
+          "actual": "SELF_FUNDED",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "derived_model_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000096/0000875045-26-000096-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 2000000.0,
+          "status": "PASS",
+          "evidenceType": "derived_constant_burn_model",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000096/0000875045-26-000096-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000096/0000875045-26-000096-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "VRTX",
+      "cik": 875320,
+      "metrics": {
+        "Cash": {
+          "expected": 4979300000.0,
+          "actual": 4979300000.0,
+          "diff": 0.0,
+          "tolerance": 99586000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/0000875320-26-000291-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": 1324000000.0,
+          "actual": 1324000000.0,
+          "diff": 0.0,
+          "tolerance": 66200000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/0000875320-26-000291-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": 4496600000.0,
+          "actual": 4496600000.0,
+          "diff": 0.0,
+          "tolerance": 134898000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/0000875320-26-000291-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": 643100000.0,
+          "actual": 643100000.0,
+          "diff": 0.0,
+          "tolerance": 12862000.0,
+          "status": "PASS",
+          "evidenceType": "db_freshness_verified",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/0000875320-26-000291-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 12001300000.0,
+          "actual": 12001300000.0,
+          "diff": 0.0,
+          "tolerance": 360039000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/0000875320-26-000291-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 253537674.0,
+          "actual": 253537674.0,
+          "diff": 0.0,
+          "tolerance": 5070753.48,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/0000875320-26-000291-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 255500000.0,
+          "actual": 255500000.0,
+          "diff": 0.0,
+          "tolerance": 5110000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/0000875320-26-000291-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 130280327595.02,
+          "actual": 130280327595.02,
+          "diff": 0.0,
+          "tolerance": 2605606551.9,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:VRTX",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": 129797627595.02,
+          "actual": 129797627595.02,
+          "diff": 0.0,
+          "tolerance": 3893928827.85,
+          "status": "PASS",
+          "evidenceType": "derived_from_sec_and_market",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/0000875320-26-000291-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": "AUDITED:2",
+          "actual": "AUDITED:2",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "instrument_lifecycle_audit",
+          "citation": "0000875320-15-000012",
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": null,
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": "NCT06696443:2027-01-25",
+          "actual": "NCT06696443:2027-01-25",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "clinicaltrials_v2",
+          "citation": "https://clinicaltrials.gov/study/NCT06696443",
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": "SELF_FUNDED",
+          "actual": "SELF_FUNDED",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "derived_model_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/0000875320-26-000291-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 2000000.0,
+          "status": "PASS",
+          "evidenceType": "derived_constant_burn_model",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/0000875320-26-000291-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": 129797627595.02,
+          "actual": 129797627595.02,
+          "diff": 0.0,
+          "tolerance": 3893928827.85,
+          "status": "PASS",
+          "evidenceType": "strict_bridge_ev_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/0000875320-26-000291-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "REGN",
+      "cik": 872589,
+      "metrics": {
+        "Cash": {
+          "expected": 3659100000.0,
+          "actual": 3659100000.0,
+          "diff": 0.0,
+          "tolerance": 73182000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/0000872589-26-000034-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": 5642000000.0,
+          "actual": 5642000000.0,
+          "diff": 0.0,
+          "tolerance": 282100000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/0000872589-26-000034-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/0000872589-26-000034-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": 1783400000.0,
+          "actual": 1783400000.0,
+          "diff": 0.0,
+          "tolerance": 35668000.0,
+          "status": "PASS",
+          "evidenceType": "db_freshness_verified",
+          "citation": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/0000872589-26-000034-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 14342900000.0,
+          "actual": 14342900000.0,
+          "diff": 0.0,
+          "tolerance": 430287000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/0000872589-26-000034-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 94410423.0,
+          "actual": 94410423.0,
+          "diff": 0.0,
+          "tolerance": 1888208.46,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/0000872589-26-000034-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 106300000.0,
+          "actual": 106300000.0,
+          "diff": 0.0,
+          "tolerance": 2126000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/0000872589-26-000034-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 98021621679.75,
+          "actual": 98021621679.75,
+          "diff": 0.0,
+          "tolerance": 1960432433.6,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:REGN",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/0000872589-26-000034-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": null,
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": null,
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": "NCT05608291:2027-01-15",
+          "actual": "NCT05608291:2027-01-15",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "clinicaltrials_v2",
+          "citation": "https://clinicaltrials.gov/study/NCT05608291",
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": "SELF_FUNDED",
+          "actual": "SELF_FUNDED",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "derived_model_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/0000872589-26-000034-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 2000000.0,
+          "status": "PASS",
+          "evidenceType": "derived_constant_burn_model",
+          "citation": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/0000872589-26-000034-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/0000872589-26-000034-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "MRNA",
+      "cik": 1682852,
+      "metrics": {
+        "Cash": {
+          "expected": 1195000000.0,
+          "actual": 1195000000.0,
+          "diff": 0.0,
+          "tolerance": 23900000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/0001682852-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": 3976000000.0,
+          "actual": 3976000000.0,
+          "diff": 0.0,
+          "tolerance": 198800000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/0001682852-26-000197-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/0001682852-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": -1559000000.0,
+          "actual": -1559000000.0,
+          "diff": 0.0,
+          "tolerance": 31180000.0,
+          "status": "PASS",
+          "evidenceType": "db_freshness_verified",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/0001682852-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 1944000000.0,
+          "actual": 1944000000.0,
+          "diff": 0.0,
+          "tolerance": 58320000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/0001682852-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 404620975.0,
+          "actual": 404620975.0,
+          "diff": 0.0,
+          "tolerance": 8092419.5,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/0001682852-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 398000000.0,
+          "actual": 398000000.0,
+          "diff": 0.0,
+          "tolerance": 7960000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/0001682852-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 105152900958.69,
+          "actual": 105152900958.69,
+          "diff": 0.0,
+          "tolerance": 2103058019.17,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:MRNA",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/0001682852-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "0001682852-26-000197",
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": "VERIFIED",
+          "actual": "VERIFIED",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "regional_or_tier_a_sec_rights",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": "NCT06585241:2026-12-31",
+          "actual": "NCT06585241:2026-12-31",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "clinicaltrials_v2",
+          "citation": "https://clinicaltrials.gov/study/NCT06585241",
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": 2.3,
+          "actual": 2.3,
+          "diff": 0.0,
+          "tolerance": 0.5,
+          "status": "PASS",
+          "evidenceType": "derived_model_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/0001682852-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 2000000.0,
+          "status": "PASS",
+          "evidenceType": "derived_constant_burn_model",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/0001682852-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/0001682852-26-000197-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "NBIX",
+      "cik": 914475,
+      "metrics": {
+        "Cash": {
+          "expected": 641500000.0,
+          "actual": 641500000.0,
+          "diff": 0.0,
+          "tolerance": 12830000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/0000914475-26-000054-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": 96400000.0,
+          "actual": 96400000.0,
+          "diff": 0.0,
+          "tolerance": 4820000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/0000914475-26-000054-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/0000914475-26-000054-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": 395200000.0,
+          "actual": 395200000.0,
+          "diff": 0.0,
+          "tolerance": 7904000.0,
+          "status": "PASS",
+          "evidenceType": "db_freshness_verified",
+          "citation": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/0000914475-26-000054-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 2860500000.0,
+          "actual": 2860500000.0,
+          "diff": 0.0,
+          "tolerance": 85815000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/0000914475-26-000054-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 101218643.0,
+          "actual": 101218643.0,
+          "diff": 0.0,
+          "tolerance": 2024372.86,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/0000914475-26-000054-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 104300000.0,
+          "actual": 104300000.0,
+          "diff": 0.0,
+          "tolerance": 2086000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/0000914475-26-000054-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 16243567396.19,
+          "actual": 16243567396.19,
+          "diff": 0.0,
+          "tolerance": 324871347.92,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:NBIX",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/0000914475-26-000054-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "0000914475-23-000044",
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": null,
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": "NCT07365462:2027-02",
+          "actual": "NCT07365462:2027-02",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "clinicaltrials_v2",
+          "citation": "https://clinicaltrials.gov/study/NCT07365462",
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": "SELF_FUNDED",
+          "actual": "SELF_FUNDED",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "derived_model_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/0000914475-26-000054-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 2000000.0,
+          "status": "PASS",
+          "evidenceType": "derived_constant_burn_model",
+          "citation": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/0000914475-26-000054-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/0000914475-26-000054-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "TEVA",
+      "cik": 818686,
+      "metrics": {
+        "Cash": {
+          "expected": 4085000000.0,
+          "actual": 4085000000.0,
+          "diff": 0.0,
+          "tolerance": 81700000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/818686/000081868626000006/0000818686-26-000006-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/818686/000081868626000006/0000818686-26-000006-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": 16718000000.0,
+          "actual": 16718000000.0,
+          "diff": 0.0,
+          "tolerance": 501540000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/818686/000081868626000006/0000818686-26-000006-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": 241000000.0,
+          "actual": 241000000.0,
+          "diff": 0.0,
+          "tolerance": 4820000.0,
+          "status": "PASS",
+          "evidenceType": "db_freshness_verified",
+          "citation": "https://www.sec.gov/Archives/edgar/data/818686/000081868626000006/0000818686-26-000006-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 17258000000.0,
+          "actual": 17258000000.0,
+          "diff": 0.0,
+          "tolerance": 517740000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/818686/000081868626000006/0000818686-26-000006-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 1166826784.0,
+          "actual": 1166826784.0,
+          "diff": 0.0,
+          "tolerance": 23336535.68,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/818686/000081868626000006/0000818686-26-000006-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 1180000000.0,
+          "actual": 1180000000.0,
+          "diff": 0.0,
+          "tolerance": 23600000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/818686/000081868626000006/0000818686-26-000006-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 45984643379.4,
+          "actual": 45984643379.4,
+          "diff": 0.0,
+          "tolerance": 919692867.59,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:TEVA",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": 58617643379.4,
+          "actual": 58617643379.4,
+          "diff": 0.0,
+          "tolerance": 1758529301.38,
+          "status": "PASS",
+          "evidenceType": "derived_from_sec_and_market",
+          "citation": "https://www.sec.gov/Archives/edgar/data/818686/000081868626000006/0000818686-26-000006-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": "AUDITED:1",
+          "actual": "AUDITED:1",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "instrument_lifecycle_audit",
+          "citation": "0001193125-26-034532",
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": null,
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": "NCT06052267:2026-12-31",
+          "actual": "NCT06052267:2026-12-31",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "clinicaltrials_v2",
+          "citation": "https://clinicaltrials.gov/study/NCT06052267",
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": "SELF_FUNDED",
+          "actual": "SELF_FUNDED",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "derived_model_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/818686/000081868626000006/0000818686-26-000006-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 2000000.0,
+          "status": "PASS",
+          "evidenceType": "derived_constant_burn_model",
+          "citation": "https://www.sec.gov/Archives/edgar/data/818686/000081868626000006/0000818686-26-000006-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": 58617643379.4,
+          "actual": 58617643379.4,
+          "diff": 0.0,
+          "tolerance": 1758529301.38,
+          "status": "PASS",
+          "evidenceType": "strict_bridge_ev_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/818686/000081868626000006/0000818686-26-000006-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "IONS",
+      "cik": 874015,
+      "metrics": {
+        "Cash": {
+          "expected": 296303000.0,
+          "actual": 296303000.0,
+          "diff": 0.0,
+          "tolerance": 5926060.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/0000874015-26-000271-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": 1587604000.0,
+          "actual": 1587604000.0,
+          "diff": 0.0,
+          "tolerance": 79380200.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/0000874015-26-000271-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/0000874015-26-000271-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": -179417000.0,
+          "actual": -179417000.0,
+          "diff": 0.0,
+          "tolerance": 3588340.0,
+          "status": "PASS",
+          "evidenceType": "db_freshness_verified",
+          "citation": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/0000874015-26-000271-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 943711000.0,
+          "actual": 943711000.0,
+          "diff": 0.0,
+          "tolerance": 28311330.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/0000874015-26-000271-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 166545100.0,
+          "actual": 166545100.0,
+          "diff": 0.0,
+          "tolerance": 3330902.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/0000874015-26-000271-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 165504000.0,
+          "actual": 165504000.0,
+          "diff": 0.0,
+          "tolerance": 3310080.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/0000874015-26-000271-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 4375139853.24,
+          "actual": 4375139853.24,
+          "diff": 0.0,
+          "tolerance": 87502797.06,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:IONS",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/0000874015-26-000271-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": "AUDITED:2",
+          "actual": "AUDITED:2",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "instrument_lifecycle_audit",
+          "citation": "0000874015-19-000130",
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": null,
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": "NCT05681351:2027-03",
+          "actual": "NCT05681351:2027-03",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "clinicaltrials_v2",
+          "citation": "https://clinicaltrials.gov/study/NCT05681351",
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": 5.0,
+          "actual": 5.0,
+          "diff": 0.0,
+          "tolerance": 0.5,
+          "status": "PASS",
+          "evidenceType": "derived_model_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/0000874015-26-000271-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/0000874015-26-000271-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/0000874015-26-000271-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "ALNY",
+      "cik": 1178670,
+      "metrics": {
+        "Cash": {
+          "expected": 1754340000.0,
+          "actual": 1754340000.0,
+          "diff": 0.0,
+          "tolerance": 35086800.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1178670/000117867026000076/0001178670-26-000076-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": 1832915000.0,
+          "actual": 1832915000.0,
+          "diff": 0.0,
+          "tolerance": 91645750.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1178670/000117867026000076/0001178670-26-000076-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1178670/000117867026000076/0001178670-26-000076-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": 340985000.0,
+          "actual": 340985000.0,
+          "diff": 0.0,
+          "tolerance": 6819700.0,
+          "status": "PASS",
+          "evidenceType": "db_freshness_verified",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1178670/000117867026000076/0001178670-26-000076-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 3713937000.0,
+          "actual": 3713937000.0,
+          "diff": 0.0,
+          "tolerance": 111418110.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1178670/000117867026000076/0001178670-26-000076-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 133937576.0,
+          "actual": 133937576.0,
+          "diff": 0.0,
+          "tolerance": 2678751.52,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1178670/000117867026000076/0001178670-26-000076-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 138184000.0,
+          "actual": 138184000.0,
+          "diff": 0.0,
+          "tolerance": 2763680.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1178670/000117867026000076/0001178670-26-000076-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 23159146756.65,
+          "actual": 23159146756.65,
+          "diff": 0.0,
+          "tolerance": 463182935.13,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:ALNY",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1178670/000117867026000076/0001178670-26-000076-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "0001178670-26-000076",
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": "VERIFIED",
+          "actual": "VERIFIED",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "regional_or_tier_a_sec_rights",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1178670/000119312523194715/d448801d8k.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": "NCT07463846:2027-04-28",
+          "actual": "NCT07463846:2027-04-28",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "clinicaltrials_v2",
+          "citation": "https://clinicaltrials.gov/study/NCT07463846",
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": "SELF_FUNDED",
+          "actual": "SELF_FUNDED",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "derived_model_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1178670/000117867026000076/0001178670-26-000076-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 2000000.0,
+          "status": "PASS",
+          "evidenceType": "derived_constant_burn_model",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1178670/000117867026000076/0001178670-26-000076-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1178670/000117867026000076/0001178670-26-000076-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "ARWR",
+      "cik": 879407,
+      "metrics": {
+        "Cash": {
+          "expected": 62735000.0,
+          "actual": 62735000.0,
+          "diff": 0.0,
+          "tolerance": 1254700.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000078/0000879407-26-000078-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": 1130248000.0,
+          "actual": 1130248000.0,
+          "diff": 0.0,
+          "tolerance": 56512400.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000078/0000879407-26-000078-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000078/0000879407-26-000078-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": -192403000.0,
+          "actual": -192403000.0,
+          "diff": 0.0,
+          "tolerance": 3848060.0,
+          "status": "PASS",
+          "evidenceType": "db_freshness_verified",
+          "citation": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000078/0000879407-26-000078-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 450817000.0,
+          "actual": 450817000.0,
+          "diff": 0.0,
+          "tolerance": 13524510.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000078/0000879407-26-000078-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 141368004.0,
+          "actual": 141368004.0,
+          "diff": 0.0,
+          "tolerance": 2827360.08,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000078/0000879407-26-000078-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 141631000.0,
+          "actual": 141631000.0,
+          "diff": 0.0,
+          "tolerance": 2832620.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000078/0000879407-26-000078-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 6146680749.21,
+          "actual": 6146680749.21,
+          "diff": 0.0,
+          "tolerance": 122933614.98,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:ARWR",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000078/0000879407-26-000078-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "0000879407-26-000078",
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": null,
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": "NCT06937203:2027-02",
+          "actual": "NCT06937203:2027-02",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "clinicaltrials_v2",
+          "citation": "https://clinicaltrials.gov/study/NCT06937203",
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": 1.0,
+          "actual": 1.0,
+          "diff": 0.0,
+          "tolerance": 0.5,
+          "status": "PASS",
+          "evidenceType": "derived_model_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000078/0000879407-26-000078-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000078/0000879407-26-000078-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000078/0000879407-26-000078-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "EPRX",
+      "cik": 1581178,
+      "metrics": {
+        "Cash": {
+          "expected": 80563482.0,
+          "actual": 80563482.0,
+          "diff": 0.0,
+          "tolerance": 1611269.64,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1581178/000119312526104765/0001193125-26-104765-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1581178/000119312526104765/0001193125-26-104765-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1581178/000119312526104765/0001193125-26-104765-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1581178/000119312526104765/0001193125-26-104765-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 2000000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1581178/000119312526104765/0001193125-26-104765-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 51939206.0,
+          "actual": 51939206.0,
+          "diff": 0.0,
+          "tolerance": 1038784.12,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1581178/000119312526104765/0001193125-26-104765-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 39956133.0,
+          "actual": 39956133.0,
+          "diff": 0.0,
+          "tolerance": 1000000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1581178/000119312526104765/0001193125-26-104765-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 140755250.24,
+          "actual": 140755250.24,
+          "diff": 0.0,
+          "tolerance": 2815105.0,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:EPRX",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1581178/000119312526104765/0001193125-26-104765-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "0001193125-24-083584",
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": null,
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": null,
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1581178/000119312526104765/0001193125-26-104765-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1581178/000119312526104765/0001193125-26-104765-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1581178/000119312526104765/0001193125-26-104765-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "RMTX",
+      "cik": 1787297,
+      "metrics": {
+        "Cash": {
+          "expected": 29264000.0,
+          "actual": 29264000.0,
+          "diff": 0.0,
+          "tolerance": 1000000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/0001193125-26-501706-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 1000000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/0001193125-26-501706-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/0001193125-26-501706-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": -3998000.0,
+          "actual": -3998000.0,
+          "diff": 0.0,
+          "tolerance": 1000000.0,
+          "status": "PASS",
+          "evidenceType": "db_freshness_verified",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/0001193125-26-501706-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 3310000.0,
+          "actual": 3310000.0,
+          "diff": 0.0,
+          "tolerance": 2000000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/0001193125-26-501706-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 3217810.0,
+          "actual": 3217810.0,
+          "diff": 0.0,
+          "tolerance": 64356.2,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/0001193125-26-501706-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 51127610.0,
+          "actual": 51127610.0,
+          "diff": 0.0,
+          "tolerance": 1022552.2,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/0001193125-26-501706-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 114135724.63,
+          "actual": 114135724.63,
+          "diff": 0.0,
+          "tolerance": 2282714.49,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:RMTX",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/0001193125-26-501706-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "0001193125-26-501706",
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": null,
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": "NCT06297941:2027-07-31",
+          "actual": "NCT06297941:2027-07-31",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "clinicaltrials_v2",
+          "citation": "https://clinicaltrials.gov/study/NCT06297941",
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": 22.0,
+          "actual": 22.0,
+          "diff": 0.0,
+          "tolerance": 0.66,
+          "status": "PASS",
+          "evidenceType": "derived_model_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/0001193125-26-501706-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 2000000.0,
+          "status": "PASS",
+          "evidenceType": "derived_constant_burn_model",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/0001193125-26-501706-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/0001193125-26-501706-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "IOVA",
+      "cik": 1425205,
+      "metrics": {
+        "Cash": {
+          "expected": 57934000.0,
+          "actual": 57934000.0,
+          "diff": 0.0,
+          "tolerance": 1158680.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1425205/000119312526448809/0001193125-26-448809-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": 318386000.0,
+          "actual": 318386000.0,
+          "diff": 0.0,
+          "tolerance": 15919300.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1425205/000119312526448809/0001193125-26-448809-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": 1000000.0,
+          "actual": 1000000.0,
+          "diff": 0.0,
+          "tolerance": 1000000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1425205/000119312526448809/0001193125-26-448809-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": -4470000.0,
+          "actual": -4470000.0,
+          "diff": 0.0,
+          "tolerance": 1000000.0,
+          "status": "PASS",
+          "evidenceType": "db_freshness_verified",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1425205/000119312526448809/0001193125-26-448809-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 263502000.0,
+          "actual": 263502000.0,
+          "diff": 0.0,
+          "tolerance": 7905060.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1425205/000119312526448809/0001193125-26-448809-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 462655151.0,
+          "actual": 462655151.0,
+          "diff": 0.0,
+          "tolerance": 9253103.02,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1425205/000119312526448809/0001193125-26-448809-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 442683000.0,
+          "actual": 442683000.0,
+          "diff": 0.0,
+          "tolerance": 8853660.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1425205/000119312526448809/0001193125-26-448809-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 2808316845.99,
+          "actual": 2808316845.99,
+          "diff": 0.0,
+          "tolerance": 56166336.92,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:IOVA",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": 2751382845.99,
+          "actual": 2751382845.99,
+          "diff": 0.0,
+          "tolerance": 82541485.38,
+          "status": "PASS",
+          "evidenceType": "derived_from_sec_and_market",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1425205/000119312526448809/0001193125-26-448809-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "0001104659-20-056994",
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": null,
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": "NCT05361174:2027-09",
+          "actual": "NCT05361174:2027-09",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "clinicaltrials_v2",
+          "citation": "https://clinicaltrials.gov/study/NCT05361174",
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": 38.9,
+          "actual": 38.9,
+          "diff": 0.0,
+          "tolerance": 1.17,
+          "status": "PASS",
+          "evidenceType": "derived_model_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1425205/000119312526448809/0001193125-26-448809-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1425205/000119312526448809/0001193125-26-448809-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": 2751382845.99,
+          "actual": 2751382845.99,
+          "diff": 0.0,
+          "tolerance": 82541485.38,
+          "status": "PASS",
+          "evidenceType": "strict_bridge_ev_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1425205/000119312526448809/0001193125-26-448809-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "CAPR",
+      "cik": 1133869,
+      "metrics": {
+        "Cash": {
+          "expected": 44279993.0,
+          "actual": 44279993.0,
+          "diff": 0.0,
+          "tolerance": 1000000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926125355/0001104659-26-125355-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": 153300986.0,
+          "actual": 153300986.0,
+          "diff": 0.0,
+          "tolerance": 7665049.3,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926125355/0001104659-26-125355-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926125355/0001104659-26-125355-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": -35688132.0,
+          "actual": -35688132.0,
+          "diff": 0.0,
+          "tolerance": 1000000.0,
+          "status": "PASS",
+          "evidenceType": "db_freshness_verified",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926125355/0001104659-26-125355-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": 0.0,
+          "actual": 0.0,
+          "diff": 0.0,
+          "tolerance": 2000000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926125355/0001104659-26-125355-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 58142114.0,
+          "actual": 58142114.0,
+          "diff": 0.0,
+          "tolerance": 1162842.28,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926125355/0001104659-26-125355-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 57832339.0,
+          "actual": 57832339.0,
+          "diff": 0.0,
+          "tolerance": 1156646.78,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926125355/0001104659-26-125355-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 90701694.51,
+          "actual": 90701694.51,
+          "diff": 0.0,
+          "tolerance": 1814033.89,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:CAPR",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926125355/0001104659-26-125355-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "0001558370-22-003341",
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": null,
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": null,
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": 3.7,
+          "actual": 3.7,
+          "diff": 0.0,
+          "tolerance": 0.5,
+          "status": "PASS",
+          "evidenceType": "derived_model_check",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926125355/0001104659-26-125355-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926125355/0001104659-26-125355-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926125355/0001104659-26-125355-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    },
+    {
+      "ticker": "NSRX",
+      "cik": 2029039,
+      "metrics": {
+        "Cash": {
+          "expected": 1237000.0,
+          "actual": 1237000.0,
+          "diff": 0.0,
+          "tolerance": 1000000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/2029039/000149315226012559/0001493152-26-012559-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Short-term Investments": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/2029039/000149315226012559/0001493152-26-012559-index.htm",
+          "formula": "Raw SEC STI",
+          "method": ""
+        },
+        "Total Financial Debt": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/2029039/000149315226012559/0001493152-26-012559-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Operating Cash Flow (Q)": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/2029039/000149315226012559/0001493152-26-012559-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Revenue": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/2029039/000149315226012559/0001493152-26-012559-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Shares Outstanding": {
+          "expected": 9015383.0,
+          "actual": 9015383.0,
+          "diff": 0.0,
+          "tolerance": 180307.66,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/2029039/000149315226012559/0001493152-26-012559-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Diluted EPS Shares": {
+          "expected": 8010126.0,
+          "actual": 8010126.0,
+          "diff": 0.0,
+          "tolerance": 1000000.0,
+          "status": "PASS",
+          "evidenceType": "primary_sec_fact",
+          "citation": "https://www.sec.gov/Archives/edgar/data/2029039/000149315226012559/0001493152-26-012559-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Market Capitalization": {
+          "expected": 19473228.05,
+          "actual": 19473228.05,
+          "diff": 0.0,
+          "tolerance": 1000000.0,
+          "status": "PASS",
+          "evidenceType": "market_data_derived",
+          "citation": "market.sqlite:NSRX",
+          "formula": "",
+          "method": ""
+        },
+        "Enterprise Value": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/2029039/000149315226012559/0001493152-26-012559-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Outstanding Financing Instruments": {
+          "expected": "AUDITED:1",
+          "actual": "AUDITED:1",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "instrument_lifecycle_audit",
+          "citation": "0001493152-26-012559",
+          "formula": "",
+          "method": ""
+        },
+        "Ownership (Verified Rights)": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": null,
+          "formula": "",
+          "method": ""
+        },
+        "Catalyst": {
+          "expected": "NCT07868861:2027-01",
+          "actual": "NCT07868861:2027-01",
+          "diff": 0,
+          "tolerance": "exact",
+          "status": "PASS",
+          "evidenceType": "clinicaltrials_v2",
+          "citation": "https://clinicaltrials.gov/study/NCT07868861",
+          "formula": "",
+          "method": ""
+        },
+        "Cash Runway": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/2029039/000149315226012559/0001493152-26-012559-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Funding Gap": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/2029039/000149315226012559/0001493152-26-012559-index.htm",
+          "formula": "",
+          "method": ""
+        },
+        "Equity Value Bridge": {
+          "expected": null,
+          "actual": null,
+          "diff": null,
+          "tolerance": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "evidenceType": "none",
+          "citation": "https://www.sec.gov/Archives/edgar/data/2029039/000149315226012559/0001493152-26-012559-index.htm",
+          "formula": "",
+          "method": ""
+        }
+      }
+    }
+  ]
+}

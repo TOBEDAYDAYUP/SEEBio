@@ -1,0 +1,262 @@
+{
+  "agreementId": "agr:d6e418b69ecc4919eb741a",
+  "ticker": "ARWR",
+  "category": "Collaboration Agreement",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+  "exhibitUrlsChecked": [
+    "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-202509028kex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.xsd",
+    "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902_lab.xml"
+  ],
+  "accessionNumber": "0000879407-25-000004",
+  "documentHash": "2a8a08eb73c8",
+  "docsCached": 3,
+  "partiesVerified": true,
+  "drugVerified": false,
+  "territoryVerified": true,
+  "rightsVerified": false,
+  "economicTermsVerified": true,
+  "currentAgreementStatusVerified": true,
+  "valuationEligible": false,
+  "failureReason": "Drug Alias Unresolved",
+  "matchedAssets": [],
+  "matchedDevCodes": [],
+  "partner": "Novartis Pharma AG",
+  "territory": "UNITED STATES",
+  "upfront": "$200 million",
+  "royaltyQualitative": "tiered royalties up to the low double digits on net product sales",
+  "profitShare": "UNKNOWN",
+  "fields": {
+    "legalParties": {
+      "extractedValue": "ARWR / Novartis Pharma AG",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "high",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "licensor": {
+      "extractedValue": "Novartis Pharma AG",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "licensee": {
+      "extractedValue": "ARWR",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "high",
+      "verificationMethod": "filing_issuer",
+      "verifiedDate": "2026-12-31"
+    },
+    "assetName": {
+      "extractedValue": null,
+      "disclosureStatus": "unresolved",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "low",
+      "verificationMethod": "alias_match",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentCode": {
+      "extractedValue": null,
+      "disclosureStatus": "not_disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "low",
+      "verificationMethod": "regex_dev_code",
+      "verifiedDate": "2026-12-31"
+    },
+    "territory": {
+      "extractedValue": "UNITED STATES",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "indication": {
+      "extractedValue": "COVID-19",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "exclusivity": {
+      "extractedValue": "exclusive",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentRights": {
+      "extractedValue": null,
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "commercializationRights": {
+      "extractedValue": "disclosed_in_agreement",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "manufacturingRights": {
+      "extractedValue": "disclosed_in_agreement",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "effectiveDate": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "contractTerm": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown_requires_full_exhibit",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "low",
+      "verificationMethod": "not_parsed",
+      "verifiedDate": "2026-12-31"
+    },
+    "amendmentHistory": {
+      "extractedValue": null,
+      "disclosureStatus": "unchecked",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "medium",
+      "verificationMethod": "category",
+      "verifiedDate": "2026-12-31"
+    },
+    "terminationHistory": {
+      "extractedValue": null,
+      "disclosureStatus": "unchecked",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "medium",
+      "verificationMethod": "category",
+      "verifiedDate": "2026-12-31"
+    },
+    "upfrontPayment": {
+      "extractedValue": "$200 million",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentMilestones": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "regulatoryMilestones": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "salesMilestones": {
+      "extractedValue": "$2 billion",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "royaltyRates": {
+      "extractedValue": "tiered royalties up to the low double digits on net product sales",
+      "disclosureStatus": "qualitative_disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "profitSharing": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "costSharing": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "sublicensingEconomics": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown_requires_full_exhibit",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940725000004/arwr-20250902.htm",
+      "documentHash": "2a8a08eb73c8",
+      "confidence": "low",
+      "verificationMethod": "not_parsed",
+      "verifiedDate": "2026-12-31"
+    }
+  },
+  "evidenceExcerpt": "arwr-20250902 0000879407 FALSE 0000879407 2025-09-02 2025-09-02 UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 FORM 8-K CURRENT REPORT PURSUANT TO SECTION 13 OR 15(D) OF THE SECURITIES EXCHANGE ACT OF 1934 September 2, 2025 Date of Report (Date of earliest event reported) Arrowhead Pharmaceuticals, Inc. (Exact name of registrant as specified in its charter) Delaware 001-38042 46-0408024 (State or other jurisdiction of incorporation) (Commission File Number) (IRS Employer Identification No.) 177 E. Colorado Blvd , Suite 700 , Pasadena , CA 91105 (Address of principal ex"
+}

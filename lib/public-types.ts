@@ -49,6 +49,8 @@ export type CompanyFinancials = {
   debtStUsd?: number | null;
   debtCompleteness?: string | null;
   debtMethod?: string | null;
+  debtVerificationTier?: string | null;
+  debtAuditNote?: string | null;
   debtIsStale?: boolean | null;
   debtFilingAccn?: string | null;
   debtFilingForm?: string | null;
@@ -69,6 +71,12 @@ export type CompanyFinancials = {
   sharesOutstanding?: number | null;
   sharesDate?: string | null;
   sharesKind?: string | null;
+  actualSharesOutstanding?: number | null;
+  dilutedWeightedShares?: number | null;
+  dilutedSharesDate?: string | null;
+  reportingStandard?: string | null;
+  reportingCurrency?: string | null;
+  scaleAnomalyFlag?: number | null;
   source: string;
 };
 

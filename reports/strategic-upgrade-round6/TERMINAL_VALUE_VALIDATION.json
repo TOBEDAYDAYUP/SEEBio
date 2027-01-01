@@ -1,0 +1,95 @@
+{
+  "generatedAt": "2027-01-01T20:43:57+00:00",
+  "cases": [
+    {
+      "ticker": "PFE",
+      "gordonTvPv": 131382876178.55,
+      "exitMultipleTvPv": 147315585466.19,
+      "runoffTvPv": 17777421346.85,
+      "noTvPv": 0.0,
+      "tvShareOfEvPct": 78.04,
+      "reinvestmentRatePct": 13.33,
+      "waccMinusG": 0.052334
+    },
+    {
+      "ticker": "BMY",
+      "gordonTvPv": 134223926536.45,
+      "exitMultipleTvPv": 128898215790.02,
+      "runoffTvPv": 17378652927.71,
+      "noTvPv": 0.0,
+      "tvShareOfEvPct": 79.02,
+      "reinvestmentRatePct": 13.33,
+      "waccMinusG": 0.049636
+    },
+    {
+      "ticker": "MRK",
+      "gordonTvPv": 219207733177.12,
+      "exitMultipleTvPv": 210699926456.66,
+      "runoffTvPv": 34212073695.6,
+      "noTvPv": 0.0,
+      "tvShareOfEvPct": 74.53,
+      "reinvestmentRatePct": 13.33,
+      "waccMinusG": 0.062341
+    },
+    {
+      "ticker": "ABBV",
+      "gordonTvPv": 152430551425.66,
+      "exitMultipleTvPv": 134168653611.72,
+      "runoffTvPv": 23069463058.63,
+      "noTvPv": 0.0,
+      "tvShareOfEvPct": 75.33,
+      "reinvestmentRatePct": 13.33,
+      "waccMinusG": 0.060005
+    },
+    {
+      "ticker": "GILD",
+      "gordonTvPv": 104966596998.87,
+      "exitMultipleTvPv": 87439492278.44,
+      "runoffTvPv": 16196958568.3,
+      "noTvPv": 0.0,
+      "tvShareOfEvPct": 74.83,
+      "reinvestmentRatePct": 13.33,
+      "waccMinusG": 0.061464
+    },
+    {
+      "ticker": "VRTX",
+      "gordonTvPv": 37680210635.02,
+      "exitMultipleTvPv": 36006016671.27,
+      "runoffTvPv": 6200444908.77,
+      "noTvPv": 0.0,
+      "tvShareOfEvPct": 73.08,
+      "reinvestmentRatePct": 13.33,
+      "waccMinusG": 0.066624
+    },
+    {
+      "ticker": "TEVA",
+      "gordonTvPv": 19223612855.75,
+      "exitMultipleTvPv": 20594468591.91,
+      "runoffTvPv": 3269730643.23,
+      "noTvPv": 0.0,
+      "tvShareOfEvPct": 72.42,
+      "reinvestmentRatePct": 13.64,
+      "waccMinusG": 0.06768
+    },
+    {
+      "ticker": "IOVA",
+      "gordonTvPv": 208490539.12,
+      "exitMultipleTvPv": 907843208.06,
+      "runoffTvPv": 45344197.97,
+      "noTvPv": 0.0,
+      "tvShareOfEvPct": 70.41,
+      "reinvestmentRatePct": 20.83,
+      "waccMinusG": 0.099241
+    },
+    {
+      "ticker": "NBIX",
+      "gordonTvPv": 6335211713.32,
+      "exitMultipleTvPv": 7271169920.39,
+      "runoffTvPv": 1009669727.31,
+      "noTvPv": 0.0,
+      "tvShareOfEvPct": 74.66,
+      "reinvestmentRatePct": 15.62,
+      "waccMinusG": 0.065665
+    }
+  ]
+}

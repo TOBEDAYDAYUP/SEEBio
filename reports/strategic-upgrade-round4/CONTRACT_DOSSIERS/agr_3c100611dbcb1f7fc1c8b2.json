@@ -1,0 +1,264 @@
+{
+  "agreementId": "agr:3c100611dbcb1f7fc1c8b2",
+  "ticker": "IDYA",
+  "category": "License Agreement",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+  "exhibitUrlsChecked": [
+    "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390dex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/idya-20241227.xsd",
+    "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/idya-20241227_lab.xml"
+  ],
+  "accessionNumber": "0001193125-24-286169",
+  "documentHash": "51d6955dfaf0",
+  "docsCached": 3,
+  "partiesVerified": true,
+  "drugVerified": true,
+  "territoryVerified": true,
+  "rightsVerified": true,
+  "economicTermsVerified": true,
+  "currentAgreementStatusVerified": true,
+  "valuationEligible": false,
+  "failureReason": null,
+  "matchedAssets": [
+    "IDE161"
+  ],
+  "matchedDevCodes": [],
+  "partner": "Jiangsu Hengrui Pharmaceuticals",
+  "territory": "UNITED STATES",
+  "upfront": "$1.045 billion",
+  "royaltyQualitative": "low-double digit royalties",
+  "profitShare": "UNKNOWN",
+  "fields": {
+    "legalParties": {
+      "extractedValue": "IDYA / Jiangsu Hengrui Pharmaceuticals",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "high",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "licensor": {
+      "extractedValue": "Jiangsu Hengrui Pharmaceuticals",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "licensee": {
+      "extractedValue": "IDYA",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "high",
+      "verificationMethod": "filing_issuer",
+      "verifiedDate": "2026-12-31"
+    },
+    "assetName": {
+      "extractedValue": "IDE161",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "medium",
+      "verificationMethod": "alias_match",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentCode": {
+      "extractedValue": null,
+      "disclosureStatus": "not_disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "low",
+      "verificationMethod": "regex_dev_code",
+      "verifiedDate": "2026-12-31"
+    },
+    "territory": {
+      "extractedValue": "UNITED STATES",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "indication": {
+      "extractedValue": "Solid Tumors",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "exclusivity": {
+      "extractedValue": "exclusive",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentRights": {
+      "extractedValue": null,
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "commercializationRights": {
+      "extractedValue": "disclosed_in_agreement",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "manufacturingRights": {
+      "extractedValue": "disclosed_in_agreement",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "effectiveDate": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "contractTerm": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown_requires_full_exhibit",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "low",
+      "verificationMethod": "not_parsed",
+      "verifiedDate": "2026-12-31"
+    },
+    "amendmentHistory": {
+      "extractedValue": null,
+      "disclosureStatus": "unchecked",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "medium",
+      "verificationMethod": "category",
+      "verifiedDate": "2026-12-31"
+    },
+    "terminationHistory": {
+      "extractedValue": null,
+      "disclosureStatus": "unchecked",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "medium",
+      "verificationMethod": "category",
+      "verifiedDate": "2026-12-31"
+    },
+    "upfrontPayment": {
+      "extractedValue": "$1.045 billion",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentMilestones": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "regulatoryMilestones": {
+      "extractedValue": "$1.045 billion",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "salesMilestones": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "royaltyRates": {
+      "extractedValue": "low-double digit royalties",
+      "disclosureStatus": "qualitative_disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "profitSharing": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "costSharing": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "sublicensingEconomics": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown_requires_full_exhibit",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1676725/000119312524286169/d917390d8k.htm",
+      "documentHash": "51d6955dfaf0",
+      "confidence": "low",
+      "verificationMethod": "not_parsed",
+      "verifiedDate": "2026-12-31"
+    }
+  },
+  "evidenceExcerpt": "8-K false 0001676725 0001676725 2024-12-27 2024-12-27 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 8-K CURRENT REPORT Pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934 Date of Report (Date of earliest event reported): December 27, 2024 IDEAYA Biosciences, Inc. (Exact name of registrant as specified in its charter) Delaware 001-38915 47-4268251 (State or other jurisdiction of incorporation) (Commission File Number) (IRS Employer Identification Number) 5000 Shoreline Court , Suite 300 South San Francisco , California 94080 (Address of principa"
+}

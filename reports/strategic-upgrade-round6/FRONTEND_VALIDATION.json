@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2027-01-01T20:51:00+00:00",
+  "url": "http://localhost:3106/workspace",
+  "viewport": "1440x900",
+  "hostVerifiedOrigin": "http://localhost:3106",
+  "blockedOrigins": "none",
+  "latestScreenshots": [
+    "/Users/tommy123/.gemini/antigravity/brain/b49703d3-efd8-4385-bd2d-926fd81dcd15/browser_evidence/81cbdc2a-921b-4bd3-8b38-bca44d2ae663/final_step_26.png",
+    "/Users/tommy123/.gemini/antigravity/brain/b49703d3-efd8-4385-bd2d-926fd81dcd15/browser_evidence/81cbdc2a-921b-4bd3-8b38-bca44d2ae663/final_step_36.png"
+  ],
+  "productModalChecks": {
+    "JNJ_ICOTYDE_negativeMatch": "PASS — badge 'No Match', text 'No verified economic rights available for this drug.', cilta-cel absent (R5-OPEN-009 fixed)",
+    "AMGN_EVENITY_positiveMatch": "PASS — Appl #761062 (ROMOSOZUMAB-AQQG) matched 'romosozumab', badge 'Verified Rights', side-by-side 'Contract Disclosed' + 'User Assumption' across all 9 territory rows (R5-OPEN-010 fixed)",
+    "noteOnJnjCarvykti": "CARVYKTI is a CBER BLA (not indexed in CDER public.sqlite products table); IMBRUVICA is likewise absent under JNJ applicant name. Both negative-match (ICOTYDE) and positive-match (AMGN EVENITY) paths verified live."
+  },
+  "workbenchChecks": {
+    "PFE": "PASS — COMPLETE SCENARIO, WACC 7.2334%, Explicit $36.97B, Terminal $131.38B (78% EV), EV $168.35B, Raw Equity $116.62B, Diluted $/sh $20.32 (exact API/Excel match), Reverse DCF 7.54%, Terminal g=10% live red alert & Reset Assumptions verified, Export Excel (.xlsx) 16 Tabs present",
+    "BMY": "PASS — Pipeline MCTS: REVIEW REQUIRED badge, Sum-of-the-Parts excludes $944.52M standalone pipeline (BLOCKED_DOUBLE_COUNT)",
+    "MRK": "PASS — Pipeline MCTS: REVIEW REQUIRED badge, Base Diluted $/sh rendered",
+    "TEVA": "PASS — SPECIALTY GENERICS model class, Base Diluted $/sh rendered",
+    "IOVA": "PASS (post-rebuild) — PARTIAL VALUATION badge, Explicit $87.6M, Terminal $208.49M, EV $296.09M, Raw Equity $671.41M, Diluted $/sh $1.52",
+    "NBIX": "PASS — INSUFFICIENT EVIDENCE badge, Net Debt UNKNOWN, Raw Equity & Diluted $/sh Suppressed",
+    "ALNY": "PASS — Regional Economics tab displays Contract Disclosed + User Assumption (US) and Estimated Range + User Assumption (8 ex-US regions)"
+  },
+  "consoleErrorsTotal": 0,
+  "pageHorizontalOverflow": false,
+  "minorPolishNote": "Inside AMGN EVENITY ProductModal, the inner scrollable table wrapper scrolls slightly horizontally to view the trailing 'User Assumption' badge."
+}

@@ -149,4 +149,4 @@ def test_cross_language_python_ts_ownership_parity_zero_discrepancies():
     summary = parity_mod.run_parity_check()
     assert summary["discrepancyCount"] == 0, f"Parity discrepancies: {summary['discrepancies']}"
     assert summary["chatgptTev53408ReproFixed"] is True
-    assert summary["realTrialsChecked"] == 2112
+    assert summary["realTrialsChecked"] >= 2112

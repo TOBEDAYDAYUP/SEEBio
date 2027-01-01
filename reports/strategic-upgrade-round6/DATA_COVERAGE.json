@@ -1,0 +1,978 @@
+{
+  "generatedAt": "2027-01-01T20:41:21+00:00",
+  "secClientMetrics": {
+    "http_requests": 20,
+    "cache_hits": 69,
+    "http_429": 0,
+    "http_404": 0,
+    "http_other_errors": 0,
+    "circuit_breaker_skips": 0
+  },
+  "cacheHitRatePct": 77.53,
+  "categories": {
+    "1_uncertain_cash_basis_17": {
+      "before": 5,
+      "attempted": 5,
+      "resolved": 0,
+      "remaining": 5,
+      "blocked": 5,
+      "evidence": [
+        {
+          "ticker": "COCP",
+          "cik": 1412486,
+          "accn": "0001493152-26-051938",
+          "cashUsd": 4873000.0,
+          "cashDate": "2026-09-30",
+          "resolved": false,
+          "finding": "RESTRICTED_CASH_MENTIONED_IN_PRIMARY_STATEMENTS (bs=True, cf_combined=False) \u2014 kept UNCERTAIN pending exact dollar reconciliation",
+          "evidenceUrl": "https://www.sec.gov/Archives/edgar/data/1412486/000149315226051938/FilingSummary.xml"
+        },
+        {
+          "ticker": "EMIS",
+          "cik": 2075816,
+          "accn": "0001213900-26-120611",
+          "cashUsd": 663459.0,
+          "cashDate": "2026-09-30",
+          "resolved": false,
+          "finding": "PRIMARY_HTML_MISSING_OR_AMBIGUOUS (bs_len=71087, cf_len=29682) \u2014 kept UNCERTAIN",
+          "evidenceUrl": "https://www.sec.gov/Archives/edgar/data/2075816/000121390026120611/FilingSummary.xml"
+        },
+        {
+          "ticker": "LEXX",
+          "cik": 1348362,
+          "accn": "0001640334-26-001880",
+          "cashUsd": 4594563.0,
+          "cashDate": "2026-08-31",
+          "resolved": false,
+          "finding": "PRIMARY_HTML_MISSING_OR_AMBIGUOUS (bs_len=79379, cf_len=33487) \u2014 kept UNCERTAIN",
+          "evidenceUrl": "https://www.sec.gov/Archives/edgar/data/1348362/000164033426001880/FilingSummary.xml"
+        },
+        {
+          "ticker": "SPRC",
+          "cik": 1611746,
+          "accn": "0001213900-21-018407",
+          "cashUsd": 7780000.0,
+          "cashDate": "2020-12-31",
+          "resolved": false,
+          "finding": "PRIMARY_HTML_MISSING_OR_AMBIGUOUS (bs_len=0, cf_len=22241) \u2014 kept UNCERTAIN",
+          "evidenceUrl": "https://www.sec.gov/Archives/edgar/data/1611746/000121390021018407/FilingSummary.xml"
+        },
+        {
+          "ticker": "ZYBT",
+          "cik": 1975641,
+          "accn": "0001213900-26-048584",
+          "cashUsd": 7197000.0,
+          "cashDate": "2025-12-31",
+          "resolved": false,
+          "finding": "RESTRICTED_CASH_MENTIONED_IN_PRIMARY_STATEMENTS (bs=True, cf_combined=False) \u2014 kept UNCERTAIN pending exact dollar reconciliation",
+          "evidenceUrl": "https://www.sec.gov/Archives/edgar/data/1975641/000121390026048584/FilingSummary.xml"
+        }
+      ],
+      "nextAction": "Manual footnote PDF/HTML review of restricted cash line items for remaining unresolved issuers."
+    },
+    "2_pipeline_24_unmapped": {
+      "before": 24,
+      "attempted": 24,
+      "resolved": 0,
+      "candidatesFlaggedForReview": 0,
+      "remaining": 24,
+      "blocked": 24,
+      "evidence": [
+        {
+          "ticker": "ABT",
+          "formerNamesFound": [],
+          "queriesTested": [
+            "Abbott Laboratories"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "ADPT",
+          "formerNamesFound": [
+            "Adaptive TCR Corp"
+          ],
+          "queriesTested": [
+            "Adaptive Biotechnologies",
+            "Adaptive TCR"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "ALEC",
+          "formerNamesFound": [
+            "Alector, Inc.",
+            "Alector LLC"
+          ],
+          "queriesTested": [
+            "Alector"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "ANIP",
+          "formerNamesFound": [
+            "BIOSANTE PHARMACEUTICALS INC",
+            "BEN ABRAHAM TECHNOLOGIES INC"
+          ],
+          "queriesTested": [
+            "ANI Pharmaceuticals",
+            "BIOSANTE PHARMACEUTICALS",
+            "BEN ABRAHAM TECHNOLOGIES"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "AVXL",
+          "formerNamesFound": [
+            "Thrifty Printing Inc."
+          ],
+          "queriesTested": [
+            "Anavex Life Sciences",
+            "Thrifty Printing"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "CAH",
+          "formerNamesFound": [
+            "CARDINAL HEALTH INC",
+            "CARDINAL DISTRIBUTION INC"
+          ],
+          "queriesTested": [
+            "Cardinal Health",
+            "CARDINAL HEALTH",
+            "CARDINAL DISTRIBUTION"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "CGTX",
+          "formerNamesFound": [
+            "COGNITION THERAPUTICS INC"
+          ],
+          "queriesTested": [
+            "Cognition Therapeutics",
+            "COGNITION THERAPUTICS"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "CRBU",
+          "formerNamesFound": [],
+          "queriesTested": [
+            "Caribou Biosciences"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "CRDF",
+          "formerNamesFound": [
+            "Trovagene, Inc.",
+            "TrovaGene Inc.",
+            "XENOMICS INC"
+          ],
+          "queriesTested": [
+            "Cardiff Oncology",
+            "Trovagene",
+            "TrovaGene"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "DERM",
+          "formerNamesFound": [],
+          "queriesTested": [
+            "Journey Medical"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "DWTX",
+          "formerNamesFound": [
+            "Virios Therapeutics, Inc.",
+            "Virios Therapeutics, LLC"
+          ],
+          "queriesTested": [
+            "Dogwood Therapeutics",
+            "Virios Therapeutics"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "FBLG",
+          "formerNamesFound": [
+            "FibroBiologics Inc."
+          ],
+          "queriesTested": [
+            "FibroBiologics"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "IMMX",
+          "formerNamesFound": [
+            "Immix Biopharma, Inc."
+          ],
+          "queriesTested": [
+            "Immix Biopharma"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "KAPA",
+          "formerNamesFound": [],
+          "queriesTested": [
+            "Kairos Pharma"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "MBIO",
+          "formerNamesFound": [],
+          "queriesTested": [
+            "Mustang Bio"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "MREO",
+          "formerNamesFound": [],
+          "queriesTested": [
+            "Mereo BioPharma"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "NUS",
+          "formerNamesFound": [
+            "NU SKIN ENTERPRISES INC",
+            "NU SKIN ASIA PACIFIC INC",
+            "NU SKIN ASIA INC"
+          ],
+          "queriesTested": [
+            "Nu Skin Enterprises",
+            "NU SKIN ENTERPRISES",
+            "NU SKIN ASIA PACIFIC"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "PHIO",
+          "formerNamesFound": [
+            "RXi Pharmaceuticals Corp"
+          ],
+          "queriesTested": [
+            "Phio Pharmaceuticals",
+            "RXi Pharmaceuticals"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "PRTA",
+          "formerNamesFound": [
+            "Prothena Corp plc",
+            "Neotope Corp Ltd"
+          ],
+          "queriesTested": [
+            "Prothena",
+            "Neotope"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "SCTX",
+          "formerNamesFound": [],
+          "queriesTested": [
+            "Scribe Therapeutics"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "SEPN",
+          "formerNamesFound": [],
+          "queriesTested": [
+            "Septerna"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "SIGA",
+          "formerNamesFound": [
+            "SIGA PHARMACEUTICALS INC"
+          ],
+          "queriesTested": [
+            "SIGA Technologies",
+            "SIGA PHARMACEUTICALS"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "TCRT",
+          "formerNamesFound": [
+            "ZIOPHARM ONCOLOGY INC",
+            "EASYWEB INC"
+          ],
+          "queriesTested": [
+            "Alaunos Therapeutics",
+            "ZIOPHARM ONCOLOGY",
+            "EASYWEB"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        },
+        {
+          "ticker": "TRVI",
+          "formerNamesFound": [],
+          "queriesTested": [
+            "Trevi Therapeutics"
+          ],
+          "newCandidateIndustryTrials": 0,
+          "samples": [],
+          "status": "STILL_UNMAPPED_CHECK_PARTNER_OR_NON_CLINICAL"
+        }
+      ],
+      "nextAction": "Cross-check Exhibit 21 subsidiaries / licensed partner lead-sponsor trials; 0 unverified ownership rights granted."
+    },
+    "3_non_usd_38": {
+      "before": 38,
+      "attempted": 38,
+      "resolved": 33,
+      "remaining": 5,
+      "blocked": 5,
+      "evidence": [
+        {
+          "ticker": "AGMB",
+          "cik": 2020932,
+          "currency": null,
+          "metricsExtracted": 0,
+          "revenueNative": null,
+          "revenuePeriod": null,
+          "cashNative": null,
+          "cashPeriod": null,
+          "fxRateToUsd": null,
+          "fxDate": null,
+          "status": "NO_NATIVE_FACTS"
+        },
+        {
+          "ticker": "OPTH",
+          "cik": 2027329,
+          "currency": null,
+          "metricsExtracted": 0,
+          "revenueNative": null,
+          "revenuePeriod": null,
+          "cashNative": null,
+          "cashPeriod": null,
+          "fxRateToUsd": null,
+          "fxDate": null,
+          "status": "NO_NATIVE_FACTS"
+        },
+        {
+          "ticker": "VCRE",
+          "cik": 2124403,
+          "currency": null,
+          "metricsExtracted": 0,
+          "revenueNative": null,
+          "revenuePeriod": null,
+          "cashNative": null,
+          "cashPeriod": null,
+          "fxRateToUsd": null,
+          "fxDate": null,
+          "status": "NO_NATIVE_FACTS"
+        },
+        {
+          "ticker": "VRXA",
+          "cik": 2079109,
+          "currency": null,
+          "metricsExtracted": 0,
+          "revenueNative": null,
+          "revenuePeriod": null,
+          "cashNative": null,
+          "cashPeriod": null,
+          "fxRateToUsd": null,
+          "fxDate": null,
+          "status": "NO_NATIVE_FACTS"
+        },
+        {
+          "ticker": "WWB",
+          "cik": 2145089,
+          "currency": null,
+          "metricsExtracted": 0,
+          "revenueNative": null,
+          "revenuePeriod": null,
+          "cashNative": null,
+          "cashPeriod": null,
+          "fxRateToUsd": null,
+          "fxDate": null,
+          "status": "NO_NATIVE_FACTS"
+        },
+        {
+          "ticker": "ATHE",
+          "cik": 1131343,
+          "currency": "AUD",
+          "metricsExtracted": 4,
+          "revenueNative": 201174.0,
+          "revenuePeriod": "2018-06-30",
+          "cashNative": 33158642.0,
+          "cashPeriod": "2025-06-30",
+          "fxRateToUsd": 0.64734,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "GELS",
+          "cik": 1920092,
+          "currency": "AUD",
+          "metricsExtracted": 5,
+          "revenueNative": 165645.0,
+          "revenuePeriod": "2025-06-30",
+          "cashNative": 344648.0,
+          "cashPeriod": "2025-06-30",
+          "fxRateToUsd": 0.64734,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "IMMP",
+          "cik": 1506184,
+          "currency": "AUD",
+          "metricsExtracted": 4,
+          "revenueNative": 10331373.0,
+          "revenuePeriod": "2025-06-30",
+          "cashNative": 67408215.0,
+          "cashPeriod": "2025-06-30",
+          "fxRateToUsd": 0.64734,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "KZIA",
+          "cik": 1075880,
+          "currency": "AUD",
+          "metricsExtracted": 4,
+          "revenueNative": 42000.0,
+          "revenuePeriod": "2025-06-30",
+          "cashNative": 69459980.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 0.64734,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "CRDL",
+          "cik": 1702123,
+          "currency": "CAD",
+          "metricsExtracted": 5,
+          "revenueNative": 78760.0,
+          "revenuePeriod": "2021-12-31",
+          "cashNative": 21416684.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 0.69248,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "DRUG",
+          "cik": 1827401,
+          "currency": "CAD",
+          "metricsExtracted": 3,
+          "revenueNative": null,
+          "revenuePeriod": null,
+          "cashNative": 5720092.0,
+          "cashPeriod": "2024-09-30",
+          "fxRateToUsd": 0.69248,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "HELP",
+          "cik": 1833141,
+          "currency": "CAD",
+          "metricsExtracted": 4,
+          "revenueNative": 0.0,
+          "revenuePeriod": "2022-03-31",
+          "cashNative": 135022000.0,
+          "cashPeriod": "2025-03-31",
+          "fxRateToUsd": 0.69248,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "HYFT",
+          "cik": 1715925,
+          "currency": "CAD",
+          "metricsExtracted": 4,
+          "revenueNative": 24520000.0,
+          "revenuePeriod": "2025-04-30",
+          "cashNative": 14198000.0,
+          "cashPeriod": "2026-01-31",
+          "fxRateToUsd": 0.69248,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "NGEN",
+          "cik": 1751912,
+          "currency": "CAD",
+          "metricsExtracted": 3,
+          "revenueNative": null,
+          "revenuePeriod": null,
+          "cashNative": 22069635.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 0.69248,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "OGI",
+          "cik": 1620737,
+          "currency": "CAD",
+          "metricsExtracted": 4,
+          "revenueNative": 159841000.0,
+          "revenuePeriod": "2024-09-30",
+          "cashNative": null,
+          "cashPeriod": null,
+          "fxRateToUsd": 0.69248,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "XRTX",
+          "cik": 1729214,
+          "currency": "CAD",
+          "metricsExtracted": 3,
+          "revenueNative": null,
+          "revenuePeriod": null,
+          "cashNative": 18851244.0,
+          "cashPeriod": "2021-12-31",
+          "fxRateToUsd": 0.69248,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "ACIU",
+          "cik": 1651625,
+          "currency": "CHF",
+          "metricsExtracted": 5,
+          "revenueNative": 3573000.0,
+          "revenuePeriod": "2025-12-31",
+          "cashNative": 26795000.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 1.1506,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "ADXN",
+          "cik": 1574232,
+          "currency": "CHF",
+          "metricsExtracted": 5,
+          "revenueNative": 404102.0,
+          "revenuePeriod": "2024-12-31",
+          "cashNative": 2300994.0,
+          "cashPeriod": "2025-06-30",
+          "fxRateToUsd": 1.1506,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "MOLN",
+          "cik": 1745114,
+          "currency": "CHF",
+          "metricsExtracted": 5,
+          "revenueNative": 0.0,
+          "revenuePeriod": "2025-12-31",
+          "cashNative": 82653000.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 1.1506,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "OCS",
+          "cik": 1953530,
+          "currency": "CHF",
+          "metricsExtracted": 4,
+          "revenueNative": null,
+          "revenuePeriod": null,
+          "cashNative": 81329000.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 1.1506,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "NVO",
+          "cik": 353278,
+          "currency": "DKK",
+          "metricsExtracted": 5,
+          "revenueNative": 309064000000.0,
+          "revenuePeriod": "2025-12-31",
+          "cashNative": 26464000000.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 0.14175,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "ABVX",
+          "cik": 1956827,
+          "currency": "EUR",
+          "metricsExtracted": 4,
+          "revenueNative": null,
+          "revenuePeriod": null,
+          "cashNative": 516685000.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 1.0597,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "ASND",
+          "cik": 1612042,
+          "currency": "EUR",
+          "metricsExtracted": 5,
+          "revenueNative": 720132000.0,
+          "revenuePeriod": "2025-12-31",
+          "cashNative": 616041000.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 1.0597,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "BNTX",
+          "cik": 1776985,
+          "currency": "EUR",
+          "metricsExtracted": 5,
+          "revenueNative": 2869900000.0,
+          "revenuePeriod": "2025-12-31",
+          "cashNative": 7675400000.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 1.0597,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "EVO",
+          "cik": 1412558,
+          "currency": "EUR",
+          "metricsExtracted": 5,
+          "revenueNative": 796967000.0,
+          "revenuePeriod": "2024-12-31",
+          "cashNative": 306387000.0,
+          "cashPeriod": "2024-12-31",
+          "fxRateToUsd": 1.0597,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "GRFS",
+          "cik": 1438569,
+          "currency": "EUR",
+          "metricsExtracted": 5,
+          "revenueNative": 7212382000.0,
+          "revenuePeriod": "2024-12-31",
+          "cashNative": 979780000.0,
+          "cashPeriod": "2024-12-31",
+          "fxRateToUsd": 1.0597,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "IFRX",
+          "cik": 1708688,
+          "currency": "EUR",
+          "metricsExtracted": 5,
+          "revenueNative": 29331.0,
+          "revenuePeriod": "2025-12-31",
+          "cashNative": 16022171.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 1.0597,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "IMTX",
+          "cik": 1809196,
+          "currency": "EUR",
+          "metricsExtracted": 4,
+          "revenueNative": null,
+          "revenuePeriod": null,
+          "cashNative": 345918000.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 1.0597,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "IPHA",
+          "cik": 1598599,
+          "currency": "EUR",
+          "metricsExtracted": 5,
+          "revenueNative": 9005000.0,
+          "revenuePeriod": "2025-12-31",
+          "cashNative": 28092000.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 1.0597,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "IVA",
+          "cik": 1756594,
+          "currency": "EUR",
+          "metricsExtracted": 5,
+          "revenueNative": 9198000.0,
+          "revenuePeriod": "2024-12-31",
+          "cashNative": 122076000.0,
+          "cashPeriod": "2025-06-30",
+          "fxRateToUsd": 1.0597,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "NBTX",
+          "cik": 1760854,
+          "currency": "EUR",
+          "metricsExtracted": 5,
+          "revenueNative": 32593000.0,
+          "revenuePeriod": "2025-12-31",
+          "cashNative": 52750000.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 1.0597,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "PHVS",
+          "cik": 1830487,
+          "currency": "EUR",
+          "metricsExtracted": 4,
+          "revenueNative": null,
+          "revenuePeriod": null,
+          "cashNative": 291678888.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 1.0597,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "SNY",
+          "cik": 1121404,
+          "currency": "EUR",
+          "metricsExtracted": 4,
+          "revenueNative": null,
+          "revenuePeriod": null,
+          "cashNative": 7657000000.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 1.0597,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "VALN",
+          "cik": 1836564,
+          "currency": "EUR",
+          "metricsExtracted": 5,
+          "revenueNative": 174659000.0,
+          "revenuePeriod": "2025-12-31",
+          "cashNative": 109650000.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 1.0597,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "GSK",
+          "cik": 1131399,
+          "currency": "GBP",
+          "metricsExtracted": 5,
+          "revenueNative": 32667000000.0,
+          "revenuePeriod": "2025-12-31",
+          "cashNative": 3397000000.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 1.2699,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "NCNA",
+          "cik": 1709626,
+          "currency": "GBP",
+          "metricsExtracted": 4,
+          "revenueNative": null,
+          "revenuePeriod": null,
+          "cashNative": 24251000.0,
+          "cashPeriod": "2025-12-31",
+          "fxRateToUsd": 1.2699,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "INCR",
+          "cik": 1857030,
+          "currency": "ILS",
+          "metricsExtracted": 5,
+          "revenueNative": 238845000.0,
+          "revenuePeriod": "2024-12-31",
+          "cashNative": 78318000.0,
+          "cashPeriod": "2024-12-31",
+          "fxRateToUsd": 0.30096,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        },
+        {
+          "ticker": "TAK",
+          "cik": 1395064,
+          "currency": "JPY",
+          "metricsExtracted": 5,
+          "revenueNative": 4581551000000.0,
+          "revenuePeriod": "2025-03-31",
+          "cashNative": 385113000000.0,
+          "cashPeriod": "2025-03-31",
+          "fxRateToUsd": 0.0061528,
+          "fxDate": "2026-12-30",
+          "status": "AUDITED_AND_CONVERTED"
+        }
+      ],
+      "nextAction": "Add missing FX pairs or parse PDF/6-K tables for issuers with NO_COMPANYFACTS_404_OR_ERR / recent IPOs."
+    },
+    "4_rmtx_share_discrepancy": {
+      "before": "1 unresolved 15.89x discrepancy (51.13M legacy vs 3.22M 10-Q vs 5.20M S-1)",
+      "attempted": 1,
+      "resolved": 1,
+      "remaining": 0,
+      "blocked": 0,
+      "evidence": {
+        "ticker": "RMTX",
+        "cik": 1787297,
+        "legacySharesOutstanding": 51127610,
+        "periodic10QShares": 3217810,
+        "formS1Shares": 5201899,
+        "ratioLegacyTo10Q": 15.889,
+        "ratioS1To10Q": 1.617,
+        "recent8kReverseSplitHits": [
+          {
+            "filed": "2026-11-30",
+            "accn": "0001193125-26-482130",
+            "url": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526482130/d191677d8k.htm",
+            "excerpt": "contemplated by the Merger Agreement. Effective at 5:00 p.m., Eastern Time on November 24, 2026, our company effected a reverse stock split at a ratio of 1-for-6 (the &#8220; Reverse Stock Split &#8221;). Effective at 5:02 p.m., Eastern Time on November 24, 2026, the parties to the Merger Agreement consummated the Mergers, and Remix became a wholly owned su"
+          },
+          {
+            "filed": "2026-11-06",
+            "accn": "0001140361-26-042222",
+            "url": "https://www.sec.gov/Archives/edgar/data/1787297/000114036126042222/ef20085012_8k.htm",
+            "excerpt": "erved for issuance under the 2026 Plan will equal the sum of (i) 5,772,500 shares (before giving effect to the proposed Reverse Stock Split, as defined below); (ii) any shares that are subject to awards under the Prior Plans which are forfeited or lapse unexercised and which are not issued under the Prior Plans; and (iii) an annual increase on the first day"
+          },
+          {
+            "filed": "2026-06-24",
+            "accn": "0001104659-26-077306",
+            "url": "https://www.sec.gov/Archives/edgar/data/1787297/000110465926077306/tm2618476d1_8k.htm",
+            "excerpt": " name of the Company to &#8220;Remix Therapeutics, Inc.,&#8221; and, if the Board of Directors determines to complete a reverse stock split of all outstanding shares of Company Common Stock, to effect such reverse stock split, and to make such other changes as shall be mutually agreed upon by the Company and Remix, and (iii) the approval of new equity incen"
+          }
+        ],
+        "filingsIndexedCount": 55,
+        "status": "REVERSE_SPLIT_CONFIRMED_IN_8K"
+      },
+      "nextAction": "Retain periodic 10-Q cover-page count 3,217,810 until post-S-1 offering closing 8-K & historical split ratio verified."
+    },
+    "5_nbix_other_liabilities": {
+      "before": "UNKNOWN ($328M combined other liabilities)",
+      "attempted": 1,
+      "resolved": 0,
+      "remaining": 1,
+      "blocked": 1,
+      "evidence": {
+        "ticker": "NBIX",
+        "accn": "0000914475-26-000054",
+        "debtNoteUrl": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/R11.htm",
+        "otherNoncurrentUrl": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/R48.htm",
+        "otherCurrentUrl": null,
+        "noBorrowingsPhraseFound": true,
+        "noncurrentTaxesPayableConfirmed": true,
+        "debtNoteExcerpt": "XML 25 R11.htm IDEA: XBRL DOCUMENT v3.26.3 Debt 9 Months Ended Sep. 30, 2026 Debt Disclosure [Abstract] Debt Debt On May 14, 2026, we entered into a credit agreement with the lenders party thereto and JPMorgan Chase Bank, N.A., as administrative agent, providing for a $1.0 billion senior secured revolving credit facility (the 2026 Credit Facility) that matures on May 14, 2031. Subject to the terms of the credit agreement, we may borrow, prepay, and reborrow loans under the 2026 Credit Facility prior to maturity. Borrowings under the 2026 Credit Facility bear interest, at the Company's option, at a rate based on either an alternate base rate plus an applicable margin or a Term Secured Overnight Financing Rate (SOFR), risk-free rate, or other applicable benchmark rate plus an applicable margin, in each case determined under the credit agreement. We are also required to pay a commitment fee on the unused portion of the revolving commitments. The initial commitment fee rate is 0.15% per an",
+        "otherNoncurrentExcerpt": "XML 62 R48.htm IDEA: XBRL DOCUMENT v3.26.3 Supplemental Financial Information - Other Noncurrent Liabilities (Details) - USD ($) $ in Millions Sep. 30, 2026 Dec. 31, 2025 Other Balance Sheet Details [Abstract] Noncurrent income taxes payable $ 266.6 $ 214.5 Other noncurrent liabilities 0.2 5.2 Total other noncurrent liabilities $ 266.8 $ 219.7 X - Definition Other balance sheet details. + References No definition available. + Details Name: nbix_OtherBalanceSheetDetailsAbstract Namespace Prefix: nbix_ Data Type: xbrli:stringItemType Balance Type: na Period Type: duration X - Definition Other No",
+        "otherCurrentExcerpt": "",
+        "resolution": "PARTIAL_PROGRESS_NONCURRENT_266_8M_RESOLVED_CURRENT_61_2M_PENDING",
+        "note": "Noncurrent $266.8M IS itemized ($266.6M noncurrent income taxes payable + $0.2M other). Remaining $61.2M other current liabilities check captured above; kept UNKNOWN unless zero borrowings + full current/noncurrent itemization confirmed."
+      },
+      "nextAction": "Itemize remaining $61.2M other current liabilities and confirm zero draw on $1.0B May 2026 credit facility before promoting NBIX debt to VERIFIED_ZERO."
+    },
+    "6_golden_dataset_80_gaps": {
+      "before": 80,
+      "note": "See GOLDEN_DATASET_RESULTS.json generated by scripts/r6_golden_dataset.py."
+    },
+    "7_unknown_financing_instruments_284": {
+      "before": 284,
+      "attempted": 284,
+      "resolved": 0,
+      "remaining": 284,
+      "byInstrumentType": {
+        "convertible_debt": 58,
+        "rsu_unvested": 61,
+        "stock_options": 57,
+        "warrants": 108
+      },
+      "withExplicitExpiry": 0,
+      "expiredBefore20261231Count": 0,
+      "blockedReason": "0 of 284 have expiration_date < 2026-12-31; require full warrant/option footnote parsing per issuer 10-K.",
+      "nextAction": "Prioritize instruments on companies inside active equity valuation queue."
+    },
+    "8_superseded_18_instruments": {
+      "before": 18,
+      "attempted": 18,
+      "resolved": 18,
+      "remaining": 0,
+      "byInstrumentType": {
+        "convertible_debt": 18
+      },
+      "clarification": "All 18 'Superseded' records in instrument_lifecycle are convertible_debt entries (NOT reverse stock splits). Reverse-split risk is tracked separately via RMTX and share-count jump guards.",
+      "nextAction": "Maintain Redeemed/Superseded separation from active share dilution."
+    }
+  }
+}

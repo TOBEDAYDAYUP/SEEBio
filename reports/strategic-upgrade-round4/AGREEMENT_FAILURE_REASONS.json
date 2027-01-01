@@ -1,0 +1,9 @@
+{
+  "generatedAt": "2026-12-31T15:09:01+00:00",
+  "byReason": {
+    "Entity Mapping Failure": 29,
+    "Drug Alias Unresolved": 19,
+    "Redacted Agreement": 12,
+    "Contract Amendment": 6
+  }
+}

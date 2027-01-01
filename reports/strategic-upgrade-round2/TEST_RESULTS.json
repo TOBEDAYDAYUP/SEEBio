@@ -1,0 +1,81 @@
+{
+  "generatedAt": "2026-12-31T14:30:24+00:00",
+  "typeCheck": {
+    "cmd": "npx next typegen && npm run check",
+    "status": "PASS",
+    "errors": 0
+  },
+  "typescriptTests": {
+    "cmd": "node --experimental-strip-types --test tests/*.test.ts",
+    "status": "PASS",
+    "total": 125,
+    "passed": 125,
+    "failed": 0
+  },
+  "pythonTests": {
+    "cmd": ".venv/bin/python -m pytest -q tests/",
+    "status": "PASS",
+    "total": 74,
+    "passed": 74,
+    "failed": 0
+  },
+  "ledgerParity": {
+    "cmd": ".venv/bin/python scripts/verify_ledger_parity.py",
+    "status": "PASS",
+    "passed": 5,
+    "total": 5
+  },
+  "ownershipParity": {
+    "cmd": ".venv/bin/python scripts/verify_ownership_parity.py",
+    "status": "PASS",
+    "totalCasesChecked": 2149,
+    "discrepancyCount": 0,
+    "chatgptTev53408ReproFixed": true
+  },
+  "productionBuild": {
+    "cmd": "npm run build",
+    "status": "PASS"
+  },
+  "gitDiffCheck": {
+    "cmd": "git diff --check",
+    "status": "PASS"
+  },
+  "apiSmokeChecks": {
+    "server": "http://localhost:3102",
+    "total": 8,
+    "passed": 8,
+    "status": "PASS"
+  },
+  "secReconciliation": {
+    "sampleSize": 60,
+    "balanceSheet": {
+      "PASS": 58,
+      "UNAVAILABLE": 1,
+      "VARIANCE_CHECK_MEZZ_OR_NCI": 1
+    },
+    "cashDbVsSecRaw": {
+      "EXACT_MATCH": 49,
+      "NON_USD_CHF_EXCLUDED_FROM_USD_COL": 3,
+      "NON_USD_CAD_EXCLUDED_FROM_USD_COL": 1,
+      "NON_USD_EUR_EXCLUDED_FROM_USD_COL": 5,
+      "NON_USD_AUD_EXCLUDED_FROM_USD_COL": 1,
+      "NON_USD_DKK_EXCLUDED_FROM_USD_COL": 1
+    },
+    "cashFlowRollForward": {
+      "PASS": 39,
+      "UNAVAILABLE": 17,
+      "VARIANCE_OTHER_ADJ": 4
+    }
+  },
+  "backupRestoreIntegrity": {
+    "public.sqlite": "ok",
+    "pit.sqlite": "ok",
+    "mcts.sqlite": "ok"
+  },
+  "pitIdempotency": {
+    "firstRunAddedFacts": 1753,
+    "secondRunAddedFacts": 0,
+    "secondRunAddedQuarantine": 0,
+    "status": "PASS"
+  }
+}

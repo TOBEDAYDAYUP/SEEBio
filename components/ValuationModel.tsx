@@ -24,6 +24,10 @@ import {
 } from "../lib/valuation";
 import { SpotIllustration } from "./SpotIllustration";
 import { ValuationBrief } from "./ValuationBrief";
+import { CashBudgetPanel } from "./CashBudgetPanel";
+import { ImpliedPosPanel } from "./ImpliedPosPanel";
+import { RightsAndCapitalPanel } from "./RightsAndCapitalPanel";
+import { InstitutionalValuationWorkbench } from "./InstitutionalValuationWorkbench";
 import {
   formatModelStatusExplanation,
   formatModelStatusLabel,
@@ -421,6 +425,13 @@ function ValuationResults({
           setScenario("baseline");
           setForceLive(false);
         }}
+      />
+
+      <InstitutionalValuationWorkbench
+        company={company}
+        trials={trials}
+        asOf={asOf}
+        marketPrice={marketPrice}
       />
 
       <section className="vf-section">
@@ -1045,6 +1056,28 @@ function ValuationResults({
           </p>
         )}
       </section>
+
+      <CashBudgetPanel ticker={company.ticker} />
+      <ImpliedPosPanel
+        ticker={company.ticker}
+        marketCapUsd={
+          marketPrice != null &&
+          (company.financials?.actualSharesOutstanding ??
+            company.financials?.sharesOutstanding)
+            ? marketPrice *
+              (company.financials.actualSharesOutstanding ??
+                company.financials.sharesOutstanding!)
+            : null
+        }
+        cashUsd={company.financials?.cashAvailableUsd ?? company.financials?.cashUsd ?? null}
+        debtUsd={
+          company.financials?.debtCompleteness === "complete" &&
+          !company.financials?.debtIsStale
+            ? (company.financials?.totalDebtUsd ?? null)
+            : null
+        }
+      />
+      <RightsAndCapitalPanel ticker={company.ticker} />
     </div>
   );
 }

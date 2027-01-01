@@ -1,0 +1,1002 @@
+{
+  "generatedAt": "2026-12-31T14:49:35+00:00",
+  "total91Audited": 91,
+  "notIntegratedVerifiedCount": 91,
+  "failures": [
+    {
+      "ticker": "AARD",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "NO_INSTRUMENT_FOOTNOTE_VERIFIED",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "ABT",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "ACCOUNTING_UNVERIFIED_OR_MEZZ_DIFF",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "ADMA",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "ADPT",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "AKTX",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "ALEC",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_INSTRUMENT_FOOTNOTE_VERIFIED",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "ALXO",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "AMPH",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "ANIP",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "UNVERIFIED_ACTIVE_TRIALS(0/1)",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "AQST",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "ARCT",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "AVXL",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "UNVERIFIED_ACTIVE_TRIALS(0/1)",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "AYTU",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "BGMS",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "BHC",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "ACCOUNTING_UNVERIFIED_OR_MEZZ_DIFF",
+        "NO_INSTRUMENT_FOOTNOTE_VERIFIED",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "BIVI",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "BMY",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "completed",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "UNVERIFIED_ACTIVE_TRIALS(4/30)",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "BOLD",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "CAH",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "ACCOUNTING_UNVERIFIED_OR_MEZZ_DIFF",
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "CAPR",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "CAPS",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "CDT",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "CGTX",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "UNVERIFIED_ACTIVE_TRIALS(0/1)",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "CMPS",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "CNTB",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "CNTN",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "COAG",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_INSTRUMENT_FOOTNOTE_VERIFIED",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "COR",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "ACCOUNTING_UNVERIFIED_OR_MEZZ_DIFF",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "COSM",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "NO_INSTRUMENT_FOOTNOTE_VERIFIED",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "CRBP",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "CRBU",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "UNVERIFIED_ACTIVE_TRIALS(0/1)",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "CRDF",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "UNVERIFIED_ACTIVE_TRIALS(0/1)",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "CTXR",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "ACCOUNTING_UNVERIFIED_OR_MEZZ_DIFF",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "CURX",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_INSTRUMENT_FOOTNOTE_VERIFIED",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "CVKD",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "CYPH",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "CYTK",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "DERM",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "NO_INSTRUMENT_FOOTNOTE_VERIFIED",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "DNA",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "DWTX",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "UNVERIFIED_ACTIVE_TRIALS(0/1)",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "ELAN",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "ETON",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "FBLG",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "NO_INSTRUMENT_FOOTNOTE_VERIFIED",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "FENC",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "FLNA",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "GRI",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "HLF",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "HRMY",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "IMMX",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "KAPA",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "ACCOUNTING_UNVERIFIED_OR_MEZZ_DIFF",
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "KLRA",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "LABT",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "LENZ",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "NO_INSTRUMENT_FOOTNOTE_VERIFIED",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "LGND",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "LITS",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "MANE",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_INSTRUMENT_FOOTNOTE_VERIFIED",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "MBIO",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "MCK",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "ACCOUNTING_UNVERIFIED_OR_MEZZ_DIFF",
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "MEDS",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "ACCOUNTING_UNVERIFIED_OR_MEZZ_DIFF",
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "MREO",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "MRK",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "completed",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "ACCOUNTING_UNVERIFIED_OR_MEZZ_DIFF",
+        "UNVERIFIED_ACTIVE_TRIALS(2/30)",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "MRVI",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "ACCOUNTING_UNVERIFIED_OR_MEZZ_DIFF",
+        "MISSING_ACTUAL_SHARES",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "NAMS",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "NMRA",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "NO_INSTRUMENT_FOOTNOTE_VERIFIED",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "NUS",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "OKUR",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "OVID",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "PAHC",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "NO_INSTRUMENT_FOOTNOTE_VERIFIED",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "PHIO",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "PRTA",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "REVB",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "RKTO",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "RMTI",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "RPRX",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "ACCOUNTING_UNVERIFIED_OR_MEZZ_DIFF",
+        "NO_INSTRUMENT_FOOTNOTE_VERIFIED",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "SBFM",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_INSTRUMENT_FOOTNOTE_VERIFIED",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "SCTX",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "SDEV",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "SEPN",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "UNVERIFIED_ACTIVE_TRIALS(0/2)",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "SIGA",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "UNVERIFIED_ACTIVE_TRIALS(0/1)",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "SILO",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "SNGX",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "SUPN",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "NO_INSTRUMENT_FOOTNOTE_VERIFIED",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "TCRT",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "TNXP",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "TRAX",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "ACCOUNTING_UNVERIFIED_OR_MEZZ_DIFF",
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "TRVI",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "UNVERIFIED_ACTIVE_TRIALS(0/4)",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "TVRD",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "UNCERTAIN_DILUTIVE_INSTRUMENT_LIFECYCLE",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "VIVS",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "XBIO",
+      "debtClassification": "VERIFIED_RECONCILED_ZERO",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "NO_INSTRUMENT_FOOTNOTE_VERIFIED",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "ZNTL",
+      "debtClassification": "UNKNOWN",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": false,
+      "reasons": [
+        "DEBT_NOT_VERIFIED(UNKNOWN)",
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    },
+    {
+      "ticker": "ZTS",
+      "debtClassification": "VERIFIED_POSITIVE_DEBT",
+      "mctsStatus": "no_active_programs",
+      "financialBridgeVerified": true,
+      "reasons": [
+        "NO_ACTIVE_TRIALS_NOT_PIPELINE_RIGHTS_VERIFIED",
+        "DRUG_LEVEL_COMMERCIAL_INPUTS_ESTIMATED"
+      ]
+    }
+  ]
+}

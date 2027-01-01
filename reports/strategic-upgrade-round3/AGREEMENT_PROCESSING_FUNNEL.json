@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-31T14:45:52+00:00",
+  "totalLeadsProcessed": 221,
+  "leadFunnelStages": {
+    "REQUIRES_REVIEW": 82,
+    "UNRELATED": 131,
+    "ECONOMIC_TERMS_VERIFIED": 1,
+    "RIGHTS_VERIFIED": 7
+  },
+  "leadAgreementCategories": {
+    "Financing Agreement": 94,
+    "Unrelated Material Agreement": 32,
+    "License Agreement": 23,
+    "Acquisition Agreement": 20,
+    "Collaboration Agreement": 19,
+    "Amendment": 6,
+    "Employment Agreement": 5,
+    "Royalty Purchase Agreement": 5,
+    "Co-development Agreement": 5,
+    "Asset Purchase Agreement": 5,
+    "Supply Agreement": 5,
+    "Commercialization Agreement": 2
+  },
+  "footnoteAgreementsDiscovered": 0,
+  "footnoteStages": {},
+  "existingTierAVerifiedCount": 11,
+  "newlyStructuredDrugAgreementsWithVerbatimEvidence": 8,
+  "note": "Redacted terms remain UNKNOWN; qualitative royalty ranges preserved verbatim without inventing numeric percentages. Only verbatim Tier A entries enter automated MCTS economicShare valuation."
+}

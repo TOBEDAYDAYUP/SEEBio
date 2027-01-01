@@ -1,0 +1,364 @@
+{
+  "generatedAt": "2026-12-31T15:09:16+00:00",
+  "sponsorNormalizationProposed": [
+    {
+      "ticker": "ABT",
+      "legalName": "Abbott Laboratories",
+      "normalizedQuery": "Abbott Laboratories",
+      "liveCtGovActiveFound": 1,
+      "sampleNcts": [
+        "NCT07626658"
+      ]
+    },
+    {
+      "ticker": "ADPT",
+      "legalName": "Adaptive Biotechnologies Corporation",
+      "normalizedQuery": "Adaptive Biotechnologies",
+      "liveCtGovActiveFound": 5,
+      "sampleNcts": [
+        "NCT05255354",
+        "NCT06557330",
+        "NCT05271630",
+        "NCT06828991",
+        "NCT04419519"
+      ]
+    },
+    {
+      "ticker": "ALEC",
+      "legalName": "Alector Inc.",
+      "normalizedQuery": "Alector .",
+      "liveCtGovActiveFound": 1,
+      "sampleNcts": [
+        "NCT07105709"
+      ]
+    },
+    {
+      "ticker": "ALXO",
+      "legalName": "ALX Oncology Holdings Inc.",
+      "normalizedQuery": "ALX Oncology .",
+      "liveCtGovActiveFound": 5,
+      "sampleNcts": [
+        "NCT04675333",
+        "NCT05868226",
+        "NCT07007559",
+        "NCT07085091",
+        "NCT04675294"
+      ]
+    },
+    {
+      "ticker": "ANIP",
+      "legalName": "ANI Pharmaceuticals Inc.",
+      "normalizedQuery": "ANI Pharmaceuticals .",
+      "liveCtGovActiveFound": 4,
+      "sampleNcts": [
+        "NCT07346079",
+        "NCT06539481",
+        "NCT04469595",
+        "NCT07938164"
+      ]
+    },
+    {
+      "ticker": "ARCT",
+      "legalName": "Arcturus Therapeutics Holdings Inc.",
+      "normalizedQuery": "Arcturus Therapeutics .",
+      "liveCtGovActiveFound": 3,
+      "sampleNcts": [
+        "NCT07390968",
+        "NCT06488313",
+        "NCT06747858"
+      ]
+    },
+    {
+      "ticker": "AVXL",
+      "legalName": "Anavex Life Sciences Corp.",
+      "normalizedQuery": "Anavex Life Sciences .",
+      "liveCtGovActiveFound": 1,
+      "sampleNcts": [
+        "NCT06245213"
+      ]
+    },
+    {
+      "ticker": "CAH",
+      "legalName": "Cardinal Health Inc.",
+      "normalizedQuery": "Cardinal Health .",
+      "liveCtGovActiveFound": 2,
+      "sampleNcts": [
+        "NCT05800574",
+        "NCT00674388"
+      ]
+    },
+    {
+      "ticker": "CGTX",
+      "legalName": "Cognition Therapeutics Inc.",
+      "normalizedQuery": "Cognition Therapeutics .",
+      "liveCtGovActiveFound": 1,
+      "sampleNcts": [
+        "NCT05531656"
+      ]
+    },
+    {
+      "ticker": "CRBP",
+      "legalName": "Corbus Pharmaceuticals Holdings Inc.",
+      "normalizedQuery": "Corbus Pharmaceuticals .",
+      "liveCtGovActiveFound": 2,
+      "sampleNcts": [
+        "NCT06265727",
+        "NCT07768189"
+      ]
+    },
+    {
+      "ticker": "CRBU",
+      "legalName": "Caribou Biosciences Inc.",
+      "normalizedQuery": "Caribou Biosciences .",
+      "liveCtGovActiveFound": 2,
+      "sampleNcts": [
+        "NCT05722418",
+        "NCT05332054"
+      ]
+    },
+    {
+      "ticker": "CRDF",
+      "legalName": "Cardiff Oncology Inc.",
+      "normalizedQuery": "Cardiff Oncology .",
+      "liveCtGovActiveFound": 5,
+      "sampleNcts": [
+        "NCT05450965",
+        "NCT05775068",
+        "NCT06736717",
+        "NCT04005690",
+        "NCT06106308"
+      ]
+    },
+    {
+      "ticker": "CYTK",
+      "legalName": "Cytokinetics Incorporated",
+      "normalizedQuery": "Cytokinetics",
+      "liveCtGovActiveFound": 5,
+      "sampleNcts": [
+        "NCT04848506",
+        "NCT06793371",
+        "NCT06736574",
+        "NCT07600177",
+        "NCT06412666"
+      ]
+    },
+    {
+      "ticker": "DERM",
+      "legalName": "Journey Medical Corporation",
+      "normalizedQuery": "Journey Medical",
+      "liveCtGovActiveFound": 2,
+      "sampleNcts": [
+        "NCT07462702",
+        "NCT07111429"
+      ]
+    },
+    {
+      "ticker": "DWTX",
+      "legalName": "Dogwood Therapeutics Inc.",
+      "normalizedQuery": "Dogwood Therapeutics .",
+      "liveCtGovActiveFound": 1,
+      "sampleNcts": [
+        "NCT06848348"
+      ]
+    },
+    {
+      "ticker": "FBLG",
+      "legalName": "FibroBiologics Inc.",
+      "normalizedQuery": "FibroBiologics .",
+      "liveCtGovActiveFound": 1,
+      "sampleNcts": [
+        "NCT07096934"
+      ]
+    },
+    {
+      "ticker": "HRMY",
+      "legalName": "Harmony Biosciences Holdings Inc.",
+      "normalizedQuery": "Harmony Biosciences .",
+      "liveCtGovActiveFound": 5,
+      "sampleNcts": [
+        "NCT07219485",
+        "NCT05536011",
+        "NCT06366464",
+        "NCT07879170",
+        "NCT07675135"
+      ]
+    },
+    {
+      "ticker": "IMMX",
+      "legalName": "Immix Biopharma Inc.",
+      "normalizedQuery": "Immix Biopharma .",
+      "liveCtGovActiveFound": 2,
+      "sampleNcts": [
+        "NCT06097832",
+        "NCT07709715"
+      ]
+    },
+    {
+      "ticker": "KAPA",
+      "legalName": "Kairos Pharma Ltd.",
+      "normalizedQuery": "Kairos Pharma .",
+      "liveCtGovActiveFound": 1,
+      "sampleNcts": [
+        "NCT05534646"
+      ]
+    },
+    {
+      "ticker": "MANE",
+      "legalName": "Veradermics Incorporated",
+      "normalizedQuery": "Veradermics",
+      "liveCtGovActiveFound": 4,
+      "sampleNcts": [
+        "NCT06527365",
+        "NCT06972264",
+        "NCT06724614",
+        "NCT07146022"
+      ]
+    },
+    {
+      "ticker": "MBIO",
+      "legalName": "Mustang Bio Inc.",
+      "normalizedQuery": "Mustang Bio .",
+      "liveCtGovActiveFound": 2,
+      "sampleNcts": [
+        "NCT03277729",
+        "NCT02159495"
+      ]
+    },
+    {
+      "ticker": "MREO",
+      "legalName": "Mereo BioPharma Group plc",
+      "normalizedQuery": "Mereo BioPharma",
+      "liveCtGovActiveFound": 2,
+      "sampleNcts": [
+        "NCT05715216",
+        "NCT05125809"
+      ]
+    },
+    {
+      "ticker": "NUS",
+      "legalName": "Nu Skin Enterprises Inc.",
+      "normalizedQuery": "Nu Skin Enterprises .",
+      "liveCtGovActiveFound": 1,
+      "sampleNcts": [
+        "NCT07748468"
+      ]
+    },
+    {
+      "ticker": "PHIO",
+      "legalName": "Phio Pharmaceuticals Corp.",
+      "normalizedQuery": "Phio Pharmaceuticals .",
+      "liveCtGovActiveFound": 1,
+      "sampleNcts": [
+        "NCT05902520"
+      ]
+    },
+    {
+      "ticker": "PRTA",
+      "legalName": "Prothena Corporation plc",
+      "normalizedQuery": "Prothena",
+      "liveCtGovActiveFound": 3,
+      "sampleNcts": [
+        "NCT04777331",
+        "NCT03100149",
+        "NCT07174310"
+      ]
+    },
+    {
+      "ticker": "SCTX",
+      "legalName": "Scribe Therapeutics Inc.",
+      "normalizedQuery": "Scribe Therapeutics .",
+      "liveCtGovActiveFound": 1,
+      "sampleNcts": [
+        "NCT07428473"
+      ]
+    },
+    {
+      "ticker": "SEPN",
+      "legalName": "Septerna Inc.",
+      "normalizedQuery": "Septerna .",
+      "liveCtGovActiveFound": 2,
+      "sampleNcts": [
+        "NCT07433179",
+        "NCT07963007"
+      ]
+    },
+    {
+      "ticker": "SIGA",
+      "legalName": "SIGA Technologies Inc.",
+      "normalizedQuery": "SIGA Technologies .",
+      "liveCtGovActiveFound": 1,
+      "sampleNcts": [
+        "NCT04957485"
+      ]
+    },
+    {
+      "ticker": "SUPN",
+      "legalName": "Supernus Inc.",
+      "normalizedQuery": "Supernus .",
+      "liveCtGovActiveFound": 5,
+      "sampleNcts": [
+        "NCT07141329",
+        "NCT06798896",
+        "NCT05518578",
+        "NCT07226661",
+        "NCT02339064"
+      ]
+    },
+    {
+      "ticker": "TCRT",
+      "legalName": "Alaunos Therapeutics Inc.",
+      "normalizedQuery": "Alaunos Therapeutics .",
+      "liveCtGovActiveFound": 1,
+      "sampleNcts": [
+        "NCT01492036"
+      ]
+    },
+    {
+      "ticker": "TNXP",
+      "legalName": "Tonix Pharmaceuticals Holding Corp.",
+      "normalizedQuery": "Tonix Pharmaceuticals .",
+      "liveCtGovActiveFound": 5,
+      "sampleNcts": [
+        "NCT04789148",
+        "NCT07730294",
+        "NCT07204080",
+        "NCT07413367",
+        "NCT06636786"
+      ]
+    },
+    {
+      "ticker": "TRVI",
+      "legalName": "Trevi Therapeutics Inc.",
+      "normalizedQuery": "Trevi Therapeutics .",
+      "liveCtGovActiveFound": 4,
+      "sampleNcts": [
+        "NCT07671911",
+        "NCT07671924",
+        "NCT07868419",
+        "NCT07946575"
+      ]
+    },
+    {
+      "ticker": "TVRD",
+      "legalName": "Tvardi Therapeutics Inc.",
+      "normalizedQuery": "Tvardi Therapeutics .",
+      "liveCtGovActiveFound": 2,
+      "sampleNcts": [
+        "NCT06141031",
+        "NCT05440708"
+      ]
+    },
+    {
+      "ticker": "ZNTL",
+      "legalName": "Zentalis Pharmaceuticals Inc.",
+      "normalizedQuery": "Zentalis Pharmaceuticals .",
+      "liveCtGovActiveFound": 3,
+      "sampleNcts": [
+        "NCT04516447",
+        "NCT07546500",
+        "NCT05128825"
+      ]
+    }
+  ],
+  "note": "Exact sponsor alias corrections identified; full trials.sqlite ingestion deferred to dedicated refresh-trials.py run so ownership audit parity stays deterministic."
+}
