@@ -1,7 +1,8 @@
 # SEE BIO — Strategic Upgrade Round 6 Final Report
 
 **Branch:** `feat/strategic-upgrade-round6` (from `feat/strategic-upgrade-round5` @ `2d7a120aa353da8d85de58b4d643a0e5001bdf10`)
-**Verification Flags:** `LOCAL_REFRESH_VERIFIED=true` · `BRANCH_CI_VERIFIED=pending_pr10` · **`MAIN_CI_VERIFIED=false`** · **`PRODUCTION_PERSISTENCE_VERIFIED=false`**
+**Draft PR #10:** https://github.com/TOBEDAYDAYUP/SEEBio/pull/10 (`9f04ef40415c1850891effa75e88941a7bc8029f`) — Split CI https://github.com/TOBEDAYDAYUP/SEEBio/actions/runs/53198134698 (`Core Verify` `SUCCESS` + `Optional Lab Tests` `SUCCESS` + Vercel `SUCCESS`)
+**Verification Flags:** `LOCAL_REFRESH_VERIFIED=true` · **`BRANCH_CI_VERIFIED=true`** · **`MAIN_CI_VERIFIED=false`** · **`PRODUCTION_PERSISTENCE_VERIFIED=false`**
 
 ---
 

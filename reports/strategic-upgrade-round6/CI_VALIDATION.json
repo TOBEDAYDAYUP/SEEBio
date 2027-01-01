@@ -41,6 +41,23 @@
     ]
   },
   "round6Pr": {
-    "status": "PENDING_COMMIT_PUSH_AND_SPLIT_CI"
+    "number": 10,
+    "url": "https://github.com/TOBEDAYDAYUP/SEEBio/pull/10",
+    "branch": "feat/strategic-upgrade-round6",
+    "draft": true,
+    "verifiedCodeCommitSha": "9f04ef40415c1850891effa75e88941a7bc8029f",
+    "ciRunId": 53198134698,
+    "ciRunUrl": "https://github.com/TOBEDAYDAYUP/SEEBio/actions/runs/53198134698",
+    "conclusion": "success",
+    "jobs": {
+      "coreVerify": "SUCCESS (job 164738807737: 7-DB quick_check, cold-start migration round-trip, empty DDL, isolated rollback/idempotency, core pytest, ledger & ownership parity, 10/10 Excel recalc, 151/151 TS, next build, artifact upload)",
+      "optionalLabTests": "SUCCESS (job 164738807520: CPU-only PyTorch, numpy, pydantic, fastapi, httpx — test_lab.py & test_archive.py live, ZERO skipped tests)"
+    },
+    "vercelDeploymentUrl": "https://vercel.com/sptl/seebio/Cv3qYv5XMzL8WGHw1qwK5UzBwFH1",
+    "vercelState": "SUCCESS",
+    "priorFixedRuns": [
+      {"ciRunId": 53197855960, "reason": "refresh_health.py CLI args & pip cache without requirements.txt"},
+      {"ciRunId": 53197957821, "reason": "Core Verify passed; optional-lab-tests needed fastapi/httpx"}
+    ]
   }
 }
