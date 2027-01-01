@@ -147,7 +147,7 @@ jobs:
       - name: Install optional lab dependencies (CPU-only PyTorch)
         run: |
           python -m pip install --upgrade pip
-          python -m pip install pytest numpy pydantic
+          python -m pip install pytest numpy pydantic fastapi httpx
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
       - name: Run optional PyTorch/NumPy lab & archive tests
         run: python -m pytest -q tests/test_lab.py tests/test_archive.py
