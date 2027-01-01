@@ -18,6 +18,7 @@ test("R7-12: Alpha pricing tiers, billing disabled, and commercial licensing gat
   assert.equal(cfg.billingEnabled, false);
   assert.equal(cfg.realCheckoutAllowed, false);
   assert.equal(cfg.internalAlphaMode, true);
+  assert.equal(cfg.allowNonCommercialQuotesDuringTesting, true);
 
   assert.equal(PLAN_ENTITLEMENTS.free.monthlyPriceUsd, 0);
   assert.equal(PLAN_ENTITLEMENTS.plus.monthlyPriceUsd, 9.9);
@@ -37,11 +38,21 @@ test("R7-12: Alpha pricing tiers, billing disabled, and commercial licensing gat
   assert.equal(checkEntitlement("pro", "api_v1_access", true).allowed, false);
   assert.equal(checkEntitlement("max", "mcp_access", true).allowed, true);
 
-  // Commercial licensing flags block Yahoo / free Alpaca in paid context
-  assert.equal(checkCommercialSourceEligibility("sec_edgar", true).allowed, true);
-  assert.equal(checkCommercialSourceEligibility("yahoo_finance", true).allowed, false);
-  assert.equal(checkCommercialSourceEligibility("alpaca_iex_free", true).allowed, false);
-  assert.equal(checkCommercialSourceEligibility("yahoo_finance", false).allowed, true);
+  // Open for testing while billingEnabled=false
+  const yahooTesting = checkCommercialSourceEligibility("yahoo_finance", true);
+  assert.equal(yahooTesting.allowed, true);
+  assert.equal(yahooTesting.testingOverride, true);
+  const alpacaTesting = checkCommercialSourceEligibility("alpaca_iex_free", true);
+  assert.equal(alpacaTesting.allowed, true);
+  assert.equal(alpacaTesting.testingOverride, true);
+  const yahooNonPaid = checkCommercialSourceEligibility("yahoo_finance", false);
+  assert.equal(yahooNonPaid.allowed, true);
+  assert.equal(yahooNonPaid.testingOverride, false);
+
+  // Automatically blocked once billingEnabled=true (paid subscriptions)
+  assert.equal(checkCommercialSourceEligibility("sec_edgar", true, true).allowed, true);
+  assert.equal(checkCommercialSourceEligibility("yahoo_finance", true, true).allowed, false);
+  assert.equal(checkCommercialSourceEligibility("alpaca_iex_free", true, true).allowed, false);
 });
 
 test("R7-12: Export quota and API sliding-window rate limiter enforce plan caps", () => {

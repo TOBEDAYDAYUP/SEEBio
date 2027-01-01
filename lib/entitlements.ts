@@ -53,6 +53,7 @@ export type PlanConfig = {
 export type DataLicenseFlag = {
   commercialUseAllowed: boolean;
   redistributionAllowed: boolean;
+  testingAccessAllowed?: boolean;
   status: string;
   note: string;
 };
@@ -219,6 +220,7 @@ export function loadAlphaConfig(): {
   billingEnabled: boolean;
   internalAlphaMode: boolean;
   realCheckoutAllowed: boolean;
+  allowNonCommercialQuotesDuringTesting: boolean;
   commercialDataLicensingFlags: Record<string, DataLicenseFlag>;
   alphaModuleReadiness: Record<string, string>;
 } {
@@ -226,10 +228,13 @@ export function loadAlphaConfig(): {
     const p = path.join(process.cwd(), "config", "alpha-plans.json");
     if (existsSync(p)) {
       const raw = JSON.parse(readFileSync(p, "utf-8"));
+      const billingEnabled = Boolean(raw.billingEnabled);
       return {
-        billingEnabled: Boolean(raw.billingEnabled),
+        billingEnabled,
         internalAlphaMode: Boolean(raw.internalAlphaMode),
         realCheckoutAllowed: Boolean(raw.realCheckoutAllowed),
+        allowNonCommercialQuotesDuringTesting:
+          !billingEnabled && Boolean(raw.allowNonCommercialQuotesDuringTesting),
         commercialDataLicensingFlags: raw.commercialDataLicensingFlags ?? {},
         alphaModuleReadiness: raw.alphaModuleReadiness ?? {},
       };
@@ -241,6 +246,7 @@ export function loadAlphaConfig(): {
     billingEnabled: false,
     internalAlphaMode: true,
     realCheckoutAllowed: false,
+    allowNonCommercialQuotesDuringTesting: true,
     commercialDataLicensingFlags: {},
     alphaModuleReadiness: {},
   };
@@ -282,16 +288,34 @@ export function checkEntitlement(
 export function checkCommercialSourceEligibility(
   sourceKey: string,
   isPaidContext: boolean,
-): { allowed: boolean; status: string; note: string } {
+  billingEnabledOverride?: boolean,
+): { allowed: boolean; testingOverride: boolean; status: string; note: string } {
   const cfg = loadAlphaConfig();
+  const effectiveBillingEnabled = billingEnabledOverride ?? cfg.billingEnabled;
+  const allowTestingOverride =
+    !effectiveBillingEnabled &&
+    (cfg.allowNonCommercialQuotesDuringTesting || billingEnabledOverride === false);
   const flag = cfg.commercialDataLicensingFlags[sourceKey];
   if (!flag) {
-    return { allowed: !isPaidContext, status: "UNKNOWN_LICENSE", note: "Source licensing not declared in config/alpha-plans.json." };
+    return {
+      allowed: !isPaidContext || allowTestingOverride,
+      testingOverride: isPaidContext && allowTestingOverride,
+      status: "UNKNOWN_LICENSE",
+      note: "Source licensing not declared in config/alpha-plans.json.",
+    };
   }
   if (isPaidContext && !flag.commercialUseAllowed) {
-    return { allowed: false, status: flag.status, note: flag.note };
+    if (allowTestingOverride && flag.testingAccessAllowed !== false) {
+      return {
+        allowed: true,
+        testingOverride: true,
+        status: "OPEN_FOR_TESTING_REPLACE_BEFORE_PAID",
+        note: "Open for Alpha/testing while billingEnabled=false; automatically blocked once billingEnabled=true until replaced with a licensed commercial vendor.",
+      };
+    }
+    return { allowed: false, testingOverride: false, status: flag.status, note: flag.note };
   }
-  return { allowed: true, status: flag.status, note: flag.note };
+  return { allowed: true, testingOverride: false, status: flag.status, note: flag.note };
 }
 
 // Lightweight in-memory usage tracker & sliding-window API rate limiter (for single-node Alpha; swap to Redis in prod!)

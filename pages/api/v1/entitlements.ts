@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import {
   PLAN_ENTITLEMENTS,
+  checkCommercialSourceEligibility,
   checkEntitlement,
   loadAlphaConfig,
   normalizePlanTier,
@@ -19,6 +20,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
     billingEnabled: cfg.billingEnabled,
     internalAlphaMode: cfg.internalAlphaMode,
     realCheckoutAllowed: cfg.realCheckoutAllowed,
+    allowNonCommercialQuotesDuringTesting: cfg.allowNonCommercialQuotesDuringTesting,
     activeTier: tier,
     activePlan: plan,
     proposedAlphaPlans: {
@@ -32,6 +34,10 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
       corporateDcf: checkEntitlement(tier, "corporate_dcf", cfg.billingEnabled),
       excelExport: checkEntitlement(tier, "xlsx_export", cfg.billingEnabled),
       apiV1: checkEntitlement(tier, "api_v1_access", cfg.billingEnabled),
+    },
+    marketQuoteAccess: {
+      yahooFinance: checkCommercialSourceEligibility("yahoo_finance", tier !== "free", cfg.billingEnabled),
+      alpacaIexFree: checkCommercialSourceEligibility("alpaca_iex_free", tier !== "free", cfg.billingEnabled),
     },
     commercialDataLicensingFlags: cfg.commercialDataLicensingFlags,
     alphaModuleReadiness: cfg.alphaModuleReadiness,

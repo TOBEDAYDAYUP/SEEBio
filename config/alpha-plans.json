@@ -3,6 +3,7 @@
   "billingEnabled": false,
   "internalAlphaMode": true,
   "realCheckoutAllowed": false,
+  "allowNonCommercialQuotesDuringTesting": true,
   "currency": "USD",
   "proposedPlans": {
     "free": {
@@ -76,14 +77,16 @@
     "yahoo_finance": {
       "commercialUseAllowed": false,
       "redistributionAllowed": false,
-      "status": "RESTRICTED_REPLACE_BEFORE_PAID",
-      "note": "Free research/non-commercial reference only. Must disable or replace with licensed EOD/delayed vendor before enabling paid plans."
+      "testingAccessAllowed": true,
+      "status": "OPEN_FOR_TESTING_REPLACE_BEFORE_PAID",
+      "note": "Open for Alpha/testing while billingEnabled=false. Must disable or replace with licensed EOD/delayed vendor before enabling paid subscriptions."
     },
     "alpaca_iex_free": {
       "commercialUseAllowed": false,
       "redistributionAllowed": false,
-      "status": "RESTRICTED_REPLACE_BEFORE_PAID",
-      "note": "Non-redistributable free IEX quote stream. Requires licensed display/redistribution agreement before paid launch."
+      "testingAccessAllowed": true,
+      "status": "OPEN_FOR_TESTING_REPLACE_BEFORE_PAID",
+      "note": "Open for Alpha/testing while billingEnabled=false. Non-redistributable free IEX quote stream; requires licensed display/redistribution agreement before enabling paid subscriptions."
     }
   },
   "alphaModuleReadiness": {
@@ -98,6 +101,7 @@
     "corporate_dcf_and_excel": "ALPHA_READY_FLAGSHIP_9",
     "reverse_dcf_gap_attribution": "ALPHA_READY_DIAGNOSTIC_ONLY",
     "pipeline_mcts_standalone": "NOT_READY_ARCHETYPE_DEGENERACY",
+    "market_quotes_testing": "ALPHA_OPEN_TESTING_ONLY",
     "commercial_market_quotes_paid": "NOT_READY_LICENSE_REQUIRED",
     "live_billing_checkout": "DISABLED_NOT_AUTHORIZED"
   }
