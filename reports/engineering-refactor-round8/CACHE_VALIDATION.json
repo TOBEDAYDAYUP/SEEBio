@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2027-01-01T22:42:51Z",
+  "cacheImplementation": "lib/cache.ts (BoundedVersionedCache with LRU eviction, TTL, versionKey invalidation, hit/miss/eviction counters)",
+  "sqlitePooling": "lib/sqlite.ts (getPooledResearchDatabase keyed on disk path + mtime:size signature + cached PRAGMA table_info column sets)",
+  "cachesRegistered": [
+    {
+      "name": "production_manifest",
+      "maxEntries": 4,
+      "ttlMs": 300000,
+      "versionKey": "mtime:size"
+    },
+    {
+      "name": "production_snapshots",
+      "maxEntries": 16,
+      "ttlMs": 300000,
+      "versionKey": "dataVersion:sha256:mtime:size"
+    },
+    {
+      "name": "repo_catalog_as_of",
+      "maxEntries": 4,
+      "ttlMs": 300000,
+      "versionKey": "public.sqlite mtime:size"
+    },
+    {
+      "name": "repo_company_meta",
+      "maxEntries": 256,
+      "ttlMs": 120000,
+      "versionKey": "composite DB signatures"
+    },
+    {
+      "name": "repo_verified_rights_json",
+      "maxEntries": 4,
+      "ttlMs": 300000,
+      "versionKey": "verified_asset_rights.json mtime:size"
+    },
+    {
+      "name": "pit_facts_bounds",
+      "maxEntries": 4,
+      "ttlMs": 300000,
+      "versionKey": "pit.sqlite mtime:size"
+    },
+    {
+      "name": "market_recent_momentum",
+      "maxEntries": 8,
+      "ttlMs": 120000,
+      "versionKey": "market+prices mtime:size"
+    },
+    {
+      "name": "full_coverage",
+      "maxEntries": 2,
+      "ttlMs": 120000,
+      "versionKey": "5-DB combined signature"
+    }
+  ],
+  "httpCacheControlAudit": {
+    "entitlements": "private, no-store (FIXED from public, max-age=60)",
+    "valuationExport": "no-store",
+    "interpret": "private, no-store",
+    "impliedProbability": "no-store",
+    "publicReadOnlyEndpoints": "public, max-age=180..300 + X-Data-Version on versioned v1 endpoints"
+  },
+  "unitTestsPassed": true
+}

@@ -1,0 +1,200 @@
+{
+  "before": {
+    "fullReadCoverage": {
+      "queries": 2687,
+      "rowsRead": 21259,
+      "durationMs": 98.78,
+      "serializationSampleMs": 0.028,
+      "rssDeltaMb": 40.95,
+      "rssAfterMb": 93.25,
+      "metaBytes": 90
+    },
+    "targetedSingleCompanyBmy": {
+      "queries": 5,
+      "rowsRead": 6,
+      "durationMs": 1.72
+    },
+    "dbSizesBytes": {
+      "public.sqlite": 1556480,
+      "trials.sqlite": 9408512,
+      "market.sqlite": 54919168,
+      "evidence.sqlite": 3067904,
+      "mcts.sqlite": 8663040,
+      "pit.sqlite": 34050048,
+      "prices.sqlite": 180224
+    },
+    "explainPlans": {
+      "company_by_ticker": {
+        "db": "public.sqlite",
+        "sql": "SELECT ticker, name FROM companies WHERE upper(ticker)=?",
+        "plan": [
+          "SCAN companies"
+        ]
+      },
+      "products_by_ticker": {
+        "db": "public.sqlite",
+        "sql": "SELECT name, application FROM products WHERE ticker=? ORDER BY name",
+        "plan": [
+          "SEARCH products USING COVERING INDEX sqlite_autoindex_products_1 (ticker=?)"
+        ]
+      },
+      "trials_by_ticker": {
+        "db": "trials.sqlite",
+        "sql": "SELECT nct, status FROM trials WHERE ticker=? ORDER BY updated DESC",
+        "plan": [
+          "SEARCH trials USING INDEX idx_trial_company (ticker=?)"
+        ]
+      },
+      "trials_full_scan": {
+        "db": "trials.sqlite",
+        "sql": "SELECT * FROM trials ORDER BY updated DESC, nct",
+        "plan": [
+          "SCAN trials",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "daily_latest2": {
+        "db": "market.sqlite",
+        "sql": "SELECT date, close FROM daily WHERE ticker=? ORDER BY date DESC LIMIT 2",
+        "plan": [
+          "SEARCH daily USING INDEX sqlite_autoindex_daily_1 (ticker=?)"
+        ]
+      },
+      "filings_by_ticker": {
+        "db": "market.sqlite",
+        "sql": "SELECT date, title FROM filings WHERE ticker=? ORDER BY date DESC",
+        "plan": [
+          "SCAN filings",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "disclosures_by_ticker": {
+        "db": "evidence.sqlite",
+        "sql": "SELECT date, form FROM disclosures WHERE ticker=? ORDER BY date DESC",
+        "plan": [
+          "SCAN disclosures",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "pit_effective_lookup": {
+        "db": "pit.sqlite",
+        "sql": "SELECT field_name FROM pit_facts WHERE entity_id=? AND effective_at <= ?",
+        "plan": [
+          "SEARCH pit_facts USING INDEX idx_pit_discovered (entity_id=?)"
+        ]
+      },
+      "pit_min_bounds": {
+        "db": "pit.sqlite",
+        "sql": "SELECT min(effective_at), min(discovered_at) FROM pit_facts",
+        "plan": [
+          "SCAN pit_facts"
+        ]
+      },
+      "prod_rev_by_drug": {
+        "db": "pit.sqlite",
+        "sql": "SELECT fiscal_year, usd_equivalent FROM product_revenue_observations WHERE drug_id=?",
+        "plan": [
+          "SCAN product_revenue_observations"
+        ]
+      }
+    }
+  },
+  "after": {
+    "fullReadCoverage": {
+      "queries": 2687,
+      "rowsRead": 21259,
+      "durationMs": 71.04,
+      "serializationSampleMs": 0.029,
+      "rssDeltaMb": 41.02,
+      "rssAfterMb": 93.36,
+      "metaBytes": 90
+    },
+    "targetedSingleCompanyBmy": {
+      "queries": 5,
+      "rowsRead": 6,
+      "durationMs": 0.66
+    },
+    "dbSizesBytes": {
+      "public.sqlite": 1556480,
+      "trials.sqlite": 9408512,
+      "market.sqlite": 55062528,
+      "evidence.sqlite": 3158016,
+      "mcts.sqlite": 8663040,
+      "pit.sqlite": 34820096,
+      "prices.sqlite": 180224
+    },
+    "explainPlans": {
+      "company_by_ticker": {
+        "db": "public.sqlite",
+        "sql": "SELECT ticker, name FROM companies WHERE upper(ticker)=?",
+        "plan": [
+          "SCAN companies"
+        ]
+      },
+      "products_by_ticker": {
+        "db": "public.sqlite",
+        "sql": "SELECT name, application FROM products WHERE ticker=? ORDER BY name",
+        "plan": [
+          "SEARCH products USING COVERING INDEX sqlite_autoindex_products_1 (ticker=?)"
+        ]
+      },
+      "trials_by_ticker": {
+        "db": "trials.sqlite",
+        "sql": "SELECT nct, status FROM trials WHERE ticker=? ORDER BY updated DESC",
+        "plan": [
+          "SEARCH trials USING INDEX idx_trial_company (ticker=?)"
+        ]
+      },
+      "trials_full_scan": {
+        "db": "trials.sqlite",
+        "sql": "SELECT * FROM trials ORDER BY updated DESC, nct",
+        "plan": [
+          "SCAN trials",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "daily_latest2": {
+        "db": "market.sqlite",
+        "sql": "SELECT date, close FROM daily WHERE ticker=? ORDER BY date DESC LIMIT 2",
+        "plan": [
+          "SEARCH daily USING INDEX sqlite_autoindex_daily_1 (ticker=?)"
+        ]
+      },
+      "filings_by_ticker": {
+        "db": "market.sqlite",
+        "sql": "SELECT date, title FROM filings WHERE ticker=? ORDER BY date DESC",
+        "plan": [
+          "SEARCH filings USING INDEX idx_filings_ticker_date (ticker=?)"
+        ]
+      },
+      "disclosures_by_ticker": {
+        "db": "evidence.sqlite",
+        "sql": "SELECT date, form FROM disclosures WHERE ticker=? ORDER BY date DESC",
+        "plan": [
+          "SEARCH disclosures USING INDEX idx_disclosures_ticker_date (ticker=?)"
+        ]
+      },
+      "pit_effective_lookup": {
+        "db": "pit.sqlite",
+        "sql": "SELECT field_name FROM pit_facts WHERE entity_id=? AND effective_at <= ?",
+        "plan": [
+          "SEARCH pit_facts USING INDEX idx_pit_effective (entity_id=? AND effective_at<?)"
+        ]
+      },
+      "pit_min_bounds": {
+        "db": "pit.sqlite",
+        "sql": "SELECT min(effective_at), min(discovered_at) FROM pit_facts",
+        "plan": [
+          "SCAN pit_facts"
+        ]
+      },
+      "prod_rev_by_drug": {
+        "db": "pit.sqlite",
+        "sql": "SELECT fiscal_year, usd_equivalent FROM product_revenue_observations WHERE drug_id=?",
+        "plan": [
+          "SEARCH product_revenue_observations USING INDEX idx_prod_rev_obs_drug (drug_id=?)"
+        ]
+      }
+    }
+  }
+}

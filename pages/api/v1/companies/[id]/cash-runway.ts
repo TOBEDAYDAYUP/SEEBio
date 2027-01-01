@@ -1,13 +1,18 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { readCoverage } from "../../../../../lib/coverage";
 import { buildCatalystTimeline } from "../../../../../lib/catalysts";
+import {
+  getCatalogAsOf,
+  getCompanyByTicker,
+  getCompanyFinancials,
+  getCompanyTrials,
+} from "../../../../../lib/company-repository";
 import {
   buildForwardCashBudget,
   buildFundingSensitivityMatrix,
   evaluateCatalystFundingCoverage,
   type BurnRateMode,
 } from "../../../../../lib/cash-budget";
-import { resolveAvailableCashForValuation } from "../../../../../lib/biotech-finance";
+import { resolveCashField, resolveShortTermInvestmentsField } from "../../../../../lib/financial-status";
 import { buildVersionedExportEnvelope } from "../../../../../lib/export-api";
 
 const ALLOWED_MODES = new Set<BurnRateMode>([
@@ -35,47 +40,29 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const minCashFloorUsd =
     Number.isFinite(floorMRaw) && floorMRaw >= 0 ? floorMRaw * 1e6 : 0;
 
-  const coverage = await readCoverage();
   const key = idRaw.toUpperCase();
-  const company = coverage.companies.find(
-    (c) => c.ticker.toUpperCase() === key || c.id.toUpperCase() === key,
-  );
+  const company = getCompanyByTicker(key, { includeProducts: true, includeFilings: true });
   if (!company) {
     return res.status(404).json({ error: `Company '${key}' not found.` });
   }
-
-  const fin = company.financials;
-  const cashRes = resolveAvailableCashForValuation({
-    cashUsd: fin?.cashUsd ?? null,
-    cashDate: fin?.cashDate ?? null,
-    cashBasis: fin?.cashBasis ?? null,
-    restrictedCashUsd: fin?.restrictedCashUsd ?? null,
-    restrictedCashDate: fin?.restrictedCashDate ?? null,
-    cashBasisUncertain: fin?.cashBasisUncertain ?? null,
-  });
-  const stiUsd =
-    typeof fin?.shortTermInvUsd === "number" &&
-    Number.isFinite(fin.shortTermInvUsd) &&
-    fin.shortTermInvUsd > 0
-      ? fin.shortTermInvUsd
-      : 0;
+  const asOf = getCatalogAsOf();
+  const fin = getCompanyFinancials(company.ticker).financials;
+  const cashField = resolveCashField(fin, asOf);
+  const stiField = resolveShortTermInvestmentsField(fin, asOf);
+  const stiUsd = stiField.eligibleForValuation && stiField.valuationValue !== null && stiField.valuationValue > 0
+    ? stiField.valuationValue
+    : 0;
   const availableLiquidityUsd =
-    cashRes.availableCashUsd !== null ? cashRes.availableCashUsd + stiUsd : null;
+    cashField.valuationValue !== null ? cashField.valuationValue + stiUsd : null;
 
-  const cashStale = Boolean(
-    fin?.cashDate &&
-      (Date.parse(coverage.asOf + "T00:00:00Z") -
-        Date.parse(fin.cashDate.slice(0, 10) + "T00:00:00Z")) /
-        86_400_000 >
-        180,
-  );
+  const cashStale = cashField.status === "STALE";
   const isOcfStale =
     fin?.ocfIsStale === true || fin?.ocfMethod === "stale_standalone_ocf";
 
   const budgetInput = {
-    asOf: coverage.asOf,
+    asOf,
     availableLiquidityUsd,
-    cashBasisUncertain: cashRes.uncertain,
+    cashBasisUncertain: fin?.cashBasisUncertain === true || cashField.status === "UNKNOWN",
     cashStale,
     ocfLatestQUsd: fin?.ocfQUsd ?? null,
     ocf4qAvgUsd: fin?.ocf4qCount === 4 ? (fin?.ocf4qAvgUsd ?? null) : null,
@@ -90,10 +77,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const bear = buildForwardCashBudget(budgetInput, "bear");
   const bull = buildForwardCashBudget(budgetInput, "bull");
 
-  const companyTrials = coverage.trials.filter((t) => t.ticker === company.id);
+  const companyTrials = getCompanyTrials(company.ticker);
   const upcoming = buildCatalystTimeline({
-    asOf: coverage.asOf,
-    companies: [company],
+    asOf,
+    companies: [{ ...company, financials: fin ?? undefined }],
     trials: companyTrials,
     prices: {},
   })
@@ -103,7 +90,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           ev.kind === "primary_completion" ||
           ev.kind === "company_guided" ||
           ev.kind === "regulatory_decision") &&
-        ev.sortDate >= coverage.asOf,
+        ev.sortDate >= asOf,
     )
     .slice(0, 6)
     .map((ev) => ({
@@ -113,18 +100,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       kind: ev.kind,
     }));
 
-  const catalystCoverageBase = evaluateCatalystFundingCoverage(
-    base,
-    upcoming,
-    coverage.asOf,
-    0,
-  );
-  const catalystCoverageBear = evaluateCatalystFundingCoverage(
-    bear,
-    upcoming,
-    coverage.asOf,
-    6,
-  );
+  const catalystCoverageBase = evaluateCatalystFundingCoverage(base, upcoming, asOf, 0);
+  const catalystCoverageBear = evaluateCatalystFundingCoverage(bear, upcoming, asOf, 6);
   const nextMonths = catalystCoverageBase[0]?.monthsUntilCatalyst ?? null;
   const sensitivityMatrix = buildFundingSensitivityMatrix(
     budgetInput,
@@ -138,7 +115,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   return res.status(200).json(
     buildVersionedExportEnvelope(
       "company_cash_runway",
-      coverage.asOf,
+      asOf,
       [
         {
           ticker: company.ticker,
@@ -148,6 +125,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             cashFiledDate: fin?.cashFiledDate ?? null,
             cashFilingAccn: fin?.cashFilingAccn ?? null,
             cashBasis: fin?.cashBasis ?? null,
+            cashStatus: cashField.status,
             ocfMethod: fin?.ocfMethod ?? null,
             ocfQPeriod: fin?.ocfQPeriod ?? null,
             ocfIsStale: isOcfStale,

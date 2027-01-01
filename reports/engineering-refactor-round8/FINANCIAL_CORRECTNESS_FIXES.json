@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2027-01-01T22:42:51Z",
+  "fixes": [
+    {
+      "id": "R8-FIX-01",
+      "severity": "P0_CRITICAL",
+      "file": "components/InstitutionalValuationWorkbench.tsx",
+      "bug": "Averaged per-year revenue growth rates into scalar avgG and called Array(5).fill(growthPct/100), flattening patent-cliff trajectories and distorting DCF Base Cases.",
+      "fix": "Introduced lib/workbench-growth.ts with default mode ORIGINAL_FORECAST preserving exact per-year arrays, plus PARALLEL_ADJUSTMENT, INDIVIDUAL_YEAR, UNIFORM_OVERRIDE, exact d.wacc preservation (waccOverridePct), explicit reinvestmentMode, and Reset restoring exact original array.",
+      "behaviorChange": "Untouched Frontend Base Case now matches Backend API, Python, and 16-tab Excel to the cent across all 9 flagship companies (e.g., BMY $49.63, PFE $14.05, MRK $90.30, ABBV $97.00, IOVA $2.56).",
+      "tests": [
+        "tests/r8-growth-rate-parity.test.ts"
+      ],
+      "rollback": "git revert commit on refactor/engineering-round8"
+    },
+    {
+      "id": "R8-FIX-02",
+      "severity": "P0_CRITICAL",
+      "file": "pages/api/v1/companies/[id]/valuation-export.ts",
+      "bug": "Dynamic Excel fallback coerced Unknown, Stale, Partial, Conflicted, and Missing debt, cash, STI, and shares to 0, generating misleading Net Cash and $0 Net Cash/Share values.",
+      "fix": "Created lib/financial-status.ts and refactored buildSafeDynamicXlsx() to emit explicit status tokens (UNKNOWN, STALE, PARTIAL, CONFLICTED, MISSING, SUPPRESSED), guard Excel formulas with ISNUMBER()/AND(), separate Actual Common Shares (B7) from Diluted Weighted-Avg EPS Shares (B8), and preserve historical debt values only in Provenance note column D.",
+      "behaviorChange": "HCM exports B3=STALE, B5=STALE, B6=SUPPRESSED, B9=SUPPRESSED; COCP exports B3=UNKNOWN, B5=0 (verified zero debt), B6=SUPPRESSED, B9=SUPPRESSED.",
+      "tests": [
+        "tests/r8-excel-null-handling.test.ts"
+      ],
+      "rollback": "git revert commit on refactor/engineering-round8"
+    },
+    {
+      "id": "R8-FIX-03",
+      "severity": "P1_HIGH",
+      "file": "pages/api/v1/companies/[id]/valuation-model.ts & capital-structure.ts",
+      "bug": "Collapsed STALE/PARTIAL/CONFLICTED debt into UNKNOWN, fell back to raw cashUsd on uncertain basis, and passed debtValueForWeights: 0 when debt was UNKNOWN.",
+      "fix": "Adopted resolveCashField/resolveDebtField/resolveShortTermInvestmentsField/resolveSharesField from lib/financial-status.ts; passes null debt weight when ineligible; preserves exact status.",
+      "tests": [
+        "tests/r8-excel-null-handling.test.ts",
+        "tests/r8-repository-and-artifacts.test.ts"
+      ],
+      "rollback": "git revert commit on refactor/engineering-round8"
+    },
+    {
+      "id": "R8-FIX-04",
+      "severity": "P1_HIGH",
+      "file": "pages/api/v1/entitlements.ts",
+      "bug": "Returned Cache-Control: public, max-age=60 on plan/entitlements response.",
+      "fix": "Changed to Cache-Control: private, no-store.",
+      "tests": [
+        "tests/r8-cache-and-concurrency.test.ts"
+      ],
+      "rollback": "git revert commit on refactor/engineering-round8"
+    },
+    {
+      "id": "R8-FIX-05",
+      "severity": "P1_HIGH",
+      "file": "components/InstitutionalValuationWorkbench.tsx & ProductRevenuePanel.tsx & TrialHistoryPanel.tsx",
+      "bug": "Silent .catch(() => {}) left UI stuck in infinite Loading state on API errors/timeouts.",
+      "fix": "Created lib/api-fetch.ts (AbortController, 12s timeout, bounded retry on 502/503/504 only, dedupe), components/useApiResource.ts, and components/DataStateBanner.tsx showing explicit Error/Empty + Retry.",
+      "tests": [
+        "tests/r8-api-fetch-and-indicators.test.ts"
+      ],
+      "rollback": "git revert commit on refactor/engineering-round8"
+    }
+  ],
+  "totalFinancialCalculationFixes": 3,
+  "totalSecurityAndReliabilityFixes": 2
+}

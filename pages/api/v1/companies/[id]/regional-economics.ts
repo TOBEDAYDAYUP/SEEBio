@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { readCoverage } from "../../../../../lib/coverage";
+import { getCatalogAsOf, getCompanyByTicker } from "../../../../../lib/company-repository";
 import { getRegionalEconomicsByTicker } from "../../../../../lib/pit-db";
 import {
   isScalarCompatibilityAllowed,
@@ -18,20 +18,17 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(400).json({ error: "Invalid company identifier." });
   }
   const key = idRaw.toUpperCase();
-  const coverage = await readCoverage();
-  const company = coverage.companies.find(
-    (c) => c.ticker.toUpperCase() === key || c.id.toUpperCase() === key,
-  );
+  const company = getCompanyByTicker(key);
   if (!company) {
     return res.status(404).json({ error: `Company '${key}' not found.` });
   }
-
+  const catalogAsOf = getCatalogAsOf();
   const reg = getRegionalEconomicsByTicker(company.ticker);
-  const asOf = typeof req.query.as_of === "string" && /^\d{4}-\d{2}-\d{2}$/.test(req.query.as_of)
-    ? req.query.as_of
-    : coverage.asOf;
+  const asOf =
+    typeof req.query.as_of === "string" && /^\d{4}-\d{2}-\d{2}$/.test(req.query.as_of)
+      ? req.query.as_of
+      : catalogAsOf;
 
-  // Group by drugId & run Territory Resolution Engine per drug
   const byDrug = new Map<string, RegionalRightSpec[]>();
   const resolveDisclosure = (r: (typeof reg.rights)[number]): RegionalRightSpec["disclosureStatus"] => {
     const raw = (r.profitDisclosure || r.royaltyTiers[0]?.disclosureStatus || r.costDisclosure || "").toUpperCase();

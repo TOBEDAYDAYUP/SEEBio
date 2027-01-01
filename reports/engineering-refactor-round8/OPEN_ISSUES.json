@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2027-01-01T22:42:51Z",
+  "remainingOptimizations": [
+    {
+      "id": "R8-OPEN-001",
+      "priority": "P2",
+      "area": "StockDesk.tsx / PriceChart.tsx",
+      "detail": "CompareView and EvidenceLookupView remain inside StockDesk.tsx (1,800+ lines) and PriceChart canvas rendering can be further modularized in a follow-up PR."
+    },
+    {
+      "id": "R8-OPEN-002",
+      "priority": "P2",
+      "area": "Python ETL Consolidation",
+      "detail": "scripts/seebio_lib/ is established and used by build_production_artifacts.py; older R3\u2013R7 scripts retain standalone code for immutable historical audit reproducibility."
+    },
+    {
+      "id": "R8-OPEN-003",
+      "priority": "P2",
+      "area": "Distributed Cache & Rate Limiter",
+      "detail": "BoundedVersionedCache and API rate limiter are single-node in-memory for Alpha; swap to Redis/KV when scaling to multi-instance serverless."
+    },
+    {
+      "id": "R8-OPEN-004",
+      "priority": "P2",
+      "area": "Build Time Optimization",
+      "detail": "First build after adding TypeScript allowImportingTsExtensions + 6 dynamic chunks took 9.59s vs 6.48s warm before; monitor CI build cache efficiency."
+    },
+    {
+      "id": "R8-OPEN-005",
+      "priority": "P1",
+      "area": "Carried from R7",
+      "detail": "Standalone Pipeline MCTS still uses generic Oncology archetype (BMY/MRK REVIEW_REQUIRED); commercial market-data licensing required before enabling paid subscriptions (currently open for testing while billingEnabled=false); MAIN_CI_VERIFIED=false until PR #8 merges."
+    }
+  ]
+}

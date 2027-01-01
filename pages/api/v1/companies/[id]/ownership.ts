@@ -1,7 +1,9 @@
-import { existsSync, readFileSync } from "node:fs";
-import path from "node:path";
 import type { NextApiRequest, NextApiResponse } from "next";
-import { readCoverage } from "../../../../../lib/coverage";
+import {
+  getCatalogAsOf,
+  getCompanyByTicker,
+  getCompanyOwnership,
+} from "../../../../../lib/company-repository";
 import { buildDrugRightsGraph } from "../../../../../lib/economic-waterfall";
 import { getEconomicRightsEvidence, getEntityRelationshipsByTicker } from "../../../../../lib/pit-db";
 import { buildVersionedExportEnvelope } from "../../../../../lib/export-api";
@@ -16,24 +18,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(400).json({ error: "Invalid company identifier." });
   }
   const key = idRaw.toUpperCase();
-  const coverage = await readCoverage();
-  const company = coverage.companies.find(
-    (c) => c.ticker.toUpperCase() === key || c.id.toUpperCase() === key,
-  );
+  const company = getCompanyByTicker(key);
   if (!company) {
     return res.status(404).json({ error: `Company '${key}' not found.` });
   }
-
-  const rightsPath = path.join(process.cwd(), "data", "verified_asset_rights.json");
-  let rightsEntries: Array<Record<string, unknown>> = [];
-  if (existsSync(rightsPath)) {
-    const parsed = JSON.parse(readFileSync(rightsPath, "utf-8")) as {
-      rights?: Array<Record<string, unknown>>;
-    };
-    rightsEntries = (parsed.rights ?? []).filter(
-      (r) => String(r.ticker ?? "").toUpperCase() === company.ticker.toUpperCase(),
-    );
-  }
+  const asOf = getCatalogAsOf();
+  const { rightsEntries, trials: companyTrials } = getCompanyOwnership(company.ticker);
 
   const graph = buildDrugRightsGraph(
     company.ticker,
@@ -42,8 +32,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       canonicalAsset: String(r.canonicalAsset ?? ""),
       partner: r.partner ? String(r.partner) : null,
       territory: r.territory ? String(r.territory) : null,
-      economicShare:
-        typeof r.economicShare === "number" ? r.economicShare : null,
+      economicShare: typeof r.economicShare === "number" ? r.economicShare : null,
       costShare: typeof r.costShare === "number" ? r.costShare : null,
       ownershipStatus: r.ownershipStatus ? String(r.ownershipStatus) : null,
       evidenceStatus: r.evidenceStatus ? String(r.evidenceStatus) : null,
@@ -52,7 +41,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     })),
   );
 
-  const companyTrials = coverage.trials.filter((t) => t.ticker === company.id);
   const trialTierCounts: Record<string, number> = {};
   let eligibleTrials = 0;
   for (const t of companyTrials) {
@@ -70,7 +58,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   return res.status(200).json(
     buildVersionedExportEnvelope(
       "company_ownership",
-      coverage.asOf,
+      asOf,
       [
         {
           ticker: company.ticker,

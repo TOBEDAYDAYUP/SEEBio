@@ -1,8 +1,13 @@
-import { existsSync, readFileSync } from "node:fs";
-import path from "node:path";
 import type { NextApiRequest, NextApiResponse } from "next";
-import { readCoverage } from "../../../../../lib/coverage";
+import { getCompanyValuationInputs } from "../../../../../lib/company-repository";
 import { buildVersionedExportEnvelope } from "../../../../../lib/export-api";
+import { SHARED_VALUATION_DEFAULTS } from "../../../../../lib/financial-domain";
+import {
+  resolveCashField,
+  resolveDebtField,
+  resolveShortTermInvestmentsField,
+  resolveSharesField,
+} from "../../../../../lib/financial-status";
 import {
   classifyCompanyValuationModel,
   computeWacc,
@@ -14,6 +19,7 @@ import {
   type CompanyValuationClass,
 } from "../../../../../lib/institutional-valuation";
 import { getRegionalEconomicsByTicker } from "../../../../../lib/pit-db";
+import { loadJsonArtifact, loadProductionManifest } from "../../../../../lib/production-artifacts";
 
 type StoredModelEntry = {
   ticker: string;
@@ -48,6 +54,7 @@ type StoredModelEntry = {
     wacc: number;
     terminalGrowthRate: number;
     terminalRoic: number;
+    reinvestmentMode?: "ROIC_VALUE_DRIVER" | "DIRECT_FCFF_GROWTH";
     exitMultiple: number;
     exitMultipleSource: string;
     eligibleCashUsd: number;
@@ -73,46 +80,8 @@ type StoredModelEntry = {
   regionalRightsCount: number;
 };
 
-let cachedModels: Record<string, StoredModelEntry> | null = null;
-let cachedGapMap: Record<string, unknown> | null = null;
-let cachedWaccMap: Record<string, unknown> | null = null;
-function loadStoredModels(): Record<string, StoredModelEntry> {
-  if (cachedModels) return cachedModels;
-  const r7p = path.join(process.cwd(), "data", "r7_9_company_models.json");
-  const r6p = path.join(process.cwd(), "data", "r6_9_company_models.json");
-  const p = existsSync(r7p) ? r7p : r6p;
-  if (!existsSync(p)) return {};
-  try {
-    const raw = JSON.parse(readFileSync(p, "utf-8"));
-    cachedModels = raw?.models ?? {};
-    return cachedModels!;
-  } catch {
-    return {};
-  }
-}
-function loadGapMap(): Record<string, unknown> {
-  if (cachedGapMap) return cachedGapMap;
-  const p = path.join(process.cwd(), "reports", "strategic-upgrade-round7", "VALUATION_GAP_ATTRIBUTION.json");
-  if (!existsSync(p)) return {};
-  try {
-    const arr = JSON.parse(readFileSync(p, "utf-8"))?.cases ?? [];
-    cachedGapMap = Object.fromEntries(arr.map((x: { ticker: string }) => [x.ticker.toUpperCase(), x]));
-    return cachedGapMap!;
-  } catch {
-    return {};
-  }
-}
-function loadWaccMap(): Record<string, unknown> {
-  if (cachedWaccMap) return cachedWaccMap;
-  const p = path.join(process.cwd(), "reports", "strategic-upgrade-round7", "WACC_RECALCULATION.json");
-  if (!existsSync(p)) return {};
-  try {
-    cachedWaccMap = JSON.parse(readFileSync(p, "utf-8"))?.cases ?? {};
-    return cachedWaccMap!;
-  } catch {
-    return {};
-  }
-}
+type FlagshipModelsSnapshot = { models: Record<string, StoredModelEntry> };
+type MapByTickerSnapshot = { byTicker: Record<string, unknown> };
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== "GET") {
@@ -124,69 +93,80 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(400).json({ error: "Invalid company identifier." });
   }
   const key = idRaw.toUpperCase();
-  const coverage = await readCoverage();
-  const company = coverage.companies.find(
-    (c) => c.ticker.toUpperCase() === key || c.id.toUpperCase() === key,
-  );
-  if (!company) {
+  const bundle = getCompanyValuationInputs(key);
+  if (!bundle) {
     return res.status(404).json({ error: `Company '${key}' not found.` });
   }
 
-  const storedMap = loadStoredModels();
-  const stored = storedMap[company.ticker.toUpperCase()];
-  const reg = getRegionalEconomicsByTicker(company.ticker);
-  const fin = company.financials;
-  const activeTrials = coverage.trials.filter(
-    (t) =>
-      t.ticker.toUpperCase() === company.ticker.toUpperCase() &&
-      ["RECRUITING", "ACTIVE_NOT_RECRUITING", "NOT_YET_RECRUITING", "ENROLLING_BY_INVITATION"].includes(
-        (t.status || "").toUpperCase(),
-      ),
-  ).length;
+  const { asOf, company, productCount, activeTrialCount, latestPrice } = bundle;
+  const tk = company.ticker.toUpperCase();
 
+  const modelsArt = loadJsonArtifact<FlagshipModelsSnapshot>("flagshipModels");
+  const gapArt = loadJsonArtifact<MapByTickerSnapshot>("valuationGaps");
+  const waccArt = loadJsonArtifact<MapByTickerSnapshot>("waccPeerAudit");
+  const manifest = loadProductionManifest();
+  const hasExcel = Boolean(manifest.data?.artifacts?.[`excelModel:${tk}`]);
+
+  const stored = modelsArt.status === "READY" ? modelsArt.data?.models?.[tk] : undefined;
+  const reg = getRegionalEconomicsByTicker(tk);
+  const fin = company.financials;
   const isFlagship9 = Boolean(stored);
+
+  const debtField = resolveDebtField(fin, asOf);
+  const cashField = resolveCashField(fin, asOf);
+  const stiField = resolveShortTermInvestmentsField(fin, asOf);
+  const sharesField = resolveSharesField(fin);
+
+  const mappedDebtStatus: "VERIFIED_POSITIVE" | "VERIFIED_ZERO" | "UNKNOWN" | "STALE" | "PARTIAL" =
+    debtField.status === "VERIFIED_POSITIVE" ||
+    debtField.status === "VERIFIED_ZERO" ||
+    debtField.status === "STALE" ||
+    debtField.status === "PARTIAL"
+      ? debtField.status
+      : "UNKNOWN";
+
   const d = stored?.defaults ?? {
     baseRevenueUsd: fin?.revenueUsd ?? 0,
     revenueGrowthRates: [0.03, 0.03, 0.03, 0.03, 0.03],
-    cogsPctOfRev: 0.25,
-    rdPctOfRev: fin?.revenueUsd && fin?.rdUsd ? Math.min(1.5, Math.max(0.02, fin.rdUsd / fin.revenueUsd)) : 0.25,
-    sgaPctOfRev: 0.25,
+    cogsPctOfRev: SHARED_VALUATION_DEFAULTS.defaultCogsPct,
+    rdPctOfRev:
+      fin?.revenueUsd && fin?.rdUsd
+        ? Math.min(1.5, Math.max(0.02, fin.rdUsd / fin.revenueUsd))
+        : SHARED_VALUATION_DEFAULTS.defaultRdPct,
+    sgaPctOfRev: SHARED_VALUATION_DEFAULTS.defaultSgaPct,
     otherOpExPctOfRev: 0,
     otherOpExNote: "No FY other opex reconciliation cached (non-flagship dynamic baseline)",
-    daPctOfRev: 0.04,
-    capexPctOfRev: 0.035,
-    nwcPctOfDeltaRev: 0.08,
-    taxRate: 0.21,
+    daPctOfRev: SHARED_VALUATION_DEFAULTS.defaultDaPct,
+    capexPctOfRev: SHARED_VALUATION_DEFAULTS.defaultCapexPct,
+    nwcPctOfDeltaRev: SHARED_VALUATION_DEFAULTS.defaultNwcPctOfDeltaRev,
+    taxRate: SHARED_VALUATION_DEFAULTS.statutoryCorporateTaxRate,
     initialNolCarryforwardUsd: 0,
-    riskFreeRate: 0.052,
-    riskFreeDate: "2026-12-31",
-    equityRiskPremium: 0.05,
+    riskFreeRate: SHARED_VALUATION_DEFAULTS.riskFreeRateFallback,
+    riskFreeDate: SHARED_VALUATION_DEFAULTS.riskFreeDateFallback,
+    equityRiskPremium: SHARED_VALUATION_DEFAULTS.equityRiskPremium,
     leveredBeta: 1.0,
     rawOlsBeta: null,
     betaProvenance: "MODEL_ASSUMPTION",
     costOfDebtPreTax: 0.06,
-    wacc: 0.095,
-    terminalGrowthRate: 0.02,
-    terminalRoic: 0.14,
-    exitMultiple: 10.0,
+    wacc: SHARED_VALUATION_DEFAULTS.defaultWaccFallback,
+    terminalGrowthRate: SHARED_VALUATION_DEFAULTS.terminalGrowthFallback,
+    terminalRoic: SHARED_VALUATION_DEFAULTS.terminalRoicFallback,
+    reinvestmentMode: "ROIC_VALUE_DRIVER" as const,
+    exitMultiple: SHARED_VALUATION_DEFAULTS.exitMultipleFallback,
     exitMultipleSource: "Default sector proxy (MODEL_ASSUMPTION)",
-    eligibleCashUsd: fin?.cashAvailableUsd ?? fin?.cashUsd ?? 0,
-    nonOperatingInvestmentsUsd: fin?.shortTermInvUsd ?? 0,
-    financialDebtUsd:
-      fin?.debtCompleteness === "complete" && !fin?.debtIsStale && fin?.totalDebtUsd !== null && fin?.totalDebtUsd !== undefined
-        ? fin.totalDebtUsd
-        : null,
-    debtStatus:
-      fin?.debtCompleteness === "complete" && !fin?.debtIsStale && fin?.totalDebtUsd !== null && fin?.totalDebtUsd !== undefined
-        ? fin.totalDebtUsd > 0
-          ? "VERIFIED_POSITIVE"
-          : "VERIFIED_ZERO"
-        : "UNKNOWN",
-    debtDate: fin?.debtDate ?? null,
-    basicShares: fin?.actualSharesOutstanding ?? fin?.sharesOutstanding ?? 0,
-    dilutedShares: fin?.dilutedWeightedShares ?? fin?.actualSharesOutstanding ?? fin?.sharesOutstanding ?? 0,
-    marketCloseRefUsd: coverage.prices[company.id]?.slice(-1)[0]?.close ?? null,
-    marketCloseDate: coverage.prices[company.id]?.slice(-1)[0]?.date ?? null,
+    eligibleCashUsd: cashField.eligibleForValuation && cashField.valuationValue !== null ? cashField.valuationValue : 0,
+    nonOperatingInvestmentsUsd: stiField.eligibleForValuation && stiField.valuationValue !== null ? stiField.valuationValue : 0,
+    financialDebtUsd: debtField.eligibleForValuation ? debtField.valuationValue : null,
+    debtStatus: mappedDebtStatus,
+    debtDate: debtField.asOfDate,
+    basicShares: sharesField.actualCommon.valuationValue ?? sharesField.legacyFallback.valuationValue ?? 0,
+    dilutedShares:
+      sharesField.dilutedWeightedAvg.valuationValue ??
+      sharesField.actualCommon.valuationValue ??
+      sharesField.legacyFallback.valuationValue ??
+      0,
+    marketCloseRefUsd: latestPrice?.close ?? null,
+    marketCloseDate: latestPrice?.date ?? null,
     historicalOcfUsd: null,
     historicalCapexUsd: null,
     historicalInterestUsd: null,
@@ -194,17 +174,20 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   };
 
   const classification = classifyCompanyValuationModel({
-    ticker: company.ticker,
+    ticker: tk,
     name: company.name,
     annualRevenueUsd: d.baseRevenueUsd,
-    productCount: company.drugs.length,
-    activeTrialCount: activeTrials,
+    productCount,
+    activeTrialCount,
   });
 
   const mktCap =
     d.marketCloseRefUsd !== null && d.basicShares > 0
       ? d.marketCloseRefUsd * d.basicShares
       : null;
+
+  const debtWeightEligible =
+    d.debtStatus === "VERIFIED_POSITIVE" || d.debtStatus === "VERIFIED_ZERO";
 
   const wacc = computeWacc({
     riskFreeRate: { value: d.riskFreeRate, provenance: normalizeProvenance("HISTORICAL_OBSERVATION"), asOf: d.riskFreeDate, source: "^TNX 10Y US Treasury Yield" },
@@ -217,11 +200,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     costOfDebtPreTax: { value: d.costOfDebtPreTax, provenance: "CALCULATED_ESTIMATE" },
     marginalTaxRate: { value: d.taxRate, provenance: "CALCULATED_ESTIMATE" },
     equityValueForWeights: { value: mktCap, provenance: mktCap ? "HISTORICAL_OBSERVATION" : "UNKNOWN" },
-    debtValueForWeights: { value: d.financialDebtUsd ?? 0, provenance: d.debtStatus === "UNKNOWN" ? "UNKNOWN" : "OFFICIAL_DISCLOSURE" },
+    debtValueForWeights: {
+      value: debtWeightEligible ? d.financialDebtUsd : null,
+      provenance: debtWeightEligible ? "OFFICIAL_DISCLOSURE" : "UNKNOWN",
+    },
   });
 
   const dcfInputs = {
-    ticker: company.ticker,
+    ticker: tk,
     cashFlowMode: "FCFF" as const,
     discountRateBasis: "WACC" as const,
     discountRate: d.wacc,
@@ -239,7 +225,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     terminalMode: classification.recommendedTerminalMode,
     longTermGrowthRate: d.terminalGrowthRate,
     terminalRoic: d.terminalRoic,
-    reinvestmentMode: "ROIC_VALUE_DRIVER" as const,
+    reinvestmentMode: d.reinvestmentMode ?? ("ROIC_VALUE_DRIVER" as const),
     exitMultiple: d.exitMultiple,
     exitMultipleSource: d.exitMultipleSource,
     eligibleCashUsd: d.eligibleCashUsd,
@@ -254,13 +240,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     historicalInterestUsd: d.historicalInterestUsd,
     sbcUsdAnnualReference: d.sbcUsdAnnualReference,
     omittedOperatingAssetsNote:
-      stored?.omittedAssets?.[0] ?? (isFlagship9 ? null : "Non-flagship dynamic baseline; verify 10-K historicals before relying on outputs."),
+      stored?.omittedAssets?.[0] ??
+      (isFlagship9 ? null : "Non-flagship dynamic baseline; verify 10-K historicals before relying on outputs."),
   };
   const dcfBase = runCorporateDcf(dcfInputs);
   const reverseDcfMulti = solveReverseDcfMulti(d.marketCloseRefUsd, dcfInputs);
 
   const overlapAudit = runValuationOverlapAudit({
-    ticker: company.ticker,
+    ticker: tk,
     path: classification.recommendedPath,
     corporateDcfExplicitPvUsd: dcfBase.explicitCashFlowPvUsd,
     corporateDcfTerminalPvUsd: dcfBase.terminal.discountedTerminalValueUsd ?? 0,
@@ -278,9 +265,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   });
 
   const reverseDcf =
-    d.marketCloseRefUsd && d.baseRevenueUsd > 0 && d.debtStatus !== "UNKNOWN"
+    d.marketCloseRefUsd && d.baseRevenueUsd > 0 && debtWeightEligible
       ? solveReverseDcfGrowth(d.marketCloseRefUsd, {
-          ticker: company.ticker,
+          ticker: tk,
           cashFlowMode: "FCFF",
           discountRateBasis: "WACC",
           discountRate: d.wacc,
@@ -305,56 +292,51 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           dilutedShares: d.dilutedShares,
           valuationPath: classification.recommendedPath,
         })
-      : { impliedAnnualGrowthPct: null, converged: false, note: "Insufficient verified inputs (e.g. debt UNKNOWN or zero commercial revenue) for Reverse DCF." };
-
-  const r7XlsxFile = path.join(
-    process.cwd(),
-    "reports",
-    "strategic-upgrade-round7",
-    "COMPANY_MODELS",
-    `${company.ticker.toUpperCase()}_model.xlsx`,
-  );
-  const xlsxFile = existsSync(r7XlsxFile)
-    ? r7XlsxFile
-    : path.join(
-        process.cwd(),
-        "reports",
-        "strategic-upgrade-round6",
-        "COMPANY_MODELS",
-        `${company.ticker.toUpperCase()}_model.xlsx`,
-      );
-  const gapMap = loadGapMap();
-  const waccMap = loadWaccMap();
+      : {
+          impliedAnnualGrowthPct: null,
+          converged: false,
+          note: "Insufficient verified inputs (e.g. debt UNKNOWN/STALE/PARTIAL or zero commercial revenue) for Reverse DCF.",
+        };
 
   res.setHeader("Cache-Control", "public, max-age=180");
   res.setHeader("X-API-Version", "1.0");
+  if (manifest.dataVersion) res.setHeader("X-Data-Version", manifest.dataVersion);
   return res.status(200).json(
     buildVersionedExportEnvelope(
       "institutional_valuation_model",
-      coverage.asOf,
+      asOf,
       [
         {
           ticker: company.ticker,
           name: company.name,
-          modelRound: existsSync(r7XlsxFile) ? "R7" : "R6",
-          isFlagship16TabWorkbook: existsSync(xlsxFile),
+          modelVersion: manifest.manifestVersion ?? "UNAVAILABLE",
+          dataVersion: manifest.dataVersion ?? "UNAVAILABLE",
+          artifactStatus: modelsArt.status,
+          artifactError: modelsArt.error,
+          isFlagship16TabWorkbook: hasExcel,
           excelDownloadUrl: `/api/v1/companies/${encodeURIComponent(company.ticker)}/valuation-export`,
           classification,
           defaults: d,
+          financialFieldStatuses: {
+            cash: cashField,
+            shortTermInvestments: stiField,
+            debt: debtField,
+            shares: sharesField,
+          },
           wacc,
-          waccPeerAudit: waccMap[company.ticker.toUpperCase()] ?? null,
+          waccPeerAudit: waccArt.status === "READY" ? (waccArt.data?.byTicker?.[tk] ?? null) : null,
           dcfBase,
           overlapAudit,
           reverseDcf,
           reverseDcfMulti,
-          gapAttribution: gapMap[company.ticker.toUpperCase()] ?? null,
+          gapAttribution: gapArt.status === "READY" ? (gapArt.data?.byTicker?.[tk] ?? null) : null,
           archetypeDegeneracyWarning: stored?.archetypeDegeneracyWarning ?? false,
           referencePipelineMctsUsd: stored?.referencePipelineMctsUsd ?? null,
           referencePipelineStatus: stored?.referencePipelineStatus ?? null,
           regionalRightsCount: reg.rights.length,
         },
       ],
-      { id: company.ticker, asOf: coverage.asOf },
+      { id: company.ticker, asOf },
     ),
   );
 }

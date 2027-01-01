@@ -1,5 +1,5 @@
-import { openResearchDatabase } from "./sqlite";
-import type { PublicCatalog, PublicCompany } from "./public-types";
+import { getPooledResearchDatabase } from "./sqlite.ts";
+import type { PublicCatalog, PublicCompany } from "./public-types.ts";
 
 const numOrNull = (v: unknown) =>
   typeof v === "number" && Number.isFinite(v) ? v : null;
@@ -7,11 +7,13 @@ const strOrNull = (v: unknown) =>
   typeof v === "string" && v.trim() ? v.trim() : null;
 
 export async function readPublicCatalog(): Promise<PublicCatalog> {
-  const db = openResearchDatabase("public.sqlite");
-  try {
+  const pubPool = getPooledResearchDatabase("public.sqlite");
+  if (!pubPool) throw new Error("public.sqlite unavailable");
+  const db = pubPool.db;
+  {
     const byId = new Map<string, PublicCompany>();
     for (const row of db
-      .prepare("SELECT * FROM companies ORDER BY ticker")
+      .prepare("SELECT ticker, name, exchange, source FROM companies ORDER BY ticker")
       .all()) {
       const ticker = String(row.ticker);
       byId.set(ticker, {
@@ -24,12 +26,7 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
         filings: [],
       });
     }
-    const prodCols = new Set(
-      db
-        .prepare("PRAGMA table_info(products)")
-        .all()
-        .map((c) => String(c.name)),
-    );
+    const prodCols = pubPool.columnsOf("products");
     const enriched = prodCols.has("protection_expiry");
     const hasPathway = prodCols.has("regulatory_pathway");
     for (const p of db
@@ -74,12 +71,7 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
         .get(),
     );
     if (hasFinTable) {
-      const finCols = new Set(
-        db
-          .prepare("PRAGMA table_info(company_financials)")
-          .all()
-          .map((c) => String(c.name)),
-      );
+      const finCols = pubPool.columnsOf("company_financials");
       const hasExtFin = finCols.has("cash_period");
       for (const f of db.prepare("SELECT * FROM company_financials").all()) {
         const company = byId.get(String(f.ticker));
@@ -244,10 +236,10 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
       }
     }
 
-    const market = openResearchDatabase("market.sqlite");
-    try {
-      for (const f of market
-        .prepare("select * from filings order by date desc")
+    const mPool = getPooledResearchDatabase("market.sqlite");
+    if (mPool) {
+      for (const f of mPool.db
+        .prepare("SELECT ticker, date, title, source FROM filings ORDER BY date DESC")
         .all())
         byId
           .get(String(f.ticker))
@@ -256,12 +248,10 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
             title: String(f.title),
             source: String(f.source),
           });
-    } finally {
-      market.close();
     }
-    const evidence = openResearchDatabase("evidence.sqlite");
-    try {
-      for (const row of evidence.prepare("select * from profiles").all()) {
+    const ePool = getPooledResearchDatabase("evidence.sqlite");
+    if (ePool) {
+      for (const row of ePool.db.prepare("SELECT ticker, description, industry, region FROM profiles").all()) {
         const company = byId.get(String(row.ticker));
         if (company)
           company.profile = {
@@ -274,8 +264,8 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
               "/company-profile",
           };
       }
-      for (const row of evidence
-        .prepare("select * from disclosures order by date desc")
+      for (const row of ePool.db
+        .prepare("SELECT ticker, date, form, source FROM disclosures ORDER BY date DESC")
         .all()) {
         const company = byId.get(String(row.ticker));
         if (company && !company.filings.some((f) => f.source === row.source))
@@ -287,14 +277,10 @@ export async function readPublicCatalog(): Promise<PublicCatalog> {
       }
       for (const company of byId.values())
         company.filings.sort((a, b) => b.date.localeCompare(a.date));
-    } finally {
-      evidence.close();
     }
     return {
       asOf: String(db.prepare("SELECT as_of FROM metadata").get()?.as_of),
       companies: [...byId.values()],
     };
-  } finally {
-    db.close();
   }
 }

@@ -33,8 +33,8 @@ import {
   type OverviewFeaturedMode,
 } from "../lib/overview-featured";
 
-export const stockLink = (c: PublicCompany, tab = "overview") =>
-  "/workspace?" + new URLSearchParams({ view: "companies", id: c.id, tab });
+import { stockLink } from "../lib/company-links";
+export { stockLink };
 
 const link = (c: PublicCompany) => (
   <a className="recordlink" href={stockLink(c)}>

@@ -1,4 +1,4 @@
-import { openResearchDatabase } from "./sqlite";
+import { openResearchDatabase } from "./sqlite.ts";
 export type PricePoint = {
   date: string;
   close: number;

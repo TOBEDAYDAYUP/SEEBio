@@ -1,0 +1,85 @@
+{
+  "modelVersion": "r7-roic-peer-wacc-v1",
+  "dataVersion": "pit-m006-r8-v1",
+  "schemaVersion": "seebio-prod-manifest-1.0",
+  "generatedAt": "2027-01-01T22:36:18+00:00",
+  "sourceTimestamp": "2027-01-01T21:57:41+00:00",
+  "validationStatus": "VERIFIED",
+  "artifacts": {
+    "flagshipModels": {
+      "path": "snapshots/flagship_models.json",
+      "sha256": "37e9c0740370c98a234bef74b4d076418d6d489fa65dbfe2be2ded4d2f29f356",
+      "bytes": 22571,
+      "recordCount": 9
+    },
+    "productForecasts": {
+      "path": "snapshots/product_forecasts.json",
+      "sha256": "da1362c5820aac1c9d91a158b213882157970c1925f8695506dc0ceccfa062c5",
+      "bytes": 58624,
+      "recordCount": 9
+    },
+    "patentCliffs": {
+      "path": "snapshots/patent_cliffs.json",
+      "sha256": "1cc6f456f7833cc5a442ec857af85be703acc021ae73c9725eb880639c775b93",
+      "bytes": 22844,
+      "recordCount": 19
+    },
+    "valuationGaps": {
+      "path": "snapshots/valuation_gaps.json",
+      "sha256": "1771971995240ca7418165aa7983b59dd4dbc238c7cf1730422171673074847a",
+      "bytes": 22048,
+      "recordCount": 9
+    },
+    "waccPeerAudit": {
+      "path": "snapshots/wacc_peer_audit.json",
+      "sha256": "120dbb10707db25e9fa11db72f899ee27fee5071e6a34d676fdb8ad49927d600",
+      "bytes": 22577,
+      "recordCount": 9
+    },
+    "excelModel:ABBV": {
+      "path": "models/ABBV_model.xlsx",
+      "sha256": "2adf93c2aedafd09dc23876b01522db60d34d634914b6ae63189ad738fac31d0",
+      "bytes": 23484
+    },
+    "excelModel:BMY": {
+      "path": "models/BMY_model.xlsx",
+      "sha256": "6dba4e9a0541db948608cc934b1a8386ba747d2e9ed033235f54488ba450ab45",
+      "bytes": 23475
+    },
+    "excelModel:GILD": {
+      "path": "models/GILD_model.xlsx",
+      "sha256": "fbff747b078f25ea00e56fa425f4fb3d539f90e8e545370afe2af39513b7a105",
+      "bytes": 23076
+    },
+    "excelModel:IOVA": {
+      "path": "models/IOVA_model.xlsx",
+      "sha256": "c6f268d10fd3e94ce32f4e156a3c872b377382988fd85fa7c4420edf4502e53e",
+      "bytes": 21539
+    },
+    "excelModel:MRK": {
+      "path": "models/MRK_model.xlsx",
+      "sha256": "00fb95c96e946586af2bba2ff26c24ca3ffe6efcbd5ba4e5128db8f952fecbb0",
+      "bytes": 23322
+    },
+    "excelModel:NBIX": {
+      "path": "models/NBIX_model.xlsx",
+      "sha256": "ea4ca3b2c86bfee3cc56ec5c6d7f31121ace0e78e0af83e9b5e6d5fde88d35f0",
+      "bytes": 21694
+    },
+    "excelModel:PFE": {
+      "path": "models/PFE_model.xlsx",
+      "sha256": "b50ab2e4e621f32d3a09b37c063e49f05e39db5b35d38a646fc20ede00a1b03c",
+      "bytes": 23497
+    },
+    "excelModel:TEVA": {
+      "path": "models/TEVA_model.xlsx",
+      "sha256": "295dcc59f2c5d88ea8261e176aa8927d92145943c8a40d674f63520812508656",
+      "bytes": 21611
+    },
+    "excelModel:VRTX": {
+      "path": "models/VRTX_model.xlsx",
+      "sha256": "ae6e22ab67bb655fa906bbebb7d5055c66c30144f0c0ecdf7a01d668e48de89e",
+      "bytes": 22173
+    }
+  }
+}

@@ -5,7 +5,7 @@ import {
   checkEntitlement,
   loadAlphaConfig,
   normalizePlanTier,
-} from "../../../lib/entitlements";
+} from "../../../lib/entitlements.ts";
 
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== "GET") {
@@ -15,7 +15,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
   const cfg = loadAlphaConfig();
   const tier = normalizePlanTier(req.query.tier ?? "free");
   const plan = PLAN_ENTITLEMENTS[tier];
-  res.setHeader("Cache-Control", "public, max-age=60");
+  res.setHeader("Cache-Control", "private, no-store");
   return res.status(200).json({
     billingEnabled: cfg.billingEnabled,
     internalAlphaMode: cfg.internalAlphaMode,

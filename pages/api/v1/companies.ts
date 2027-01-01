@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { readCoverage } from "../../../lib/coverage";
+import { listCompaniesWithFinancials } from "../../../lib/company-repository";
 import { resolveDebtForValuation } from "../../../lib/biotech-finance";
 import {
   buildVersionedExportEnvelope,
@@ -21,11 +21,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     ? Math.max(1, Math.min(1000, Math.floor(limitRaw)))
     : 100;
 
-  const coverage = await readCoverage();
-  const filtered = coverage.companies
-    .filter((c) => !ticker || c.ticker.toUpperCase() === ticker)
-    .slice(0, limit)
-    .map((c) => {
+  const { asOf, rows } = listCompaniesWithFinancials({
+    ticker: ticker || undefined,
+    limit,
+  });
+  const coverage = { asOf };
+  const filtered = rows.map(({ company: c, drugCount }) => {
       const debtEval = resolveDebtForValuation({
         totalDebtUsd: c.financials?.totalDebtUsd ?? null,
         debtDate: c.financials?.debtDate ?? null,
@@ -40,7 +41,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         ticker: c.ticker,
         name: c.name,
         exchange: c.exchange,
-        drugCount: c.drugs.length,
+        drugCount,
         cashUsd: c.financials?.cashUsd ?? null,
         cashDate: c.financials?.cashDate ?? null,
         cashFiledDate: c.financials?.cashFiledDate ?? null,

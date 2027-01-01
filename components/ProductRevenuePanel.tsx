@@ -104,6 +104,9 @@ function fmtUsd(v: number | null | undefined) {
   }).format(v);
 }
 
+import { useApiResource } from "./useApiResource";
+import { DataStateBanner } from "./DataStateBanner";
+
 export function ProductRevenuePanel({
   ticker,
   compact = false,
@@ -111,30 +114,19 @@ export function ProductRevenuePanel({
   ticker: string;
   compact?: boolean;
 }) {
-  const [data, setData] = useState<ApiPayload | null>(null);
-  const [loading, setLoading] = useState(true);
+  const revUrl = `/api/v1/companies/${encodeURIComponent(ticker)}/product-revenues`;
+  const req = useApiResource<{ data?: ApiPayload[] }>(revUrl, { timeoutMs: 12_000, maxRetries: 1 });
+  const data = req.status === "SUCCESS" && req.data?.data?.[0] ? req.data.data[0] : null;
+  const loading = req.status === "LOADING" || req.status === "IDLE";
   const [forecastMode, setForecastMode] = useState<ForecastModeKey>("PRODUCT_LEVEL_SCENARIO");
   const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
 
   useEffect(() => {
-    const ctrl = new AbortController();
-    setLoading(true);
-    setData(null);
     setSelectedProduct(null);
-    fetch(`/api/v1/companies/${encodeURIComponent(ticker)}/product-revenues`, { signal: ctrl.signal })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
-        if (ctrl.signal.aborted) return;
-        const row = j?.data?.[0] as ApiPayload | undefined;
-        setData(row ?? null);
-        if (row?.revenueForecast?.selectedDcfMode) setForecastMode(row.revenueForecast.selectedDcfMode);
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (!ctrl.signal.aborted) setLoading(false);
-      });
-    return () => ctrl.abort();
-  }, [ticker]);
+    if (data?.revenueForecast?.selectedDcfMode) {
+      setForecastMode(data.revenueForecast.selectedDcfMode);
+    }
+  }, [ticker, data?.revenueForecast?.selectedDcfMode]);
 
   const annualSeries = useMemo(() => {
     if (!data) return { years: [] as number[], topBrands: [] as string[], matrix: [] as Array<{ year: number; total: number; values: Record<string, number>; unallocated: number }> };
@@ -163,6 +155,16 @@ export function ProductRevenuePanel({
     return { years: yrs, topBrands: [...topBrands, "Other Disclosed"], matrix };
   }, [data]);
 
+  if (req.status === "ERROR") {
+    return (
+      <DataStateBanner
+        status="ERROR"
+        label={`SEC product-level revenue intelligence for ${ticker}`}
+        error={req.error}
+        onRetry={req.retry}
+      />
+    );
+  }
   if (loading) {
     return <p className="muted small" style={{ padding: "12px 0" }}>Loading SEC product-level revenue intelligence…</p>;
   }

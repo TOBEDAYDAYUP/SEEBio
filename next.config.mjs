@@ -7,6 +7,11 @@ export default {
     "/api/coverage": ["./database/*.sqlite"],
     "/api/interpret": ["./database/*.sqlite"],
     "/api/mcts/*": ["./database/mcts.sqlite"],
+    "/api/v1/**": [
+      "./database/*.sqlite",
+      "./data/production/**",
+      "./data/verified_asset_rights.json",
+    ],
   },
   outputFileTracingRoot: process.cwd(),
   ...(process.env.SEEBIO_STATIC === "1"

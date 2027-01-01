@@ -40,7 +40,7 @@ jobs:
           pathlib.Path('$RUNNER_TEMP/ci-report/db_quick_check.json').write_text(json.dumps(res, indent=2) + '\n')
           print('DB quick_check:', res)
           "
-          # Cold-start check on an isolated copy (004 & 005 down -> up idempotency)
+          # Cold-start check on an isolated copy (004, 005 & 006 down -> up idempotency)
           cp database/pit.sqlite "$RUNNER_TEMP/pit_cold_mig.sqlite"
           python -c "
           import sqlite3, pathlib, json
@@ -49,17 +49,21 @@ jobs:
           dn4 = pathlib.Path('scripts/migrations/004_r5_regional_economics_down.sql').read_text()
           up5 = pathlib.Path('scripts/migrations/005_r7_product_revenue_intelligence.sql').read_text()
           dn5 = pathlib.Path('scripts/migrations/005_r7_product_revenue_intelligence_down.sql').read_text()
+          up6 = pathlib.Path('scripts/migrations/006_r8_query_indexes.sql').read_text()
+          dn6 = pathlib.Path('scripts/migrations/006_r8_query_indexes_down.sql').read_text()
           c = sqlite3.connect(str(p))
           t_before = sorted(r[0] for r in c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\"))
-          c.executescript(dn5); c.executescript(dn4)
+          c.executescript(dn6); c.executescript(dn5); c.executescript(dn4)
           t_down = sorted(r[0] for r in c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\"))
-          c.executescript(up4); c.executescript(up5)
+          c.executescript(up4); c.executescript(up5); c.executescript(up6)
           t_after = sorted(r[0] for r in c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\"))
+          idx_after = {r[0] for r in c.execute(\"SELECT name FROM sqlite_master WHERE type='index'\")}
           c.close()
           assert len(t_after) == len(t_before), f'Migration count mismatch: {len(t_before)} vs {len(t_after)}'
           assert len(t_down) < len(t_before), 'Expected 004+005_down to drop tables'
+          assert 'idx_pit_effective' in idx_after and 'idx_prod_rev_obs_drug' in idx_after, 'Missing R8 indexes'
           pathlib.Path('$RUNNER_TEMP/ci-report/migration_roundtrip.json').write_text(json.dumps({'before': len(t_before), 'down': len(t_down), 'after': len(t_after)}, indent=2) + '\n')
-          print('Migration 004+005 round-trip OK:', len(t_before), '->', len(t_down), '->', len(t_after))
+          print('Migration 004+005+006 round-trip OK:', len(t_before), '->', len(t_down), '->', len(t_after))
           "
           # Fresh empty SQLite cold-start test for 004+005 DDL
           python -c "
@@ -117,9 +121,13 @@ jobs:
             tests/test_r5_xlsx_and_valuations.py \
             tests/test_r6_valuation_reference.py \
             tests/test_r7_valuation_integrity.py \
+            tests/test_r8_production_artifacts.py \
             tests/test_sec_ocf.py
           python scripts/verify_ledger_parity.py
           python scripts/verify_ownership_parity.py
+          if [ -f scripts/xlsx_evaluator.py ] && [ -d data/production/models ]; then
+            python scripts/xlsx_evaluator.py --verify-dir data/production/models --out "$RUNNER_TEMP/ci-report/excel_recalc_prod.json"
+          fi
           if [ -f scripts/xlsx_evaluator.py ] && [ -d reports/strategic-upgrade-round6/COMPANY_MODELS ]; then
             python scripts/xlsx_evaluator.py --verify-dir reports/strategic-upgrade-round6/COMPANY_MODELS --out "$RUNNER_TEMP/ci-report/excel_recalc_r6.json"
           fi

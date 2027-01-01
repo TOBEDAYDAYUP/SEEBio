@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2027-01-01T22:44:10Z",
+  "verifiedOrigin": "http://127.0.0.1:3108",
+  "viewport": "1440x900",
+  "bundleImpact": {
+    "workspaceInitialChunkBeforeBytes": 536489,
+    "workspaceInitialChunkAfterBytes": 446125,
+    "workspaceInitialChunkDeltaBytes": -90364,
+    "workspaceInitialChunkDeltaPct": -16.8,
+    "totalJsChunksBefore": 31,
+    "totalJsChunksAfter": 37,
+    "totalJsKbBefore": 1975.0,
+    "totalJsKbAfter": 2010.9,
+    "note": "Heavy research/valuation panels (InstitutionalValuationWorkbench, ProductRevenuePanel, RegionalEconomicsPanel, CashBudgetPanel, ImpliedPosPanel, RightsAndCapitalPanel) split into lazy dynamic chunks loaded on demand."
+  },
+  "interactiveChecklist": [
+    {"flow": "Home render (/workspace)", "status": "PASS", "consoleErrors": 0, "horizontalOverflow": false},
+    {"flow": "Global Search -> BMY Overview -> Chart Period (1Y -> 6M)", "status": "PASS", "detail": "BMY $56.04; 1Y +3.38%, 6M -2.74%"},
+    {"flow": "BMY Valuation & Forecast load (no infinite loading)", "status": "PASS", "detail": "Loaded cleanly via useApiResource + DataStateBanner"},
+    {"flow": "BMY ORIGINAL_FORECAST exact per-year readout", "status": "PASS", "rates": ["0.73%", "1.80%", "-16.30%", "-10.71%", "-5.34%"], "basePerShareUsd": 49.63},
+    {"flow": "BMY PARALLEL_ADJUSTMENT (+2 pp)", "status": "PASS", "basePerShareUsd": 55.84},
+    {"flow": "BMY INDIVIDUAL_YEAR (5 inputs rendered)", "status": "PASS"},
+    {"flow": "BMY UNIFORM_OVERRIDE (2.5%)", "status": "PASS", "basePerShareUsd": 79.64},
+    {"flow": "BMY Reset Assumptions", "status": "PASS", "restoredMode": "ORIGINAL_FORECAST", "restoredPerShareUsd": 49.63},
+    {"flow": "BMY Sub-tabs (Corporate DCF, Scenarios & Sensitivity center=$49.63, Product Revenues 94.3% cov)", "status": "PASS", "excelHref": "/api/v1/companies/BMY/valuation-export"},
+    {"flow": "PFE Valuation & Forecast", "status": "PASS", "basePerShareUsd": 14.05},
+    {"flow": "NBIX Valuation & Forecast (UNKNOWN debt suppression)", "status": "PASS", "basePerShareUsd": "Suppressed"}
+  ],
+  "consoleErrors": 0,
+  "horizontalOverflow": false,
+  "screenshot": "/Users/tommy123/.gemini/antigravity/brain/b49703d3-efd8-4385-bd2d-926fd81dcd15/browser_evidence/4eaa2790-f6ff-4370-ae53-04fd67b1b427/final_step_24.png"
+}

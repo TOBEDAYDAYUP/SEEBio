@@ -24,10 +24,23 @@ import {
 } from "../lib/valuation";
 import { SpotIllustration } from "./SpotIllustration";
 import { ValuationBrief } from "./ValuationBrief";
-import { CashBudgetPanel } from "./CashBudgetPanel";
-import { ImpliedPosPanel } from "./ImpliedPosPanel";
-import { RightsAndCapitalPanel } from "./RightsAndCapitalPanel";
-import { InstitutionalValuationWorkbench } from "./InstitutionalValuationWorkbench";
+import dynamic from "next/dynamic";
+const CashBudgetPanel = dynamic(
+  () => import("./CashBudgetPanel").then((m) => m.CashBudgetPanel),
+  { ssr: false, loading: () => <p className="muted" role="status">Loading cash budget…</p> },
+);
+const ImpliedPosPanel = dynamic(
+  () => import("./ImpliedPosPanel").then((m) => m.ImpliedPosPanel),
+  { ssr: false, loading: () => <p className="muted" role="status">Loading implied PoS…</p> },
+);
+const RightsAndCapitalPanel = dynamic(
+  () => import("./RightsAndCapitalPanel").then((m) => m.RightsAndCapitalPanel),
+  { ssr: false, loading: () => <p className="muted" role="status">Loading rights &amp; capital…</p> },
+);
+const InstitutionalValuationWorkbench = dynamic(
+  () => import("./InstitutionalValuationWorkbench").then((m) => m.InstitutionalValuationWorkbench),
+  { ssr: false, loading: () => <p className="muted" role="status">Loading institutional valuation workbench…</p> },
+);
 import {
   formatModelStatusExplanation,
   formatModelStatusLabel,
@@ -104,8 +117,11 @@ export function CompanyValuationDesk({
       .then((d) => {
         if (!controller.signal.aborted) setPrecomputed(d?.scenarios ?? {});
       })
-      .catch(() => {
-        if (!controller.signal.aborted) setPrecomputed({});
+      .catch((err) => {
+        if (!controller.signal.aborted) {
+          console.warn("[ValuationModel] Precomputed MCTS unavailable, falling back to live baseline:", err instanceof Error ? err.message : String(err));
+          setPrecomputed({});
+        }
       })
       .finally(() => clearTimeout(timeout));
     return () => {

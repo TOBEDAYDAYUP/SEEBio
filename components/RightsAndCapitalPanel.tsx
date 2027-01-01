@@ -84,6 +84,7 @@ export function RightsAndCapitalPanel({ ticker }: { ticker: string }) {
       fetch(`/api/v1/companies/${encodeURIComponent(ticker)}/capital-structure`, { signal: ctrl.signal }).then((r) => (r.ok ? r.json() : null)),
     ])
       .then(([own, cap]) => {
+        if (ctrl.signal.aborted) return;
         const ownRow = own?.data?.[0];
         setEvidence(Array.isArray(ownRow?.pitEvidenceRows) ? ownRow.pitEvidenceRows : []);
         const capRow = cap?.data?.[0];
@@ -91,7 +92,10 @@ export function RightsAndCapitalPanel({ ticker }: { ticker: string }) {
         setHistInstruments(Array.isArray(capRow?.historicalInstruments) ? capRow.historicalInstruments : []);
         if (capRow?.summary) setCapSummary(capRow.summary as CapSummary);
       })
-      .catch(() => {})
+      .catch((err) => {
+        if (ctrl.signal.aborted) return;
+        console.warn("[RightsAndCapitalPanel] Load failed:", err instanceof Error ? err.message : String(err));
+      })
       .finally(() => {
         if (!ctrl.signal.aborted) setLoading(false);
       });
@@ -107,7 +111,10 @@ export function RightsAndCapitalPanel({ ticker }: { ticker: string }) {
         setPitFacts(Array.isArray(h?.data) ? h.data.slice(0, 18) : []);
         setPitNote(String(h?.filters?.coverageNote || ""));
       })
-      .catch(() => {});
+      .catch((err) => {
+        if (ctrl.signal.aborted) return;
+        console.warn("[RightsAndCapitalPanel] PIT history load failed:", err instanceof Error ? err.message : String(err));
+      });
     return () => ctrl.abort();
   }, [open, ticker, asOfDate, pitMode]);
 

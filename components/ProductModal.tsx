@@ -89,7 +89,10 @@ export function ProductModal({
         );
         setRegMap(rm ?? null);
       })
-      .catch(() => {});
+      .catch((err) => {
+        if (ctrl.signal.aborted) return;
+        console.warn("[ProductModal] SEC product revenue lookup failed:", err instanceof Error ? err.message : String(err));
+      });
     return () => ctrl.abort();
   }, [company.ticker, drug.name, drug.application]);
 

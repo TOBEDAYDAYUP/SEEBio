@@ -1,0 +1,1560 @@
+{
+  "before": {
+    "unusedExportCandidates": [
+      {
+        "file": "components/ClerkShell.tsx",
+        "export": "CLERK_ENABLED",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "components/ClerkShell.tsx",
+        "export": "AccountSummary",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "components/CompanyFactors.tsx",
+        "export": "CompanyFactors",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "components/CompanyFactors.tsx",
+        "export": "CompanyComparison",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "components/Disease.tsx",
+        "export": "DiseaseView",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "components/IexQuote.tsx",
+        "export": "LiveQuoteStatus",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "components/Records.tsx",
+        "export": "Dir",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "components/Screens.tsx",
+        "export": "SavedScreen",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "components/StockDesk.tsx",
+        "export": "CompanyPicker",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "RunwayStatus",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "CashBasis",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "DebtCompleteness",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "DebtFreshness",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "DebtEligibility",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "DebtValuationInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "ResolvedDebtForValuation",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "assessDebtFreshness",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "OcfFreshnessResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "AvailableCashResolution",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "CashRunwayInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "CashRunwayResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "ConvertibleLeg",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "FinancingInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "FinancingResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "BridgeInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "BridgeResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/calibration.ts",
+        "export": "LabeledOutcome",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/calibration.ts",
+        "export": "CalibrationBin",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/calibration.ts",
+        "export": "CalibrationMode",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/calibration.ts",
+        "export": "CalibrationReport",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/calibration.ts",
+        "export": "HISTORICAL_PHASE_BASELINES",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/calibration.ts",
+        "export": "buildCalibrationBins",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/capital-structure.ts",
+        "export": "CapitalStructureInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/capital-structure.ts",
+        "export": "CapitalStructureResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/cash-budget.ts",
+        "export": "BudgetScenarioName",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/cash-budget.ts",
+        "export": "CashBudgetInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/cash-budget.ts",
+        "export": "BudgetQuarterRow",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/cash-budget.ts",
+        "export": "CashBudgetResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/cash-budget.ts",
+        "export": "CatalystInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/cash-budget.ts",
+        "export": "CatalystCoverageVerdict",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/cash-budget.ts",
+        "export": "CatalystCoverageRow",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/catalysts.ts",
+        "export": "CatalystProvenance",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/catalysts.ts",
+        "export": "extractExplicitFutureTarget",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/clinical.ts",
+        "export": "SourceType",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/clinical.ts",
+        "export": "StudyDesign",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/company-overview.ts",
+        "export": "CompanyMilestoneRow",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/coverage-types.ts",
+        "export": "TrialOwnershipSelection",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/coverage-types.ts",
+        "export": "TrialOwnershipAudit",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/coverage-types.ts",
+        "export": "FinancialObservation",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "ProductModeler",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "TreatmentDirectionMeta",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "slugifyDisease",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "inferTherapeuticArea",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "CanonicalDiseaseGroup",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "DiseaseDirectoryItem",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "DiseaseDirectionSummary",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "DiseaseMatchedProduct",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "DiseaseCompetitorRow",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "groupCanonicalDiseases",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/economic-waterfall.ts",
+        "export": "OwnershipStructure",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/economic-waterfall.ts",
+        "export": "WaterfallDisclosureStatus",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/economic-waterfall.ts",
+        "export": "WaterfallInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/economic-waterfall.ts",
+        "export": "RangeUsd",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/economic-waterfall.ts",
+        "export": "WaterfallResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/economic-waterfall.ts",
+        "export": "RightsGraphNode",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/economic-waterfall.ts",
+        "export": "RightsGraphEdge",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/entitlements.ts",
+        "export": "PlanTier",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/entitlements.ts",
+        "export": "CanonicalAlphaTier",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/entitlements.ts",
+        "export": "FeatureKey",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/entitlements.ts",
+        "export": "PlanConfig",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/entitlements.ts",
+        "export": "DataLicenseFlag",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/event-study.ts",
+        "export": "OtherEventRef",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/event-study.ts",
+        "export": "ReturnBasis",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/event-study.ts",
+        "export": "WindowKey",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/event-study.ts",
+        "export": "WindowValidityStatus",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/event-study.ts",
+        "export": "WindowValidity",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/event-study.ts",
+        "export": "WindowDistributionStats",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/event-study.ts",
+        "export": "OverlapCalendarCoverage",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/event-study.ts",
+        "export": "EventWindowStudy",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/export-api.ts",
+        "export": "csvEscape",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/factors.ts",
+        "export": "percentile",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/factors.ts",
+        "export": "emptyReport",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/financials.ts",
+        "export": "FinancialPeriod",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/financials.ts",
+        "export": "ProtectionRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/fx.ts",
+        "export": "FxRateRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/global-search.ts",
+        "export": "SearchResultGroup",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/global-search.ts",
+        "export": "GroupedSearchResults",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/global-search.ts",
+        "export": "drugResearchUrl",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/home-helpers.ts",
+        "export": "WatchlistQuoteSummary",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/home-helpers.ts",
+        "export": "SparklinePath",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/home-helpers.ts",
+        "export": "HomeCatalystRow",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/home-helpers.ts",
+        "export": "HomeUpdateRow",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/implied-probability.ts",
+        "export": "ImpliedPosFeasibility",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/implied-probability.ts",
+        "export": "ImpliedPosSurfaceCell",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/implied-probability.ts",
+        "export": "ImpliedPosResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "ValuationPath",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "InputProvenance",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "CanonicalInputProvenance",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "ProvenancedNumber",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "EquityOutcomeStatus",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "ClassificationInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "ClassificationResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "WaccInputs",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "WaccOutput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "ReinvestmentMode",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "TerminalValueInputs",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "TerminalValueOutput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "CorporateDcfInputs",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "DcfYearRow",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "CorporateDcfOutput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "ProductDcfInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "ProductDcfYear",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "ProductDcfOutput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "OverlapAuditInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "OverlapAuditOutput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "MultiReverseDcfResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/live-quotes.ts",
+        "export": "LiveQuoteFreshness",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/live-quotes.ts",
+        "export": "LIVE_FRESH_WINDOW_MS",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/live-quotes.ts",
+        "export": "formatEasternTimeShort",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/market.ts",
+        "export": "recentPrices",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/movers.ts",
+        "export": "MoverRow",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/movers.ts",
+        "export": "MoversResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/overview-featured.ts",
+        "export": "OverviewFeaturedConfig",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/overview-featured.ts",
+        "export": "OverviewRecommendation",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/overview-featured.ts",
+        "export": "ResolvedOverviewFeatured",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/pit-db.ts",
+        "export": "PitFactRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/pit-db.ts",
+        "export": "CapitalInstrumentRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/pit-db.ts",
+        "export": "EconomicRightsEvidenceRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/pit-db.ts",
+        "export": "HistoricalOutcomeRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/pit-db.ts",
+        "export": "PitRelationshipRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/pit-db.ts",
+        "export": "SourceRegistryRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/pit-db.ts",
+        "export": "RegionalRightDbRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/prices.ts",
+        "export": "PricePoint",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/public-types.ts",
+        "export": "CompanyFinancials",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/regional-economics.ts",
+        "export": "TERRITORY_MACROS",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/regional-economics.ts",
+        "export": "EconomicDisclosureTag",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/regional-economics.ts",
+        "export": "RegionalInterestType",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/regional-economics.ts",
+        "export": "RoyaltyTierSpec",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/regional-economics.ts",
+        "export": "TerritoryResolutionIssue",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/regional-economics.ts",
+        "export": "isRightActiveOnDate",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/regional-economics.ts",
+        "export": "ResolvedTerritoryMap",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/regional-economics.ts",
+        "export": "RegionWaterfallOutput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/regional-economics.ts",
+        "export": "GlobalRegionalWaterfallResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/regional-economics.ts",
+        "export": "DrugRightsMatchResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/research.ts",
+        "export": "ForecastModel",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/revenue-forecast.ts",
+        "export": "RevenueWaterfallStep",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/trial-diff.ts",
+        "export": "TrialDiffSeverity",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/trial-diff.ts",
+        "export": "TrialSnapshotInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/trial-diff.ts",
+        "export": "TrialDiffRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/valuation-labels.ts",
+        "export": "humanizeCodeFallback",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      }
+    ],
+    "unusedExportTotalCount": 168,
+    "unusedDependencyCandidates": [
+      {
+        "dependency": "react-dom",
+        "status": "CANDIDATE_VERIFY_RUNTIME_OR_CONFIG_USAGE"
+      }
+    ],
+    "policy": "Static candidates only; no file or dependency auto-deleted without independent verification."
+  },
+  "after": {
+    "unusedExportCandidates": [
+      {
+        "file": "components/ClerkShell.tsx",
+        "export": "CLERK_ENABLED",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "components/ClerkShell.tsx",
+        "export": "AccountSummary",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "components/CompanyFactors.tsx",
+        "export": "CompanyFactors",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "components/CompanyFactors.tsx",
+        "export": "CompanyComparison",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "components/Disease.tsx",
+        "export": "DiseaseView",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "components/IexQuote.tsx",
+        "export": "LiveQuoteStatus",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "components/Records.tsx",
+        "export": "Dir",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "components/Screens.tsx",
+        "export": "SavedScreen",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "components/StockDesk.tsx",
+        "export": "CompanyPicker",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "components/useApiResource.ts",
+        "export": "UseApiResourceResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/api-fetch.ts",
+        "export": "FetchPolicyOptions",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/api-fetch.ts",
+        "export": "ApiFetchResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "RunwayStatus",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "CashBasis",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "DebtCompleteness",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "DebtFreshness",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "DebtEligibility",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "DebtValuationInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "ResolvedDebtForValuation",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "OcfFreshnessResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "AvailableCashResolution",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "CashRunwayInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "CashRunwayResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "ConvertibleLeg",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "FinancingInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "FinancingResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "BridgeInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/biotech-finance.ts",
+        "export": "BridgeResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/cache.ts",
+        "export": "CacheStats",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/cache.ts",
+        "export": "getGlobalCacheRegistryStats",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/calibration.ts",
+        "export": "LabeledOutcome",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/calibration.ts",
+        "export": "CalibrationBin",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/calibration.ts",
+        "export": "CalibrationMode",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/calibration.ts",
+        "export": "CalibrationReport",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/calibration.ts",
+        "export": "HISTORICAL_PHASE_BASELINES",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/calibration.ts",
+        "export": "buildCalibrationBins",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/capital-structure.ts",
+        "export": "CapitalStructureInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/capital-structure.ts",
+        "export": "CapitalStructureResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/cash-budget.ts",
+        "export": "BudgetScenarioName",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/cash-budget.ts",
+        "export": "CashBudgetInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/cash-budget.ts",
+        "export": "BudgetQuarterRow",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/cash-budget.ts",
+        "export": "CashBudgetResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/cash-budget.ts",
+        "export": "CatalystInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/cash-budget.ts",
+        "export": "CatalystCoverageVerdict",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/cash-budget.ts",
+        "export": "CatalystCoverageRow",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/catalysts.ts",
+        "export": "CatalystProvenance",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/catalysts.ts",
+        "export": "extractExplicitFutureTarget",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/chart-indicators.ts",
+        "export": "CandlePoint",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/clinical.ts",
+        "export": "SourceType",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/clinical.ts",
+        "export": "StudyDesign",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/company-overview.ts",
+        "export": "CompanyMilestoneRow",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/company-repository.ts",
+        "export": "getRepositoryDataVersion",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/company-repository.ts",
+        "export": "countCompanyProducts",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/company-repository.ts",
+        "export": "getCompanyProducts",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/company-repository.ts",
+        "export": "getCompanyFilings",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/company-repository.ts",
+        "export": "getCompanyById",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/company-repository.ts",
+        "export": "countActiveCompanyTrials",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/company-repository.ts",
+        "export": "getVerifiedRightsEntriesByTicker",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/company-repository.ts",
+        "export": "getCompanyHistoricalFacts",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/coverage-types.ts",
+        "export": "TrialOwnershipSelection",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/coverage-types.ts",
+        "export": "TrialOwnershipAudit",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/coverage-types.ts",
+        "export": "FinancialObservation",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "ProductModeler",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "TreatmentDirectionMeta",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "slugifyDisease",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "inferTherapeuticArea",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "CanonicalDiseaseGroup",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "DiseaseDirectoryItem",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "DiseaseDirectionSummary",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "DiseaseMatchedProduct",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "DiseaseCompetitorRow",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/disease-intel.ts",
+        "export": "groupCanonicalDiseases",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/economic-waterfall.ts",
+        "export": "OwnershipStructure",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/economic-waterfall.ts",
+        "export": "WaterfallDisclosureStatus",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/economic-waterfall.ts",
+        "export": "WaterfallInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/economic-waterfall.ts",
+        "export": "RangeUsd",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/economic-waterfall.ts",
+        "export": "WaterfallResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/economic-waterfall.ts",
+        "export": "RightsGraphNode",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/economic-waterfall.ts",
+        "export": "RightsGraphEdge",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/entitlements.ts",
+        "export": "PlanTier",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/entitlements.ts",
+        "export": "CanonicalAlphaTier",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/entitlements.ts",
+        "export": "FeatureKey",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/entitlements.ts",
+        "export": "PlanConfig",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/entitlements.ts",
+        "export": "DataLicenseFlag",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/event-study.ts",
+        "export": "OtherEventRef",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/event-study.ts",
+        "export": "ReturnBasis",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/event-study.ts",
+        "export": "WindowKey",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/event-study.ts",
+        "export": "WindowValidityStatus",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/event-study.ts",
+        "export": "WindowValidity",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/event-study.ts",
+        "export": "WindowDistributionStats",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/event-study.ts",
+        "export": "OverlapCalendarCoverage",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/event-study.ts",
+        "export": "EventWindowStudy",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/export-api.ts",
+        "export": "csvEscape",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/factors.ts",
+        "export": "percentile",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/factors.ts",
+        "export": "emptyReport",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/financial-status.ts",
+        "export": "DEFAULT_FRESHNESS_THRESHOLD_DAYS",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/financial-status.ts",
+        "export": "SharesResolution",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/financial-status.ts",
+        "export": "resolveOwnershipField",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/financial-status.ts",
+        "export": "resolveRoyaltyField",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/financial-status.ts",
+        "export": "formatCellToken",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/financials.ts",
+        "export": "FinancialPeriod",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/financials.ts",
+        "export": "ProtectionRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/formatters.ts",
+        "export": "formatCurrencyPrice",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/formatters.ts",
+        "export": "formatSignedPercent",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/formatters.ts",
+        "export": "formatVolumeCompact",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/fx.ts",
+        "export": "FxRateRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/global-search.ts",
+        "export": "SearchResultGroup",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/global-search.ts",
+        "export": "GroupedSearchResults",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/global-search.ts",
+        "export": "drugResearchUrl",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/home-helpers.ts",
+        "export": "WatchlistQuoteSummary",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/home-helpers.ts",
+        "export": "SparklinePath",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/home-helpers.ts",
+        "export": "HomeCatalystRow",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/home-helpers.ts",
+        "export": "HomeUpdateRow",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/implied-probability.ts",
+        "export": "ImpliedPosFeasibility",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/implied-probability.ts",
+        "export": "ImpliedPosSurfaceCell",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/implied-probability.ts",
+        "export": "ImpliedPosResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "ValuationPath",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "InputProvenance",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "ProvenancedNumber",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "EquityOutcomeStatus",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "ClassificationInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "ClassificationResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "WaccInputs",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "WaccOutput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "TerminalValueInputs",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "TerminalValueOutput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "DcfYearRow",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "ProductDcfInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "ProductDcfYear",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "ProductDcfOutput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "OverlapAuditInput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "OverlapAuditOutput",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/institutional-valuation.ts",
+        "export": "MultiReverseDcfResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/live-quotes.ts",
+        "export": "LiveQuoteFreshness",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/live-quotes.ts",
+        "export": "LIVE_FRESH_WINDOW_MS",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/live-quotes.ts",
+        "export": "formatEasternTimeShort",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/market.ts",
+        "export": "recentPrices",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/movers.ts",
+        "export": "MoverRow",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/movers.ts",
+        "export": "MoversResult",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/overview-featured.ts",
+        "export": "OverviewFeaturedConfig",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/overview-featured.ts",
+        "export": "OverviewRecommendation",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/overview-featured.ts",
+        "export": "ResolvedOverviewFeatured",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/pit-db.ts",
+        "export": "PitFactRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/pit-db.ts",
+        "export": "CapitalInstrumentRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/pit-db.ts",
+        "export": "EconomicRightsEvidenceRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/pit-db.ts",
+        "export": "HistoricalOutcomeRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/pit-db.ts",
+        "export": "PitRelationshipRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/pit-db.ts",
+        "export": "SourceRegistryRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/pit-db.ts",
+        "export": "RegionalRightDbRecord",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      },
+      {
+        "file": "lib/prices.ts",
+        "export": "PricePoint",
+        "status": "CANDIDATE_VERIFY_BEFORE_REMOVAL"
+      }
+    ],
+    "unusedExportTotalCount": 192,
+    "unusedDependencyCandidates": [
+      {
+        "dependency": "react-dom",
+        "status": "CANDIDATE_VERIFY_RUNTIME_OR_CONFIG_USAGE"
+      }
+    ],
+    "policy": "Static candidates only; no file or dependency auto-deleted without independent verification."
+  },
+  "verifiedDependencyReview": [
+    {
+      "dependency": "react-dom",
+      "staticFlag": "unusedDependencyCandidate",
+      "verdict": "FALSE_POSITIVE_REQUIRED_RUNTIME",
+      "reason": "Next.js 16 + React 19 require react-dom as a framework peer runtime dependency; kept."
+    }
+  ],
+  "pythonDeprecationRegistry": [
+    {
+      "script": "scripts/r5_build_8_valuations.py",
+      "status": "DEPRECATED_HISTORICAL_REPRO",
+      "replacement": "scripts/r7_build_9_models.py + scripts/build_production_artifacts.py",
+      "lastUsage": "Round 5 historical report reproducibility",
+      "dependencyCheck": "Zero runtime callers",
+      "removalJustification": "Retained (not deleted) to preserve immutable Round 5 audit reproducibility."
+    },
+    {
+      "script": "scripts/r6_build_9_models.py",
+      "status": "DEPRECATED_HISTORICAL_REPRO",
+      "replacement": "scripts/r7_build_9_models.py + scripts/build_production_artifacts.py",
+      "lastUsage": "Round 6 historical report reproducibility",
+      "dependencyCheck": "Zero runtime callers; R6 workbooks still verified in CI",
+      "removalJustification": "Retained (not deleted) to preserve immutable Round 6 audit reproducibility."
+    },
+    {
+      "script": "scripts/r5_golden_dataset.py",
+      "status": "WRAPPED_HISTORICAL_ARCHIVE",
+      "replacement": "scripts/r7_golden_dataset.py",
+      "lastUsage": "Invoked read-only by r7_golden_dataset.py",
+      "dependencyCheck": "Active read-only wrapper target",
+      "removalJustification": "Must remain for R5/R6/R7 Golden Dataset traceability."
+    }
+  ]
+}

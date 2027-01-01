@@ -1,0 +1,1286 @@
+{
+  "before": {
+    "windowLines": 8,
+    "totalComparableLines": 49222,
+    "duplicateLines": 1770,
+    "duplicationPct": 3.6,
+    "byCategory": {
+      "production_py": {
+        "dupLines": 240,
+        "normLines": 9007,
+        "duplicationPct": 2.66
+      },
+      "production_ts_tsx": {
+        "dupLines": 900,
+        "normLines": 29583,
+        "duplicationPct": 3.04
+      },
+      "historical_audit_py": {
+        "dupLines": 630,
+        "normLines": 10632,
+        "duplicationPct": 5.93
+      }
+    },
+    "topClonedPairs": [
+      {
+        "fileA": "scripts/r4_golden_completion.py",
+        "fileB": "scripts/r5_golden_dataset.py",
+        "matchingWindows": 42
+      },
+      {
+        "fileA": "scripts/r5_financial_period_audit.py",
+        "fileB": "scripts/r5_financial_period_audit.py",
+        "matchingWindows": 42
+      },
+      {
+        "fileA": "components/ValuationBrief.tsx",
+        "fileB": "components/ValuationBrief.tsx",
+        "matchingWindows": 37
+      },
+      {
+        "fileA": "components/GlobalSearch.tsx",
+        "fileB": "components/GlobalSearch.tsx",
+        "matchingWindows": 36
+      },
+      {
+        "fileA": "scripts/refresh-public.py",
+        "fileB": "scripts/refresh-public.py",
+        "matchingWindows": 34
+      },
+      {
+        "fileA": "scripts/r6_build_9_models.py",
+        "fileB": "scripts/r7_build_9_models.py",
+        "matchingWindows": 33
+      },
+      {
+        "fileA": "components/InstitutionalValuationWorkbench.tsx",
+        "fileB": "pages/api/v1/companies/[id]/valuation-model.ts",
+        "matchingWindows": 31
+      },
+      {
+        "fileA": "components/RegionalEconomicsPanel.tsx",
+        "fileB": "pages/api/v1/companies/[id]/regional-economics.ts",
+        "matchingWindows": 21
+      },
+      {
+        "fileA": "components/RegionalEconomicsPanel.tsx",
+        "fileB": "lib/pit-db.ts",
+        "matchingWindows": 20
+      },
+      {
+        "fileA": "scripts/r3_build_deep_dossiers.py",
+        "fileB": "scripts/r4_pilot_20.py",
+        "matchingWindows": 15
+      },
+      {
+        "fileA": "scripts/enrich-trials-ownership.py",
+        "fileB": "scripts/precompute-mcts.py",
+        "matchingWindows": 11
+      },
+      {
+        "fileA": "lib/valuation.ts",
+        "fileB": "lib/valuation.ts",
+        "matchingWindows": 10
+      },
+      {
+        "fileA": "lib/valuation.ts",
+        "fileB": "scripts/refresh-trials.py",
+        "matchingWindows": 10
+      },
+      {
+        "fileA": "lib/biotech-finance.ts",
+        "fileB": "lib/biotech-finance.ts",
+        "matchingWindows": 9
+      },
+      {
+        "fileA": "pages/api/v1/companies/[id]/product-revenues.ts",
+        "fileB": "pages/api/v1/companies/[id]/valuation-export.ts",
+        "matchingWindows": 7
+      },
+      {
+        "fileA": "pages/api/v1/companies/[id]/capital-structure.ts",
+        "fileB": "pages/api/v1/companies/[id]/ownership.ts",
+        "matchingWindows": 6
+      },
+      {
+        "fileA": "pages/api/v1/companies/[id]/capital-structure.ts",
+        "fileB": "pages/api/v1/companies/[id]/product-revenues.ts",
+        "matchingWindows": 6
+      },
+      {
+        "fileA": "pages/api/v1/companies/[id]/capital-structure.ts",
+        "fileB": "pages/api/v1/companies/[id]/regional-economics.ts",
+        "matchingWindows": 6
+      },
+      {
+        "fileA": "pages/api/v1/companies/[id]/ownership.ts",
+        "fileB": "pages/api/v1/companies/[id]/product-revenues.ts",
+        "matchingWindows": 6
+      },
+      {
+        "fileA": "pages/api/v1/companies/[id]/ownership.ts",
+        "fileB": "pages/api/v1/companies/[id]/regional-economics.ts",
+        "matchingWindows": 6
+      },
+      {
+        "fileA": "pages/api/v1/companies/[id]/ownership.ts",
+        "fileB": "pages/api/v1/companies/[id]/valuation-export.ts",
+        "matchingWindows": 6
+      },
+      {
+        "fileA": "pages/api/v1/companies/[id]/product-revenues.ts",
+        "fileB": "pages/api/v1/companies/[id]/regional-economics.ts",
+        "matchingWindows": 6
+      },
+      {
+        "fileA": "pages/api/v1/companies/[id]/product-revenues.ts",
+        "fileB": "pages/api/v1/companies/[id]/valuation-model.ts",
+        "matchingWindows": 6
+      },
+      {
+        "fileA": "pages/api/v1/companies/[id]/regional-economics.ts",
+        "fileB": "pages/api/v1/companies/[id]/valuation-export.ts",
+        "matchingWindows": 6
+      },
+      {
+        "fileA": "pages/api/v1/companies/[id]/regional-economics.ts",
+        "fileB": "pages/api/v1/companies/[id]/valuation-model.ts",
+        "matchingWindows": 6
+      }
+    ],
+    "sampleCrossFileClones": [
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/CashBudgetPanel.tsx",
+            "line": 6
+          },
+          {
+            "file": "lib/cash-budget.ts",
+            "line": 31
+          }
+        ],
+        "preview": "quarterIndex: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/CashBudgetPanel.tsx",
+            "line": 7
+          },
+          {
+            "file": "lib/cash-budget.ts",
+            "line": 32
+          }
+        ],
+        "preview": "quarterLabel: string;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/CashBudgetPanel.tsx",
+            "line": 8
+          },
+          {
+            "file": "lib/cash-budget.ts",
+            "line": 33
+          }
+        ],
+        "preview": "endDateIso: string;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 46
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 29
+          }
+        ],
+        "preview": "baseRevenueUsd: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 47
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 30
+          }
+        ],
+        "preview": "revenueGrowthRates: number[];"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 48
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 31
+          }
+        ],
+        "preview": "cogsPctOfRev: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 49
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 32
+          }
+        ],
+        "preview": "rdPctOfRev: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 50
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 33
+          }
+        ],
+        "preview": "sgaPctOfRev: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 51
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 34
+          }
+        ],
+        "preview": "otherOpExPctOfRev?: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 52
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 35
+          }
+        ],
+        "preview": "otherOpExNote?: string;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 53
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 36
+          }
+        ],
+        "preview": "daPctOfRev: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 54
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 37
+          }
+        ],
+        "preview": "capexPctOfRev: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 55
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 38
+          }
+        ],
+        "preview": "nwcPctOfDeltaRev: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 56
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 39
+          }
+        ],
+        "preview": "taxRate: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 57
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 40
+          }
+        ],
+        "preview": "initialNolCarryforwardUsd: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 58
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 41
+          }
+        ],
+        "preview": "riskFreeRate: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 59
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 42
+          }
+        ],
+        "preview": "riskFreeDate: string;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 60
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 43
+          }
+        ],
+        "preview": "equityRiskPremium: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 61
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 44
+          }
+        ],
+        "preview": "leveredBeta: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 62
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 45
+          }
+        ],
+        "preview": "rawOlsBeta: number | null;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 63
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 46
+          }
+        ],
+        "preview": "betaProvenance: string;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 64
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 47
+          }
+        ],
+        "preview": "costOfDebtPreTax: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 65
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 48
+          }
+        ],
+        "preview": "wacc: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 66
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 49
+          }
+        ],
+        "preview": "terminalGrowthRate: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 67
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 50
+          }
+        ],
+        "preview": "terminalRoic: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 68
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 51
+          }
+        ],
+        "preview": "exitMultiple: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 69
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 52
+          }
+        ],
+        "preview": "exitMultipleSource: string;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 70
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 53
+          }
+        ],
+        "preview": "eligibleCashUsd: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 71
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 54
+          }
+        ],
+        "preview": "nonOperatingInvestmentsUsd: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 72
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 55
+          }
+        ],
+        "preview": "financialDebtUsd: number | null;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 73
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 56
+          }
+        ],
+        "preview": "debtStatus: \"VERIFIED_POSITIVE\" | \"VERIFIED_ZERO\" | \"UNKNOWN\" | \"STALE\" | \"PARTIAL\";"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 74
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 57
+          }
+        ],
+        "preview": "debtDate: string | null;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 75
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 58
+          }
+        ],
+        "preview": "basicShares: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 388
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 270
+          }
+        ],
+        "preview": "licensingAndRegionalPvUsd: 0,"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/PublicRecords.tsx",
+            "line": 350
+          },
+          {
+            "file": "pages/api/v1/catalysts.ts",
+            "line": 38
+          }
+        ],
+        "preview": "ticker: ev.ticker,"
+      }
+    ]
+  },
+  "after": {
+    "windowLines": 8,
+    "totalComparableLines": 51230,
+    "duplicateLines": 1874,
+    "duplicationPct": 3.66,
+    "byCategory": {
+      "production_py": {
+        "dupLines": 240,
+        "normLines": 9244,
+        "duplicationPct": 2.6
+      },
+      "production_ts_tsx": {
+        "dupLines": 1004,
+        "normLines": 31354,
+        "duplicationPct": 3.2
+      },
+      "historical_audit_py": {
+        "dupLines": 630,
+        "normLines": 10632,
+        "duplicationPct": 5.93
+      }
+    },
+    "topClonedPairs": [
+      {
+        "fileA": "scripts/r4_golden_completion.py",
+        "fileB": "scripts/r5_golden_dataset.py",
+        "matchingWindows": 42
+      },
+      {
+        "fileA": "scripts/r5_financial_period_audit.py",
+        "fileB": "scripts/r5_financial_period_audit.py",
+        "matchingWindows": 42
+      },
+      {
+        "fileA": "components/ValuationBrief.tsx",
+        "fileB": "components/ValuationBrief.tsx",
+        "matchingWindows": 37
+      },
+      {
+        "fileA": "components/GlobalSearch.tsx",
+        "fileB": "components/GlobalSearch.tsx",
+        "matchingWindows": 36
+      },
+      {
+        "fileA": "scripts/refresh-public.py",
+        "fileB": "scripts/refresh-public.py",
+        "matchingWindows": 34
+      },
+      {
+        "fileA": "scripts/r6_build_9_models.py",
+        "fileB": "scripts/r7_build_9_models.py",
+        "matchingWindows": 33
+      },
+      {
+        "fileA": "components/InstitutionalValuationWorkbench.tsx",
+        "fileB": "pages/api/v1/companies/[id]/valuation-model.ts",
+        "matchingWindows": 32
+      },
+      {
+        "fileA": "components/RegionalEconomicsPanel.tsx",
+        "fileB": "pages/api/v1/companies/[id]/regional-economics.ts",
+        "matchingWindows": 21
+      },
+      {
+        "fileA": "components/RegionalEconomicsPanel.tsx",
+        "fileB": "lib/pit-db.ts",
+        "matchingWindows": 20
+      },
+      {
+        "fileA": "scripts/r3_build_deep_dossiers.py",
+        "fileB": "scripts/r4_pilot_20.py",
+        "matchingWindows": 15
+      },
+      {
+        "fileA": "lib/financial-status.ts",
+        "fileB": "lib/financial-status.ts",
+        "matchingWindows": 12
+      },
+      {
+        "fileA": "scripts/enrich-trials-ownership.py",
+        "fileB": "scripts/precompute-mcts.py",
+        "matchingWindows": 11
+      },
+      {
+        "fileA": "lib/valuation.ts",
+        "fileB": "lib/valuation.ts",
+        "matchingWindows": 10
+      },
+      {
+        "fileA": "lib/valuation.ts",
+        "fileB": "scripts/refresh-trials.py",
+        "matchingWindows": 10
+      },
+      {
+        "fileA": "lib/biotech-finance.ts",
+        "fileB": "lib/biotech-finance.ts",
+        "matchingWindows": 9
+      },
+      {
+        "fileA": "lib/company-repository.ts",
+        "fileB": "lib/public-data.ts",
+        "matchingWindows": 9
+      },
+      {
+        "fileA": "lib/company-repository.ts",
+        "fileB": "lib/coverage.ts",
+        "matchingWindows": 7
+      },
+      {
+        "fileA": "pages/api/v1/companies/[id]/product-revenues.ts",
+        "fileB": "pages/api/v1/companies/[id]/valuation-export.ts",
+        "matchingWindows": 6
+      },
+      {
+        "fileA": "scripts/sec_concept_registry.py",
+        "fileB": "scripts/sec_concept_registry.py",
+        "matchingWindows": 6
+      },
+      {
+        "fileA": "lib/institutional-valuation.ts",
+        "fileB": "lib/institutional-valuation.ts",
+        "matchingWindows": 5
+      },
+      {
+        "fileA": "pages/api/v1/companies/[id]/capital-structure.ts",
+        "fileB": "pages/api/v1/companies/[id]/ownership.ts",
+        "matchingWindows": 5
+      },
+      {
+        "fileA": "pages/api/v1/companies/[id]/valuation-model.ts",
+        "fileB": "pages/api/v1/companies/[id]/valuation-model.ts",
+        "matchingWindows": 5
+      },
+      {
+        "fileA": "scripts/backfill_sec_history.py",
+        "fileB": "scripts/reconcile_financials.py",
+        "matchingWindows": 5
+      },
+      {
+        "fileA": "pages/api/v1/companies/[id]/capital-structure.ts",
+        "fileB": "pages/api/v1/companies/[id]/product-revenues.ts",
+        "matchingWindows": 4
+      },
+      {
+        "fileA": "pages/api/v1/companies/[id]/capital-structure.ts",
+        "fileB": "pages/api/v1/companies/[id]/regional-economics.ts",
+        "matchingWindows": 4
+      }
+    ],
+    "sampleCrossFileClones": [
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/CashBudgetPanel.tsx",
+            "line": 6
+          },
+          {
+            "file": "lib/cash-budget.ts",
+            "line": 31
+          }
+        ],
+        "preview": "quarterIndex: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/CashBudgetPanel.tsx",
+            "line": 7
+          },
+          {
+            "file": "lib/cash-budget.ts",
+            "line": 32
+          }
+        ],
+        "preview": "quarterLabel: string;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/CashBudgetPanel.tsx",
+            "line": 8
+          },
+          {
+            "file": "lib/cash-budget.ts",
+            "line": 33
+          }
+        ],
+        "preview": "endDateIso: string;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 71
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 35
+          }
+        ],
+        "preview": "baseRevenueUsd: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 72
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 36
+          }
+        ],
+        "preview": "revenueGrowthRates: number[];"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 73
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 37
+          }
+        ],
+        "preview": "cogsPctOfRev: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 74
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 38
+          }
+        ],
+        "preview": "rdPctOfRev: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 75
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 39
+          }
+        ],
+        "preview": "sgaPctOfRev: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 76
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 40
+          }
+        ],
+        "preview": "otherOpExPctOfRev?: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 77
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 41
+          }
+        ],
+        "preview": "otherOpExNote?: string;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 78
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 42
+          }
+        ],
+        "preview": "daPctOfRev: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 79
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 43
+          }
+        ],
+        "preview": "capexPctOfRev: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 80
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 44
+          }
+        ],
+        "preview": "nwcPctOfDeltaRev: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 81
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 45
+          }
+        ],
+        "preview": "taxRate: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 82
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 46
+          }
+        ],
+        "preview": "initialNolCarryforwardUsd: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 83
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 47
+          }
+        ],
+        "preview": "riskFreeRate: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 84
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 48
+          }
+        ],
+        "preview": "riskFreeDate: string;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 85
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 49
+          }
+        ],
+        "preview": "equityRiskPremium: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 86
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 50
+          }
+        ],
+        "preview": "leveredBeta: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 87
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 51
+          }
+        ],
+        "preview": "rawOlsBeta: number | null;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 88
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 52
+          }
+        ],
+        "preview": "betaProvenance: string;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 89
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 53
+          }
+        ],
+        "preview": "costOfDebtPreTax: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 90
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 54
+          }
+        ],
+        "preview": "wacc: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 91
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 55
+          }
+        ],
+        "preview": "terminalGrowthRate: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 92
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 56
+          }
+        ],
+        "preview": "terminalRoic: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 93
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 57
+          }
+        ],
+        "preview": "reinvestmentMode?: \"ROIC_VALUE_DRIVER\" | \"DIRECT_FCFF_GROWTH\";"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 94
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 58
+          }
+        ],
+        "preview": "exitMultiple: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 95
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 59
+          }
+        ],
+        "preview": "exitMultipleSource: string;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 96
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 60
+          }
+        ],
+        "preview": "eligibleCashUsd: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 97
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 61
+          }
+        ],
+        "preview": "nonOperatingInvestmentsUsd: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 98
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 62
+          }
+        ],
+        "preview": "financialDebtUsd: number | null;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 99
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 63
+          }
+        ],
+        "preview": "debtStatus: \"VERIFIED_POSITIVE\" | \"VERIFIED_ZERO\" | \"UNKNOWN\" | \"STALE\" | \"PARTIAL\";"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 100
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 64
+          }
+        ],
+        "preview": "debtDate: string | null;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 101
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 65
+          }
+        ],
+        "preview": "basicShares: number;"
+      },
+      {
+        "windowLines": 8,
+        "occurrences": [
+          {
+            "file": "components/InstitutionalValuationWorkbench.tsx",
+            "line": 391
+          },
+          {
+            "file": "pages/api/v1/companies/[id]/valuation-model.ts",
+            "line": 257
+          }
+        ],
+        "preview": "licensingAndRegionalPvUsd: 0,"
+      }
+    ]
+  }
+}

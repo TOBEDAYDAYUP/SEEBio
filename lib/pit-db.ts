@@ -1,6 +1,8 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { BoundedVersionedCache } from "./cache.ts";
+import { getDatabaseFileSignature, getPooledResearchDatabase } from "./sqlite.ts";
 
 export type BacktestMode = "PUBLIC_INFORMATION_AS_OF" | "SYSTEM_KNOWLEDGE_AS_OF";
 
@@ -119,14 +121,35 @@ function defaultPitPath() {
   return path.join(process.cwd(), "database", "pit.sqlite");
 }
 
-function openPitReadOnly(dbPath = defaultPitPath()): DatabaseSync | null {
+const _pitBoundsCache = new BoundedVersionedCache<{ min_eff: string | null; min_disc: string | null }>(
+  "pit_facts_bounds",
+  { maxEntries: 4, ttlMs: 300_000 },
+);
+
+function openPitReadOnly(dbPath = defaultPitPath()): { db: DatabaseSync; pooled: boolean } | null {
+  if (dbPath === defaultPitPath()) {
+    const p = getPooledResearchDatabase("pit.sqlite");
+    return p ? { db: p.db, pooled: true } : null;
+  }
   if (!existsSync(dbPath)) return null;
-  return new DatabaseSync(dbPath, { readOnly: true });
+  return { db: new DatabaseSync(dbPath, { readOnly: true }), pooled: false };
+}
+
+function withPitReadOnly<T>(dbPath: string | undefined, fallback: T, fn: (db: DatabaseSync, resolvedPath: string) => T): T {
+  const resolved = dbPath ?? defaultPitPath();
+  const handle = openPitReadOnly(resolved);
+  if (!handle) return fallback;
+  try {
+    return fn(handle.db, resolved);
+  } finally {
+    if (!handle.pooled) handle.db.close();
+  }
 }
 
 export function getEntityByTicker(ticker: string, dbPath?: string) {
-  const db = openPitReadOnly(dbPath);
-  if (!db) return { available: false as const, entity: null, aliases: [] };
+  const handle = openPitReadOnly(dbPath ?? defaultPitPath());
+  if (!handle) return { available: false as const, entity: null, aliases: [] as Record<string, unknown>[] };
+  const db = handle.db;
   try {
     const clean = ticker.trim().toUpperCase();
     const row = db
@@ -134,7 +157,7 @@ export function getEntityByTicker(ticker: string, dbPath?: string) {
         "SELECT * FROM canonical_entities WHERE entity_type = 'issuer' AND upper(ticker) = ? LIMIT 1",
       )
       .get(clean) as Record<string, unknown> | undefined;
-    if (!row) return { available: true as const, entity: null, aliases: [] };
+    if (!row) return { available: true as const, entity: null, aliases: [] as Record<string, unknown>[] };
     const aliases = db
       .prepare("SELECT alias_type, alias_value, source_url, confidence, verification_status FROM entity_aliases WHERE entity_id = ?")
       .all(String(row.entity_id)) as Record<string, unknown>[];
@@ -152,7 +175,7 @@ export function getEntityByTicker(ticker: string, dbPath?: string) {
       aliases,
     };
   } finally {
-    db.close();
+    if (!handle.pooled) handle.db.close();
   }
 }
 
@@ -162,8 +185,9 @@ export function getPitFactsAsOf(
   dbPath?: string,
   backtestMode: BacktestMode = "PUBLIC_INFORMATION_AS_OF",
 ) {
-  const db = openPitReadOnly(dbPath);
-  if (!db) {
+  const resolvedPath = dbPath ?? defaultPitPath();
+  const handle = openPitReadOnly(resolvedPath);
+  if (!handle) {
     return {
       available: false as const,
       entityId: null,
@@ -176,15 +200,21 @@ export function getPitFactsAsOf(
       facts: [] as PitFactRecord[],
     };
   }
+  const db = handle.db;
   try {
     const raw = tickerOrEntityId.trim();
     const entityId = raw.startsWith("ent:")
       ? raw
       : `ent:issuer:${raw.toUpperCase()}`;
 
-    const bounds = db
-      .prepare("SELECT min(effective_at) AS min_eff, min(discovered_at) AS min_disc FROM pit_facts")
-      .get() as { min_eff: string | null; min_disc: string | null };
+    const boundsSig = getDatabaseFileSignature(resolvedPath);
+    let bounds = _pitBoundsCache.get(resolvedPath, boundsSig);
+    if (!bounds) {
+      bounds = db
+        .prepare("SELECT min(effective_at) AS min_eff, min(discovered_at) AS min_disc FROM pit_facts")
+        .get() as { min_eff: string | null; min_disc: string | null };
+      _pitBoundsCache.set(resolvedPath, bounds, boundsSig);
+    }
 
     const earliestEffectiveDate = bounds?.min_eff ? String(bounds.min_eff).slice(0, 10) : null;
     const earliestDiscoveredDate = bounds?.min_disc ? String(bounds.min_disc).slice(0, 10) : null;
@@ -271,7 +301,7 @@ export function getPitFactsAsOf(
       facts,
     };
   } finally {
-    db.close();
+    if (!handle.pooled) handle.db.close();
   }
 }
 
@@ -280,7 +310,8 @@ export function getEntityRelationshipsByTicker(
   relationshipType?: string,
   dbPath?: string,
 ) {
-  const db = openPitReadOnly(dbPath);
+  const _pitHandle = openPitReadOnly(dbPath);
+  const db = _pitHandle?.db ?? null;
   if (!db) return { available: false as const, relationships: [] as PitRelationshipRecord[] };
   try {
     const entityId = `ent:issuer:${ticker.trim().toUpperCase()}`;
@@ -321,12 +352,13 @@ export function getEntityRelationshipsByTicker(
       })),
     };
   } finally {
-    db.close();
+    if (_pitHandle && !_pitHandle.pooled) _pitHandle.db.close();
   }
 }
 
 export function getTrialChanges(nctId: string, dbPath?: string) {
-  const db = openPitReadOnly(dbPath);
+  const _pitHandle = openPitReadOnly(dbPath);
+  const db = _pitHandle?.db ?? null;
   if (!db) {
     return { available: false as const, nctId: nctId.toUpperCase(), versions: [], diffs: [] };
   }
@@ -349,12 +381,13 @@ export function getTrialChanges(nctId: string, dbPath?: string) {
       .all(clean) as Record<string, unknown>[];
     return { available: true as const, nctId: clean, versions, diffs };
   } finally {
-    db.close();
+    if (_pitHandle && !_pitHandle.pooled) _pitHandle.db.close();
   }
 }
 
 export function getSourceRegistryAndQuality(dbPath?: string) {
-  const db = openPitReadOnly(dbPath);
+  const _pitHandle = openPitReadOnly(dbPath);
+  const db = _pitHandle?.db ?? null;
   if (!db) {
     return {
       available: false as const,
@@ -428,12 +461,13 @@ export function getSourceRegistryAndQuality(dbPath?: string) {
       pitCounts,
     };
   } finally {
-    db.close();
+    if (_pitHandle && !_pitHandle.pooled) _pitHandle.db.close();
   }
 }
 
 export function getCapitalStructureInstruments(ticker: string, dbPath?: string) {
-  const db = openPitReadOnly(dbPath);
+  const _pitHandle = openPitReadOnly(dbPath);
+  const db = _pitHandle?.db ?? null;
   if (!db) return { available: false as const, instruments: [] as CapitalInstrumentRecord[] };
   try {
     const hasTable = db
@@ -470,12 +504,13 @@ export function getCapitalStructureInstruments(ticker: string, dbPath?: string) 
       })),
     };
   } finally {
-    db.close();
+    if (_pitHandle && !_pitHandle.pooled) _pitHandle.db.close();
   }
 }
 
 export function getEconomicRightsEvidence(ticker: string, dbPath?: string) {
-  const db = openPitReadOnly(dbPath);
+  const _pitHandle = openPitReadOnly(dbPath);
+  const db = _pitHandle?.db ?? null;
   if (!db) return { available: false as const, evidence: [] as EconomicRightsEvidenceRecord[] };
   try {
     const hasTable = db
@@ -520,12 +555,13 @@ export function getEconomicRightsEvidence(ticker: string, dbPath?: string) {
       })),
     };
   } finally {
-    db.close();
+    if (_pitHandle && !_pitHandle.pooled) _pitHandle.db.close();
   }
 }
 
 export function getHistoricalOutcomes(ticker?: string, limit = 100, dbPath?: string) {
-  const db = openPitReadOnly(dbPath);
+  const _pitHandle = openPitReadOnly(dbPath);
+  const db = _pitHandle?.db ?? null;
   if (!db) return { available: false as const, outcomes: [] as HistoricalOutcomeRecord[] };
   try {
     const hasTable = db
@@ -570,7 +606,7 @@ export function getHistoricalOutcomes(ticker?: string, limit = 100, dbPath?: str
       })),
     };
   } finally {
-    db.close();
+    if (_pitHandle && !_pitHandle.pooled) _pitHandle.db.close();
   }
 }
 
@@ -623,7 +659,8 @@ export type RegionalRightDbRecord = {
 };
 
 export function getRegionalEconomicsByTicker(ticker: string, dbPath?: string) {
-  const db = openPitReadOnly(dbPath);
+  const _pitHandle = openPitReadOnly(dbPath);
+  const db = _pitHandle?.db ?? null;
   if (!db) return { available: false as const, rights: [] as RegionalRightDbRecord[] };
   try {
     const hasTable = db
@@ -758,12 +795,13 @@ export function getRegionalEconomicsByTicker(ticker: string, dbPath?: string) {
     });
     return { available: true as const, rights: out };
   } finally {
-    db.close();
+    if (_pitHandle && !_pitHandle.pooled) _pitHandle.db.close();
   }
 }
 
 export function getProductRevenueIntelligence(ticker: string, dbPath?: string) {
-  const db = openPitReadOnly(dbPath);
+  const _pitHandle = openPitReadOnly(dbPath);
+  const db = _pitHandle?.db ?? null;
   if (!db) {
     return {
       available: false as const,
@@ -957,6 +995,6 @@ export function getProductRevenueIntelligence(ticker: string, dbPath?: string) {
       regulatoryMappings,
     };
   } finally {
-    db.close();
+    if (_pitHandle && !_pitHandle.pooled) _pitHandle.db.close();
   }
 }

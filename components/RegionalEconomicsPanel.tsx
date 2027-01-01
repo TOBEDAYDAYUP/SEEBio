@@ -224,8 +224,9 @@ export function RegionalEconomicsPanel({
           setSelectedDrug(loaded[0].drugId);
         }
       })
-      .catch(() => {
+      .catch((err) => {
         if (seq !== requestSeqRef.current || ctrl.signal.aborted) return;
+        console.warn("[RegionalEconomicsPanel] Load failed:", err instanceof Error ? err.message : String(err));
         setRights([]);
         setLoadedForTicker(ticker.toUpperCase());
       })

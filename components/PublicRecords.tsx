@@ -24,7 +24,7 @@ import { ProductModal } from "./ProductModal";
 import { Table } from "./Records";
 import { SpotIllustration, type IllustrationName } from "./SpotIllustration";
 import { StudyModal } from "./StudyModal";
-import { stockLink } from "./StockDesk";
+import { stockLink } from "../lib/company-links";
 
 function statusClass(status: string) {
   if (/RECRUITING|ACTIVE/i.test(status) && !/NOT_RECRUITING/i.test(status))

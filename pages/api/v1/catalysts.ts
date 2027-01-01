@@ -1,5 +1,10 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { buildCatalystTimeline } from "../../../lib/catalysts";
+import {
+  getCatalogAsOf,
+  getCompanyByTicker,
+  getCompanyTrials,
+} from "../../../lib/company-repository";
 import { readCoverage } from "../../../lib/coverage";
 import {
   buildVersionedExportEnvelope,
@@ -23,8 +28,21 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     ? Math.max(1, Math.min(2000, Math.floor(limitRaw)))
     : 200;
 
-  const coverage = await readCoverage();
-  const timeline = buildCatalystTimeline(coverage);
+  let asOf: string;
+  let timeline;
+  if (ticker) {
+    asOf = getCatalogAsOf();
+    const company = getCompanyByTicker(ticker, { includeProducts: true, includeFilings: true });
+    const trials = company ? getCompanyTrials(ticker) : [];
+    timeline = company
+      ? buildCatalystTimeline({ asOf, companies: [company], trials, prices: {} })
+      : [];
+  } else {
+    const coverage = await readCoverage();
+    asOf = coverage.asOf;
+    timeline = buildCatalystTimeline(coverage);
+  }
+  const coverage = { asOf };
   const filtered = timeline
     .filter((ev) => {
       if (hideInferred && ev.kind === "expected_readout") return false;

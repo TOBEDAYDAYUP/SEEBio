@@ -9,25 +9,27 @@ import {
   shouldUseLiveQuote,
 } from "../lib/live-quotes";
 import { useLiveQuote } from "./IexQuote";
+import {
+  CHART_PERIODS as periods,
+  COMPACT_CHART_PERIODS as compactPeriods,
+  type ChartPeriod as Period,
+  computeEma,
+  computeMacd,
+  computeRsi,
+  computeSma,
+  formatAxisTick,
+  formatVolume,
+  isCandle,
+  move,
+  niceTicks,
+  percent,
+  periodBounds,
+  price,
+  shortDate,
+} from "../lib/chart-indicators";
 import styles from "./PriceChart.module.css";
 
-export function price(value: number, currency = "USD") {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency,
-    maximumFractionDigits: value < 1 ? 4 : 2,
-  }).format(value);
-}
-export function move(points: ClosePoint[]) {
-  const previous = points.at(-2),
-    latest = points.at(-1);
-  return previous && latest && previous.close > 0
-    ? (latest.close / previous.close - 1) * 100
-    : null;
-}
-export function percent(value: number | null) {
-  return value === null ? "—" : (value > 0 ? "+" : "") + value.toFixed(2) + "%";
-}
+export { move, percent, price };
 
 type Bar = [
   string,
@@ -97,158 +99,6 @@ function useHistory(ticker: string, initial: ClosePoint[] = empty) {
     loading: Boolean(ticker && initial.length <= 2 && !current),
     failed: current?.failed ?? false,
   };
-}
-
-const periods = ["5D", "1M", "3M", "6M", "YTD", "1Y", "2Y", "Max"] as const;
-const compactPeriods = ["1M", "3M", "6M", "1Y", "Max"] as const;
-type Period = (typeof periods)[number];
-
-type Candle = ClosePoint & { open: number; high: number; low: number };
-function isCandle(p: ClosePoint): p is Candle {
-  return p.open != null && p.high != null && p.low != null;
-}
-
-function niceTicks(low: number, high: number, count = 5) {
-  const span = high - low;
-  if (span <= 0) return [low];
-  const raw = span / Math.max(2, count - 1);
-  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
-  const norm = raw / mag;
-  const step =
-    norm <= 1
-      ? mag
-      : norm <= 2
-        ? 2 * mag
-        : norm <= 2.5
-          ? 2.5 * mag
-          : norm <= 5
-            ? 5 * mag
-            : 10 * mag;
-  const start = Math.floor(low / step) * step;
-  const end = Math.ceil(high / step) * step;
-  const ticks: number[] = [];
-  for (let v = start; v <= end + step * 1e-6; v += step) {
-    ticks.push(Number(v.toPrecision(12)));
-  }
-  return ticks.length >= 2 ? ticks : [low, high];
-}
-
-function shortDate(date: string) {
-  return date.slice(0, 7);
-}
-
-function periodBounds(rows: ClosePoint[], period: Period): [number, number] {
-  const total = rows.length;
-  if (!total) return [0, 0];
-  if (period === "Max") return [0, total];
-  if (period === "5D") return [Math.max(0, total - 5), total];
-  const end = rows[total - 1].date;
-  const day = new Date(end + "T12:00:00Z");
-  if (period === "YTD") {
-    day.setUTCMonth(0, 1);
-  } else {
-    const months = { "1M": 1, "3M": 3, "6M": 6, "1Y": 12, "2Y": 24 }[period];
-    const lastDay = day.getUTCDate();
-    day.setUTCDate(1);
-    day.setUTCMonth(day.getUTCMonth() - months + 1, 0);
-    day.setUTCDate(Math.min(lastDay, day.getUTCDate()));
-  }
-  const begin = day.toISOString().slice(0, 10);
-  const idx = rows.findIndex((r) => r.date >= begin);
-  return [idx < 0 ? 0 : idx, total];
-}
-
-function computeSma(values: number[], window: number): (number | null)[] {
-  const out: (number | null)[] = new Array(values.length).fill(null);
-  let sum = 0;
-  for (let i = 0; i < values.length; i++) {
-    sum += values[i];
-    if (i >= window) sum -= values[i - window];
-    if (i >= window - 1) out[i] = sum / window;
-  }
-  return out;
-}
-
-function computeEma(values: number[], period: number): (number | null)[] {
-  const out: (number | null)[] = new Array(values.length).fill(null);
-  if (values.length < period) return out;
-  let sum = 0;
-  for (let i = 0; i < period; i++) sum += values[i];
-  let ema = sum / period;
-  out[period - 1] = ema;
-  const k = 2 / (period + 1);
-  for (let i = period; i < values.length; i++) {
-    ema = values[i] * k + ema * (1 - k);
-    out[i] = ema;
-  }
-  return out;
-}
-
-function computeRsi(values: number[], period = 14): (number | null)[] {
-  const out: (number | null)[] = new Array(values.length).fill(null);
-  if (values.length <= period) return out;
-  let avgGain = 0,
-    avgLoss = 0;
-  for (let i = 1; i <= period; i++) {
-    const diff = values[i] - values[i - 1];
-    if (diff >= 0) avgGain += diff;
-    else avgLoss -= diff;
-  }
-  avgGain /= period;
-  avgLoss /= period;
-  out[period] = avgLoss === 0 ? 100 : 100 - 100 / (1 + avgGain / avgLoss);
-  for (let i = period + 1; i < values.length; i++) {
-    const diff = values[i] - values[i - 1];
-    const gain = diff > 0 ? diff : 0;
-    const loss = diff < 0 ? -diff : 0;
-    avgGain = (avgGain * (period - 1) + gain) / period;
-    avgLoss = (avgLoss * (period - 1) + loss) / period;
-    out[i] = avgLoss === 0 ? 100 : 100 - 100 / (1 + avgGain / avgLoss);
-  }
-  return out;
-}
-
-function computeMacd(values: number[]) {
-  const fast = computeEma(values, 12);
-  const slow = computeEma(values, 26);
-  const macd: (number | null)[] = values.map((_, i) =>
-    fast[i] != null && slow[i] != null ? fast[i]! - slow[i]! : null,
-  );
-  const validStart = macd.findIndex((v) => v != null);
-  const signal: (number | null)[] = new Array(values.length).fill(null);
-  const hist: (number | null)[] = new Array(values.length).fill(null);
-  if (validStart >= 0) {
-    const tail = macd.slice(validStart) as number[];
-    const sigTail = computeEma(tail, 9);
-    for (let i = 0; i < sigTail.length; i++) {
-      const idx = validStart + i;
-      signal[idx] = sigTail[i];
-      if (sigTail[i] != null && macd[idx] != null) {
-        hist[idx] = macd[idx]! - sigTail[i]!;
-      }
-    }
-  }
-  return { macd, signal, hist };
-}
-
-const formatVolume = (volume: number) =>
-  new Intl.NumberFormat("en-US", {
-    notation: "compact",
-    maximumFractionDigits: 1,
-  }).format(volume);
-
-function formatAxisTick(value: number, comparing: boolean, span: number) {
-  if (comparing)
-    return value.toLocaleString("en-US", { maximumFractionDigits: 2 }) + "%";
-  if (Math.abs(value) >= 10000)
-    return new Intl.NumberFormat("en-US", {
-      notation: "compact",
-      maximumFractionDigits: 1,
-    }).format(value);
-  return value.toLocaleString("en-US", {
-    maximumFractionDigits: span < 5 || value < 2 ? 2 : 2,
-    minimumFractionDigits: span < 20 ? 2 : 0,
-  });
 }
 
 type DrawTool = "cursor" | "trendline" | "hline" | "range";

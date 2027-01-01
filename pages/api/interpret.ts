@@ -2,7 +2,11 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { generateText } from "ai";
 import { createOpenAI } from "@ai-sdk/openai";
 import { createClient } from "@supabase/supabase-js";
-import { readCoverage } from "../../lib/coverage";
+import {
+  getCompanyLatestPrice,
+  getCompanyTrials,
+  searchMatchingCompaniesByPrompt,
+} from "../../lib/company-repository";
 export const config = { api: { bodyParser: { sizeLimit: "8kb" } } };
 export default async function handler(
   req: NextApiRequest,
@@ -41,20 +45,7 @@ export default async function handler(
     );
     if (error || !data.user)
       return res.status(401).json({ error: "Please sign in again." });
-    const coverage = await readCoverage();
-    const words: string[] = question.toLowerCase().match(/[a-z0-9-]+/g) || [];
-    const issuers = coverage.companies
-      .filter(
-        (c) =>
-          words.includes(c.id) ||
-          question.toLowerCase().includes(c.name.toLowerCase()) ||
-          c.drugs.some(
-            (d) =>
-              d.name.length > 2 &&
-              question.toLowerCase().includes(d.name.toLowerCase()),
-          ),
-      )
-      .slice(0, 6);
+    const issuers = searchMatchingCompaniesByPrompt(question, 6);
     if (!issuers.length)
       return res
         .status(400)
@@ -62,8 +53,8 @@ export default async function handler(
     const research = issuers.map((c) => ({
       ...c,
       drugs: c.drugs.slice(0, 20),
-      trials: coverage.trials.filter((t) => t.ticker === c.id).slice(0, 5),
-      lastClose: coverage.prices[c.id]?.at(-1),
+      trials: getCompanyTrials(c.ticker, { limit: 5 }),
+      lastClose: getCompanyLatestPrice(c.ticker),
     }));
     const provider = createOpenAI({
       apiKey: key,

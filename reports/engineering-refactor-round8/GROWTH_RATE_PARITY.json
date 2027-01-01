@@ -1,0 +1,192 @@
+{
+  "generatedAt": "2027-01-01T22:42:51Z",
+  "all9ParityPassed": true,
+  "toleranceUsd": 0.015,
+  "verifiedBy": [
+    "tests/r8-growth-rate-parity.test.ts",
+    "Live HTTP /api/v1/companies/{TK}/valuation-model",
+    "scripts/xlsx_evaluator.py data/production/models"
+  ],
+  "cases": [
+    {
+      "ticker": "PFE",
+      "revenueGrowthRates5Y": [
+        -0.0289,
+        -0.0257,
+        -0.094,
+        -0.0598,
+        -0.0421
+      ],
+      "avgGrowthPct": -5.01,
+      "isNonUniform": true,
+      "pythonR7PerShare": 14.05,
+      "apiBasePerShare": 14.05,
+      "frontendWorkbenchDefaultPerShare": 14.05,
+      "excelModelStatus": "PARITY_VERIFIED_LIVE_FORMULA",
+      "maxAbsDiffUsd": 0.0,
+      "debtStatus": "VERIFIED_POSITIVE",
+      "reinvestmentMode": "ROIC_VALUE_DRIVER",
+      "wacc": 0.061784
+    },
+    {
+      "ticker": "BMY",
+      "revenueGrowthRates5Y": [
+        0.0073,
+        0.018,
+        -0.163,
+        -0.1071,
+        -0.0534
+      ],
+      "avgGrowthPct": -5.96,
+      "isNonUniform": true,
+      "pythonR7PerShare": 49.63,
+      "apiBasePerShare": 49.63,
+      "frontendWorkbenchDefaultPerShare": 49.63,
+      "excelModelStatus": "PARITY_VERIFIED_LIVE_FORMULA",
+      "maxAbsDiffUsd": 0.0,
+      "debtStatus": "VERIFIED_POSITIVE",
+      "reinvestmentMode": "ROIC_VALUE_DRIVER",
+      "wacc": 0.058179
+    },
+    {
+      "ticker": "MRK",
+      "revenueGrowthRates5Y": [
+        0.0033,
+        0.0105,
+        -0.0895,
+        -0.1047,
+        -0.063
+      ],
+      "avgGrowthPct": -4.87,
+      "isNonUniform": true,
+      "pythonR7PerShare": 90.3,
+      "apiBasePerShare": 90.3,
+      "frontendWorkbenchDefaultPerShare": 90.3,
+      "excelModelStatus": "PARITY_VERIFIED_LIVE_FORMULA",
+      "maxAbsDiffUsd": 0.0,
+      "debtStatus": "VERIFIED_POSITIVE",
+      "reinvestmentMode": "ROIC_VALUE_DRIVER",
+      "wacc": 0.066741
+    },
+    {
+      "ticker": "ABBV",
+      "revenueGrowthRates5Y": [
+        0.0092,
+        0.0382,
+        0.0301,
+        -0.0168,
+        0.0066
+      ],
+      "avgGrowthPct": 1.35,
+      "isNonUniform": true,
+      "pythonR7PerShare": 97.0,
+      "apiBasePerShare": 97.0,
+      "frontendWorkbenchDefaultPerShare": 97.0,
+      "excelModelStatus": "PARITY_VERIFIED_LIVE_FORMULA",
+      "maxAbsDiffUsd": 0.0,
+      "debtStatus": "VERIFIED_POSITIVE",
+      "reinvestmentMode": "ROIC_VALUE_DRIVER",
+      "wacc": 0.064262
+    },
+    {
+      "ticker": "GILD",
+      "revenueGrowthRates5Y": [
+        0.0125,
+        -0.0098,
+        0.0029,
+        -0.0091,
+        0.0009
+      ],
+      "avgGrowthPct": -0.05,
+      "isNonUniform": true,
+      "pythonR7PerShare": 114.16,
+      "apiBasePerShare": 114.16,
+      "frontendWorkbenchDefaultPerShare": 114.16,
+      "excelModelStatus": "PARITY_VERIFIED_LIVE_FORMULA",
+      "maxAbsDiffUsd": 0.0,
+      "debtStatus": "VERIFIED_POSITIVE",
+      "reinvestmentMode": "ROIC_VALUE_DRIVER",
+      "wacc": 0.063551
+    },
+    {
+      "ticker": "VRTX",
+      "revenueGrowthRates5Y": [
+        0.0063,
+        0.0056,
+        0.0051,
+        0.0048,
+        0.0045
+      ],
+      "avgGrowthPct": 0.53,
+      "isNonUniform": true,
+      "pythonR7PerShare": 260.75,
+      "apiBasePerShare": 260.75,
+      "frontendWorkbenchDefaultPerShare": 260.75,
+      "excelModelStatus": "PARITY_VERIFIED_LIVE_FORMULA",
+      "maxAbsDiffUsd": 0.0,
+      "debtStatus": "VERIFIED_POSITIVE",
+      "reinvestmentMode": "ROIC_VALUE_DRIVER",
+      "wacc": 0.065981
+    },
+    {
+      "ticker": "TEVA",
+      "revenueGrowthRates5Y": [
+        0.0496,
+        0.0422,
+        0.0347,
+        0.0273,
+        0.0198
+      ],
+      "avgGrowthPct": 3.47,
+      "isNonUniform": true,
+      "pythonR7PerShare": 14.71,
+      "apiBasePerShare": 14.71,
+      "frontendWorkbenchDefaultPerShare": 14.71,
+      "excelModelStatus": "PARITY_VERIFIED_LIVE_FORMULA",
+      "maxAbsDiffUsd": 0.0,
+      "debtStatus": "VERIFIED_POSITIVE",
+      "reinvestmentMode": "ROIC_VALUE_DRIVER",
+      "wacc": 0.071845
+    },
+    {
+      "ticker": "IOVA",
+      "revenueGrowthRates5Y": [
+        0.2714,
+        0.2309,
+        0.1889,
+        0.1515,
+        0.1203
+      ],
+      "avgGrowthPct": 19.26,
+      "isNonUniform": true,
+      "pythonR7PerShare": 2.56,
+      "apiBasePerShare": 2.56,
+      "frontendWorkbenchDefaultPerShare": 2.56,
+      "excelModelStatus": "PARITY_VERIFIED_LIVE_FORMULA",
+      "maxAbsDiffUsd": 0.0,
+      "debtStatus": "VERIFIED_POSITIVE",
+      "reinvestmentMode": "ROIC_VALUE_DRIVER",
+      "wacc": 0.09828
+    },
+    {
+      "ticker": "NBIX",
+      "revenueGrowthRates5Y": [
+        0.0717,
+        0.0627,
+        0.054,
+        0.0458,
+        0.0383
+      ],
+      "avgGrowthPct": 5.45,
+      "isNonUniform": true,
+      "pythonR7PerShare": null,
+      "apiBasePerShare": null,
+      "frontendWorkbenchDefaultPerShare": null,
+      "excelModelStatus": "PARITY_VERIFIED_LIVE_FORMULA",
+      "maxAbsDiffUsd": 0.0,
+      "debtStatus": "UNKNOWN",
+      "reinvestmentMode": "ROIC_VALUE_DRIVER",
+      "wacc": 0.094615
+    }
+  ]
+}

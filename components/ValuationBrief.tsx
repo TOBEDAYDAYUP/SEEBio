@@ -27,14 +27,10 @@ import {
   humanizeSuppressionReason,
 } from "../lib/valuation-labels";
 
+import { formatCompactUsd } from "../lib/formatters";
+
 function usd(v: number | null | undefined) {
-  if (v === null || v === undefined || !Number.isFinite(v)) return "N/A";
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    notation: Math.abs(v) >= 1e6 ? "compact" : "standard",
-    maximumFractionDigits: Math.abs(v) >= 1e6 ? 2 : 0,
-  }).format(v);
+  return formatCompactUsd(v, "N/A");
 }
 
 function fmtPerShare(v: number | null | undefined) {

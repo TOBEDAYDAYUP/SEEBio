@@ -1,0 +1,86 @@
+{
+  "before": {
+    "tsCircularDependencies": [
+      [
+        "components/StockDesk.tsx",
+        "components/PublicRecords.tsx",
+        "components/StockDesk.tsx"
+      ]
+    ],
+    "pyCircularDependencies": [],
+    "tsNodeCount": 118,
+    "tsEdgeCount": 263,
+    "pyNodeCount": 79,
+    "pyEdgeCount": 36,
+    "apiDatabaseQueryGraph": {
+      "lib/coverage.ts": [
+        "trials"
+      ],
+      "lib/market.ts": [
+        "market"
+      ],
+      "lib/pit-db.ts": [
+        "pit"
+      ],
+      "lib/prices.ts": [
+        "prices"
+      ],
+      "lib/public-data.ts": [
+        "evidence",
+        "market",
+        "public"
+      ],
+      "pages/api/mcts/[symbol].ts": [
+        "mcts"
+      ],
+      "pages/api/v1/companies/[id]/capital-structure.ts": [
+        "public"
+      ]
+    }
+  },
+  "after": {
+    "tsCircularDependencies": [],
+    "pyCircularDependencies": [],
+    "tsNodeCount": 134,
+    "tsEdgeCount": 310,
+    "pyNodeCount": 87,
+    "pyEdgeCount": 42,
+    "apiDatabaseQueryGraph": {
+      "lib/company-repository.ts": [
+        "evidence",
+        "market",
+        "pit",
+        "public",
+        "trials"
+      ],
+      "lib/coverage.ts": [
+        "evidence",
+        "market",
+        "prices",
+        "public",
+        "trials"
+      ],
+      "lib/financial-status.ts": [
+        "mcts"
+      ],
+      "lib/market.ts": [
+        "market",
+        "prices"
+      ],
+      "lib/pit-db.ts": [
+        "pit"
+      ],
+      "lib/prices.ts": [
+        "prices"
+      ],
+      "lib/public-data.ts": [
+        "evidence",
+        "market",
+        "public"
+      ],
+      "pages/api/mcts/[symbol].ts": [
+        "mcts"
+      ]
+    }
+  }
+}

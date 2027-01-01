@@ -1,0 +1,504 @@
+{
+  "modelVersion": "r7-roic-peer-wacc-v1",
+  "dataVersion": "pit-m006-r8-v1",
+  "sourceGeneratedAt": "2027-01-01T21:57:41+00:00",
+  "byTicker": {
+    "PFE": {
+      "ticker": "PFE",
+      "marketCloseRefUsd": 26.549999237060547,
+      "modelBasePerShareUsd": 14.05,
+      "rawGapPctVsModel": 88.9,
+      "currentModelAssumptions": {
+        "forecastMode": "PRODUCT_LEVEL_SCENARIO",
+        "avg5yRevGrowthPct": -5.01,
+        "yearByYearGrowthPct": [
+          -2.89,
+          -2.57,
+          -9.4,
+          -5.98,
+          -4.21
+        ],
+        "ebitMarginPct": 16.29,
+        "waccPct": 6.18,
+        "terminalGrowthPct": 2.0,
+        "terminalRoicPct": 15.0
+      },
+      "marketImpliedAssumptions": {
+        "targetMarketPriceUsd": 26.549999237060547,
+        "impliedRevenueGrowthPct": 4.837646484374999,
+        "impliedOperatingMarginPct": 25.257568359375004,
+        "impliedTerminalGrowthPct": 4.09593203125,
+        "impliedYear5FcfUsd": 10561035056.771816,
+        "modelBasePerShareUsd": 14.054428102962044,
+        "impliedGrowthConverged": true,
+        "impliedMarginConverged": true,
+        "impliedTerminalGConverged": true,
+        "impliedCommercialPerformanceNote": "Diagnostic only (never fed back into model): market reference $26.55 aligns with 5Y rev growth 4.8%/yr, or EBIT margin 25.3% (vs model 16.3%), or terminal g 4.10% holding other assumptions fixed.",
+        "diagnosticOnly": true
+      },
+      "keyDrivers": [
+        "2Y trailing peer-group WACC (6.18%) vs R6 (7.23%): low defensive pharma R\u00b2 compresses CAPM discount rates.",
+        "Company-specific PRODUCT_LEVEL_SCENARIO (-5.01% avg 5Y g) replaces R6 uniform template.",
+        "ROIC Value-Driver TV explicitly deducts g/ROIC reinvestment (13.3% of NOPAT)."
+      ],
+      "missingAssets": [
+        "Unverified clinical pipeline upside beyond historical R&D run-rate productivity.",
+        "Non-disaggregated product launches or future M&A/BD transactions."
+      ],
+      "structuralUncertainty": [
+        "Unknown protection period revenue: 8.85% of total revenue.",
+        "Product-level revenue coverage: 25.35%.",
+        "Low 2Y daily OLS R\u00b2 (0.0652) in defensive pharma decoupling from SPY."
+      ],
+      "modelSensitivity": {
+        "evWaccMinus75Bps": 159288188639.76608,
+        "evWaccPlus75Bps": 113624776748.99498,
+        "evTermGMinus50Bps": 124685345355.82405,
+        "evTermGPlus50Bps": 142140424890.91815
+      },
+      "disclaimer": "Gap attribution is strictly diagnostic and descriptive \u2014 NOT a stock rating, target price, or claim of mispricing."
+    },
+    "BMY": {
+      "ticker": "BMY",
+      "marketCloseRefUsd": 56.040000915527344,
+      "modelBasePerShareUsd": 49.63,
+      "rawGapPctVsModel": 12.9,
+      "currentModelAssumptions": {
+        "forecastMode": "PRODUCT_LEVEL_SCENARIO",
+        "avg5yRevGrowthPct": -5.96,
+        "yearByYearGrowthPct": [
+          0.73,
+          1.8,
+          -16.3,
+          -10.71,
+          -5.34
+        ],
+        "ebitMarginPct": 21.77,
+        "waccPct": 5.82,
+        "terminalGrowthPct": 2.0,
+        "terminalRoicPct": 15.0
+      },
+      "marketImpliedAssumptions": {
+        "targetMarketPriceUsd": 56.040000915527344,
+        "impliedRevenueGrowthPct": -3.8854980468749996,
+        "impliedOperatingMarginPct": 23.96575927734375,
+        "impliedTerminalGrowthPct": 2.572169775390625,
+        "impliedYear5FcfUsd": 6835276235.982942,
+        "modelBasePerShareUsd": 49.63399831955702,
+        "impliedGrowthConverged": true,
+        "impliedMarginConverged": true,
+        "impliedTerminalGConverged": true,
+        "impliedCommercialPerformanceNote": "Diagnostic only (never fed back into model): market reference $56.04 aligns with 5Y rev growth -3.9%/yr, or EBIT margin 24.0% (vs model 21.8%), or terminal g 2.57% holding other assumptions fixed.",
+        "diagnosticOnly": true
+      },
+      "keyDrivers": [
+        "2Y trailing peer-group WACC (5.82%) vs R6 (6.96%): low defensive pharma R\u00b2 compresses CAPM discount rates.",
+        "Company-specific PRODUCT_LEVEL_SCENARIO (-5.96% avg 5Y g) replaces R6 uniform template.",
+        "ROIC Value-Driver TV explicitly deducts g/ROIC reinvestment (13.3% of NOPAT)."
+      ],
+      "missingAssets": [
+        "Unverified clinical pipeline upside beyond historical R&D run-rate productivity.",
+        "Non-disaggregated product launches or future M&A/BD transactions."
+      ],
+      "structuralUncertainty": [
+        "Unknown protection period revenue: 30.22% of total revenue.",
+        "Product-level revenue coverage: 94.35%.",
+        "Low 2Y daily OLS R\u00b2 (0.0333) in defensive pharma decoupling from SPY."
+      ],
+      "modelSensitivity": {
+        "evWaccMinus75Bps": 161705424415.98758,
+        "evWaccPlus75Bps": 111984802178.53812,
+        "evTermGMinus50Bps": 123326112028.30101,
+        "evTermGPlus50Bps": 143235501228.39703
+      },
+      "disclaimer": "Gap attribution is strictly diagnostic and descriptive \u2014 NOT a stock rating, target price, or claim of mispricing."
+    },
+    "MRK": {
+      "ticker": "MRK",
+      "marketCloseRefUsd": 137.1999969482422,
+      "modelBasePerShareUsd": 90.3,
+      "rawGapPctVsModel": 51.9,
+      "currentModelAssumptions": {
+        "forecastMode": "PRODUCT_LEVEL_SCENARIO",
+        "avg5yRevGrowthPct": -4.87,
+        "yearByYearGrowthPct": [
+          0.33,
+          1.05,
+          -8.95,
+          -10.47,
+          -6.3
+        ],
+        "ebitMarginPct": 34.0,
+        "waccPct": 6.67,
+        "terminalGrowthPct": 2.0,
+        "terminalRoicPct": 15.0
+      },
+      "marketImpliedAssumptions": {
+        "targetMarketPriceUsd": 137.1999969482422,
+        "impliedRevenueGrowthPct": 3.3489990234374996,
+        "impliedOperatingMarginPct": 48.56719970703125,
+        "impliedTerminalGrowthPct": 4.157387738037109,
+        "impliedYear5FcfUsd": 20688707748.47527,
+        "modelBasePerShareUsd": 90.3041426983244,
+        "impliedGrowthConverged": true,
+        "impliedMarginConverged": true,
+        "impliedTerminalGConverged": true,
+        "impliedCommercialPerformanceNote": "Diagnostic only (never fed back into model): market reference $137.20 aligns with 5Y rev growth 3.3%/yr, or EBIT margin 48.6% (vs model 34.0%), or terminal g 4.16% holding other assumptions fixed.",
+        "diagnosticOnly": true
+      },
+      "keyDrivers": [
+        "2Y trailing peer-group WACC (6.67%) vs R6 (8.23%): low defensive pharma R\u00b2 compresses CAPM discount rates.",
+        "Company-specific PRODUCT_LEVEL_SCENARIO (-4.87% avg 5Y g) replaces R6 uniform template.",
+        "ROIC Value-Driver TV explicitly deducts g/ROIC reinvestment (13.3% of NOPAT)."
+      ],
+      "missingAssets": [
+        "Unverified clinical pipeline upside beyond historical R&D run-rate productivity.",
+        "Non-disaggregated product launches or future M&A/BD transactions."
+      ],
+      "structuralUncertainty": [
+        "Unknown protection period revenue: 30.86% of total revenue.",
+        "Product-level revenue coverage: 84.95%.",
+        "Low 2Y daily OLS R\u00b2 (0.036) in defensive pharma decoupling from SPY."
+      ],
+      "modelSensitivity": {
+        "evWaccMinus75Bps": 315198313340.3341,
+        "evWaccPlus75Bps": 232519602256.23334,
+        "evTermGMinus50Bps": 254023636880.78668,
+        "evTermGPlus50Bps": 283602438861.2796
+      },
+      "disclaimer": "Gap attribution is strictly diagnostic and descriptive \u2014 NOT a stock rating, target price, or claim of mispricing."
+    },
+    "ABBV": {
+      "ticker": "ABBV",
+      "marketCloseRefUsd": 291.989990234375,
+      "modelBasePerShareUsd": 97.0,
+      "rawGapPctVsModel": 201.0,
+      "currentModelAssumptions": {
+        "forecastMode": "PRODUCT_LEVEL_SCENARIO",
+        "avg5yRevGrowthPct": 1.35,
+        "yearByYearGrowthPct": [
+          0.92,
+          3.82,
+          3.01,
+          -1.68,
+          0.66
+        ],
+        "ebitMarginPct": 24.65,
+        "waccPct": 6.43,
+        "terminalGrowthPct": 2.0,
+        "terminalRoicPct": 15.0
+      },
+      "marketImpliedAssumptions": {
+        "targetMarketPriceUsd": 291.989990234375,
+        "impliedRevenueGrowthPct": 22.960968017578125,
+        "impliedOperatingMarginPct": null,
+        "impliedTerminalGrowthPct": 5.202132516479492,
+        "impliedYear5FcfUsd": 30501544541.2418,
+        "modelBasePerShareUsd": 97.0033017991045,
+        "impliedGrowthConverged": true,
+        "impliedMarginConverged": false,
+        "impliedTerminalGConverged": true,
+        "impliedCommercialPerformanceNote": "Diagnostic only (never fed back into model): market reference $291.99 aligns with 5Y rev growth 23.0%/yr, or terminal g 5.20% holding other assumptions fixed.",
+        "diagnosticOnly": true
+      },
+      "keyDrivers": [
+        "2Y trailing peer-group WACC (6.43%) vs R6 (8.00%): low defensive pharma R\u00b2 compresses CAPM discount rates.",
+        "Company-specific PRODUCT_LEVEL_SCENARIO (1.35% avg 5Y g) replaces R6 uniform template.",
+        "ROIC Value-Driver TV explicitly deducts g/ROIC reinvestment (13.3% of NOPAT)."
+      ],
+      "missingAssets": [
+        "Unverified clinical pipeline upside beyond historical R&D run-rate productivity.",
+        "Non-disaggregated product launches or future M&A/BD transactions."
+      ],
+      "structuralUncertainty": [
+        "Unknown protection period revenue: 16.03% of total revenue.",
+        "Product-level revenue coverage: 91.59%.",
+        "Low 2Y daily OLS R\u00b2 (0.0264) in defensive pharma decoupling from SPY."
+      ],
+      "modelSensitivity": {
+        "evWaccMinus75Bps": 290280352576.72754,
+        "evWaccPlus75Bps": 207711012353.27536,
+        "evTermGMinus50Bps": 228373760364.70767,
+        "evTermGPlus50Bps": 259058225760.35907
+      },
+      "disclaimer": "Gap attribution is strictly diagnostic and descriptive \u2014 NOT a stock rating, target price, or claim of mispricing."
+    },
+    "GILD": {
+      "ticker": "GILD",
+      "marketCloseRefUsd": 164.58999633789062,
+      "modelBasePerShareUsd": 114.16,
+      "rawGapPctVsModel": 44.2,
+      "currentModelAssumptions": {
+        "forecastMode": "PRODUCT_LEVEL_SCENARIO",
+        "avg5yRevGrowthPct": -0.05,
+        "yearByYearGrowthPct": [
+          1.25,
+          -0.98,
+          0.29,
+          -0.91,
+          0.09
+        ],
+        "ebitMarginPct": 34.04,
+        "waccPct": 6.36,
+        "terminalGrowthPct": 2.0,
+        "terminalRoicPct": 15.0
+      },
+      "marketImpliedAssumptions": {
+        "targetMarketPriceUsd": 164.58999633789062,
+        "impliedRevenueGrowthPct": 7.460632324218751,
+        "impliedOperatingMarginPct": 47.171630859375,
+        "impliedTerminalGrowthPct": 3.799892468261719,
+        "impliedYear5FcfUsd": 11699215830.566229,
+        "modelBasePerShareUsd": 114.15990914397024,
+        "impliedGrowthConverged": true,
+        "impliedMarginConverged": true,
+        "impliedTerminalGConverged": true,
+        "impliedCommercialPerformanceNote": "Diagnostic only (never fed back into model): market reference $164.59 aligns with 5Y rev growth 7.5%/yr, or EBIT margin 47.2% (vs model 34.0%), or terminal g 3.80% holding other assumptions fixed.",
+        "diagnosticOnly": true
+      },
+      "keyDrivers": [
+        "2Y trailing peer-group WACC (6.36%) vs R6 (8.15%): low defensive pharma R\u00b2 compresses CAPM discount rates.",
+        "Company-specific PRODUCT_LEVEL_SCENARIO (-0.05% avg 5Y g) replaces R6 uniform template.",
+        "ROIC Value-Driver TV explicitly deducts g/ROIC reinvestment (13.3% of NOPAT)."
+      ],
+      "missingAssets": [
+        "Unverified clinical pipeline upside beyond historical R&D run-rate productivity.",
+        "Non-disaggregated product launches or future M&A/BD transactions."
+      ],
+      "structuralUncertainty": [
+        "Unknown protection period revenue: 18.72% of total revenue.",
+        "Product-level revenue coverage: 92.55%.",
+        "Low 2Y daily OLS R\u00b2 (0.0489) in defensive pharma decoupling from SPY."
+      ],
+      "modelSensitivity": {
+        "evWaccMinus75Bps": 194174492542.8548,
+        "evWaccPlus75Bps": 138536862311.49323,
+        "evTermGMinus50Bps": 152323606815.20392,
+        "evTermGPlus50Bps": 173184861661.92908
+      },
+      "disclaimer": "Gap attribution is strictly diagnostic and descriptive \u2014 NOT a stock rating, target price, or claim of mispricing."
+    },
+    "VRTX": {
+      "ticker": "VRTX",
+      "marketCloseRefUsd": 513.8499755859375,
+      "modelBasePerShareUsd": 260.75,
+      "rawGapPctVsModel": 97.1,
+      "currentModelAssumptions": {
+        "forecastMode": "PRODUCT_LEVEL_SCENARIO",
+        "avg5yRevGrowthPct": 0.53,
+        "yearByYearGrowthPct": [
+          0.63,
+          0.56,
+          0.51,
+          0.48,
+          0.45
+        ],
+        "ebitMarginPct": 34.77,
+        "waccPct": 6.6,
+        "terminalGrowthPct": 2.0,
+        "terminalRoicPct": 15.0
+      },
+      "marketImpliedAssumptions": {
+        "targetMarketPriceUsd": 513.8499755859375,
+        "impliedRevenueGrowthPct": 16.934280395507812,
+        "impliedOperatingMarginPct": null,
+        "impliedTerminalGrowthPct": 4.994318630981446,
+        "impliedYear5FcfUsd": 6952116160.288753,
+        "modelBasePerShareUsd": 260.7527652013749,
+        "impliedGrowthConverged": true,
+        "impliedMarginConverged": false,
+        "impliedTerminalGConverged": true,
+        "impliedCommercialPerformanceNote": "Diagnostic only (never fed back into model): market reference $513.85 aligns with 5Y rev growth 16.9%/yr, or terminal g 4.99% holding other assumptions fixed.",
+        "diagnosticOnly": true
+      },
+      "keyDrivers": [
+        "2Y trailing peer-group WACC (6.60%) vs R6 (8.66%): low defensive pharma R\u00b2 compresses CAPM discount rates.",
+        "Company-specific PRODUCT_LEVEL_SCENARIO (0.53% avg 5Y g) replaces R6 uniform template.",
+        "ROIC Value-Driver TV explicitly deducts g/ROIC reinvestment (13.3% of NOPAT)."
+      ],
+      "missingAssets": [
+        "Unverified clinical pipeline upside beyond historical R&D run-rate productivity.",
+        "Non-disaggregated product launches or future M&A/BD transactions."
+      ],
+      "structuralUncertainty": [
+        "Unknown protection period revenue: 0.0% of total revenue.",
+        "Product-level revenue coverage: 92.91%.",
+        "Low 2Y daily OLS R\u00b2 (0.0556) in defensive pharma decoupling from SPY."
+      ],
+      "modelSensitivity": {
+        "evWaccMinus75Bps": 77199604091.14577,
+        "evWaccPlus75Bps": 55898410727.35876,
+        "evTermGMinus50Bps": 61358341063.549065,
+        "evTermGPlus50Bps": 69095036950.87321
+      },
+      "disclaimer": "Gap attribution is strictly diagnostic and descriptive \u2014 NOT a stock rating, target price, or claim of mispricing."
+    },
+    "TEVA": {
+      "ticker": "TEVA",
+      "marketCloseRefUsd": 39.40999984741211,
+      "modelBasePerShareUsd": 14.71,
+      "rawGapPctVsModel": 167.8,
+      "currentModelAssumptions": {
+        "forecastMode": "HISTORICAL_TREND_SCENARIO",
+        "avg5yRevGrowthPct": 3.47,
+        "yearByYearGrowthPct": [
+          4.96,
+          4.22,
+          3.47,
+          2.73,
+          1.98
+        ],
+        "ebitMarginPct": 12.5,
+        "waccPct": 7.18,
+        "terminalGrowthPct": 1.5,
+        "terminalRoicPct": 11.0
+      },
+      "marketImpliedAssumptions": {
+        "targetMarketPriceUsd": 39.40999984741211,
+        "impliedRevenueGrowthPct": 20.833740234374996,
+        "impliedOperatingMarginPct": null,
+        "impliedTerminalGrowthPct": 5.784485412597657,
+        "impliedYear5FcfUsd": 3999124693.5698714,
+        "modelBasePerShareUsd": 14.714110752834086,
+        "impliedGrowthConverged": true,
+        "impliedMarginConverged": false,
+        "impliedTerminalGConverged": true,
+        "impliedCommercialPerformanceNote": "Diagnostic only (never fed back into model): market reference $39.41 aligns with 5Y rev growth 20.8%/yr, or terminal g 5.78% holding other assumptions fixed.",
+        "diagnosticOnly": true
+      },
+      "keyDrivers": [
+        "2Y trailing peer-group WACC (7.18%) vs R6 (8.27%): low defensive pharma R\u00b2 compresses CAPM discount rates.",
+        "Company-specific HISTORICAL_TREND_SCENARIO (3.47% avg 5Y g) replaces R6 uniform template.",
+        "ROIC Value-Driver TV explicitly deducts g/ROIC reinvestment (13.6% of NOPAT)."
+      ],
+      "missingAssets": [
+        "Unverified clinical pipeline upside beyond historical R&D run-rate productivity.",
+        "Non-disaggregated product launches or future M&A/BD transactions."
+      ],
+      "structuralUncertainty": [
+        "Unknown protection period revenue: 0.0% of total revenue.",
+        "Product-level revenue coverage: 0.0%.",
+        "Low 2Y daily OLS R\u00b2 (0.001) in defensive pharma decoupling from SPY."
+      ],
+      "modelSensitivity": {
+        "evWaccMinus75Bps": 34416693854.682236,
+        "evWaccPlus75Bps": 26600351123.576244,
+        "evTermGMinus50Bps": 29175396706.80279,
+        "evTermGPlus50Bps": 30961593512.35143
+      },
+      "disclaimer": "Gap attribution is strictly diagnostic and descriptive \u2014 NOT a stock rating, target price, or claim of mispricing."
+    },
+    "IOVA": {
+      "ticker": "IOVA",
+      "marketCloseRefUsd": 6.070000171661377,
+      "modelBasePerShareUsd": 2.56,
+      "rawGapPctVsModel": 137.5,
+      "currentModelAssumptions": {
+        "forecastMode": "PRODUCT_LEVEL_SCENARIO",
+        "avg5yRevGrowthPct": 19.26,
+        "yearByYearGrowthPct": [
+          27.14,
+          23.09,
+          18.89,
+          15.15,
+          12.03
+        ],
+        "ebitMarginPct": 15.0,
+        "waccPct": 9.83,
+        "terminalGrowthPct": 2.5,
+        "terminalRoicPct": 12.0
+      },
+      "marketImpliedAssumptions": {
+        "targetMarketPriceUsd": 6.070000171661377,
+        "impliedRevenueGrowthPct": 51.29882812499999,
+        "impliedOperatingMarginPct": null,
+        "impliedTerminalGrowthPct": 9.128611328125,
+        "impliedYear5FcfUsd": 76240818.61484618,
+        "modelBasePerShareUsd": 2.5556672720899036,
+        "impliedGrowthConverged": true,
+        "impliedMarginConverged": false,
+        "impliedTerminalGConverged": true,
+        "impliedCommercialPerformanceNote": "Diagnostic only (never fed back into model): market reference $6.07 aligns with 5Y rev growth 51.3%/yr, or terminal g 9.13% holding other assumptions fixed.",
+        "diagnosticOnly": true
+      },
+      "keyDrivers": [
+        "2Y trailing peer-group WACC (9.83%) vs R6 (12.42%): low defensive pharma R\u00b2 compresses CAPM discount rates.",
+        "Company-specific PRODUCT_LEVEL_SCENARIO (19.26% avg 5Y g) replaces R6 uniform template.",
+        "ROIC Value-Driver TV explicitly deducts g/ROIC reinvestment (20.8% of NOPAT)."
+      ],
+      "missingAssets": [
+        "Unverified clinical pipeline upside beyond historical R&D run-rate productivity.",
+        "Non-disaggregated product launches or future M&A/BD transactions.",
+        "Early commercial launch (AMTAGVI); steady-state target margins remain MODEL_ASSUMPTION."
+      ],
+      "structuralUncertainty": [
+        "Unknown protection period revenue: 16.5% of total revenue.",
+        "Product-level revenue coverage: 100.0%.",
+        "Low 2Y daily OLS R\u00b2 (0.0562) in defensive pharma decoupling from SPY."
+      ],
+      "modelSensitivity": {
+        "evWaccMinus75Bps": 858719078.0536873,
+        "evWaccPlus75Bps": 672906347.8892053,
+        "evTermGMinus50Bps": 743269872.3114146,
+        "evTermGPlus50Bps": 770297610.9457061
+      },
+      "disclaimer": "Gap attribution is strictly diagnostic and descriptive \u2014 NOT a stock rating, target price, or claim of mispricing."
+    },
+    "NBIX": {
+      "ticker": "NBIX",
+      "marketCloseRefUsd": 160.47999572753906,
+      "modelBasePerShareUsd": null,
+      "rawGapPctVsModel": null,
+      "currentModelAssumptions": {
+        "forecastMode": "PRODUCT_LEVEL_SCENARIO",
+        "avg5yRevGrowthPct": 5.45,
+        "yearByYearGrowthPct": [
+          7.17,
+          6.27,
+          5.4,
+          4.58,
+          3.83
+        ],
+        "ebitMarginPct": 21.64,
+        "waccPct": 9.46,
+        "terminalGrowthPct": 2.5,
+        "terminalRoicPct": 16.0
+      },
+      "marketImpliedAssumptions": {
+        "targetMarketPriceUsd": 160.47999572753906,
+        "impliedRevenueGrowthPct": null,
+        "impliedOperatingMarginPct": null,
+        "impliedTerminalGrowthPct": null,
+        "impliedYear5FcfUsd": null,
+        "modelBasePerShareUsd": null,
+        "impliedGrowthConverged": false,
+        "impliedMarginConverged": false,
+        "impliedTerminalGConverged": false,
+        "impliedCommercialPerformanceNote": "Insufficient verified inputs for Reverse DCF.",
+        "diagnosticOnly": true
+      },
+      "keyDrivers": [
+        "2Y trailing peer-group WACC (9.46%) vs R6 (9.07%): low defensive pharma R\u00b2 compresses CAPM discount rates.",
+        "Company-specific PRODUCT_LEVEL_SCENARIO (5.45% avg 5Y g) replaces R6 uniform template.",
+        "ROIC Value-Driver TV explicitly deducts g/ROIC reinvestment (15.6% of NOPAT)."
+      ],
+      "missingAssets": [
+        "Unverified clinical pipeline upside beyond historical R&D run-rate productivity.",
+        "Non-disaggregated product launches or future M&A/BD transactions.",
+        "NBIX $61.2M other current liabilities remain unitemized (debt=UNKNOWN); equity value & $/sh suppressed."
+      ],
+      "structuralUncertainty": [
+        "Unknown protection period revenue: 0.0% of total revenue.",
+        "Product-level revenue coverage: 98.41%.",
+        "Low 2Y daily OLS R\u00b2 (0.1424) in defensive pharma decoupling from SPY."
+      ],
+      "modelSensitivity": {
+        "evWaccMinus75Bps": 8022123955.193181,
+        "evWaccPlus75Bps": 6487860892.787939,
+        "evTermGMinus50Bps": 6985400599.73546,
+        "evTermGPlus50Bps": 7387087287.036755
+      },
+      "disclaimer": "Gap attribution is strictly diagnostic and descriptive \u2014 NOT a stock rating, target price, or claim of mispricing."
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2027-01-01T22:42:51Z",
+  "dbQuickCheck": "7/7 ok",
+  "typescriptCheck": "0 errors (npx tsc --noEmit)",
+  "tsTests": {
+    "passed": 168,
+    "failed": 0,
+    "skipped": 0
+  },
+  "pythonTests": {
+    "passed": 97,
+    "failed": 0,
+    "skipped": 0,
+    "includes": [
+      "tests/test_r8_production_artifacts.py",
+      "tests/test_lab.py",
+      "tests/test_archive.py"
+    ]
+  },
+  "ledgerParity": "5/5 PASS",
+  "ownershipParity": {
+    "checked": 2184,
+    "discrepancies": 0
+  },
+  "goldenDataset": {
+    "totalCells": 300,
+    "pass": 219,
+    "fail": 0,
+    "insufficientEvidence": 81,
+    "coveragePct": 73.0,
+    "verifiedAccuracyPct": 100.0
+  },
+  "excelValidation": {
+    "productionModels": {
+      "files": 9,
+      "formulas": 1395,
+      "allPassed": true
+    },
+    "r6Models": {
+      "files": 10,
+      "formulas": 1377,
+      "allPassed": true
+    },
+    "r7Models": {
+      "files": 10,
+      "formulas": 1395,
+      "allPassed": true
+    }
+  },
+  "productionBuild": {
+    "passed": true,
+    "buildSecondsBefore": 6.48,
+    "buildSecondsAfter": 9.59
+  },
+  "gitDiffCheck": "0 errors",
+  "runtimeReportsReferences": 0
+}

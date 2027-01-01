@@ -28,8 +28,12 @@ import { CompanyMark } from "./CompanyMark";
 import Icon from "./Icon";
 import { useLiveQuote } from "./IexQuote";
 import { PriceChart, move, percent, price } from "./PriceChart";
+import dynamic from "next/dynamic";
 import { ProductModal } from "./ProductModal";
-import { ProductRevenuePanel } from "./ProductRevenuePanel";
+const ProductRevenuePanel = dynamic(
+  () => import("./ProductRevenuePanel").then((m) => m.ProductRevenuePanel),
+  { ssr: false, loading: () => <p className="muted" role="status">Loading product revenue intelligence…</p> },
+);
 import { SpotIllustration } from "./SpotIllustration";
 import { StudyModal } from "./StudyModal";
 import { TrialHistoryPanel } from "./TrialHistoryPanel";

@@ -1,0 +1,525 @@
+{
+  "generatedAt": "2027-01-01T22:34:54Z",
+  "phase": "before",
+  "totals": {
+    "files": 265,
+    "totalLines": 82612,
+    "codeLines": 76163,
+    "logicalLines": 70509,
+    "commentLines": 1427,
+    "blankLines": 5022,
+    "productionTotalLines": 58483,
+    "productionCodeLines": 54830,
+    "totalCyclomaticComplexity": 12208,
+    "totalCognitiveComplexity": 19232
+  },
+  "byCategory": {
+    "production_py": {
+      "files": 36,
+      "totalLines": 12458,
+      "codeLines": 11285,
+      "logicalLines": 10647,
+      "commentLines": 177,
+      "blankLines": 996
+    },
+    "config_and_migrations": {
+      "files": 15,
+      "totalLines": 1058,
+      "codeLines": 989,
+      "logicalLines": 364,
+      "commentLines": 18,
+      "blankLines": 51
+    },
+    "production_ts_tsx": {
+      "files": 120,
+      "totalLines": 46025,
+      "codeLines": 43545,
+      "logicalLines": 40286,
+      "commentLines": 532,
+      "blankLines": 1948
+    },
+    "historical_audit_py": {
+      "files": 43,
+      "totalLines": 14449,
+      "codeLines": 12664,
+      "logicalLines": 11956,
+      "commentLines": 479,
+      "blankLines": 1306
+    },
+    "test_code": {
+      "files": 51,
+      "totalLines": 8622,
+      "codeLines": 7680,
+      "logicalLines": 7256,
+      "commentLines": 221,
+      "blankLines": 721
+    }
+  },
+  "duplicationSummary": {
+    "duplicateLines": 1770,
+    "duplicationPct": 3.6,
+    "byCategory": {
+      "production_py": {
+        "dupLines": 240,
+        "normLines": 9007,
+        "duplicationPct": 2.66
+      },
+      "production_ts_tsx": {
+        "dupLines": 900,
+        "normLines": 29583,
+        "duplicationPct": 3.04
+      },
+      "historical_audit_py": {
+        "dupLines": 630,
+        "normLines": 10632,
+        "duplicationPct": 5.93
+      }
+    }
+  },
+  "circularDependencyCounts": {
+    "ts": 1,
+    "py": 0
+  },
+  "runtimeReportsReferencesCount": 3,
+  "runtimeReportsReferences": [
+    {
+      "file": "pages/api/v1/companies/[id]/product-revenues.ts",
+      "line": 44,
+      "text": "if (!cachedForecasts) cachedForecasts = readJsonMap(\"reports/strategic-upgrade-round7/PRODUCT_LEVEL_FORECASTS.json\", \"forecasts\");"
+    },
+    {
+      "file": "pages/api/v1/companies/[id]/product-revenues.ts",
+      "line": 45,
+      "text": "if (!cachedCliffs) cachedCliffs = readJsonMap(\"reports/strategic-upgrade-round7/PATENT_CLIFF_COVERAGE.json\", \"byCompany\");"
+    },
+    {
+      "file": "pages/api/v1/companies/[id]/product-revenues.ts",
+      "line": 47,
+      "text": "const fp = path.join(process.cwd(), \"reports/strategic-upgrade-round7/VALUATION_GAP_ATTRIBUTION.json\");"
+    }
+  ],
+  "unusedExportCandidatesCount": 168,
+  "unusedDependencyCandidates": [
+    {
+      "dependency": "react-dom",
+      "status": "CANDIDATE_VERIFY_RUNTIME_OR_CONFIG_USAGE"
+    }
+  ],
+  "largestFiles": [
+    {
+      "file": "app/globals.css",
+      "category": "production_ts_tsx",
+      "totalLines": 5002,
+      "codeLines": 4658,
+      "cyclomatic": 0,
+      "cognitive": 0
+    },
+    {
+      "file": "lib/valuation.ts",
+      "category": "production_ts_tsx",
+      "totalLines": 2148,
+      "codeLines": 2006,
+      "cyclomatic": 273,
+      "cognitive": 548
+    },
+    {
+      "file": "components/StockDesk.tsx",
+      "category": "production_ts_tsx",
+      "totalLines": 2071,
+      "codeLines": 2021,
+      "cyclomatic": 214,
+      "cognitive": 297
+    },
+    {
+      "file": "components/PriceChart.tsx",
+      "category": "production_ts_tsx",
+      "totalLines": 1986,
+      "codeLines": 1873,
+      "cyclomatic": 300,
+      "cognitive": 522
+    },
+    {
+      "file": "lib/disease-intel.ts",
+      "category": "production_ts_tsx",
+      "totalLines": 1578,
+      "codeLines": 1520,
+      "cyclomatic": 132,
+      "cognitive": 270
+    },
+    {
+      "file": "components/ValuationBrief.tsx",
+      "category": "production_ts_tsx",
+      "totalLines": 1515,
+      "codeLines": 1471,
+      "cyclomatic": 156,
+      "cognitive": 159
+    },
+    {
+      "file": "scripts/enrich-sec-companyfacts.py",
+      "category": "production_py",
+      "totalLines": 1425,
+      "codeLines": 1276,
+      "cyclomatic": 371,
+      "cognitive": 491
+    },
+    {
+      "file": "lib/institutional-valuation.ts",
+      "category": "production_ts_tsx",
+      "totalLines": 1408,
+      "codeLines": 1261,
+      "cyclomatic": 283,
+      "cognitive": 447
+    },
+    {
+      "file": "lib/biotech-finance.ts",
+      "category": "production_ts_tsx",
+      "totalLines": 1300,
+      "codeLines": 1167,
+      "cyclomatic": 196,
+      "cognitive": 277
+    },
+    {
+      "file": "scripts/precompute-mcts.py",
+      "category": "production_py",
+      "totalLines": 1219,
+      "codeLines": 1125,
+      "cyclomatic": 314,
+      "cognitive": 431
+    },
+    {
+      "file": "components/ValuationModel.tsx",
+      "category": "production_ts_tsx",
+      "totalLines": 1190,
+      "codeLines": 1162,
+      "cyclomatic": 108,
+      "cognitive": 137
+    },
+    {
+      "file": "scripts/r7_extract_product_revenues.py",
+      "category": "historical_audit_py",
+      "totalLines": 1150,
+      "codeLines": 1026,
+      "cyclomatic": 412,
+      "cognitive": 801
+    },
+    {
+      "file": "components/Issuer.tsx",
+      "category": "production_ts_tsx",
+      "totalLines": 1134,
+      "codeLines": 1111,
+      "cyclomatic": 135,
+      "cognitive": 199
+    },
+    {
+      "file": "components/DiseaseIntelligence.tsx",
+      "category": "production_ts_tsx",
+      "totalLines": 1128,
+      "codeLines": 1085,
+      "cyclomatic": 74,
+      "cognitive": 110
+    },
+    {
+      "file": "components/Company.tsx",
+      "category": "production_ts_tsx",
+      "totalLines": 1079,
+      "codeLines": 1073,
+      "cyclomatic": 44,
+      "cognitive": 54
+    },
+    {
+      "file": "lib/event-study.ts",
+      "category": "production_ts_tsx",
+      "totalLines": 1041,
+      "codeLines": 951,
+      "cyclomatic": 166,
+      "cognitive": 303
+    },
+    {
+      "file": "scripts/refresh-trials.py",
+      "category": "production_py",
+      "totalLines": 1037,
+      "codeLines": 936,
+      "cyclomatic": 220,
+      "cognitive": 305
+    },
+    {
+      "file": "scripts/refresh-public.py",
+      "category": "production_py",
+      "totalLines": 985,
+      "codeLines": 920,
+      "cyclomatic": 241,
+      "cognitive": 443
+    },
+    {
+      "file": "lib/pit-db.ts",
+      "category": "production_ts_tsx",
+      "totalLines": 962,
+      "codeLines": 920,
+      "cyclomatic": 175,
+      "cognitive": 222
+    },
+    {
+      "file": "lib/regional-economics.ts",
+      "category": "production_ts_tsx",
+      "totalLines": 919,
+      "codeLines": 820,
+      "cyclomatic": 141,
+      "cognitive": 303
+    }
+  ],
+  "largestFunctions": [
+    {
+      "file": "components/PriceChart.tsx",
+      "name": "InteractiveChart",
+      "lines": 1689,
+      "startLine": 297,
+      "cyclomatic": null,
+      "cognitive": null
+    },
+    {
+      "file": "components/ValuationBrief.tsx",
+      "name": "ValuationBrief",
+      "lines": 1440,
+      "startLine": 76,
+      "cyclomatic": null,
+      "cognitive": null
+    },
+    {
+      "file": "components/StockDesk.tsx",
+      "name": "UnifiedOverview",
+      "lines": 1038,
+      "startLine": 496,
+      "cyclomatic": null,
+      "cognitive": null
+    },
+    {
+      "file": "components/ValuationModel.tsx",
+      "name": "ValuationResults",
+      "lines": 948,
+      "startLine": 136,
+      "cyclomatic": null,
+      "cognitive": null
+    },
+    {
+      "file": "components/PublicRecords.tsx",
+      "name": "PublicRecords",
+      "lines": 797,
+      "startLine": 50,
+      "cyclomatic": null,
+      "cognitive": null
+    },
+    {
+      "file": "scripts/r6_build_9_models.py",
+      "name": "main",
+      "lines": 794,
+      "startLine": 65,
+      "cyclomatic": 175,
+      "cognitive": 290
+    },
+    {
+      "file": "components/InstitutionalValuationWorkbench.tsx",
+      "name": "InstitutionalValuationWorkbench",
+      "lines": 706,
+      "startLine": 151,
+      "cyclomatic": null,
+      "cognitive": null
+    },
+    {
+      "file": "components/DiseaseIntelligence.tsx",
+      "name": "DiseaseDetailView",
+      "lines": 672,
+      "startLine": 457,
+      "cyclomatic": null,
+      "cognitive": null
+    },
+    {
+      "file": "scripts/r7_build_9_models.py",
+      "name": "main",
+      "lines": 641,
+      "startLine": 60,
+      "cyclomatic": 136,
+      "cognitive": 221
+    },
+    {
+      "file": "scripts/precompute-mcts.py",
+      "name": "solve_company_scenario",
+      "lines": 565,
+      "startLine": 446,
+      "cyclomatic": 68,
+      "cognitive": 106
+    },
+    {
+      "file": "scripts/build_pit_snapshot.py",
+      "name": "build_snapshot",
+      "lines": 542,
+      "startLine": 337,
+      "cyclomatic": 117,
+      "cognitive": 274
+    },
+    {
+      "file": "components/StockDesk.tsx",
+      "name": "StockDesk",
+      "lines": 537,
+      "startLine": 1535,
+      "cyclomatic": null,
+      "cognitive": null
+    },
+    {
+      "file": "components/HomeView.tsx",
+      "name": "HomeView",
+      "lines": 483,
+      "startLine": 89,
+      "cyclomatic": null,
+      "cognitive": null
+    },
+    {
+      "file": "components/ClerkShell.tsx",
+      "name": "SettingsHub",
+      "lines": 432,
+      "startLine": 405,
+      "cyclomatic": null,
+      "cognitive": null
+    },
+    {
+      "file": "scripts/r7_extract_product_revenues.py",
+      "name": "main",
+      "lines": 425,
+      "startLine": 722,
+      "cyclomatic": 109,
+      "cognitive": 252
+    },
+    {
+      "file": "components/Issuer.tsx",
+      "name": "Issuer",
+      "lines": 423,
+      "startLine": 711,
+      "cyclomatic": null,
+      "cognitive": null
+    },
+    {
+      "file": "components/RegionalEconomicsPanel.tsx",
+      "name": "RegionalEconomicsPanel",
+      "lines": 394,
+      "startLine": 158,
+      "cyclomatic": null,
+      "cognitive": null
+    },
+    {
+      "file": "components/Company.tsx",
+      "name": "CompanyDetail",
+      "lines": 391,
+      "startLine": 689,
+      "cyclomatic": null,
+      "cognitive": null
+    },
+    {
+      "file": "scripts/refresh-public.py",
+      "name": "load",
+      "lines": 391,
+      "startLine": 462,
+      "cyclomatic": 104,
+      "cognitive": 257
+    },
+    {
+      "file": "scripts/enrich-sec-companyfacts.py",
+      "name": "extract_debt_same_period",
+      "lines": 383,
+      "startLine": 245,
+      "cyclomatic": 99,
+      "cognitive": 155
+    }
+  ],
+  "bundle": {
+    "available": true,
+    "totalJsChunks": 31,
+    "totalJsBytes": 2022444,
+    "totalJsKb": 1975.0,
+    "totalCssChunks": 0,
+    "totalCssBytes": 0,
+    "totalCssKb": 0.0,
+    "largestJsChunks": [
+      {
+        "file": "static/chunks/app/workspace/page-39e1204e74535e6a.js",
+        "bytes": 536489
+      },
+      {
+        "file": "static/chunks/594-8a70db2094f76abe.js",
+        "bytes": 241760
+      },
+      {
+        "file": "static/chunks/161-e489ce15c7c93839.js",
+        "bytes": 219894
+      },
+      {
+        "file": "static/chunks/framework-d4bd3a928097c8e1.js",
+        "bytes": 218916
+      },
+      {
+        "file": "static/chunks/7d64e448-a653ce4f7ec33bd0.js",
+        "bytes": 203721
+      },
+      {
+        "file": "static/chunks/502-4db4e6dabeabc652.js",
+        "bytes": 188149
+      },
+      {
+        "file": "static/chunks/main-c4631918f11f5263.js",
+        "bytes": 146998
+      },
+      {
+        "file": "static/chunks/polyfills-42372ed130431b0a.js",
+        "bytes": 112594
+      },
+      {
+        "file": "static/chunks/5921cec4-fb717e6685371c8a.js",
+        "bytes": 67556
+      },
+      {
+        "file": "static/chunks/304-95dfd8ab83174ffe.js",
+        "bytes": 33368
+      },
+      {
+        "file": "static/chunks/266-fd8e34984b7c0fdc.js",
+        "bytes": 27026
+      },
+      {
+        "file": "static/chunks/4fccc53a-54013ae2012fa34d.js",
+        "bytes": 12845
+      },
+      {
+        "file": "static/chunks/webpack-fffa79c6d49adc3a.js",
+        "bytes": 3364
+      },
+      {
+        "file": "static/chunks/app/page-d540110164f2dac1.js",
+        "bytes": 3361
+      },
+      {
+        "file": "static/chunks/app/_not-found/page-ee1395fc49735c01.js",
+        "bytes": 2667
+      },
+      {
+        "file": "static/chunks/app/layout-5353063dc2b5ec5a.js",
+        "bytes": 743
+      },
+      {
+        "file": "static/chunks/main-app-4b072d504ff696cb.js",
+        "bytes": 513
+      },
+      {
+        "file": "static/chunks/pages/_app-80c29d3ec3a744d8.js",
+        "bytes": 236
+      },
+      {
+        "file": "static/chunks/pages/_error-229153e1a60a2ef4.js",
+        "bytes": 218
+      },
+      {
+        "file": "static/chunks/app/sign-in/[[...sign-in]]/page-d7a63ed04c56f31f.js",
+        "bytes": 190
+      }
+    ],
+    "largestCssChunks": [],
+    "buildSeconds": 6.48
+  }
+}

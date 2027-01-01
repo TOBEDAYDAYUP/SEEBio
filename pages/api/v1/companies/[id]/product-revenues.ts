@@ -1,24 +1,11 @@
-import { existsSync, readFileSync } from "node:fs";
-import path from "node:path";
 import type { NextApiRequest, NextApiResponse } from "next";
-import { readCoverage } from "../../../../../lib/coverage";
+import { getCatalogAsOf, getCompanyByTicker, getCompanyRevenue } from "../../../../../lib/company-repository";
 import { buildVersionedExportEnvelope } from "../../../../../lib/export-api";
-import { getProductRevenueIntelligence } from "../../../../../lib/pit-db";
+import { loadJsonArtifact, loadProductionManifest } from "../../../../../lib/production-artifacts";
 
-let cachedForecasts: Record<string, unknown> | null = null;
-let cachedCliffs: Record<string, unknown> | null = null;
-let cachedGaps: Record<string, unknown> | null = null;
-
-function readJsonMap(relPath: string, key: string): Record<string, unknown> {
-  const fp = path.join(process.cwd(), relPath);
-  if (!existsSync(fp)) return {};
-  try {
-    const raw = JSON.parse(readFileSync(fp, "utf-8"));
-    return raw?.[key] ?? {};
-  } catch {
-    return {};
-  }
-}
+type ForecastSnapshot = { forecasts: Record<string, unknown> };
+type CliffSnapshot = { byCompany: Record<string, unknown> };
+type GapSnapshot = { byTicker: Record<string, unknown> };
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== "GET") {
@@ -30,44 +17,37 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(400).json({ error: "Invalid company identifier." });
   }
   const key = idRaw.toUpperCase();
-  const coverage = await readCoverage();
-  const company = coverage.companies.find(
-    (c) => c.ticker.toUpperCase() === key || c.id.toUpperCase() === key,
-  );
+  const company = getCompanyByTicker(key);
   if (!company) {
     return res.status(404).json({ error: `Company '${key}' not found.` });
   }
 
   const tk = company.ticker.toUpperCase();
-  const intel = getProductRevenueIntelligence(tk);
-
-  if (!cachedForecasts) cachedForecasts = readJsonMap("reports/strategic-upgrade-round7/PRODUCT_LEVEL_FORECASTS.json", "forecasts");
-  if (!cachedCliffs) cachedCliffs = readJsonMap("reports/strategic-upgrade-round7/PATENT_CLIFF_COVERAGE.json", "byCompany");
-  if (!cachedGaps) {
-    const fp = path.join(process.cwd(), "reports/strategic-upgrade-round7/VALUATION_GAP_ATTRIBUTION.json");
-    if (existsSync(fp)) {
-      try {
-        const arr = JSON.parse(readFileSync(fp, "utf-8"))?.cases ?? [];
-        cachedGaps = Object.fromEntries(arr.map((x: { ticker: string }) => [x.ticker.toUpperCase(), x]));
-      } catch {
-        cachedGaps = {};
-      }
-    } else {
-      cachedGaps = {};
-    }
-  }
+  const asOf = getCatalogAsOf();
+  const intel = getCompanyRevenue(tk);
+  const manifest = loadProductionManifest();
+  const fcArt = loadJsonArtifact<ForecastSnapshot>("productForecasts");
+  const cliffArt = loadJsonArtifact<CliffSnapshot>("patentCliffs");
+  const gapArt = loadJsonArtifact<GapSnapshot>("valuationGaps");
 
   res.setHeader("Cache-Control", "public, max-age=180");
   res.setHeader("X-API-Version", "1.0");
+  if (manifest.dataVersion) res.setHeader("X-Data-Version", manifest.dataVersion);
   return res.status(200).json(
     buildVersionedExportEnvelope(
       "product_revenue_intelligence",
-      coverage.asOf,
+      asOf,
       [
         {
           ticker: tk,
           name: company.name,
           available: intel.available,
+          dataVersion: manifest.dataVersion ?? "UNAVAILABLE",
+          artifactStatus: {
+            forecasts: fcArt.status,
+            cliffs: cliffArt.status,
+            gaps: gapArt.status,
+          },
           commercialProducts: intel.commercialProducts,
           observations: intel.observations,
           regions: intel.regions,
@@ -76,12 +56,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           reconciliations: intel.reconciliations,
           lifecycleRecords: intel.lifecycleRecords,
           regulatoryMappings: intel.regulatoryMappings,
-          patentCliff: cachedCliffs[tk] ?? null,
-          revenueForecast: cachedForecasts[tk] ?? null,
-          gapAttribution: cachedGaps[tk] ?? null,
+          patentCliff: cliffArt.status === "READY" ? (cliffArt.data?.byCompany?.[tk] ?? null) : null,
+          revenueForecast: fcArt.status === "READY" ? (fcArt.data?.forecasts?.[tk] ?? null) : null,
+          gapAttribution: gapArt.status === "READY" ? (gapArt.data?.byTicker?.[tk] ?? null) : null,
         },
       ],
-      { id: tk, asOf: coverage.asOf },
+      { id: tk, asOf },
     ),
   );
 }

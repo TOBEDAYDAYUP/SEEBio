@@ -1,0 +1,86 @@
+{
+  "generatedAt": "2027-01-01T22:42:51Z",
+  "unitTestsPassed": true,
+  "cases": [
+    {
+      "case": "UNKNOWN_DEBT",
+      "B5": "UNKNOWN",
+      "B6_NetCash": "SUPPRESSED",
+      "B9_NetCashPerShare": "SUPPRESSED",
+      "coercedToZero": false
+    },
+    {
+      "case": "STALE_DEBT_HISTORICAL_REF",
+      "B5": "STALE",
+      "D5_HistoricalRefPreserved": true,
+      "B6_NetCash": "SUPPRESSED",
+      "B9_NetCashPerShare": "SUPPRESSED",
+      "coercedToZero": false
+    },
+    {
+      "case": "PARTIAL_DEBT",
+      "B5": "PARTIAL",
+      "B6_NetCash": "SUPPRESSED",
+      "B9_NetCashPerShare": "SUPPRESSED",
+      "coercedToZero": false
+    },
+    {
+      "case": "CONFLICTED_DEBT",
+      "B5": "CONFLICTED",
+      "B6_NetCash": "SUPPRESSED",
+      "B9_NetCashPerShare": "SUPPRESSED",
+      "coercedToZero": false
+    },
+    {
+      "case": "VERIFIED_ZERO_DEBT",
+      "B5": 0,
+      "C5": "VERIFIED_ZERO",
+      "B6_NetCash": 60000000,
+      "B7_ActualCommon": 10000000,
+      "B8_DilutedEpsRef": 12000000,
+      "B9_NetCashPerShare": 6.0
+    },
+    {
+      "case": "UNKNOWN_SHARES",
+      "B6_NetCash": 40000000,
+      "B7_Shares": "MISSING",
+      "B9_NetCashPerShare": "SUPPRESSED",
+      "coercedToZero": false
+    },
+    {
+      "case": "UNCERTAIN_CASH_COCP_STYLE",
+      "B3_Cash": "UNKNOWN",
+      "B6_NetCash": "SUPPRESSED",
+      "B9_NetCashPerShare": "SUPPRESSED",
+      "coercedToZero": false
+    }
+  ],
+  "liveHttpVerified": {
+    "HCM": {
+      "status": 200,
+      "bytes": 6413,
+      "B3": "STALE",
+      "B5": "STALE",
+      "B6": "SUPPRESSED",
+      "B7_actualCommon": 872327620,
+      "B8_dilutedWeightedAvg": 872891120,
+      "B9": "SUPPRESSED"
+    },
+    "COCP": {
+      "status": 200,
+      "bytes": 6259,
+      "B3": "UNKNOWN",
+      "B5": 0,
+      "B6": "SUPPRESSED",
+      "B7_actualCommon": 19264893,
+      "B8_dilutedWeightedAvg": 15011000,
+      "B9": "SUPPRESSED"
+    },
+    "BMY": {
+      "status": 200,
+      "bytes": 23475,
+      "filename": "BMY_SEEBIO_Model_r7-roic-peer-wacc-v1.xlsx",
+      "type": "16_TAB_AUDITED_DCF"
+    }
+  }
+}
