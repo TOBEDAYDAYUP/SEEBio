@@ -2,6 +2,7 @@
 
 **Branch:** `feat/strategic-upgrade-round5` (from `feat/strategic-upgrade-round4` @ `12dcb5f89206bb3c02ce9c673c6725d6b06f2297`)
 **Urgent Hotfix Draft PR A:** [`#8`](https://github.com/TOBEDAYDAYUP/SEEBio/pull/8) (`fix/research-refresh-reliability` @ `d4ee226`) — Live Branch CI [`53053199802`](https://github.com/TOBEDAYDAYUP/SEEBio/actions/runs/53053199802) **`SUCCESS` (`9/9` steps)**
+**Strategic Upgrade Draft PR B:** [`#9`](https://github.com/TOBEDAYDAYUP/SEEBio/pull/9) (`feat/strategic-upgrade-round5` @ `ada6256`) — Live Branch CI [`53054993400`](https://github.com/TOBEDAYDAYUP/SEEBio/actions/runs/53054993400) **`SUCCESS` (`9/9` steps, `76` CI pytest + `133/133` TS + `next build`, Vercel Preview Ready)**
 **Verification Flags:** `LOCAL_REFRESH_VERIFIED=true` · **`BRANCH_CI_VERIFIED=true`** · `MAIN_CI_VERIFIED=false` · `PRODUCTION_PERSISTENCE_VERIFIED=false`
 
 ---

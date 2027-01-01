@@ -6,11 +6,21 @@
     "url": "https://github.com/TOBEDAYDAYUP/SEEBio/pull/8",
     "state": "DRAFT",
     "commit": "d4ee226",
+    "fullCommit": "d4ee226fe9b6c66f8dee99ac2a723e434eb062a0",
     "ciConclusion": "success",
-    "ciRunUrl": "https://github.com/TOBEDAYDAYUP/SEEBio/actions/runs/53053199802"
+    "ciRunUrl": "https://github.com/TOBEDAYDAYUP/SEEBio/actions/runs/53053199802",
+    "vercelPreviewUrl": "https://seebio-git-fix-research-refresh-reliability-sptl.vercel.app",
+    "reviewsCount": 0
   },
   "draftPrB": {
+    "number": 9,
     "branch": "feat/strategic-upgrade-round5",
-    "state": "PENDING_CREATE"
+    "url": "https://github.com/TOBEDAYDAYUP/SEEBio/pull/9",
+    "state": "DRAFT",
+    "verifiedCodeCommit": "ada6256208812592ac63cc7c0870b5f43b39682a",
+    "ciConclusion": "success",
+    "ciRunUrl": "https://github.com/TOBEDAYDAYUP/SEEBio/actions/runs/53054993400",
+    "vercelPreviewUrl": "https://seebio-git-feat-strategic-upgrade-round5-sptl.vercel.app",
+    "reviewsCount": 0
   }
 }

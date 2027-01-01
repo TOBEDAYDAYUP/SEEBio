@@ -1,7 +1,7 @@
 # Round 5 → Round 6 Next Session Handoff
 
 - **Draft PR A (Urgent CI Hotfix)**: `https://github.com/TOBEDAYDAYUP/SEEBio/pull/8` (`fix/research-refresh-reliability` @ `d4ee226`, CI run `53053199802` GREEN)
-- **Draft PR B (Strategic Round 5)**: `feat/strategic-upgrade-round5` (see `PR_STATUS.json` & `CI_VALIDATION.json`)
+- **Draft PR B (Strategic Round 5)**: `https://github.com/TOBEDAYDAYUP/SEEBio/pull/9` (`feat/strategic-upgrade-round5` @ `ada6256`, CI run `53054993400` GREEN, Vercel Preview `https://seebio-git-feat-strategic-upgrade-round5-sptl.vercel.app`)
 - **Next Priorities**:
   1. Review & merge Draft PR #8 to recover live `main` CI persistence (`MAIN_CI_VERIFIED`).
   2. Resolve remaining `17` `UNCERTAIN_CASH_BASIS` P0 issuers (`R5-OPEN-002`).

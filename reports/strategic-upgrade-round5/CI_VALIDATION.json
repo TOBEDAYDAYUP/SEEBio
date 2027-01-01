@@ -13,10 +13,27 @@
     "ciRunId": 53053199802,
     "ciRunUrl": "https://github.com/TOBEDAYDAYUP/SEEBio/actions/runs/53053199802",
     "conclusion": "success",
-    "stepsPassed": "9/9 (checkout, setup python/node, pytest install, db quick_check + isolated rollback/idempotency, pytest 5/5 hotfix, npm ci + typegen + tsc + next build, artifact upload)"
+    "stepsPassed": "9/9 (checkout, setup python/node, pytest install, db quick_check + isolated rollback/idempotency, pytest 5/5 hotfix, npm ci + typegen + tsc + next build, artifact upload)",
+    "vercelPreviewUrl": "https://seebio-git-fix-research-refresh-reliability-sptl.vercel.app"
   },
   "strategicRound5Pr": {
-    "status": "PENDING_PUSH_AND_CI"
+    "number": 9,
+    "url": "https://github.com/TOBEDAYDAYUP/SEEBio/pull/9",
+    "branch": "feat/strategic-upgrade-round5",
+    "verifiedCodeCommitSha": "ada6256208812592ac63cc7c0870b5f43b39682a",
+    "draft": true,
+    "ciRunId": 53054993400,
+    "ciRunUrl": "https://github.com/TOBEDAYDAYUP/SEEBio/actions/runs/53054993400",
+    "conclusion": "success",
+    "stepsPassed": "9/9 (checkout, setup python/node, pip install, 7-DB quick_check + rollback/idempotency, 76 pure-stdlib pytest + ledger & 2184/2184 ownership parity, npm ci + typegen + tsc + 133/133 TS tests + next build, artifact upload)",
+    "ciPytestNote": "Optional PyTorch/numpy lab tests (tests/test_archive.py, tests/test_lab.py) ignored on Ubuntu runner; full 89/89 pytest verified locally in .venv.",
+    "vercelPreviewUrl": "https://seebio-git-feat-strategic-upgrade-round5-sptl.vercel.app",
+    "vercelPreviewState": "SUCCESS",
+    "priorFailedRun": {
+      "ciRunId": 53054842335,
+      "reason": "ModuleNotFoundError: torch/numpy in optional lab tests",
+      "resolvedInCommit": "ada6256208812592ac63cc7c0870b5f43b39682a"
+    }
   },
   "mainBranchHistory": {
     "lastSuccessRunId": 51779935820,
