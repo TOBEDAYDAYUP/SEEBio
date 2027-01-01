@@ -298,7 +298,18 @@ export function ProductModal({
         <section className="study-section">
           <RegionalEconomicsPanel
             ticker={company.ticker}
-            drugFilter={drug.ingredient || drug.name}
+            drugQuery={{
+              companyId: company.ticker,
+              drugId: drug.application || undefined,
+              drugName: drug.name,
+              activeIngredient: drug.ingredient || undefined,
+              aliases: [
+                drug.name,
+                ...(drug.ingredient ? drug.ingredient.split(/[;,+/]/) : []),
+              ]
+                .map((s) => s.trim())
+                .filter((s) => s.length >= 3),
+            }}
             asOf={asOf}
             compact
           />

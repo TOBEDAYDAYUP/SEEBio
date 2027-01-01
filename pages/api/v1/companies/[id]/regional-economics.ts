@@ -33,11 +33,28 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   // Group by drugId & run Territory Resolution Engine per drug
   const byDrug = new Map<string, RegionalRightSpec[]>();
+  const resolveDisclosure = (r: (typeof reg.rights)[number]): RegionalRightSpec["disclosureStatus"] => {
+    const raw = (r.profitDisclosure || r.royaltyTiers[0]?.disclosureStatus || r.costDisclosure || "").toUpperCase();
+    if (
+      raw === "CONTRACT_DISCLOSED" ||
+      raw === "COMPANY_REPORTED" ||
+      raw === "HISTORICAL" ||
+      raw === "ESTIMATED_RANGE" ||
+      raw === "UNKNOWN"
+    ) {
+      return raw;
+    }
+    if (r.interestType === "unknown") return "UNKNOWN";
+    return r.verificationStatus === "VERIFIED" ? "CONTRACT_DISCLOSED" : "UNKNOWN";
+  };
   for (const r of reg.rights) {
     const spec: RegionalRightSpec = {
       rightId: r.rightId,
       agreementId: r.agreementId,
       drugId: r.drugId,
+      canonicalDrugId: r.canonicalDrugId,
+      drugAliases: r.drugAliases,
+      activeIngredients: r.activeIngredients,
       indicationId: r.indicationId,
       territoryCode: r.territoryCode,
       rightsHolder: r.rightsHolder,
@@ -66,7 +83,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         r.verificationStatus === "VERIFIED" || r.verificationStatus === "PARTIAL" || r.verificationStatus === "TERMINATED"
           ? r.verificationStatus
           : "UNVERIFIED",
-      disclosureStatus: r.verificationStatus === "VERIFIED" ? "CONTRACT_DISCLOSED" : "ESTIMATED_RANGE",
+      disclosureStatus: resolveDisclosure(r),
     };
     const list = byDrug.get(r.drugId) ?? [];
     list.push(spec);

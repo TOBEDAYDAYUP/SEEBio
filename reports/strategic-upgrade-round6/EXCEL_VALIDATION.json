@@ -1,0 +1,535 @@
+{
+  "generatedAt": "2027-01-01T20:47:02+00:00",
+  "evaluatorEngine": "scripts/xlsx_evaluator.py (independent pure-Python OOXML DAG recalculator; ignores cached <v>)",
+  "filesVerified": 10,
+  "totalFormulasEvaluated": 1377,
+  "allPassed": true,
+  "results": [
+    {
+      "file": "ABBV_model.xlsx",
+      "sheetsCount": 16,
+      "sheets": [
+        "Cover",
+        "Sources",
+        "Historical Financials",
+        "Assumptions",
+        "Revenue Forecast",
+        "Commercial Products",
+        "Regional Economics",
+        "Pipeline rNPV",
+        "DCF",
+        "WACC",
+        "Terminal Value",
+        "Equity Bridge",
+        "Dilution",
+        "Sensitivity",
+        "Scenarios",
+        "Audit Checks"
+      ],
+      "formulasEvaluated": 153,
+      "circularRefs": [],
+      "formulaErrors": [],
+      "cachedMismatches": [],
+      "mutationTests": {
+        "growth_plus_2pp": {
+          "inputCell": "Assumptions!B3",
+          "baseEv": 202342804110.69,
+          "mutatedEv": 218966591922.45,
+          "expectedDirection": "ev_up",
+          "passed": true
+        },
+        "wacc_plus_1pp": {
+          "inputCell": "Assumptions!B14",
+          "baseEv": 202342804110.69,
+          "mutatedEv": 173374010689.05,
+          "expectedDirection": "ev_down",
+          "passed": true
+        },
+        "tg_plus_0_5pp": {
+          "inputCell": "Assumptions!B15",
+          "baseEv": 202342804110.69,
+          "mutatedEv": 217013898463.78,
+          "expectedDirection": "ev_up",
+          "passed": true
+        },
+        "margin_cogs_minus_2pp": {
+          "inputCell": "Assumptions!B4",
+          "baseEv": 202342804110.69,
+          "mutatedEv": 219557700102.96,
+          "expectedDirection": "ev_up",
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "file": "BMY_model.xlsx",
+      "sheetsCount": 16,
+      "sheets": [
+        "Cover",
+        "Sources",
+        "Historical Financials",
+        "Assumptions",
+        "Revenue Forecast",
+        "Commercial Products",
+        "Regional Economics",
+        "Pipeline rNPV",
+        "DCF",
+        "WACC",
+        "Terminal Value",
+        "Equity Bridge",
+        "Dilution",
+        "Sensitivity",
+        "Scenarios",
+        "Audit Checks"
+      ],
+      "formulasEvaluated": 153,
+      "circularRefs": [],
+      "formulaErrors": [],
+      "cachedMismatches": [],
+      "mutationTests": {
+        "growth_plus_2pp": {
+          "inputCell": "Assumptions!B3",
+          "baseEv": 169853856295.45,
+          "mutatedEv": 183896048714.3,
+          "expectedDirection": "ev_up",
+          "passed": true
+        },
+        "wacc_plus_1pp": {
+          "inputCell": "Assumptions!B14",
+          "baseEv": 169853856295.45,
+          "mutatedEv": 141317301242.19,
+          "expectedDirection": "ev_down",
+          "passed": true
+        },
+        "tg_plus_0_5pp": {
+          "inputCell": "Assumptions!B15",
+          "baseEv": 169853856295.45,
+          "mutatedEv": 185620949499.92,
+          "expectedDirection": "ev_up",
+          "passed": true
+        },
+        "margin_cogs_minus_2pp": {
+          "inputCell": "Assumptions!B4",
+          "baseEv": 169853856295.45,
+          "mutatedEv": 185174606145.3,
+          "expectedDirection": "ev_up",
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "file": "GILD_model.xlsx",
+      "sheetsCount": 16,
+      "sheets": [
+        "Cover",
+        "Sources",
+        "Historical Financials",
+        "Assumptions",
+        "Revenue Forecast",
+        "Commercial Products",
+        "Regional Economics",
+        "Pipeline rNPV",
+        "DCF",
+        "WACC",
+        "Terminal Value",
+        "Equity Bridge",
+        "Dilution",
+        "Sensitivity",
+        "Scenarios",
+        "Audit Checks"
+      ],
+      "formulasEvaluated": 153,
+      "circularRefs": [],
+      "formulaErrors": [],
+      "cachedMismatches": [],
+      "mutationTests": {
+        "growth_plus_2pp": {
+          "inputCell": "Assumptions!B3",
+          "baseEv": 140275220649.67,
+          "mutatedEv": 152153912850.03,
+          "expectedDirection": "ev_up",
+          "passed": true
+        },
+        "wacc_plus_1pp": {
+          "inputCell": "Assumptions!B14",
+          "baseEv": 140275220649.67,
+          "mutatedEv": 120601624854.38,
+          "expectedDirection": "ev_down",
+          "passed": true
+        },
+        "tg_plus_0_5pp": {
+          "inputCell": "Assumptions!B15",
+          "baseEv": 140275220649.67,
+          "mutatedEv": 150130411819.92,
+          "expectedDirection": "ev_up",
+          "passed": true
+        },
+        "margin_cogs_minus_2pp": {
+          "inputCell": "Assumptions!B4",
+          "baseEv": 140275220649.67,
+          "mutatedEv": 148764982137.84,
+          "expectedDirection": "ev_up",
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "file": "IOVA_model.xlsx",
+      "sheetsCount": 16,
+      "sheets": [
+        "Cover",
+        "Sources",
+        "Historical Financials",
+        "Assumptions",
+        "Revenue Forecast",
+        "Commercial Products",
+        "Regional Economics",
+        "Pipeline rNPV",
+        "DCF",
+        "WACC",
+        "Terminal Value",
+        "Equity Bridge",
+        "Dilution",
+        "Sensitivity",
+        "Scenarios",
+        "Audit Checks"
+      ],
+      "formulasEvaluated": 153,
+      "circularRefs": [],
+      "formulaErrors": [],
+      "cachedMismatches": [],
+      "mutationTests": {
+        "growth_plus_2pp": {
+          "inputCell": "Assumptions!B3",
+          "baseEv": 296093918.77,
+          "mutatedEv": 297150730.06,
+          "expectedDirection": "ev_up",
+          "passed": true
+        },
+        "wacc_plus_1pp": {
+          "inputCell": "Assumptions!B14",
+          "baseEv": 296093918.77,
+          "mutatedEv": 266404193.55,
+          "expectedDirection": "ev_down",
+          "passed": true
+        },
+        "tg_plus_0_5pp": {
+          "inputCell": "Assumptions!B15",
+          "baseEv": 296093918.77,
+          "mutatedEv": 308226507.74,
+          "expectedDirection": "ev_up",
+          "passed": true
+        },
+        "margin_cogs_minus_2pp": {
+          "inputCell": "Assumptions!B4",
+          "baseEv": 296093918.77,
+          "mutatedEv": 384289162.74,
+          "expectedDirection": "ev_up",
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "file": "MRK_model.xlsx",
+      "sheetsCount": 16,
+      "sheets": [
+        "Cover",
+        "Sources",
+        "Historical Financials",
+        "Assumptions",
+        "Revenue Forecast",
+        "Commercial Products",
+        "Regional Economics",
+        "Pipeline rNPV",
+        "DCF",
+        "WACC",
+        "Terminal Value",
+        "Equity Bridge",
+        "Dilution",
+        "Sensitivity",
+        "Scenarios",
+        "Audit Checks"
+      ],
+      "formulasEvaluated": 153,
+      "circularRefs": [],
+      "formulaErrors": [],
+      "cachedMismatches": [],
+      "mutationTests": {
+        "growth_plus_2pp": {
+          "inputCell": "Assumptions!B3",
+          "baseEv": 294123423639.83,
+          "mutatedEv": 318924290244.67,
+          "expectedDirection": "ev_up",
+          "passed": true
+        },
+        "wacc_plus_1pp": {
+          "inputCell": "Assumptions!B14",
+          "baseEv": 294123423639.83,
+          "mutatedEv": 253371682457.61,
+          "expectedDirection": "ev_down",
+          "passed": true
+        },
+        "tg_plus_0_5pp": {
+          "inputCell": "Assumptions!B15",
+          "baseEv": 294123423639.83,
+          "mutatedEv": 314406148087.76,
+          "expectedDirection": "ev_up",
+          "passed": true
+        },
+        "margin_cogs_minus_2pp": {
+          "inputCell": "Assumptions!B4",
+          "baseEv": 294123423639.83,
+          "mutatedEv": 312604742213.37,
+          "expectedDirection": "ev_up",
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "file": "NBIX_model.xlsx",
+      "sheetsCount": 16,
+      "sheets": [
+        "Cover",
+        "Sources",
+        "Historical Financials",
+        "Assumptions",
+        "Revenue Forecast",
+        "Commercial Products",
+        "Regional Economics",
+        "Pipeline rNPV",
+        "DCF",
+        "WACC",
+        "Terminal Value",
+        "Equity Bridge",
+        "Dilution",
+        "Sensitivity",
+        "Scenarios",
+        "Audit Checks"
+      ],
+      "formulasEvaluated": 153,
+      "circularRefs": [],
+      "formulaErrors": [],
+      "cachedMismatches": [],
+      "mutationTests": {
+        "growth_plus_2pp": {
+          "inputCell": "Assumptions!B3",
+          "baseEv": 8485345083.85,
+          "mutatedEv": 9149552658.21,
+          "expectedDirection": "ev_up",
+          "passed": true
+        },
+        "wacc_plus_1pp": {
+          "inputCell": "Assumptions!B14",
+          "baseEv": 8485345083.85,
+          "mutatedEv": 7346005189.87,
+          "expectedDirection": "ev_down",
+          "passed": true
+        },
+        "tg_plus_0_5pp": {
+          "inputCell": "Assumptions!B15",
+          "baseEv": 8485345083.85,
+          "mutatedEv": 9040942793.25,
+          "expectedDirection": "ev_up",
+          "passed": true
+        },
+        "margin_cogs_minus_2pp": {
+          "inputCell": "Assumptions!B4",
+          "baseEv": 8485345083.85,
+          "mutatedEv": 9304695682.01,
+          "expectedDirection": "ev_up",
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "file": "PFE_model.xlsx",
+      "sheetsCount": 16,
+      "sheets": [
+        "Cover",
+        "Sources",
+        "Historical Financials",
+        "Assumptions",
+        "Revenue Forecast",
+        "Commercial Products",
+        "Regional Economics",
+        "Pipeline rNPV",
+        "DCF",
+        "WACC",
+        "Terminal Value",
+        "Equity Bridge",
+        "Dilution",
+        "Sensitivity",
+        "Scenarios",
+        "Audit Checks"
+      ],
+      "formulasEvaluated": 153,
+      "circularRefs": [],
+      "formulaErrors": [],
+      "cachedMismatches": [],
+      "mutationTests": {
+        "growth_plus_2pp": {
+          "inputCell": "Assumptions!B3",
+          "baseEv": 168348435825.24,
+          "mutatedEv": 181794969640.14,
+          "expectedDirection": "ev_up",
+          "passed": true
+        },
+        "wacc_plus_1pp": {
+          "inputCell": "Assumptions!B14",
+          "baseEv": 168348435825.24,
+          "mutatedEv": 141286710909.39,
+          "expectedDirection": "ev_down",
+          "passed": true
+        },
+        "tg_plus_0_5pp": {
+          "inputCell": "Assumptions!B15",
+          "baseEv": 168348435825.24,
+          "mutatedEv": 182938833772.24,
+          "expectedDirection": "ev_up",
+          "passed": true
+        },
+        "margin_cogs_minus_2pp": {
+          "inputCell": "Assumptions!B4",
+          "baseEv": 168348435825.24,
+          "mutatedEv": 188550580264.31,
+          "expectedDirection": "ev_up",
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "file": "SEEBIO_R6_Valuation_Summary.xlsx",
+      "sheetsCount": 1,
+      "sheets": [
+        "Summary"
+      ],
+      "formulasEvaluated": 0,
+      "circularRefs": [],
+      "formulaErrors": [],
+      "cachedMismatches": [],
+      "mutationTests": {},
+      "passed": true
+    },
+    {
+      "file": "TEVA_model.xlsx",
+      "sheetsCount": 16,
+      "sheets": [
+        "Cover",
+        "Sources",
+        "Historical Financials",
+        "Assumptions",
+        "Revenue Forecast",
+        "Commercial Products",
+        "Regional Economics",
+        "Pipeline rNPV",
+        "DCF",
+        "WACC",
+        "Terminal Value",
+        "Equity Bridge",
+        "Dilution",
+        "Sensitivity",
+        "Scenarios",
+        "Audit Checks"
+      ],
+      "formulasEvaluated": 153,
+      "circularRefs": [],
+      "formulaErrors": [],
+      "cachedMismatches": [],
+      "mutationTests": {
+        "growth_plus_2pp": {
+          "inputCell": "Assumptions!B3",
+          "baseEv": 26546478464.83,
+          "mutatedEv": 28511701193.55,
+          "expectedDirection": "ev_up",
+          "passed": true
+        },
+        "wacc_plus_1pp": {
+          "inputCell": "Assumptions!B14",
+          "baseEv": 26546478464.83,
+          "mutatedEv": 23129063626.42,
+          "expectedDirection": "ev_down",
+          "passed": true
+        },
+        "tg_plus_0_5pp": {
+          "inputCell": "Assumptions!B15",
+          "baseEv": 26546478464.83,
+          "mutatedEv": 28182208567.5,
+          "expectedDirection": "ev_up",
+          "passed": true
+        },
+        "margin_cogs_minus_2pp": {
+          "inputCell": "Assumptions!B4",
+          "baseEv": 26546478464.83,
+          "mutatedEv": 30635818683.51,
+          "expectedDirection": "ev_up",
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "file": "VRTX_model.xlsx",
+      "sheetsCount": 16,
+      "sheets": [
+        "Cover",
+        "Sources",
+        "Historical Financials",
+        "Assumptions",
+        "Revenue Forecast",
+        "Commercial Products",
+        "Regional Economics",
+        "Pipeline rNPV",
+        "DCF",
+        "WACC",
+        "Terminal Value",
+        "Equity Bridge",
+        "Dilution",
+        "Sensitivity",
+        "Scenarios",
+        "Audit Checks"
+      ],
+      "formulasEvaluated": 153,
+      "circularRefs": [],
+      "formulaErrors": [],
+      "cachedMismatches": [],
+      "mutationTests": {
+        "growth_plus_2pp": {
+          "inputCell": "Assumptions!B3",
+          "baseEv": 51557239959.22,
+          "mutatedEv": 55874654186.31,
+          "expectedDirection": "ev_up",
+          "passed": true
+        },
+        "wacc_plus_1pp": {
+          "inputCell": "Assumptions!B14",
+          "baseEv": 51557239959.22,
+          "mutatedEv": 44812295919.06,
+          "expectedDirection": "ev_down",
+          "passed": true
+        },
+        "tg_plus_0_5pp": {
+          "inputCell": "Assumptions!B15",
+          "baseEv": 51557239959.22,
+          "mutatedEv": 54814185969.95,
+          "expectedDirection": "ev_up",
+          "passed": true
+        },
+        "margin_cogs_minus_2pp": {
+          "inputCell": "Assumptions!B4",
+          "baseEv": 51557239959.22,
+          "mutatedEv": 54749129730.91,
+          "expectedDirection": "ev_up",
+          "passed": true
+        }
+      },
+      "passed": true
+    }
+  ]
+}

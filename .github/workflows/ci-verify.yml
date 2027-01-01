@@ -9,9 +9,10 @@ concurrency:
   group: seebio-ci-verify-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  verify:
+  core-verify:
+    name: Core Verify (DB, Parity, Tests, Excel, Build)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,12 +22,12 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
-      - name: Install Python test dependencies
+      - name: Install core Python test dependencies
         run: python -m pip install --upgrade pip pytest fastapi httpx
-      - name: Database quick_check & isolated refresh/rollback/idempotency audit
+      - name: "[Tier 1] Database quick_check & cold-start migration round-trip"
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/ci-report" "$RUNNER_TEMP/iso-before" "$RUNNER_TEMP/iso-after"
+          mkdir -p "$RUNNER_TEMP/ci-report"
           python -c "
           import sqlite3, pathlib, json
           res = {}
@@ -39,6 +40,40 @@ jobs:
           pathlib.Path('$RUNNER_TEMP/ci-report/db_quick_check.json').write_text(json.dumps(res, indent=2) + '\n')
           print('DB quick_check:', res)
           "
+          # Cold-start check on an isolated copy (004 down -> up idempotency)
+          cp database/pit.sqlite "$RUNNER_TEMP/pit_cold_mig.sqlite"
+          python -c "
+          import sqlite3, pathlib, json
+          p = pathlib.Path('$RUNNER_TEMP/pit_cold_mig.sqlite')
+          up_sql = pathlib.Path('scripts/migrations/004_r5_regional_economics.sql').read_text()
+          dn_sql = pathlib.Path('scripts/migrations/004_r5_regional_economics_down.sql').read_text()
+          c = sqlite3.connect(str(p))
+          t_before = sorted(r[0] for r in c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\"))
+          c.executescript(dn_sql)
+          t_down = sorted(r[0] for r in c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\"))
+          c.executescript(up_sql)
+          t_after = sorted(r[0] for r in c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\"))
+          c.close()
+          assert len(t_after) == len(t_before), f'Migration count mismatch: {len(t_before)} vs {len(t_after)}'
+          assert len(t_down) < len(t_before), 'Expected 004_down to drop regional tables'
+          pathlib.Path('$RUNNER_TEMP/ci-report/migration_roundtrip.json').write_text(json.dumps({'before': len(t_before), 'down': len(t_down), 'after': len(t_after)}, indent=2) + '\n')
+          print('Migration 004 round-trip OK:', len(t_before), '->', len(t_down), '->', len(t_after))
+          "
+          # Fresh empty SQLite cold-start test for 004 DDL
+          python -c "
+          import sqlite3, pathlib
+          c = sqlite3.connect(':memory:')
+          c.execute('CREATE TABLE IF NOT EXISTS schema_migrations (version TEXT PRIMARY KEY, applied_at TEXT)')
+          c.executescript(pathlib.Path('scripts/migrations/004_r5_regional_economics.sql').read_text())
+          tabs = [r[0] for r in c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\")]
+          c.close()
+          assert 'economic_agreements' in tabs and 'economic_rights' in tabs, tabs
+          print('Cold-start empty DB DDL OK:', len(tabs), 'tables')
+          "
+      - name: "[Tier 2] Isolated refresh simulation, rollback SHA check, & repeated idempotency"
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/iso-before" "$RUNNER_TEMP/iso-after"
           cp database/*.sqlite "$RUNNER_TEMP/iso-before/"
           cp database/*.sqlite "$RUNNER_TEMP/iso-after/"
           python scripts/quality.py "$RUNNER_TEMP/iso-before" "$RUNNER_TEMP/iso-after" --job audit > "$RUNNER_TEMP/ci-report/audit_run1.json"
@@ -57,16 +92,36 @@ jobs:
           shutil.copy2(bef / 'trials.sqlite', aft / 'trials.sqlite')
           restored_sha = hashlib.sha256((aft / 'trials.sqlite').read_bytes()).hexdigest()
           assert orig_sha == restored_sha, 'Rollback SHA mismatch!'
-          print('Rollback test PASSED: sha=', restored_sha[:16])
+          print('Rollback simulation PASSED: sha=', restored_sha[:16])
           "
-      - name: Run Python test suite & parity checks
+          python scripts/refresh_health.py --db-dir "$RUNNER_TEMP/iso-after" --out-dir "$RUNNER_TEMP/ci-report" --job audit --status ok --branch-ci-verified
+      - name: "[Tier 1/2] Core Python test suite (lab/torch tests run in optional-lab-tests job)"
         run: |
-          # test_archive.py and test_lab.py depend on optional PyTorch/numpy lab stack (verified locally in .venv)
-          python -m pytest -q tests/ --ignore=tests/test_archive.py --ignore=tests/test_lab.py
+          set -euo pipefail
+          python -m pytest -q \
+            tests/test_handoff.py \
+            tests/test_pit_foundation.py \
+            tests/test_quality.py \
+            tests/test_r2_sec_extraction.py \
+            tests/test_r3_pit_persistence.py \
+            tests/test_r3_zero_debt_audit.py \
+            tests/test_r41_integrity.py \
+            tests/test_r42_ownership_parity.py \
+            tests/test_r43_refresh_reliability.py \
+            tests/test_r4_pit_persistence.py \
+            tests/test_r4_sec_cache_and_quality.py \
+            tests/test_r5_financial_period.py \
+            tests/test_r5_xlsx_and_valuations.py \
+            tests/test_r6_valuation_reference.py \
+            tests/test_sec_ocf.py
           python scripts/verify_ledger_parity.py
-          if [ -f scripts/verify_ownership_parity.py ]; then python scripts/verify_ownership_parity.py; fi
-      - name: Install Node dependencies, typecheck, TS tests, and build
+          python scripts/verify_ownership_parity.py
+          if [ -f scripts/xlsx_evaluator.py ] && [ -d reports/strategic-upgrade-round6/COMPANY_MODELS ]; then
+            python scripts/xlsx_evaluator.py --verify-dir reports/strategic-upgrade-round6/COMPANY_MODELS --out "$RUNNER_TEMP/ci-report/excel_recalc.json"
+          fi
+      - name: Node dependencies, typecheck, TS tests, and production build
         run: |
+          set -euo pipefail
           npm ci
           npx next typegen
           npm run check
@@ -76,6 +131,24 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ci-verification-report
+          name: ci-core-verification-report
           path: ${{ runner.temp }}/ci-report/
           retention-days: 7
+
+  optional-lab-tests:
+    name: Optional Lab Tests (PyTorch CPU / NumPy)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - name: Install optional lab dependencies (CPU-only PyTorch)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest numpy pydantic
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+      - name: Run optional PyTorch/NumPy lab & archive tests
+        run: python -m pytest -q tests/test_lab.py tests/test_archive.py

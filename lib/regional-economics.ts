@@ -86,7 +86,11 @@ export type RoyaltyTierSpec = {
 export type RegionalRightSpec = {
   rightId: string;
   agreementId: string;
+  companyId?: string | null; // Optional explicit issuer ticker/entity ID
   drugId: string;
+  canonicalDrugId?: string | null;
+  drugAliases?: string[];
+  activeIngredients?: string[];
   indicationId: string; // "ALL" or normalized indication
   territoryCode: string; // e.g. "US", "WORLDWIDE_EX_US", "GREATER_CHINA", "EUROPE"
   excludedRegions?: CanonicalRegion[];
@@ -329,6 +333,9 @@ export type RegionWaterfallOutput = {
   rightId: string | null;
   interestType: RegionalInterestType;
   disclosureStatus: EconomicDisclosureTag;
+  /** R6-02 / R5-OPEN-010: Contract provenance kept strictly separate from user sales inputs. */
+  contractDisclosureStatus: EconomicDisclosureTag;
+  salesInputStatus: "USER_ASSUMPTION" | "COMPANY_REPORTED" | "HISTORICAL";
   grossSalesUsd: number;
   netSalesUsd: number;
   eligibleCostsUsd: number | null;
@@ -426,6 +433,8 @@ export function computeRegionalWaterfall(params: {
         rightId: null,
         interestType: "unknown",
         disclosureStatus: "UNKNOWN",
+        contractDisclosureStatus: "UNKNOWN",
+        salesInputStatus: inp?.isUserAssumption ? "USER_ASSUMPTION" : "HISTORICAL",
         grossSalesUsd: gross,
         netSalesUsd: netSales,
         eligibleCostsUsd: null,
@@ -459,9 +468,10 @@ export function computeRegionalWaterfall(params: {
         ? subLic * (Math.max(0, Math.min(100, right.sublicensingSharePct)) / 100)
         : 0;
 
-    const statusTag: EconomicDisclosureTag = inp?.isUserAssumption
-      ? "USER_ASSUMPTION"
-      : right.disclosureStatus;
+    const contractTag: EconomicDisclosureTag = right.disclosureStatus;
+    const salesInputStatus: "USER_ASSUMPTION" | "COMPANY_REPORTED" | "HISTORICAL" =
+      inp?.isUserAssumption ? "USER_ASSUMPTION" : "COMPANY_REPORTED";
+    const statusTag: EconomicDisclosureTag = contractTag;
 
     let eligCosts: number | null = null;
     let eligProfit: number | null = null;
@@ -541,6 +551,8 @@ export function computeRegionalWaterfall(params: {
         rightId: right.rightId,
         interestType: right.interestType,
         disclosureStatus: statusTag,
+        contractDisclosureStatus: contractTag,
+        salesInputStatus,
         grossSalesUsd: gross,
         netSalesUsd: netSales,
         eligibleCostsUsd: eligCosts,
@@ -566,6 +578,8 @@ export function computeRegionalWaterfall(params: {
         rightId: right.rightId,
         interestType: right.interestType,
         disclosureStatus: "UNKNOWN",
+        contractDisclosureStatus: "UNKNOWN",
+        salesInputStatus,
         grossSalesUsd: gross,
         netSalesUsd: netSales,
         eligibleCostsUsd: eligCosts,
@@ -625,4 +639,281 @@ export function isScalarCompatibilityAllowed(rights: RegionalRightSpec[], asOf: 
       active[0].interestType === "profit_sharing" ||
       active[0].interestType === "co_commercialization")
   );
+}
+
+/* -------------------------------------------------------------------------- */
+/* R6-02: Strict Multi-Key Drug-to-Agreement Matching (NO Cross-Drug Fallback) */
+/* -------------------------------------------------------------------------- */
+
+export type DrugRightsMatchStatus =
+  | "VERIFIED_RIGHTS"
+  | "UNVERIFIED_RIGHTS"
+  | "EXPIRED_RIGHTS"
+  | "UNKNOWN_RIGHTS"
+  | "AMBIGUOUS_MATCH"
+  | "NO_MATCH";
+
+export type DrugRightsQuery = {
+  companyId: string;
+  drugId?: string | null;
+  canonicalDrugId?: string | null;
+  drugName?: string | null;
+  aliases?: string[];
+  activeIngredient?: string | null;
+  indication?: string | null;
+  territory?: string | null;
+};
+
+export type DrugRightsMatchResult = {
+  status: DrugRightsMatchStatus;
+  matchedDrugId: string | null;
+  matchedBy:
+    | "exact_drug_id"
+    | "canonical_entity_id"
+    | "exact_alias"
+    | "exact_ingredient"
+    | "none";
+  matchedRights: RegionalRightSpec[];
+  candidateDrugIds: string[];
+  message: string;
+};
+
+function normKey(s: string | null | undefined): string {
+  return (s ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function splitTokens(s: string | null | undefined): string[] {
+  if (!s) return [];
+  return s
+    .split(/[;,+/|]/)
+    .map((p) => normKey(p))
+    .filter((p) => p.length >= 3);
+}
+
+function rightsBelongToCompany(r: RegionalRightSpec, companyId: string): boolean {
+  const c = normKey(companyId);
+  if (!c) return false;
+  if (r.companyId && normKey(r.companyId) === c) return true;
+  if (normKey(r.rightsHolder) === c) return true;
+  // Counterparty rights where issuer is explicitly named in agreementId prefix (e.g. agr:CGEM:cln081)
+  if (r.agreementId && normKey(r.agreementId).includes(` ${c} `)) return true;
+  const agrParts = r.agreementId.split(":").map((x) => normKey(x));
+  if (agrParts.includes(c)) return true;
+  return false;
+}
+
+/**
+ * Strictly matches a single drug query against a company's regional rights.
+ * NEVER falls back to another drug when no match is found.
+ */
+export function matchDrugRegionalRights(params: {
+  query: DrugRightsQuery;
+  asOf: string;
+  rights: RegionalRightSpec[];
+}): DrugRightsMatchResult {
+  const { query, asOf } = params;
+  const companyRights = params.rights.filter((r) => rightsBelongToCompany(r, query.companyId));
+  if (!companyRights.length) {
+    return {
+      status: "NO_MATCH",
+      matchedDrugId: null,
+      matchedBy: "none",
+      matchedRights: [],
+      candidateDrugIds: [],
+      message: "No verified economic rights available for this drug.",
+    };
+  }
+
+  const qDrugId = normKey(query.drugId);
+  const qCanonId = normKey(query.canonicalDrugId);
+  const qNameKeys = new Set<string>(
+    [query.drugName, ...(query.aliases ?? [])]
+      .map((s) => normKey(s))
+      .filter((s) => s.length >= 3),
+  );
+  const qIngKeys = new Set<string>(splitTokens(query.activeIngredient));
+
+  // Optional narrowing by indication / territory if explicitly supplied
+  const narrowByContext = (list: RegionalRightSpec[]): RegionalRightSpec[] => {
+    let out = list;
+    const qInd = normKey(query.indication);
+    if (qInd && qInd !== "all") {
+      out = out.filter((r) => {
+        const ri = normKey(r.indicationId);
+        return ri === "all" || ri === "" || ri === qInd;
+      });
+    }
+    const qTerr = query.territory?.trim();
+    if (qTerr && qTerr.toUpperCase() !== "ALL") {
+      const targetRegs = new Set(expandTerritory(qTerr));
+      if (targetRegs.size > 0) {
+        out = out.filter((r) =>
+          expandTerritory(r.territoryCode, r.excludedRegions ?? []).some((reg) => targetRegs.has(reg)),
+        );
+      }
+    }
+    return out;
+  };
+
+  let matched: RegionalRightSpec[] = [];
+  let matchedBy: DrugRightsMatchResult["matchedBy"] = "none";
+
+  // Priority 1: exact drugId
+  if (qDrugId) {
+    const hits = companyRights.filter((r) => normKey(r.drugId) === qDrugId);
+    if (hits.length) {
+      matched = hits;
+      matchedBy = "exact_drug_id";
+    }
+  }
+
+  // Priority 2: canonicalDrugId (stable internal entity ID)
+  if (!matched.length && (qCanonId || qDrugId)) {
+    const target = qCanonId || qDrugId;
+    const hits = companyRights.filter((r) => {
+      const rc = normKey(r.canonicalDrugId);
+      return Boolean(rc) && (rc === target || rc === `ent drug ${target}`);
+    });
+    if (hits.length) {
+      matched = hits;
+      matchedBy = "canonical_entity_id";
+    }
+  }
+
+  // Priority 3: exact normalized alias or drugName (NO substring fallback!)
+  if (!matched.length && qNameKeys.size > 0) {
+    const hits = companyRights.filter((r) => {
+      const rKeys = new Set<string>([
+        normKey(r.drugId),
+        ...(r.drugAliases ?? []).map((a) => normKey(a)),
+      ]);
+      for (const k of qNameKeys) {
+        if (rKeys.has(k)) return true;
+      }
+      return false;
+    });
+    if (hits.length) {
+      matched = hits;
+      matchedBy = "exact_alias";
+    }
+  }
+
+  // Priority 4: exact normalized active ingredient match
+  if (!matched.length && qIngKeys.size > 0) {
+    const hits = companyRights.filter((r) => {
+      const rIngs = new Set<string>([
+        normKey(r.drugId),
+        ...(r.activeIngredients ?? []).flatMap((a) => splitTokens(a)),
+        ...(r.drugAliases ?? []).map((a) => normKey(a)),
+      ]);
+      for (const k of qIngKeys) {
+        if (rIngs.has(k)) return true;
+      }
+      return false;
+    });
+    if (hits.length) {
+      matched = hits;
+      matchedBy = "exact_ingredient";
+    }
+  }
+
+  matched = narrowByContext(matched);
+  if (!matched.length) {
+    return {
+      status: "NO_MATCH",
+      matchedDrugId: null,
+      matchedBy: "none",
+      matchedRights: [],
+      candidateDrugIds: [],
+      message: "No verified economic rights available for this drug.",
+    };
+  }
+
+  const distinctDrugIds = [...new Set(matched.map((r) => r.drugId))];
+  if (distinctDrugIds.length > 1) {
+    return {
+      status: "AMBIGUOUS_MATCH",
+      matchedDrugId: null,
+      matchedBy,
+      matchedRights: [],
+      candidateDrugIds: distinctDrugIds,
+      message: `Ambiguous drug match (${distinctDrugIds.join(", ")}); specify an exact entity ID or indication.`,
+    };
+  }
+
+  const active = matched.filter((r) => isRightActiveOnDate(r, asOf));
+  if (!active.length) {
+    return {
+      status: "EXPIRED_RIGHTS",
+      matchedDrugId: distinctDrugIds[0],
+      matchedBy,
+      matchedRights: matched,
+      candidateDrugIds: distinctDrugIds,
+      message: `Matched historical agreement(s) for ${distinctDrugIds[0]} expired or terminated prior to ${asOf}.`,
+    };
+  }
+
+  const hasVerified = active.some((r) => r.verificationStatus === "VERIFIED" && r.interestType !== "unknown");
+  const allUnknownTerms = active.every((r) => {
+    if (r.interestType === "unknown") return true;
+    if (r.interestType === "profit_sharing" || r.interestType === "co_commercialization") {
+      return r.profitSharePct === null || r.profitSharePct === undefined;
+    }
+    if (r.interestType === "sales_based_royalty" || r.interestType === "tiered_royalty") {
+      return !r.royaltyTiers || r.royaltyTiers.every((t) => t.rateLowPct === null || t.rateHighPct === null);
+    }
+    return false;
+  });
+
+  if (allUnknownTerms) {
+    return {
+      status: "UNKNOWN_RIGHTS",
+      matchedDrugId: distinctDrugIds[0],
+      matchedBy,
+      matchedRights: active,
+      candidateDrugIds: distinctDrugIds,
+      message: `Agreement located for ${distinctDrugIds[0]}, but contractual economic terms remain UNKNOWN.`,
+    };
+  }
+
+  if (!hasVerified) {
+    return {
+      status: "UNVERIFIED_RIGHTS",
+      matchedDrugId: distinctDrugIds[0],
+      matchedBy,
+      matchedRights: active,
+      candidateDrugIds: distinctDrugIds,
+      message: `Unverified or partial economic rights for ${distinctDrugIds[0]} — review source filing before relying on outputs.`,
+    };
+  }
+
+  return {
+    status: "VERIFIED_RIGHTS",
+    matchedDrugId: distinctDrugIds[0],
+    matchedBy,
+    matchedRights: active,
+    candidateDrugIds: distinctDrugIds,
+    message: `Matched ${active.length} active verified regional record(s) for ${distinctDrugIds[0]}.`,
+  };
+}
+
+export function formatDisclosureLabel(tag: EconomicDisclosureTag): string {
+  switch (tag) {
+    case "CONTRACT_DISCLOSED":
+      return "Contract Disclosed";
+    case "COMPANY_REPORTED":
+      return "Company Reported";
+    case "ESTIMATED_RANGE":
+      return "Estimated Range";
+    case "USER_ASSUMPTION":
+      return "User Assumption";
+    case "HISTORICAL":
+      return "Historical";
+    default:
+      return "Unknown";
+  }
 }

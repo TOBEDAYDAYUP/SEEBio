@@ -27,6 +27,7 @@ import { ValuationBrief } from "./ValuationBrief";
 import { CashBudgetPanel } from "./CashBudgetPanel";
 import { ImpliedPosPanel } from "./ImpliedPosPanel";
 import { RightsAndCapitalPanel } from "./RightsAndCapitalPanel";
+import { InstitutionalValuationWorkbench } from "./InstitutionalValuationWorkbench";
 import {
   formatModelStatusExplanation,
   formatModelStatusLabel,
@@ -424,6 +425,13 @@ function ValuationResults({
           setScenario("baseline");
           setForceLive(false);
         }}
+      />
+
+      <InstitutionalValuationWorkbench
+        company={company}
+        trials={trials}
+        asOf={asOf}
+        marketPrice={marketPrice}
       />
 
       <section className="vf-section">

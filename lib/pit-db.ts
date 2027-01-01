@@ -601,6 +601,9 @@ export type RegionalRightDbRecord = {
   profitDisclosure: string | null;
   costSharePct: number | null;
   costDisclosure: string | null;
+  canonicalDrugId: string;
+  drugAliases: string[];
+  activeIngredients: string[];
   royaltyTiers: Array<{
     salesFloorUsd: number;
     salesCeilingUsd: number | null;
@@ -645,9 +648,50 @@ export function getRegionalEconomicsByTicker(ticker: string, dbPath?: string) {
       )
       .all(clean) as Record<string, unknown>[];
 
+    const drugAliasCache = new Map<string, { canonicalDrugId: string; aliases: string[]; ingredients: string[] }>();
+    const lookupDrugMeta = (drugId: string) => {
+      const key = drugId.trim().toLowerCase();
+      if (drugAliasCache.has(key)) return drugAliasCache.get(key)!;
+      const ent = db
+        .prepare(
+          `SELECT e.entity_id, e.canonical_name
+           FROM canonical_entities e
+           WHERE e.entity_type = 'drug'
+             AND (lower(e.canonical_name) = ? OR lower(e.entity_id) = ? OR EXISTS (
+               SELECT 1 FROM entity_aliases a WHERE a.entity_id = e.entity_id AND lower(a.alias_value) = ?
+             ))
+           LIMIT 1`,
+        )
+        .get(key, `ent:drug:${key}`, key) as { entity_id: string; canonical_name: string } | undefined;
+      let meta = { canonicalDrugId: drugId, aliases: [drugId], ingredients: [drugId] };
+      if (ent) {
+        const alRows = db
+          .prepare("SELECT alias_type, alias_value FROM entity_aliases WHERE entity_id = ?")
+          .all(ent.entity_id) as { alias_type: string; alias_value: string }[];
+        const alSet = new Set<string>([drugId, ent.canonical_name]);
+        const ingSet = new Set<string>([ent.canonical_name]);
+        for (const a of alRows) {
+          if (a.alias_value) {
+            alSet.add(a.alias_value);
+            if (a.alias_type === "active_ingredient" || a.alias_type === "generic" || a.alias_type === "inn") {
+              ingSet.add(a.alias_value);
+            }
+          }
+        }
+        meta = {
+          canonicalDrugId: ent.entity_id,
+          aliases: [...alSet],
+          ingredients: [...ingSet],
+        };
+      }
+      drugAliasCache.set(key, meta);
+      return meta;
+    };
+
     const out: RegionalRightDbRecord[] = rows.map((r) => {
       const rid = String(r.right_id);
       const aid = String(r.agreement_id);
+      const drugMeta = lookupDrugMeta(String(r.drug_id));
       const ps = db
         .prepare("SELECT holder_share_pct, disclosure_status FROM economic_profit_sharing WHERE right_id = ? LIMIT 1")
         .get(rid) as Record<string, unknown> | undefined;
@@ -691,6 +735,9 @@ export function getRegionalEconomicsByTicker(ticker: string, dbPath?: string) {
         profitDisclosure: ps?.disclosure_status ? String(ps.disclosure_status) : null,
         costSharePct: cs?.holder_share_pct === undefined || cs.holder_share_pct === null ? null : Number(cs.holder_share_pct),
         costDisclosure: cs?.disclosure_status ? String(cs.disclosure_status) : null,
+        canonicalDrugId: drugMeta.canonicalDrugId,
+        drugAliases: drugMeta.aliases,
+        activeIngredients: drugMeta.ingredients,
         royaltyTiers: tiers.map((t) => ({
           salesFloorUsd: Number(t.sales_floor_usd ?? 0),
           salesCeilingUsd: t.sales_ceiling_usd === null ? null : Number(t.sales_ceiling_usd),

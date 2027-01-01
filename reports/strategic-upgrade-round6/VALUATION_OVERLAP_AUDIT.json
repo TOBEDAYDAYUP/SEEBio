@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2027-01-01T20:43:57+00:00",
+  "cases": [
+    {
+      "ticker": "PFE",
+      "path": "PATH_A_INTEGRATED_CORPORATE_DCF",
+      "pipelineIncludedInEv": 0.0,
+      "mctsRawReference": null,
+      "doubleCountBlocked": false,
+      "archetypeDegeneracyFlag": false
+    },
+    {
+      "ticker": "BMY",
+      "path": "PATH_A_INTEGRATED_CORPORATE_DCF",
+      "pipelineIncludedInEv": 0.0,
+      "mctsRawReference": 944515041.9919401,
+      "doubleCountBlocked": true,
+      "archetypeDegeneracyFlag": true
+    },
+    {
+      "ticker": "MRK",
+      "path": "PATH_A_INTEGRATED_CORPORATE_DCF",
+      "pipelineIncludedInEv": 0.0,
+      "mctsRawReference": 944515041.9919401,
+      "doubleCountBlocked": true,
+      "archetypeDegeneracyFlag": true
+    },
+    {
+      "ticker": "ABBV",
+      "path": "PATH_A_INTEGRATED_CORPORATE_DCF",
+      "pipelineIncludedInEv": 0.0,
+      "mctsRawReference": null,
+      "doubleCountBlocked": false,
+      "archetypeDegeneracyFlag": false
+    },
+    {
+      "ticker": "GILD",
+      "path": "PATH_A_INTEGRATED_CORPORATE_DCF",
+      "pipelineIncludedInEv": 0.0,
+      "mctsRawReference": null,
+      "doubleCountBlocked": false,
+      "archetypeDegeneracyFlag": false
+    },
+    {
+      "ticker": "VRTX",
+      "path": "PATH_A_INTEGRATED_CORPORATE_DCF",
+      "pipelineIncludedInEv": 0.0,
+      "mctsRawReference": null,
+      "doubleCountBlocked": false,
+      "archetypeDegeneracyFlag": false
+    },
+    {
+      "ticker": "TEVA",
+      "path": "PATH_A_INTEGRATED_CORPORATE_DCF",
+      "pipelineIncludedInEv": 0.0,
+      "mctsRawReference": null,
+      "doubleCountBlocked": false,
+      "archetypeDegeneracyFlag": false
+    },
+    {
+      "ticker": "IOVA",
+      "path": "PATH_A_INTEGRATED_CORPORATE_DCF",
+      "pipelineIncludedInEv": 0.0,
+      "mctsRawReference": null,
+      "doubleCountBlocked": false,
+      "archetypeDegeneracyFlag": false
+    },
+    {
+      "ticker": "NBIX",
+      "path": "PATH_A_INTEGRATED_CORPORATE_DCF",
+      "pipelineIncludedInEv": 0.0,
+      "mctsRawReference": null,
+      "doubleCountBlocked": false,
+      "archetypeDegeneracyFlag": false
+    }
+  ]
+}
