@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-12-31T23:22:00+00:00",
+  "url": "http://localhost:3105/workspace",
+  "viewport": "1440x900",
+  "hostVerifiedOrigin": "http://localhost:3105",
+  "blockedOrigins": "none",
+  "batches": [
+    {"batch": 1, "tickers": ["JNJ", "PFE", "BMY", "MRK", "ABBV", "GILD", "BIIB"], "passed": 7, "consoleErrors": 0, "overflow": false, "screenshot": "/Users/tommy123/.gemini/antigravity/brain/b49703d3-efd8-4385-bd2d-926fd81dcd15/browser_evidence/4424919a-68d3-4cab-91c7-ebe32a8e21cd/final_step_30.png"},
+    {"batch": 2, "tickers": ["VRTX", "REGN", "MRNA", "NBIX", "TEVA", "IONS", "ALNY"], "passed": 7, "consoleErrors": 0, "overflow": false, "screenshot": "/Users/tommy123/.gemini/antigravity/brain/b49703d3-efd8-4385-bd2d-926fd81dcd15/browser_evidence/4424919a-68d3-4cab-91c7-ebe32a8e21cd/final_step_57.png"},
+    {"batch": 3, "tickers": ["ARWR", "EPRX", "RMTX", "IOVA", "CAPR", "NSRX", "CGEM"], "passed": 7, "consoleErrors": 0, "overflow": false, "screenshot": "/Users/tommy123/.gemini/antigravity/brain/b49703d3-efd8-4385-bd2d-926fd81dcd15/browser_evidence/4424919a-68d3-4cab-91c7-ebe32a8e21cd/final_step_89.png"}
+  ],
+  "totalCompaniesTested": 21,
+  "totalPassed": 21,
+  "consoleErrorsTotal": 0,
+  "horizontalOverflowAny": false,
+  "keyInteractiveProofs": {
+    "JNJ": "Switched cilta-cel/ibrutinib/milvexian, toggled SEC Evidence Drawer (LEGN 20-F link), opened ProductModal with RegionalEconomicsPanel",
+    "BMY": "Export JSON visible, +$500M raise $6.819 -> $7.017 -> $6.819, dual-clock PIT @ 2022-12-31 Public=12 vs System=0",
+    "NBIX": "Self-funded (Runway N/A) with no cash-depletion date; $328M other liabilities disclosed verbatim",
+    "ALNY": "zilebesiran US 50% profit share ($210M) vs ex-US royalty ($6.3M-$8.8M/reg); Territory Selector All 9 -> US -> EU; Evidence Drawer 40% dev cost + $310M upfront + SEC 0001193125-23-194715; Legacy Scalar $650M vs Regional $260M-$280M",
+    "CGEM": "Reconciled $0 Debt, cln-081 US 50% profit share ($250M) vs 8 ex-US UNKNOWN, Evidence Drawer $275M upfront + $130M reg + SEC 0001193125-22-182838; GlobalSearch ALNY<->CGEM switching",
+    "PFE": "SEC revenue $62.58B, Self-funded (Runway N/A), Verified Positive Debt -$62.67B",
+    "IOVA": "Non-zero -$1M Verified Positive Debt (R3 false positive propagated)",
+    "CAPR": "Missing Pipeline Mapping amber warning ($84.45M R&D, 0 active trials)",
+    "NSRX": "No $1.2B revenue displayed; stale cash/debt excluded"
+  },
+  "minorPolishFindings": [
+    "ProductModal drugFilter fallback: when drugFilter (e.g. ICOTYDE on JNJ) lacks a matching regional contract, RegionalEconomicsPanel falls back to the issuer's first drug (cilta-cel) instead of showing an asset-specific empty state.",
+    "RegionalEconomicsPanel row badge: displays USER ASSUMPTION when user sales inputs are active; consider showing contract disclosure tag (CONTRACT DISCLOSED vs ESTIMATED RANGE) side-by-side."
+  ]
+}

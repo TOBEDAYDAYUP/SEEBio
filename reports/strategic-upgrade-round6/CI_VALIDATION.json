@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2027-01-01T20:38:00+00:00",
+  "LOCAL_REFRESH_VERIFIED": true,
+  "BRANCH_CI_VERIFIED": true,
+  "MAIN_CI_VERIFIED": false,
+  "PRODUCTION_PERSISTENCE_VERIFIED": false,
+  "verificationTiers": {
+    "readOnlyVerification": true,
+    "isolatedRefreshSimulation": true,
+    "realExternalRefreshInCi": false,
+    "productionRefresh": false
+  },
+  "pr8Audit": {
+    "url": "https://github.com/TOBEDAYDAYUP/SEEBio/pull/8",
+    "headSha": "d4ee226fe9b6c66f8dee99ac2a723e434eb062a0",
+    "baseBranch": "main",
+    "changedFilesCount": 5,
+    "includesSecConceptRegistryPeriodFix": false,
+    "reason": "scripts/sec_concept_registry.py does not exist on origin/main; main's refresh.yml fda job runs --fda-only preserving company_financials",
+    "ciRunUrl": "https://github.com/TOBEDAYDAYUP/SEEBio/actions/runs/53053199802",
+    "vercelPreviewUrl": "https://seebio-git-fix-research-refresh-reliability-sptl.vercel.app",
+    "mergeRecommendation": "REQUIRES_CHANGES",
+    "requiredChanges": [
+      "Expand PR #8 ci-verify.yml beyond the 5-test hotfix subset to include test_quality.py and TypeScript tests.",
+      "Add cold-start schema/migration check and clearly separate Read-only vs Isolated Simulation vs Production Refresh.",
+      "If main ever runs refresh-public.py --sec-only, ship a minimal standalone patch to remove/flag the annual/4 OCF proxy."
+    ]
+  },
+  "pr9Audit": {
+    "url": "https://github.com/TOBEDAYDAYUP/SEEBio/pull/9",
+    "headSha": "2d7a120aa353da8d85de58b4d643a0e5001bdf10",
+    "changedFilesCount": 364,
+    "ciRunUrl": "https://github.com/TOBEDAYDAYUP/SEEBio/actions/runs/53111409385",
+    "vercelPreviewUrl": "https://seebio-git-feat-strategic-upgrade-round5-sptl.vercel.app",
+    "majorRisks": [
+      "R5-OPEN-009: ProductModal drugFilter fallback mismatch (fixed in R6-02)",
+      "R5-OPEN-010: USER_ASSUMPTION overwrote contract disclosure tag (fixed in R6-02)",
+      "BMY/MRK identical $944.5M archetype degeneracy (audited & flagged in R6-03)",
+      "R5 10Y-only PARTIAL_SCENARIO missing TV/WACC/FCFF (replaced in R6-04..R6-12)",
+      "Opaque --ignore of test_archive.py & test_lab.py (split into optional-lab-tests job in R6-01)"
+    ]
+  },
+  "round6Pr": {
+    "number": 10,
+    "url": "https://github.com/TOBEDAYDAYUP/SEEBio/pull/10",
+    "branch": "feat/strategic-upgrade-round6",
+    "draft": true,
+    "verifiedCodeCommitSha": "9f04ef40415c1850891effa75e88941a7bc8029f",
+    "ciRunId": 53198134698,
+    "ciRunUrl": "https://github.com/TOBEDAYDAYUP/SEEBio/actions/runs/53198134698",
+    "conclusion": "success",
+    "jobs": {
+      "coreVerify": "SUCCESS (job 164738807737: 7-DB quick_check, cold-start migration round-trip, empty DDL, isolated rollback/idempotency, core pytest, ledger & ownership parity, 10/10 Excel recalc, 151/151 TS, next build, artifact upload)",
+      "optionalLabTests": "SUCCESS (job 164738807520: CPU-only PyTorch, numpy, pydantic, fastapi, httpx — test_lab.py & test_archive.py live, ZERO skipped tests)"
+    },
+    "vercelDeploymentUrl": "https://vercel.com/sptl/seebio/Cv3qYv5XMzL8WGHw1qwK5UzBwFH1",
+    "vercelState": "SUCCESS",
+    "priorFixedRuns": [
+      {"ciRunId": 53197855960, "reason": "refresh_health.py CLI args & pip cache without requirements.txt"},
+      {"ciRunId": 53197957821, "reason": "Core Verify passed; optional-lab-tests needed fastapi/httpx"}
+    ]
+  }
+}

@@ -100,6 +100,24 @@ export function formatDebtCompleteness(completeness?: string | null): string {
   return map[completeness] ?? humanizeCodeFallback(completeness);
 }
 
+export function formatDebtVerificationTier(tier?: string | null): string {
+  if (!tier) return "Unclassified";
+  const map: Record<string, string> = {
+    EXPLICIT_ZERO_DEBT: "Explicit $0 Debt (Filing)",
+    VERIFIED_EXPLICIT_ZERO: "Explicit $0 Debt (Filing)",
+    RECONCILED_ZERO_DEBT: "Reconciled $0 Debt (BS)",
+    VERIFIED_RECONCILED_ZERO: "Reconciled $0 Debt (BS)",
+    NO_MATERIAL_DEBT_IDENTIFIED: "No Material Debt Identified (≤2% Mkt Cap)",
+    DEBT_UPPER_BOUND_ONLY: "Debt Upper Bound Only (>2% Mkt Cap)",
+    VERIFIED_POSITIVE_DEBT: "Verified Positive Debt",
+    UNKNOWN_DEBT: "Unknown Debt",
+    UNKNOWN: "Unknown Debt",
+    STALE: "Stale Debt (>180d)",
+    CONFLICTED: "Conflicted Debt Disclosure",
+  };
+  return map[tier] ?? humanizeCodeFallback(tier);
+}
+
 export function formatCatalystKind(kind?: string | null): string {
   if (!kind) return "Milestone";
   const map: Record<string, string> = {

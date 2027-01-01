@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2027-01-01T21:55:14+00:00",
+  "purpleBookSource": "https://www.accessdata.fda.gov/drugsatfda_docs/PurpleBook/2026/purplebook-search-November-data-download.csv",
+  "purpleBookRowsParsed": 2275,
+  "productsAddedToPublicSqlite": 114,
+  "purpleBookProductsAdded": 27,
+  "cberSpotlightAdded": 1,
+  "cderSubsidiaryProductsAdded": 86,
+  "regulatoryEntityMappingsWritten": 160,
+  "spotlightVerification": {
+    "JNJ:CARVYKTI": [
+      {
+        "appl": "125746",
+        "applicant": "Janssen Biotech, Inc.",
+        "type": "BLA",
+        "pathway": "BLA 351(a) (CBER)"
+      }
+    ],
+    "ABBV:IMBRUVICA": [
+      {
+        "appl": "205552",
+        "applicant": "PHARMACYCLICS LLC",
+        "type": "NDA",
+        "pathway": "NDA"
+      },
+      {
+        "appl": "210563",
+        "applicant": "PHARMACYCLICS LLC",
+        "type": "NDA",
+        "pathway": "NDA"
+      },
+      {
+        "appl": "217003",
+        "applicant": "PHARMACYCLICS LLC",
+        "type": "NDA",
+        "pathway": "NDA"
+      }
+    ],
+    "IOVA:AMTAGVI": [
+      {
+        "appl": "125773",
+        "applicant": "Iovance Biotherapeutics, Inc.",
+        "type": "BLA",
+        "pathway": "BLA 351(a) (CBER)"
+      }
+    ],
+    "GILD:YESCARTA": [
+      {
+        "appl": "125643",
+        "applicant": "Kite Pharma, Inc.",
+        "type": "BLA",
+        "pathway": "BLA 351(a) (CBER)"
+      }
+    ],
+    "GILD:TRODELVY": [
+      {
+        "appl": "761115",
+        "applicant": "IMMUNOMEDICS INC",
+        "type": "BLA",
+        "pathway": "BLA"
+      }
+    ],
+    "BMY:BREYANZI": [
+      {
+        "appl": "125714",
+        "applicant": "Juno Therapeutics, Inc. a Bristol Myer-Squibb Company",
+        "type": "BLA",
+        "pathway": "BLA 351(a) (CBER)"
+      }
+    ],
+    "BMY:ABECMA": [
+      {
+        "appl": "125736",
+        "applicant": "Celgene Corporation, a Bristol-Myers Squibb Company",
+        "type": "BLA",
+        "pathway": "BLA 351(a) (CBER)"
+      }
+    ],
+    "NVS:KYMRIAH": [
+      {
+        "appl": "125646",
+        "applicant": "Novartis Pharmaceuticals Corporation",
+        "type": "BLA",
+        "pathway": "BLA 351(a) (CBER)"
+      }
+    ],
+    "VRTX:CASGEVY": [
+      {
+        "appl": "125787",
+        "applicant": "VERTEX PHARMACEUTICALS INCORPORATED",
+        "type": "BLA",
+        "pathway": "BLA 351(a) (CBER)"
+      }
+    ],
+    "ABBV:ELAHERE": [
+      {
+        "appl": "761310",
+        "applicant": "ImmunoGen, Inc.",
+        "type": "BLA",
+        "pathway": "BLA 351(a) (CDER)"
+      }
+    ]
+  },
+  "policy": "FDA Applicant != Marketing Authorization Holder != Drug Developer != Economic Beneficiary. All mappings retain ECONOMIC_RIGHTS_UNKNOWN until verified against SEC collaboration agreements."
+}

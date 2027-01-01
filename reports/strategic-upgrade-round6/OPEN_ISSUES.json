@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2027-01-01T20:51:00+00:00",
+  "branch": "feat/strategic-upgrade-round6",
+  "summary": {
+    "openP0": 2,
+    "openP1": 5,
+    "openP2": 3
+  },
+  "issues": [
+    {"id": "R6-OPEN-001", "severity": "P0", "title": "Main branch CI still unmerged (MAIN_CI_VERIFIED=false, PRODUCTION_PERSISTENCE_VERIFIED=false)", "detail": "PR #8 rated REQUIRES_CHANGES (only ran 5 hotfix tests, omitted test_quality.py & TS tests). PR #10 upgrades CI to split core-verify + optional-lab-tests jobs."},
+    {"id": "R6-OPEN-002", "severity": "P0", "title": "17 UNCERTAIN_CASH_BASIS issuers remain unresolved after primary HTML scan", "detail": "0/17 cleared on Balance Sheet + Cash Flow HTML checks due to restricted cash mentions or ambiguous primary HTML; require manual PDF footnote dollar reconciliation."},
+    {"id": "R6-OPEN-003", "severity": "P1", "title": "BMY & MRK generic Oncology archetype degeneracy ($944.5M identical MCTS)", "detail": "Root cause proven (distinct assets pumitamig/intismeran sharing generic template + seed 42). Flagged REVIEW_REQUIRED and excluded ($0) from Path A Corporate EV until drug-specific consensus inputs replace the archetype table."},
+    {"id": "R6-OPEN-004", "severity": "P1", "title": "NBIX $61.2M other current liabilities remain unitemized (debt=UNKNOWN)", "detail": "Progress made: R11.htm confirmed no borrowings phrase & R48.htm confirmed $266.6M noncurrent income taxes payable + $0.2M other. Equity value stays suppressed pending $61.2M current other itemization."},
+    {"id": "R6-OPEN-005", "severity": "P1", "title": "24 unmapped pipeline companies still lack clean INDUSTRY CT.gov matches", "detail": "0 new clean matches even after checking SEC formerNames. Require Exhibit 21 subsidiary / partner lead-sponsor curation."},
+    {"id": "R6-OPEN-006", "severity": "P1", "title": "5 non-USD/blank-currency shell/IPO CIKs (AGMB, OPTH, VCRE, VRXA, WWB) have NO_NATIVE_FACTS", "detail": "33/38 reporting non-USD companies are now extracted and FX-converted cleanly into pit.sqlite multicurrency_financials."},
+    {"id": "R6-OPEN-007", "severity": "P1", "title": "RMTX 1-for-6 reverse stock split confirmed (8-K 0001193125-26-482130); post-S-1 closing share count pending", "detail": "Legacy 51.13M vs 10-Q 3.22M vs S-1 5.20M explained by Nov 24, 2026 reverse merger + 1-for-6 split; verify post-offering 8-K before updating shares."},
+    {"id": "R6-OPEN-008", "severity": "P2", "title": "284 Unknown Status financing instruments (0 expired before 2026-12-31)", "detail": "All 18 'Superseded' rows clarified as convertible_debt (NOT reverse splits). Require per-issuer 10-K warrant/option footnote parsing."},
+    {"id": "R6-OPEN-009", "severity": "P2", "title": "Golden Dataset at 219/300 PASS (0 FAIL, 100.0% verified accuracy; 81 INSUFFICIENT_EVIDENCE)", "detail": "1 Catalyst date cell rolled forward as calendar date advanced from 2026-12-31 to 2027-01-01."},
+    {"id": "R6-OPEN-010", "severity": "P2", "title": "Product-level SEC sales disaggregation, CBER BLA catalog (CARVYKTI), & licensed commercial market data", "detail": "Needed before full paid commercial launch; modal table inner horizontal scroll polish on AMGN EVENITY."}
+  ]
+}

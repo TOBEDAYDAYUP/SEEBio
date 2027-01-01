@@ -29,8 +29,10 @@ import Icon from "./Icon";
 import { useLiveQuote } from "./IexQuote";
 import { PriceChart, move, percent, price } from "./PriceChart";
 import { ProductModal } from "./ProductModal";
+import { ProductRevenuePanel } from "./ProductRevenuePanel";
 import { SpotIllustration } from "./SpotIllustration";
 import { StudyModal } from "./StudyModal";
+import { TrialHistoryPanel } from "./TrialHistoryPanel";
 import { CompanyValuationDesk } from "./ValuationModel";
 import styles from "./Issuer.module.css";
 
@@ -219,6 +221,9 @@ function Products({
   return (
     <section className={"panel " + styles.card}>
       <h2>Approved Drugs &amp; Patent Protection</h2>
+      <div style={{ marginBottom: 14 }}>
+        <ProductRevenuePanel ticker={company.ticker} compact />
+      </div>
       {company.drugs.length > 0 && (
         <>
           <div className="toolbar">
@@ -565,6 +570,7 @@ function Pipeline({ trials }: { trials: RegistryTrial[] }) {
                         Protocol details →
                       </button>
                     </small>
+                    <TrialHistoryPanel nctId={t.id} />
                   </td>
                   <td>{t.interventions.join(", ") || "Unspecified"}</td>
                   <td>{t.conditions.join(", ") || "Unspecified"}</td>

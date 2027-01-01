@@ -1,0 +1,262 @@
+{
+  "agreementId": "agr:b73ff63ada6bc5f501a6fc",
+  "ticker": "RCUS",
+  "category": "Amendment",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+  "exhibitUrlsChecked": [
+    "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.xsd",
+    "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218_lab.xml",
+    "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218_pre.xml"
+  ],
+  "accessionNumber": "0001724521-25-000122",
+  "documentHash": "f6a3e2d1a31f",
+  "docsCached": 3,
+  "partiesVerified": false,
+  "drugVerified": false,
+  "territoryVerified": true,
+  "rightsVerified": false,
+  "economicTermsVerified": false,
+  "currentAgreementStatusVerified": true,
+  "valuationEligible": false,
+  "failureReason": "Contract Amendment",
+  "matchedAssets": [],
+  "matchedDevCodes": [],
+  "partner": null,
+  "territory": "UNITED STATES",
+  "upfront": "UNKNOWN",
+  "royaltyQualitative": "UNKNOWN",
+  "profitShare": "UNKNOWN",
+  "fields": {
+    "legalParties": {
+      "extractedValue": "RCUS",
+      "disclosureStatus": "partial",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "licensor": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "licensee": {
+      "extractedValue": "RCUS",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "high",
+      "verificationMethod": "filing_issuer",
+      "verifiedDate": "2026-12-31"
+    },
+    "assetName": {
+      "extractedValue": null,
+      "disclosureStatus": "unresolved",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "low",
+      "verificationMethod": "alias_match",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentCode": {
+      "extractedValue": null,
+      "disclosureStatus": "not_disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "low",
+      "verificationMethod": "regex_dev_code",
+      "verifiedDate": "2026-12-31"
+    },
+    "territory": {
+      "extractedValue": "UNITED STATES",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "indication": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "exclusivity": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentRights": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "commercializationRights": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "medium",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "manufacturingRights": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "effectiveDate": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "contractTerm": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown_requires_full_exhibit",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "low",
+      "verificationMethod": "not_parsed",
+      "verifiedDate": "2026-12-31"
+    },
+    "amendmentHistory": {
+      "extractedValue": "Amendment",
+      "disclosureStatus": "disclosed",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "medium",
+      "verificationMethod": "category",
+      "verifiedDate": "2026-12-31"
+    },
+    "terminationHistory": {
+      "extractedValue": null,
+      "disclosureStatus": "unchecked",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "medium",
+      "verificationMethod": "category",
+      "verifiedDate": "2026-12-31"
+    },
+    "upfrontPayment": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "developmentMilestones": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "regulatoryMilestones": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "salesMilestones": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "royaltyRates": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "profitSharing": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "costSharing": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "low",
+      "verificationMethod": "sec_text_parse",
+      "verifiedDate": "2026-12-31"
+    },
+    "sublicensingEconomics": {
+      "extractedValue": null,
+      "disclosureStatus": "unknown_requires_full_exhibit",
+      "evidenceSection": "8-K (3 docs cached)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000172452125000122/rcus-20251218.htm",
+      "documentHash": "f6a3e2d1a31f",
+      "confidence": "low",
+      "verificationMethod": "not_parsed",
+      "verifiedDate": "2026-12-31"
+    }
+  },
+  "evidenceExcerpt": "rcus-20251218 false 0001724521 0001724521 2025-12-18 2025-12-18 UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 ________________________________________________________ FORM 8-K ________________________________________________________ CURRENT REPORT Pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934 Date of Report (Date of earliest event reported): December 18, 2025 ________________________________________________________ Arcus Biosciences, Inc. (Exact name of Registrant as Specified in Its Charter) ___________________________________________________"
+}

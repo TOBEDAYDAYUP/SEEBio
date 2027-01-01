@@ -1,0 +1,123 @@
+{
+  "generatedAt": "2026-12-31T14:45:52+00:00",
+  "total": 936,
+  "confirmedOutstanding": 466,
+  "downgradedFromRound2Active": 117,
+  "byStatus": {
+    "Expired": 168,
+    "Outstanding": 466,
+    "Unknown Status": 265,
+    "Superseded": 18,
+    "Redeemed": 19
+  },
+  "splitAnomalySamples": [
+    {
+      "ticker": "ARTL",
+      "type": "warrants",
+      "qty": 10120000.0,
+      "note": "WARNING: units (10,120,000) > 1.5x current actual shares (937,177) \u2014 check reverse split adjustment!"
+    },
+    {
+      "ticker": "ASBP",
+      "type": "warrants",
+      "qty": 44000000.0,
+      "note": "WARNING: units (44,000,000) > 1.5x current actual shares (1,573,263) \u2014 check reverse split adjustment!"
+    },
+    {
+      "ticker": "CANF",
+      "type": "warrants",
+      "qty": 60000000.0,
+      "note": "WARNING: units (60,000,000) > 1.5x current actual shares (2,618,425) \u2014 check reverse split adjustment!"
+    },
+    {
+      "ticker": "CLRB",
+      "type": "warrants",
+      "qty": 50867041.0,
+      "note": "WARNING: units (50,867,041) > 1.5x current actual shares (10,039,183) \u2014 check reverse split adjustment!"
+    },
+    {
+      "ticker": "ELUT",
+      "type": "stock_options",
+      "qty": 6225169.0,
+      "note": "WARNING: units (6,225,169) > 1.5x current actual shares (648,679) \u2014 check reverse split adjustment!"
+    },
+    {
+      "ticker": "ERNA",
+      "type": "warrants",
+      "qty": 6100000.0,
+      "note": "WARNING: units (6,100,000) > 1.5x current actual shares (1,692,550) \u2014 check reverse split adjustment!"
+    },
+    {
+      "ticker": "ESYN",
+      "type": "warrants",
+      "qty": 160000000.0,
+      "note": "WARNING: units (160,000,000) > 1.5x current actual shares (33,726,400) \u2014 check reverse split adjustment!"
+    },
+    {
+      "ticker": "GOSS",
+      "type": "warrants",
+      "qty": 32467360.0,
+      "note": "WARNING: units (32,467,360) > 1.5x current actual shares (6,116,390) \u2014 check reverse split adjustment!"
+    },
+    {
+      "ticker": "KALA",
+      "type": "stock_options",
+      "qty": 1189040.0,
+      "note": "WARNING: units (1,189,040) > 1.5x current actual shares (644,660) \u2014 check reverse split adjustment!"
+    },
+    {
+      "ticker": "MEDS",
+      "type": "warrants",
+      "qty": 10000000.0,
+      "note": "WARNING: units (10,000,000) > 1.5x current actual shares (5,724,857) \u2014 check reverse split adjustment!"
+    },
+    {
+      "ticker": "ONCO",
+      "type": "stock_options",
+      "qty": 1495180.0,
+      "note": "WARNING: units (1,495,180) > 1.5x current actual shares (820,611) \u2014 check reverse split adjustment!"
+    },
+    {
+      "ticker": "PRFX",
+      "type": "warrants",
+      "qty": 3015228.0,
+      "note": "WARNING: units (3,015,228) > 1.5x current actual shares (830,613) \u2014 check reverse split adjustment!"
+    },
+    {
+      "ticker": "RFL",
+      "type": "rsu_unvested",
+      "qty": 503975.0,
+      "note": "WARNING: units (503,975) > 1.5x current actual shares (100) \u2014 check reverse split adjustment!"
+    },
+    {
+      "ticker": "RFL",
+      "type": "stock_options",
+      "qty": 3702340.0,
+      "note": "WARNING: units (3,702,340) > 1.5x current actual shares (100) \u2014 check reverse split adjustment!"
+    },
+    {
+      "ticker": "RFL",
+      "type": "warrants",
+      "qty": 2514970.0,
+      "note": "WARNING: units (2,514,970) > 1.5x current actual shares (100) \u2014 check reverse split adjustment!"
+    },
+    {
+      "ticker": "RMTX",
+      "type": "stock_options",
+      "qty": 19371301.0,
+      "note": "WARNING: units (19,371,301) > 1.5x current actual shares (3,217,810) \u2014 check reverse split adjustment!"
+    },
+    {
+      "ticker": "SKYE",
+      "type": "stock_options",
+      "qty": 37755000.0,
+      "note": "WARNING: units (37,755,000) > 1.5x current actual shares (4,423,469) \u2014 check reverse split adjustment!"
+    },
+    {
+      "ticker": "SLXN",
+      "type": "warrants",
+      "qty": 309868000.0,
+      "note": "WARNING: units (309,868,000) > 1.5x current actual shares (649,528) \u2014 check reverse split adjustment!"
+    }
+  ]
+}

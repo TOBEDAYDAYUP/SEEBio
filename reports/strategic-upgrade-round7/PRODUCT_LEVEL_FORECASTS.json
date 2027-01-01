@@ -1,0 +1,1719 @@
+{
+  "generatedAt": "2027-01-01T21:57:15+00:00",
+  "uniformLargePharmaAssumptionEliminated": true,
+  "forecasts": {
+    "PFE": {
+      "ticker": "PFE",
+      "baseFiscalYear": 2025,
+      "baseRevenueUsd": 62579000000.0,
+      "selectedDcfMode": "PRODUCT_LEVEL_SCENARIO",
+      "selectedBaseGrowthRates5Y": [
+        -0.0289,
+        -0.0257,
+        -0.094,
+        -0.0598,
+        -0.0421
+      ],
+      "selectedAvgGrowthPct": -5.01,
+      "r6UniformGrowthPct": 2.5,
+      "scenarios": {
+        "HISTORICAL_TREND_SCENARIO": {
+          "mode": "HISTORICAL_TREND_SCENARIO",
+          "confidence": "MEDIUM",
+          "rawHistoricalCagrPct": -14.8,
+          "historicalWindow": "FY2022-FY2025",
+          "baseGrowthRates5Y": [
+            -0.08,
+            -0.065,
+            -0.05,
+            -0.035,
+            -0.02
+          ],
+          "bearGrowthRates5Y": [
+            -0.105,
+            -0.09,
+            -0.075,
+            -0.06,
+            -0.045
+          ],
+          "bullGrowthRates5Y": [
+            -0.055,
+            -0.04,
+            -0.025,
+            -0.01,
+            0.005
+          ],
+          "baseYear5RevenueUsd": 48362088947.56,
+          "assumptions": [
+            "Linear mean-reversion damping applied to multi-year SEC revenue CAGR (does not capture upcoming patent cliffs directly)."
+          ],
+          "missingInputs": []
+        },
+        "MANAGEMENT_GUIDANCE_SCENARIO": {
+          "mode": "MANAGEMENT_GUIDANCE_SCENARIO",
+          "status": "NOT_DISCLOSED",
+          "confidence": "NONE",
+          "guidance": {
+            "status": "NOT_DISCLOSED",
+            "lowUsd": null,
+            "highUsd": null,
+            "midpointUsd": null,
+            "sourceUrl": null,
+            "excerpt": "No machine-parseable FY2026/FY2027 revenue guidance range found in cached SEC 8-K/10-K filings; preserved honestly as NOT_DISCLOSED (never fabricated)."
+          },
+          "baseGrowthRates5Y": null,
+          "bearGrowthRates5Y": null,
+          "bullGrowthRates5Y": null,
+          "assumptions": [],
+          "missingInputs": [
+            "Official FY2026/FY2027 revenue guidance not cached in SEC filings (Ex 99 earnings releases require separate ingestion)."
+          ]
+        },
+        "PRODUCT_LEVEL_SCENARIO": {
+          "mode": "PRODUCT_LEVEL_SCENARIO",
+          "status": "ACTIVE_PARTIAL_BOTTOM_UP",
+          "confidence": "MEDIUM",
+          "productCoveragePct": 25.35,
+          "productsModeled": 8,
+          "baseGrowthRates5Y": [
+            -0.0289,
+            -0.0257,
+            -0.094,
+            -0.0598,
+            -0.0421
+          ],
+          "bearGrowthRates5Y": [
+            -0.0539,
+            -0.0507,
+            -0.119,
+            -0.0848,
+            -0.0671
+          ],
+          "bullGrowthRates5Y": [
+            -0.0039,
+            -0.0007,
+            -0.069,
+            -0.0348,
+            -0.0171
+          ],
+          "projectedRevenuesUsd": [
+            62579000000.0,
+            60770389504.2,
+            59209864806.85,
+            53642248534.99,
+            50432011572.99,
+            48308425597.08
+          ],
+          "year1Waterfall": {
+            "priorYearRevenueUsd": 62579000000.0,
+            "existingProductGrowthUsd": 571419450.0,
+            "expectedCommercialErosionUsd": -658702393.76,
+            "confirmedLaunchContributionsUsd": 147350000.0,
+            "licensingAndAllianceChangeUsd": 0.0,
+            "otherUnallocatedChangeUsd": -1868677552.04,
+            "forecastYear1RevenueUsd": 60770389504.2
+          },
+          "topProductContributions": [
+            {
+              "brandName": "Eliquis",
+              "baseSalesUsd": 7961000000.0,
+              "year1SalesUsd": 8250461960.0,
+              "year5SalesUsd": 2677014188.25,
+              "modeledInitialGrowthPct": 3.64,
+              "effectiveLoeYear": 2028,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Paxlovid",
+              "baseSalesUsd": 2362000000.0,
+              "year1SalesUsd": 1771500000.0,
+              "year5SalesUsd": 449949662.4,
+              "modeledInitialGrowthPct": -25.0,
+              "effectiveLoeYear": 2028,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Xtandi",
+              "baseSalesUsd": 2194000000.0,
+              "year1SalesUsd": 2269034800.0,
+              "year5SalesUsd": 2447222686.7,
+              "modeledInitialGrowthPct": 3.42,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Oncology Biosimilars",
+              "baseSalesUsd": 1301000000.0,
+              "year1SalesUsd": 1450055570.0,
+              "year5SalesUsd": 1857172662.42,
+              "modeledInitialGrowthPct": 11.46,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Adcetris",
+              "baseSalesUsd": 907000000.0,
+              "year1SalesUsd": 838798135.0,
+              "year5SalesUsd": 706367107.66,
+              "modeledInitialGrowthPct": -7.52,
+              "effectiveLoeYear": null,
+              "modality": "Biologic"
+            },
+            {
+              "brandName": "Braftovi/Mektovi",
+              "baseSalesUsd": 716000000.0,
+              "year1SalesUsd": 773867120.0,
+              "year5SalesUsd": 923015165.39,
+              "modeledInitialGrowthPct": 8.08,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Orgovyx",
+              "baseSalesUsd": 421000000.0,
+              "year1SalesUsd": 568350000.0,
+              "year5SalesUsd": 1155908202.57,
+              "modeledInitialGrowthPct": 35.0,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Biopharma total revenues",
+              "baseSalesUsd": 61199.0,
+              "year1SalesUsd": 60670.24,
+              "year5SalesUsd": 59507.9,
+              "modeledInitialGrowthPct": -0.86,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            }
+          ],
+          "assumptions": [
+            "Protected drugs grow at damped product-specific SEC YoY momentum (fading 0.78^t).",
+            "Post-LOE drugs erode via biologic [18,22,16,12,8]% or small-molecule [42,32,20,14,10]% curves.",
+            "Unallocated reported revenue is NOT forced onto drugs; grown separately at damped trend."
+          ],
+          "missingInputs": [
+            "Xtandi: protection expiry UNKNOWN",
+            "Oncology Biosimilars: protection expiry UNKNOWN",
+            "Adcetris: protection expiry UNKNOWN",
+            "Braftovi/Mektovi: protection expiry UNKNOWN",
+            "Orgovyx: protection expiry UNKNOWN",
+            "Biopharma total revenues: protection expiry UNKNOWN"
+          ]
+        }
+      }
+    },
+    "BMY": {
+      "ticker": "BMY",
+      "baseFiscalYear": 2025,
+      "baseRevenueUsd": 48194000000.0,
+      "selectedDcfMode": "PRODUCT_LEVEL_SCENARIO",
+      "selectedBaseGrowthRates5Y": [
+        0.0073,
+        0.018,
+        -0.163,
+        -0.1071,
+        -0.0534
+      ],
+      "selectedAvgGrowthPct": -5.96,
+      "r6UniformGrowthPct": 2.5,
+      "scenarios": {
+        "HISTORICAL_TREND_SCENARIO": {
+          "mode": "HISTORICAL_TREND_SCENARIO",
+          "confidence": "MEDIUM",
+          "rawHistoricalCagrPct": 1.45,
+          "historicalWindow": "FY2022-FY2025",
+          "baseGrowthRates5Y": [
+            0.0145,
+            0.0123,
+            0.0101,
+            0.008,
+            0.0058
+          ],
+          "bearGrowthRates5Y": [
+            -0.0105,
+            -0.0127,
+            -0.0149,
+            -0.017,
+            -0.0192
+          ],
+          "bullGrowthRates5Y": [
+            0.0395,
+            0.0373,
+            0.0351,
+            0.033,
+            0.0308
+          ],
+          "baseYear5RevenueUsd": 50686324077.27,
+          "assumptions": [
+            "Linear mean-reversion damping applied to multi-year SEC revenue CAGR (does not capture upcoming patent cliffs directly)."
+          ],
+          "missingInputs": []
+        },
+        "MANAGEMENT_GUIDANCE_SCENARIO": {
+          "mode": "MANAGEMENT_GUIDANCE_SCENARIO",
+          "status": "NOT_DISCLOSED",
+          "confidence": "NONE",
+          "guidance": {
+            "status": "NOT_DISCLOSED",
+            "lowUsd": null,
+            "highUsd": null,
+            "midpointUsd": null,
+            "sourceUrl": null,
+            "excerpt": "No machine-parseable FY2026/FY2027 revenue guidance range found in cached SEC 8-K/10-K filings; preserved honestly as NOT_DISCLOSED (never fabricated)."
+          },
+          "baseGrowthRates5Y": null,
+          "bearGrowthRates5Y": null,
+          "bullGrowthRates5Y": null,
+          "assumptions": [],
+          "missingInputs": [
+            "Official FY2026/FY2027 revenue guidance not cached in SEC filings (Ex 99 earnings releases require separate ingestion)."
+          ]
+        },
+        "PRODUCT_LEVEL_SCENARIO": {
+          "mode": "PRODUCT_LEVEL_SCENARIO",
+          "status": "ACTIVE_BOTTOM_UP",
+          "confidence": "HIGH",
+          "productCoveragePct": 94.35,
+          "productsModeled": 18,
+          "baseGrowthRates5Y": [
+            0.0073,
+            0.018,
+            -0.163,
+            -0.1071,
+            -0.0534
+          ],
+          "bearGrowthRates5Y": [
+            -0.0177,
+            -0.007,
+            -0.188,
+            -0.1321,
+            -0.0784
+          ],
+          "bullGrowthRates5Y": [
+            0.0323,
+            0.043,
+            -0.138,
+            -0.0821,
+            -0.0284
+          ],
+          "projectedRevenuesUsd": [
+            48194000000.0,
+            48546874305.0,
+            49420309856.17,
+            41366469440.42,
+            36935614746.33,
+            34963208319.36
+          ],
+          "year1Waterfall": {
+            "priorYearRevenueUsd": 48194000000.0,
+            "existingProductGrowthUsd": 1619479055.0,
+            "expectedCommercialErosionUsd": -1742020000.0,
+            "confirmedLaunchContributionsUsd": 451730750.0,
+            "licensingAndAllianceChangeUsd": 14390000.0,
+            "otherUnallocatedChangeUsd": 9294500.0,
+            "forecastYear1RevenueUsd": 48546874305.0
+          },
+          "topProductContributions": [
+            {
+              "brandName": "Eliquis",
+              "baseSalesUsd": 14443000000.0,
+              "year1SalesUsd": 14984395855.0,
+              "year5SalesUsd": 4866111653.98,
+              "modeledInitialGrowthPct": 3.75,
+              "effectiveLoeYear": 2028,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Opdivo",
+              "baseSalesUsd": 10049000000.0,
+              "year1SalesUsd": 10411216205.0,
+              "year5SalesUsd": 5750835489.83,
+              "modeledInitialGrowthPct": 3.6,
+              "effectiveLoeYear": 2028,
+              "modality": "Biologic"
+            },
+            {
+              "brandName": "Orencia",
+              "baseSalesUsd": 3705000000.0,
+              "year1SalesUsd": 3715336950.0,
+              "year5SalesUsd": 3738537596.39,
+              "modeledInitialGrowthPct": 0.28,
+              "effectiveLoeYear": null,
+              "modality": "Biologic"
+            },
+            {
+              "brandName": "Revlimid",
+              "baseSalesUsd": 2951000000.0,
+              "year1SalesUsd": 2655900000.0,
+              "year5SalesUsd": 1742535990.0,
+              "modeledInitialGrowthPct": -22.0,
+              "effectiveLoeYear": 2022,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Yervoy",
+              "baseSalesUsd": 2900000000.0,
+              "year1SalesUsd": 3090791000.0,
+              "year5SalesUsd": 3569837264.12,
+              "modeledInitialGrowthPct": 6.58,
+              "effectiveLoeYear": null,
+              "modality": "Biologic"
+            },
+            {
+              "brandName": "Pomalyst/Imnovid",
+              "baseSalesUsd": 2733000000.0,
+              "year1SalesUsd": 1585140000.0,
+              "year5SalesUsd": 667432707.84,
+              "modeledInitialGrowthPct": -10.31,
+              "effectiveLoeYear": 2026,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Reblozyl",
+              "baseSalesUsd": 2327000000.0,
+              "year1SalesUsd": 2652780000.0,
+              "year5SalesUsd": 3581693873.73,
+              "modeledInitialGrowthPct": 14.0,
+              "effectiveLoeYear": null,
+              "modality": "Biologic"
+            },
+            {
+              "brandName": "Breyanzi",
+              "baseSalesUsd": 1358000000.0,
+              "year1SalesUsd": 1548120000.0,
+              "year5SalesUsd": 2090219286.86,
+              "modeledInitialGrowthPct": 14.0,
+              "effectiveLoeYear": null,
+              "modality": "Biologic"
+            },
+            {
+              "brandName": "Opdualag",
+              "baseSalesUsd": 1185000000.0,
+              "year1SalesUsd": 1332656925.0,
+              "year5SalesUsd": 1742885659.76,
+              "modeledInitialGrowthPct": 12.46,
+              "effectiveLoeYear": null,
+              "modality": "Biologic"
+            },
+            {
+              "brandName": "Camzyos",
+              "baseSalesUsd": 1068000000.0,
+              "year1SalesUsd": 1217520000.0,
+              "year5SalesUsd": 1643854343.42,
+              "modeledInitialGrowthPct": 14.0,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Zeposia",
+              "baseSalesUsd": 577000000.0,
+              "year1SalesUsd": 582037210.0,
+              "year5SalesUsd": 593465132.51,
+              "modeledInitialGrowthPct": 0.87,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Sprycel",
+              "baseSalesUsd": 493000000.0,
+              "year1SalesUsd": 285940000.0,
+              "year5SalesUsd": 120396752.64,
+              "modeledInitialGrowthPct": -25.0,
+              "effectiveLoeYear": 2026,
+              "modality": "Small Molecule"
+            }
+          ],
+          "assumptions": [
+            "Protected drugs grow at damped product-specific SEC YoY momentum (fading 0.78^t).",
+            "Post-LOE drugs erode via biologic [18,22,16,12,8]% or small-molecule [42,32,20,14,10]% curves.",
+            "Unallocated reported revenue is NOT forced onto drugs; grown separately at damped trend."
+          ],
+          "missingInputs": [
+            "Orencia: protection expiry UNKNOWN",
+            "Yervoy: protection expiry UNKNOWN",
+            "Reblozyl: protection expiry UNKNOWN",
+            "Breyanzi: protection expiry UNKNOWN",
+            "Opdualag: protection expiry UNKNOWN",
+            "Camzyos: protection expiry UNKNOWN",
+            "Zeposia: protection expiry UNKNOWN",
+            "Abecma: protection expiry UNKNOWN",
+            "Abraxane: protection expiry UNKNOWN",
+            "Sotyktu: protection expiry UNKNOWN",
+            "Opdivo Qvantig: single-year sales only (YoY missing -> 1.0% flat proxy)",
+            "Krazati: protection expiry UNKNOWN"
+          ]
+        }
+      }
+    },
+    "MRK": {
+      "ticker": "MRK",
+      "baseFiscalYear": 2025,
+      "baseRevenueUsd": 65011000000.0,
+      "selectedDcfMode": "PRODUCT_LEVEL_SCENARIO",
+      "selectedBaseGrowthRates5Y": [
+        0.0033,
+        0.0105,
+        -0.0895,
+        -0.1047,
+        -0.063
+      ],
+      "selectedAvgGrowthPct": -4.87,
+      "r6UniformGrowthPct": 2.5,
+      "scenarios": {
+        "HISTORICAL_TREND_SCENARIO": {
+          "mode": "HISTORICAL_TREND_SCENARIO",
+          "confidence": "MEDIUM",
+          "rawHistoricalCagrPct": 3.12,
+          "historicalWindow": "FY2022-FY2025",
+          "baseGrowthRates5Y": [
+            0.0312,
+            0.0265,
+            0.0219,
+            0.0172,
+            0.0125
+          ],
+          "bearGrowthRates5Y": [
+            0.0062,
+            0.0015,
+            -0.0031,
+            -0.0078,
+            -0.0125
+          ],
+          "bullGrowthRates5Y": [
+            0.0562,
+            0.0515,
+            0.0469,
+            0.0422,
+            0.0375
+          ],
+          "baseYear5RevenueUsd": 72426664853.45,
+          "assumptions": [
+            "Linear mean-reversion damping applied to multi-year SEC revenue CAGR (does not capture upcoming patent cliffs directly)."
+          ],
+          "missingInputs": []
+        },
+        "MANAGEMENT_GUIDANCE_SCENARIO": {
+          "mode": "MANAGEMENT_GUIDANCE_SCENARIO",
+          "status": "NOT_DISCLOSED",
+          "confidence": "NONE",
+          "guidance": {
+            "status": "NOT_DISCLOSED",
+            "lowUsd": null,
+            "highUsd": null,
+            "midpointUsd": null,
+            "sourceUrl": null,
+            "excerpt": "No machine-parseable FY2026/FY2027 revenue guidance range found in cached SEC 8-K/10-K filings; preserved honestly as NOT_DISCLOSED (never fabricated)."
+          },
+          "baseGrowthRates5Y": null,
+          "bearGrowthRates5Y": null,
+          "bullGrowthRates5Y": null,
+          "assumptions": [],
+          "missingInputs": [
+            "Official FY2026/FY2027 revenue guidance not cached in SEC filings (Ex 99 earnings releases require separate ingestion)."
+          ]
+        },
+        "PRODUCT_LEVEL_SCENARIO": {
+          "mode": "PRODUCT_LEVEL_SCENARIO",
+          "status": "ACTIVE_BOTTOM_UP",
+          "confidence": "HIGH",
+          "productCoveragePct": 84.95,
+          "productsModeled": 27,
+          "baseGrowthRates5Y": [
+            0.0033,
+            0.0105,
+            -0.0895,
+            -0.1047,
+            -0.063
+          ],
+          "bearGrowthRates5Y": [
+            -0.0217,
+            -0.0145,
+            -0.1145,
+            -0.1297,
+            -0.088
+          ],
+          "bullGrowthRates5Y": [
+            0.0283,
+            0.0355,
+            -0.0645,
+            -0.0797,
+            -0.038
+          ],
+          "projectedRevenuesUsd": [
+            65011000000.0,
+            65224273200.0,
+            65906739619.24,
+            60010200807.57,
+            53728001612.16,
+            50344320652.11
+          ],
+          "year1Waterfall": {
+            "priorYearRevenueUsd": 65011000000.0,
+            "existingProductGrowthUsd": 1570967160.0,
+            "expectedCommercialErosionUsd": -1816193960.0,
+            "confirmedLaunchContributionsUsd": 308280000.0,
+            "licensingAndAllianceChangeUsd": 4360000.0,
+            "otherUnallocatedChangeUsd": 145860000.0,
+            "forecastYear1RevenueUsd": 65224273200.0
+          },
+          "topProductContributions": [
+            {
+              "brandName": "Keytruda",
+              "baseSalesUsd": 31641000000.0,
+              "year1SalesUsd": 32683254540.0,
+              "year5SalesUsd": 18010696739.26,
+              "modeledInitialGrowthPct": 3.29,
+              "effectiveLoeYear": 2028,
+              "modality": "Biologic"
+            },
+            {
+              "brandName": "Gardasil/Gardasil 9",
+              "baseSalesUsd": 5233000000.0,
+              "year1SalesUsd": 4313902045.0,
+              "year5SalesUsd": 2849807992.82,
+              "modeledInitialGrowthPct": -17.56,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "ProQuad/M-M-R II/Varivax",
+              "baseSalesUsd": 2451000000.0,
+              "year1SalesUsd": 2435889585.0,
+              "year5SalesUsd": 2402522912.36,
+              "modeledInitialGrowthPct": -0.62,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Bridion",
+              "baseSalesUsd": 1841000000.0,
+              "year1SalesUsd": 1877203265.0,
+              "year5SalesUsd": 1960971303.6,
+              "modeledInitialGrowthPct": 1.97,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Januvia",
+              "baseSalesUsd": 1604000000.0,
+              "year1SalesUsd": 930320000.0,
+              "year5SalesUsd": 391716817.92,
+              "modeledInitialGrowthPct": 9.11,
+              "effectiveLoeYear": 2026,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Lynparza",
+              "baseSalesUsd": 1450000000.0,
+              "year1SalesUsd": 1519165000.0,
+              "year5SalesUsd": 1687393131.28,
+              "modeledInitialGrowthPct": 4.77,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Winrevair",
+              "baseSalesUsd": 1443000000.0,
+              "year1SalesUsd": 1645020000.0,
+              "year5SalesUsd": 2221050390.97,
+              "modeledInitialGrowthPct": 14.0,
+              "effectiveLoeYear": null,
+              "modality": "Biologic"
+            },
+            {
+              "brandName": "Lenvima",
+              "baseSalesUsd": 1053000000.0,
+              "year1SalesUsd": 1073186010.0,
+              "year5SalesUsd": 1119851420.52,
+              "modeledInitialGrowthPct": 1.92,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Prevymis",
+              "baseSalesUsd": 978000000.0,
+              "year1SalesUsd": 1086220590.0,
+              "year5SalesUsd": 1379838738.33,
+              "modeledInitialGrowthPct": 11.07,
+              "effectiveLoeYear": 2031,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Janumet",
+              "baseSalesUsd": 940000000.0,
+              "year1SalesUsd": 942241900.0,
+              "year5SalesUsd": 947270011.78,
+              "modeledInitialGrowthPct": 0.24,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Vaxneuvance",
+              "baseSalesUsd": 825000000.0,
+              "year1SalesUsd": 832796250.0,
+              "year5SalesUsd": 850506629.77,
+              "modeledInitialGrowthPct": 0.95,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Capvaxive",
+              "baseSalesUsd": 759000000.0,
+              "year1SalesUsd": 865260000.0,
+              "year5SalesUsd": 1168244800.24,
+              "modeledInitialGrowthPct": 14.0,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            }
+          ],
+          "assumptions": [
+            "Protected drugs grow at damped product-specific SEC YoY momentum (fading 0.78^t).",
+            "Post-LOE drugs erode via biologic [18,22,16,12,8]% or small-molecule [42,32,20,14,10]% curves.",
+            "Unallocated reported revenue is NOT forced onto drugs; grown separately at damped trend."
+          ],
+          "missingInputs": [
+            "Gardasil/Gardasil 9: protection expiry UNKNOWN",
+            "ProQuad/M-M-R II/Varivax: protection expiry UNKNOWN",
+            "Bridion: protection expiry UNKNOWN",
+            "Lynparza: protection expiry UNKNOWN",
+            "Winrevair: protection expiry UNKNOWN",
+            "Lenvima: protection expiry UNKNOWN",
+            "Janumet: protection expiry UNKNOWN",
+            "Vaxneuvance: protection expiry UNKNOWN",
+            "Capvaxive: protection expiry UNKNOWN",
+            "RotaTeq: protection expiry UNKNOWN",
+            "Reblozyl: protection expiry UNKNOWN",
+            "Adempas/Verquvo: protection expiry UNKNOWN"
+          ]
+        }
+      }
+    },
+    "ABBV": {
+      "ticker": "ABBV",
+      "baseFiscalYear": 2025,
+      "baseRevenueUsd": 61160000000.0,
+      "selectedDcfMode": "PRODUCT_LEVEL_SCENARIO",
+      "selectedBaseGrowthRates5Y": [
+        0.0092,
+        0.0382,
+        0.0301,
+        -0.0168,
+        0.0066
+      ],
+      "selectedAvgGrowthPct": 1.35,
+      "r6UniformGrowthPct": 2.5,
+      "scenarios": {
+        "HISTORICAL_TREND_SCENARIO": {
+          "mode": "HISTORICAL_TREND_SCENARIO",
+          "confidence": "MEDIUM",
+          "rawHistoricalCagrPct": 1.75,
+          "historicalWindow": "FY2022-FY2025",
+          "baseGrowthRates5Y": [
+            0.0175,
+            0.0149,
+            0.0123,
+            0.0096,
+            0.007
+          ],
+          "bearGrowthRates5Y": [
+            -0.0075,
+            -0.0101,
+            -0.0127,
+            -0.0154,
+            -0.018
+          ],
+          "bullGrowthRates5Y": [
+            0.0425,
+            0.0399,
+            0.0373,
+            0.0346,
+            0.032
+          ],
+          "baseYear5RevenueUsd": 64999976023.86,
+          "assumptions": [
+            "Linear mean-reversion damping applied to multi-year SEC revenue CAGR (does not capture upcoming patent cliffs directly)."
+          ],
+          "missingInputs": []
+        },
+        "MANAGEMENT_GUIDANCE_SCENARIO": {
+          "mode": "MANAGEMENT_GUIDANCE_SCENARIO",
+          "status": "NOT_DISCLOSED",
+          "confidence": "NONE",
+          "guidance": {
+            "status": "NOT_DISCLOSED",
+            "lowUsd": null,
+            "highUsd": null,
+            "midpointUsd": null,
+            "sourceUrl": null,
+            "excerpt": "No machine-parseable FY2026/FY2027 revenue guidance range found in cached SEC 8-K/10-K filings; preserved honestly as NOT_DISCLOSED (never fabricated)."
+          },
+          "baseGrowthRates5Y": null,
+          "bearGrowthRates5Y": null,
+          "bullGrowthRates5Y": null,
+          "assumptions": [],
+          "missingInputs": [
+            "Official FY2026/FY2027 revenue guidance not cached in SEC filings (Ex 99 earnings releases require separate ingestion)."
+          ]
+        },
+        "PRODUCT_LEVEL_SCENARIO": {
+          "mode": "PRODUCT_LEVEL_SCENARIO",
+          "status": "ACTIVE_BOTTOM_UP",
+          "confidence": "HIGH",
+          "productCoveragePct": 91.59,
+          "productsModeled": 20,
+          "baseGrowthRates5Y": [
+            0.0092,
+            0.0382,
+            0.0301,
+            -0.0168,
+            0.0066
+          ],
+          "bearGrowthRates5Y": [
+            -0.0158,
+            0.0132,
+            0.0051,
+            -0.0418,
+            -0.0184
+          ],
+          "bullGrowthRates5Y": [
+            0.0342,
+            0.0632,
+            0.0551,
+            0.0082,
+            0.0316
+          ],
+          "projectedRevenuesUsd": [
+            61160000000.0,
+            61725529245.0,
+            64082841501.72,
+            66009680098.0,
+            64900136112.99,
+            65326780789.54
+          ],
+          "year1Waterfall": {
+            "priorYearRevenueUsd": 61160000000.0,
+            "existingProductGrowthUsd": 4298865600.0,
+            "expectedCommercialErosionUsd": -2529870105.0,
+            "confirmedLaunchContributionsUsd": 263550000.0,
+            "licensingAndAllianceChangeUsd": 0.0,
+            "otherUnallocatedChangeUsd": 44983750.0,
+            "forecastYear1RevenueUsd": 61725529245.0
+          },
+          "topProductContributions": [
+            {
+              "brandName": "Skyrizi",
+              "baseSalesUsd": 17562000000.0,
+              "year1SalesUsd": 20020680000.0,
+              "year5SalesUsd": 27031245298.88,
+              "modeledInitialGrowthPct": 14.0,
+              "effectiveLoeYear": 2033,
+              "modality": "Biologic"
+            },
+            {
+              "brandName": "Rinvoq",
+              "baseSalesUsd": 8304000000.0,
+              "year1SalesUsd": 9466560000.0,
+              "year5SalesUsd": 12781429276.96,
+              "modeledInitialGrowthPct": 14.0,
+              "effectiveLoeYear": 2033,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Humira",
+              "baseSalesUsd": 4540000000.0,
+              "year1SalesUsd": 3995200000.0,
+              "year5SalesUsd": 2862133153.79,
+              "modeledInitialGrowthPct": -22.28,
+              "effectiveLoeYear": 2023,
+              "modality": "Biologic"
+            },
+            {
+              "brandName": "Botox Therapeutic",
+              "baseSalesUsd": 3769000000.0,
+              "year1SalesUsd": 4020015400.0,
+              "year5SalesUsd": 4651168769.74,
+              "modeledInitialGrowthPct": 6.66,
+              "effectiveLoeYear": null,
+              "modality": "Biologic"
+            },
+            {
+              "brandName": "Vraylar",
+              "baseSalesUsd": 3621000000.0,
+              "year1SalesUsd": 3797632380.0,
+              "year5SalesUsd": 1600916793.92,
+              "modeledInitialGrowthPct": 4.88,
+              "effectiveLoeYear": 2029,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Imbruvica",
+              "baseSalesUsd": 2869000000.0,
+              "year1SalesUsd": 2684638060.0,
+              "year5SalesUsd": 966429573.86,
+              "modeledInitialGrowthPct": -6.43,
+              "effectiveLoeYear": 2029,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Venclexta",
+              "baseSalesUsd": 2792000000.0,
+              "year1SalesUsd": 1619360000.0,
+              "year5SalesUsd": 681841244.16,
+              "modeledInitialGrowthPct": 3.64,
+              "effectiveLoeYear": 2026,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Botox Cosmetic",
+              "baseSalesUsd": 2602000000.0,
+              "year1SalesUsd": 2551182940.0,
+              "year5SalesUsd": 2441681177.9,
+              "modeledInitialGrowthPct": -1.95,
+              "effectiveLoeYear": null,
+              "modality": "Biologic"
+            },
+            {
+              "brandName": "Mavyret",
+              "baseSalesUsd": 1317000000.0,
+              "year1SalesUsd": 1319726190.0,
+              "year5SalesUsd": 417072326.92,
+              "modeledInitialGrowthPct": 0.21,
+              "effectiveLoeYear": 2028,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Ubrelvy",
+              "baseSalesUsd": 1271000000.0,
+              "year1SalesUsd": 1421651630.0,
+              "year5SalesUsd": 1835909032.91,
+              "modeledInitialGrowthPct": 11.85,
+              "effectiveLoeYear": 2041,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Qulipta",
+              "baseSalesUsd": 1036000000.0,
+              "year1SalesUsd": 600880000.0,
+              "year5SalesUsd": 253004129.28,
+              "modeledInitialGrowthPct": 14.0,
+              "effectiveLoeYear": 2026,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Juvederm Collection",
+              "baseSalesUsd": 993000000.0,
+              "year1SalesUsd": 923157345.0,
+              "year5SalesUsd": 786281547.85,
+              "modeledInitialGrowthPct": -7.03,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            }
+          ],
+          "assumptions": [
+            "Protected drugs grow at damped product-specific SEC YoY momentum (fading 0.78^t).",
+            "Post-LOE drugs erode via biologic [18,22,16,12,8]% or small-molecule [42,32,20,14,10]% curves.",
+            "Unallocated reported revenue is NOT forced onto drugs; grown separately at damped trend."
+          ],
+          "missingInputs": [
+            "Botox Therapeutic: protection expiry UNKNOWN",
+            "Botox Cosmetic: protection expiry UNKNOWN",
+            "Juvederm Collection: protection expiry UNKNOWN",
+            "Elahere: protection expiry UNKNOWN",
+            "Ozurdex: protection expiry UNKNOWN",
+            "Lumigan/Ganfort: protection expiry UNKNOWN",
+            "Duodopa: protection expiry UNKNOWN",
+            "Epkinly: protection expiry UNKNOWN",
+            "Alphagan/Combigan: protection expiry UNKNOWN"
+          ]
+        }
+      }
+    },
+    "GILD": {
+      "ticker": "GILD",
+      "baseFiscalYear": 2025,
+      "baseRevenueUsd": 29443000000.0,
+      "selectedDcfMode": "PRODUCT_LEVEL_SCENARIO",
+      "selectedBaseGrowthRates5Y": [
+        0.0125,
+        -0.0098,
+        0.0029,
+        -0.0091,
+        0.0009
+      ],
+      "selectedAvgGrowthPct": -0.05,
+      "r6UniformGrowthPct": 2.5,
+      "scenarios": {
+        "HISTORICAL_TREND_SCENARIO": {
+          "mode": "HISTORICAL_TREND_SCENARIO",
+          "confidence": "MEDIUM",
+          "rawHistoricalCagrPct": 2.57,
+          "historicalWindow": "FY2022-FY2025",
+          "baseGrowthRates5Y": [
+            0.0257,
+            0.0219,
+            0.018,
+            0.0142,
+            0.0103
+          ],
+          "bearGrowthRates5Y": [
+            0.0007,
+            -0.0031,
+            -0.007,
+            -0.0108,
+            -0.0147
+          ],
+          "bullGrowthRates5Y": [
+            0.0507,
+            0.0469,
+            0.043,
+            0.0392,
+            0.0353
+          ],
+          "baseYear5RevenueUsd": 32190857889.68,
+          "assumptions": [
+            "Linear mean-reversion damping applied to multi-year SEC revenue CAGR (does not capture upcoming patent cliffs directly)."
+          ],
+          "missingInputs": []
+        },
+        "MANAGEMENT_GUIDANCE_SCENARIO": {
+          "mode": "MANAGEMENT_GUIDANCE_SCENARIO",
+          "status": "NOT_DISCLOSED",
+          "confidence": "NONE",
+          "guidance": {
+            "status": "NOT_DISCLOSED",
+            "lowUsd": null,
+            "highUsd": null,
+            "midpointUsd": null,
+            "sourceUrl": null,
+            "excerpt": "No machine-parseable FY2026/FY2027 revenue guidance range found in cached SEC 8-K/10-K filings; preserved honestly as NOT_DISCLOSED (never fabricated)."
+          },
+          "baseGrowthRates5Y": null,
+          "bearGrowthRates5Y": null,
+          "bullGrowthRates5Y": null,
+          "assumptions": [],
+          "missingInputs": [
+            "Official FY2026/FY2027 revenue guidance not cached in SEC filings (Ex 99 earnings releases require separate ingestion)."
+          ]
+        },
+        "PRODUCT_LEVEL_SCENARIO": {
+          "mode": "PRODUCT_LEVEL_SCENARIO",
+          "status": "ACTIVE_BOTTOM_UP",
+          "confidence": "HIGH",
+          "productCoveragePct": 92.55,
+          "productsModeled": 12,
+          "baseGrowthRates5Y": [
+            0.0125,
+            -0.0098,
+            0.0029,
+            -0.0091,
+            0.0009
+          ],
+          "bearGrowthRates5Y": [
+            -0.0125,
+            -0.0348,
+            -0.0221,
+            -0.0341,
+            -0.0241
+          ],
+          "bullGrowthRates5Y": [
+            0.0375,
+            0.0152,
+            0.0279,
+            0.0159,
+            0.0259
+          ],
+          "projectedRevenuesUsd": [
+            29443000000.0,
+            29811022180.0,
+            29519309231.53,
+            29604504761.91,
+            29335202682.56,
+            29361440539.43
+          ],
+          "year1Waterfall": {
+            "priorYearRevenueUsd": 29443000000.0,
+            "existingProductGrowthUsd": 911820510.0,
+            "expectedCommercialErosionUsd": -570476430.0,
+            "confirmedLaunchContributionsUsd": 0.0,
+            "licensingAndAllianceChangeUsd": 5270000.0,
+            "otherUnallocatedChangeUsd": 21408100.0,
+            "forecastYear1RevenueUsd": 29811022180.0
+          },
+          "topProductContributions": [
+            {
+              "brandName": "Biktarvy",
+              "baseSalesUsd": 14334000000.0,
+              "year1SalesUsd": 14771975370.0,
+              "year5SalesUsd": 15805317501.72,
+              "modeledInitialGrowthPct": 3.06,
+              "effectiveLoeYear": 2036,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Descovy",
+              "baseSalesUsd": 2758000000.0,
+              "year1SalesUsd": 3136907830.0,
+              "year5SalesUsd": 4212568201.44,
+              "modeledInitialGrowthPct": 13.74,
+              "effectiveLoeYear": 2031,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Genvoya",
+              "baseSalesUsd": 1498000000.0,
+              "year1SalesUsd": 1397019820.0,
+              "year5SalesUsd": 500604992.31,
+              "modeledInitialGrowthPct": -6.74,
+              "effectiveLoeYear": 2029,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Yescarta",
+              "baseSalesUsd": 1495000000.0,
+              "year1SalesUsd": 1462842550.0,
+              "year5SalesUsd": 1393800810.64,
+              "modeledInitialGrowthPct": -2.15,
+              "effectiveLoeYear": null,
+              "modality": "Biologic"
+            },
+            {
+              "brandName": "Trodelvy",
+              "baseSalesUsd": 1397000000.0,
+              "year1SalesUsd": 1436227760.0,
+              "year5SalesUsd": 1528372185.72,
+              "modeledInitialGrowthPct": 2.81,
+              "effectiveLoeYear": null,
+              "modality": "Biologic"
+            },
+            {
+              "brandName": "Sofosbuvir/Velpatasvir",
+              "baseSalesUsd": 1272000000.0,
+              "year1SalesUsd": 1155802800.0,
+              "year5SalesUsd": 937047419.28,
+              "modeledInitialGrowthPct": -9.14,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Odefsey",
+              "baseSalesUsd": 1167000000.0,
+              "year1SalesUsd": 1117688415.0,
+              "year5SalesUsd": 1015807540.22,
+              "modeledInitialGrowthPct": -4.23,
+              "effectiveLoeYear": 2033,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Vemlidy",
+              "baseSalesUsd": 1070000000.0,
+              "year1SalesUsd": 1125709550.0,
+              "year5SalesUsd": 305458134.41,
+              "modeledInitialGrowthPct": 5.21,
+              "effectiveLoeYear": 2027,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Veklury",
+              "baseSalesUsd": 911000000.0,
+              "year1SalesUsd": 708648680.0,
+              "year5SalesUsd": 192289835.1,
+              "modeledInitialGrowthPct": -22.21,
+              "effectiveLoeYear": 2027,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "AmBisome",
+              "baseSalesUsd": 509000000.0,
+              "year1SalesUsd": 498692750.0,
+              "year5SalesUsd": 476511831.23,
+              "modeledInitialGrowthPct": -2.02,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Symtuza - Revenue share",
+              "baseSalesUsd": 495000000.0,
+              "year1SalesUsd": 458491275.0,
+              "year5SalesUsd": 387405883.24,
+              "modeledInitialGrowthPct": -7.38,
+              "effectiveLoeYear": null,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "Tecartus",
+              "baseSalesUsd": 344000000.0,
+              "year1SalesUsd": 321337280.0,
+              "year5SalesUsd": 276546889.59,
+              "modeledInitialGrowthPct": -6.59,
+              "effectiveLoeYear": null,
+              "modality": "Biologic"
+            }
+          ],
+          "assumptions": [
+            "Protected drugs grow at damped product-specific SEC YoY momentum (fading 0.78^t).",
+            "Post-LOE drugs erode via biologic [18,22,16,12,8]% or small-molecule [42,32,20,14,10]% curves.",
+            "Unallocated reported revenue is NOT forced onto drugs; grown separately at damped trend."
+          ],
+          "missingInputs": [
+            "Yescarta: protection expiry UNKNOWN",
+            "Trodelvy: protection expiry UNKNOWN",
+            "Sofosbuvir/Velpatasvir: protection expiry UNKNOWN",
+            "AmBisome: protection expiry UNKNOWN",
+            "Symtuza - Revenue share: protection expiry UNKNOWN",
+            "Tecartus: protection expiry UNKNOWN"
+          ]
+        }
+      }
+    },
+    "VRTX": {
+      "ticker": "VRTX",
+      "baseFiscalYear": 2025,
+      "baseRevenueUsd": 12001300000.0,
+      "selectedDcfMode": "PRODUCT_LEVEL_SCENARIO",
+      "selectedBaseGrowthRates5Y": [
+        0.0063,
+        0.0056,
+        0.0051,
+        0.0048,
+        0.0045
+      ],
+      "selectedAvgGrowthPct": 0.53,
+      "r6UniformGrowthPct": 2.5,
+      "scenarios": {
+        "HISTORICAL_TREND_SCENARIO": {
+          "mode": "HISTORICAL_TREND_SCENARIO",
+          "confidence": "MEDIUM",
+          "rawHistoricalCagrPct": 10.35,
+          "historicalWindow": "FY2022-FY2025",
+          "baseGrowthRates5Y": [
+            0.1035,
+            0.088,
+            0.0725,
+            0.0569,
+            0.0414
+          ],
+          "bearGrowthRates5Y": [
+            0.0785,
+            0.063,
+            0.0475,
+            0.0319,
+            0.0164
+          ],
+          "bullGrowthRates5Y": [
+            0.1285,
+            0.113,
+            0.0975,
+            0.0819,
+            0.0664
+          ],
+          "baseYear5RevenueUsd": 17008981039.57,
+          "assumptions": [
+            "Linear mean-reversion damping applied to multi-year SEC revenue CAGR (does not capture upcoming patent cliffs directly)."
+          ],
+          "missingInputs": []
+        },
+        "MANAGEMENT_GUIDANCE_SCENARIO": {
+          "mode": "MANAGEMENT_GUIDANCE_SCENARIO",
+          "status": "NOT_DISCLOSED",
+          "confidence": "NONE",
+          "guidance": {
+            "status": "NOT_DISCLOSED",
+            "lowUsd": null,
+            "highUsd": null,
+            "midpointUsd": null,
+            "sourceUrl": null,
+            "excerpt": "No machine-parseable FY2026/FY2027 revenue guidance range found in cached SEC 8-K/10-K filings; preserved honestly as NOT_DISCLOSED (never fabricated)."
+          },
+          "baseGrowthRates5Y": null,
+          "bearGrowthRates5Y": null,
+          "bullGrowthRates5Y": null,
+          "assumptions": [],
+          "missingInputs": [
+            "Official FY2026/FY2027 revenue guidance not cached in SEC filings (Ex 99 earnings releases require separate ingestion)."
+          ]
+        },
+        "PRODUCT_LEVEL_SCENARIO": {
+          "mode": "PRODUCT_LEVEL_SCENARIO",
+          "status": "ACTIVE_BOTTOM_UP",
+          "confidence": "HIGH",
+          "productCoveragePct": 92.91,
+          "productsModeled": 2,
+          "baseGrowthRates5Y": [
+            0.0063,
+            0.0056,
+            0.0051,
+            0.0048,
+            0.0045
+          ],
+          "bearGrowthRates5Y": [
+            -0.0187,
+            -0.0194,
+            -0.0199,
+            -0.0202,
+            -0.0205
+          ],
+          "bullGrowthRates5Y": [
+            0.0313,
+            0.0306,
+            0.0301,
+            0.0298,
+            0.0295
+          ],
+          "projectedRevenuesUsd": [
+            12001300000.0,
+            12077123148.0,
+            12145263313.55,
+            12207706591.81,
+            12266038749.62,
+            12321525223.78
+          ],
+          "year1Waterfall": {
+            "priorYearRevenueUsd": 12001300000.0,
+            "existingProductGrowthUsd": 41791148.0,
+            "expectedCommercialErosionUsd": -0.0,
+            "confirmedLaunchContributionsUsd": 0.0,
+            "licensingAndAllianceChangeUsd": 0.0,
+            "otherUnallocatedChangeUsd": 34032000.0,
+            "forecastYear1RevenueUsd": 12077123148.0
+          },
+          "topProductContributions": [
+            {
+              "brandName": "TRIKAFTA/KAFTRIO",
+              "baseSalesUsd": 10312700000.0,
+              "year1SalesUsd": 10346113148.0,
+              "year5SalesUsd": 10421168107.93,
+              "modeledInitialGrowthPct": 0.32,
+              "effectiveLoeYear": 2037,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "ALYFTREK",
+              "baseSalesUsd": 837800000.0,
+              "year1SalesUsd": 846178000.0,
+              "year5SalesUsd": 865228826.48,
+              "modeledInitialGrowthPct": 1.0,
+              "effectiveLoeYear": 2039,
+              "modality": "Small Molecule"
+            }
+          ],
+          "assumptions": [
+            "Protected drugs grow at damped product-specific SEC YoY momentum (fading 0.78^t).",
+            "Post-LOE drugs erode via biologic [18,22,16,12,8]% or small-molecule [42,32,20,14,10]% curves.",
+            "Unallocated reported revenue is NOT forced onto drugs; grown separately at damped trend."
+          ],
+          "missingInputs": [
+            "ALYFTREK: single-year sales only (YoY missing -> 1.0% flat proxy)"
+          ]
+        }
+      }
+    },
+    "TEVA": {
+      "ticker": "TEVA",
+      "baseFiscalYear": 2025,
+      "baseRevenueUsd": 17258000000.0,
+      "selectedDcfMode": "HISTORICAL_TREND_SCENARIO",
+      "selectedBaseGrowthRates5Y": [
+        0.0496,
+        0.0422,
+        0.0347,
+        0.0273,
+        0.0198
+      ],
+      "selectedAvgGrowthPct": 3.47,
+      "r6UniformGrowthPct": 1.5,
+      "scenarios": {
+        "HISTORICAL_TREND_SCENARIO": {
+          "mode": "HISTORICAL_TREND_SCENARIO",
+          "confidence": "MEDIUM",
+          "rawHistoricalCagrPct": 4.96,
+          "historicalWindow": "FY2022-FY2025",
+          "baseGrowthRates5Y": [
+            0.0496,
+            0.0422,
+            0.0347,
+            0.0273,
+            0.0198
+          ],
+          "bearGrowthRates5Y": [
+            0.0246,
+            0.0172,
+            0.0097,
+            0.0023,
+            -0.0052
+          ],
+          "bullGrowthRates5Y": [
+            0.0746,
+            0.0672,
+            0.0597,
+            0.0523,
+            0.0448
+          ],
+          "baseYear5RevenueUsd": 20464074130.12,
+          "assumptions": [
+            "Linear mean-reversion damping applied to multi-year SEC revenue CAGR (does not capture upcoming patent cliffs directly)."
+          ],
+          "missingInputs": []
+        },
+        "MANAGEMENT_GUIDANCE_SCENARIO": {
+          "mode": "MANAGEMENT_GUIDANCE_SCENARIO",
+          "status": "NOT_DISCLOSED",
+          "confidence": "NONE",
+          "guidance": {
+            "status": "NOT_DISCLOSED",
+            "lowUsd": null,
+            "highUsd": null,
+            "midpointUsd": null,
+            "sourceUrl": null,
+            "excerpt": "No machine-parseable FY2026/FY2027 revenue guidance range found in cached SEC 8-K/10-K filings; preserved honestly as NOT_DISCLOSED (never fabricated)."
+          },
+          "baseGrowthRates5Y": null,
+          "bearGrowthRates5Y": null,
+          "bullGrowthRates5Y": null,
+          "assumptions": [],
+          "missingInputs": [
+            "Official FY2026/FY2027 revenue guidance not cached in SEC filings (Ex 99 earnings releases require separate ingestion)."
+          ]
+        },
+        "PRODUCT_LEVEL_SCENARIO": {
+          "mode": "PRODUCT_LEVEL_SCENARIO",
+          "status": "FALLBACK_TO_HISTORICAL_(UNALLOCATED_ONLY)",
+          "confidence": "LOW",
+          "productCoveragePct": 0.0,
+          "productsModeled": 0,
+          "baseGrowthRates5Y": [
+            0.0248,
+            0.0248,
+            0.0248,
+            0.0248,
+            0.0248
+          ],
+          "bearGrowthRates5Y": [
+            -0.0002,
+            -0.0002,
+            -0.0002,
+            -0.0002,
+            -0.0002
+          ],
+          "bullGrowthRates5Y": [
+            0.0498,
+            0.0498,
+            0.0498,
+            0.0498,
+            0.0498
+          ],
+          "projectedRevenuesUsd": [
+            17258000000.0,
+            17685998400.0,
+            18124611160.32,
+            18574101517.1,
+            19034739234.72,
+            19506800767.74
+          ],
+          "year1Waterfall": {
+            "priorYearRevenueUsd": 17258000000.0,
+            "existingProductGrowthUsd": 0.0,
+            "expectedCommercialErosionUsd": -0.0,
+            "confirmedLaunchContributionsUsd": 0.0,
+            "licensingAndAllianceChangeUsd": 0.0,
+            "otherUnallocatedChangeUsd": 427998400.0,
+            "forecastYear1RevenueUsd": 17685998400.0
+          },
+          "topProductContributions": [],
+          "assumptions": [
+            "Protected drugs grow at damped product-specific SEC YoY momentum (fading 0.78^t).",
+            "Post-LOE drugs erode via biologic [18,22,16,12,8]% or small-molecule [42,32,20,14,10]% curves.",
+            "Unallocated reported revenue is NOT forced onto drugs; grown separately at damped trend."
+          ],
+          "missingInputs": [
+            "Product-level coverage insufficient/overcount (UNALLOCATED_ONLY, 0.0%); using damped historical trend for DCF."
+          ]
+        }
+      }
+    },
+    "IOVA": {
+      "ticker": "IOVA",
+      "baseFiscalYear": 2025,
+      "baseRevenueUsd": 263502000.0,
+      "selectedDcfMode": "PRODUCT_LEVEL_SCENARIO",
+      "selectedBaseGrowthRates5Y": [
+        0.2714,
+        0.2309,
+        0.1889,
+        0.1515,
+        0.1203
+      ],
+      "selectedAvgGrowthPct": 19.26,
+      "r6UniformGrowthPct": 21.0,
+      "scenarios": {
+        "HISTORICAL_TREND_SCENARIO": {
+          "mode": "HISTORICAL_TREND_SCENARIO",
+          "confidence": "LOW",
+          "rawHistoricalCagrPct": 1388.68,
+          "historicalWindow": "FY2023-FY2025",
+          "baseGrowthRates5Y": [
+            0.25,
+            0.2025,
+            0.155,
+            0.1075,
+            0.06
+          ],
+          "bearGrowthRates5Y": [
+            0.225,
+            0.1775,
+            0.13,
+            0.0825,
+            0.035
+          ],
+          "bullGrowthRates5Y": [
+            0.275,
+            0.2275,
+            0.18,
+            0.1325,
+            0.085
+          ],
+          "baseYear5RevenueUsd": 537044902.02,
+          "assumptions": [
+            "Linear mean-reversion damping applied to multi-year SEC revenue CAGR (does not capture upcoming patent cliffs directly)."
+          ],
+          "missingInputs": [
+            "Less than 4 years of SEC annual revenue."
+          ]
+        },
+        "MANAGEMENT_GUIDANCE_SCENARIO": {
+          "mode": "MANAGEMENT_GUIDANCE_SCENARIO",
+          "status": "NOT_DISCLOSED",
+          "confidence": "NONE",
+          "guidance": {
+            "status": "NOT_DISCLOSED",
+            "lowUsd": null,
+            "highUsd": null,
+            "midpointUsd": null,
+            "sourceUrl": null,
+            "excerpt": "No machine-parseable FY2026/FY2027 revenue guidance range found in cached SEC 8-K/10-K filings; preserved honestly as NOT_DISCLOSED (never fabricated)."
+          },
+          "baseGrowthRates5Y": null,
+          "bearGrowthRates5Y": null,
+          "bullGrowthRates5Y": null,
+          "assumptions": [],
+          "missingInputs": [
+            "Official FY2026/FY2027 revenue guidance not cached in SEC filings (Ex 99 earnings releases require separate ingestion)."
+          ]
+        },
+        "PRODUCT_LEVEL_SCENARIO": {
+          "mode": "PRODUCT_LEVEL_SCENARIO",
+          "status": "ACTIVE_BOTTOM_UP",
+          "confidence": "HIGH",
+          "productCoveragePct": 100.0,
+          "productsModeled": 2,
+          "baseGrowthRates5Y": [
+            0.2714,
+            0.2309,
+            0.1889,
+            0.1515,
+            0.1203
+          ],
+          "bearGrowthRates5Y": [
+            0.2464,
+            0.2059,
+            0.1639,
+            0.1265,
+            0.0953
+          ],
+          "bullGrowthRates5Y": [
+            0.2964,
+            0.2559,
+            0.2139,
+            0.1765,
+            0.1453
+          ],
+          "projectedRevenuesUsd": [
+            263502000.0,
+            335004780.86,
+            412344040.84,
+            490224886.69,
+            564503765.16,
+            632399180.71
+          ],
+          "year1Waterfall": {
+            "priorYearRevenueUsd": 263502000.0,
+            "existingProductGrowthUsd": 0.0,
+            "expectedCommercialErosionUsd": -5505619.14,
+            "confirmedLaunchContributionsUsd": 77008400.0,
+            "licensingAndAllianceChangeUsd": 0.0,
+            "otherUnallocatedChangeUsd": 0.0,
+            "forecastYear1RevenueUsd": 335004780.86
+          },
+          "topProductContributions": [
+            {
+              "brandName": "Amtagvi",
+              "baseSalesUsd": 220024000.0,
+              "year1SalesUsd": 297032400.0,
+              "year5SalesUsd": 604103435.54,
+              "modeledInitialGrowthPct": 35.0,
+              "effectiveLoeYear": 2036,
+              "modality": "Biologic"
+            },
+            {
+              "brandName": "Proleukin",
+              "baseSalesUsd": 43478000.0,
+              "year1SalesUsd": 37972380.86,
+              "year5SalesUsd": 28295745.17,
+              "modeledInitialGrowthPct": -12.66,
+              "effectiveLoeYear": null,
+              "modality": "Biologic"
+            }
+          ],
+          "assumptions": [
+            "Protected drugs grow at damped product-specific SEC YoY momentum (fading 0.78^t).",
+            "Post-LOE drugs erode via biologic [18,22,16,12,8]% or small-molecule [42,32,20,14,10]% curves.",
+            "Unallocated reported revenue is NOT forced onto drugs; grown separately at damped trend."
+          ],
+          "missingInputs": [
+            "Proleukin: protection expiry UNKNOWN"
+          ]
+        }
+      }
+    },
+    "NBIX": {
+      "ticker": "NBIX",
+      "baseFiscalYear": 2025,
+      "baseRevenueUsd": 2860500000.0,
+      "selectedDcfMode": "PRODUCT_LEVEL_SCENARIO",
+      "selectedBaseGrowthRates5Y": [
+        0.0717,
+        0.0627,
+        0.054,
+        0.0458,
+        0.0383
+      ],
+      "selectedAvgGrowthPct": 5.45,
+      "r6UniformGrowthPct": 6.0,
+      "scenarios": {
+        "HISTORICAL_TREND_SCENARIO": {
+          "mode": "HISTORICAL_TREND_SCENARIO",
+          "confidence": "MEDIUM",
+          "rawHistoricalCagrPct": 24.32,
+          "historicalWindow": "FY2022-FY2025",
+          "baseGrowthRates5Y": [
+            0.1338,
+            0.1137,
+            0.0936,
+            0.0736,
+            0.0535
+          ],
+          "bearGrowthRates5Y": [
+            0.1088,
+            0.0887,
+            0.0686,
+            0.0486,
+            0.0285
+          ],
+          "bullGrowthRates5Y": [
+            0.1588,
+            0.1387,
+            0.1186,
+            0.0986,
+            0.0785
+          ],
+          "baseYear5RevenueUsd": 4467681129.19,
+          "assumptions": [
+            "Linear mean-reversion damping applied to multi-year SEC revenue CAGR (does not capture upcoming patent cliffs directly)."
+          ],
+          "missingInputs": []
+        },
+        "MANAGEMENT_GUIDANCE_SCENARIO": {
+          "mode": "MANAGEMENT_GUIDANCE_SCENARIO",
+          "status": "NOT_DISCLOSED",
+          "confidence": "NONE",
+          "guidance": {
+            "status": "NOT_DISCLOSED",
+            "lowUsd": null,
+            "highUsd": null,
+            "midpointUsd": null,
+            "sourceUrl": null,
+            "excerpt": "No machine-parseable FY2026/FY2027 revenue guidance range found in cached SEC 8-K/10-K filings; preserved honestly as NOT_DISCLOSED (never fabricated)."
+          },
+          "baseGrowthRates5Y": null,
+          "bearGrowthRates5Y": null,
+          "bullGrowthRates5Y": null,
+          "assumptions": [],
+          "missingInputs": [
+            "Official FY2026/FY2027 revenue guidance not cached in SEC filings (Ex 99 earnings releases require separate ingestion)."
+          ]
+        },
+        "PRODUCT_LEVEL_SCENARIO": {
+          "mode": "PRODUCT_LEVEL_SCENARIO",
+          "status": "ACTIVE_BOTTOM_UP",
+          "confidence": "HIGH",
+          "productCoveragePct": 98.41,
+          "productsModeled": 2,
+          "baseGrowthRates5Y": [
+            0.0717,
+            0.0627,
+            0.054,
+            0.0458,
+            0.0383
+          ],
+          "bearGrowthRates5Y": [
+            0.0467,
+            0.0377,
+            0.029,
+            0.0208,
+            0.0133
+          ],
+          "bullGrowthRates5Y": [
+            0.0967,
+            0.0877,
+            0.079,
+            0.0708,
+            0.0633
+          ],
+          "projectedRevenuesUsd": [
+            2860500000.0,
+            3065589771.13,
+            3257784436.67,
+            3433705124.93,
+            3590920692.55,
+            3728325386.68
+          ],
+          "year1Waterfall": {
+            "priorYearRevenueUsd": 2860500000.0,
+            "existingProductGrowthUsd": 97845772.5,
+            "expectedCommercialErosionUsd": -0.0,
+            "confirmedLaunchContributionsUsd": 105420000.0,
+            "licensingAndAllianceChangeUsd": 0.46,
+            "otherUnallocatedChangeUsd": 1823998.18,
+            "forecastYear1RevenueUsd": 3065589771.13
+          },
+          "topProductContributions": [
+            {
+              "brandName": "INGREZZA",
+              "baseSalesUsd": 2513700000.0,
+              "year1SalesUsd": 2611545772.5,
+              "year5SalesUsd": 2845863716.39,
+              "modeledInitialGrowthPct": 3.89,
+              "effectiveLoeYear": 2038,
+              "modality": "Small Molecule"
+            },
+            {
+              "brandName": "CRENESSITY",
+              "baseSalesUsd": 301200000.0,
+              "year1SalesUsd": 406620000.0,
+              "year5SalesUsd": 826982305.5,
+              "modeledInitialGrowthPct": 35.0,
+              "effectiveLoeYear": 2039,
+              "modality": "Small Molecule"
+            }
+          ],
+          "assumptions": [
+            "Protected drugs grow at damped product-specific SEC YoY momentum (fading 0.78^t).",
+            "Post-LOE drugs erode via biologic [18,22,16,12,8]% or small-molecule [42,32,20,14,10]% curves.",
+            "Unallocated reported revenue is NOT forced onto drugs; grown separately at damped trend."
+          ],
+          "missingInputs": []
+        }
+      }
+    }
+  }
+}

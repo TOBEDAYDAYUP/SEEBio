@@ -1,0 +1,2242 @@
+{
+  "generatedAt": "2026-12-31T14:45:35+00:00",
+  "nonUsdIssuersTotal": 33,
+  "currenciesFetched": [
+    "AUD",
+    "CAD",
+    "CHF",
+    "DKK",
+    "EUR",
+    "GBP",
+    "ILS",
+    "JPY"
+  ],
+  "fxRatesStored": 40,
+  "multicurrencyMetricRows": 199,
+  "verifiedAdrRatios": {
+    "SNY": {
+      "ordinaryPerAdr": 0.5,
+      "shareClass": "EUR ordinary (1 ADS = 0.5 ordinary share)",
+      "source": "SEC Form 20-F cover page (CIK 1121404)"
+    },
+    "NVO": {
+      "ordinaryPerAdr": 1.0,
+      "shareClass": "DKK B-share (1 ADR = 1 B share)",
+      "source": "SEC Form 20-F cover page (CIK 353278)"
+    },
+    "ASND": {
+      "ordinaryPerAdr": 1.0,
+      "shareClass": "EUR ordinary (1 ADS = 1 ordinary share)",
+      "source": "SEC Form 20-F cover page (CIK 1612042)"
+    },
+    "AZN": {
+      "ordinaryPerAdr": 0.5,
+      "shareClass": "USD ordinary (1 ADS = 0.5 ordinary share)",
+      "source": "SEC Form 20-F cover page (CIK 901832)"
+    },
+    "GSK": {
+      "ordinaryPerAdr": 2.0,
+      "shareClass": "GBP ordinary (1 ADS = 2 ordinary shares)",
+      "source": "SEC Form 20-F cover page (CIK 1131399)"
+    },
+    "NVS": {
+      "ordinaryPerAdr": 1.0,
+      "shareClass": "CHF ordinary (1 ADS = 1 ordinary share)",
+      "source": "SEC Form 20-F cover page (CIK 1114448)"
+    },
+    "ARGX": {
+      "ordinaryPerAdr": 1.0,
+      "shareClass": "EUR ordinary (1 ADS = 1 ordinary share)",
+      "source": "SEC Form 20-F cover page (CIK 1697862)"
+    },
+    "BNTX": {
+      "ordinaryPerAdr": 1.0,
+      "shareClass": "EUR ordinary (1 ADS = 1 ordinary share)",
+      "source": "SEC Form 20-F cover page (CIK 1776985)"
+    },
+    "TEVA": {
+      "ordinaryPerAdr": 1.0,
+      "shareClass": "USD ordinary (1 ADS = 1 ordinary share)",
+      "source": "SEC Form 10-K/20-F (CIK 818686)"
+    },
+    "GMAB": {
+      "ordinaryPerAdr": 0.1,
+      "shareClass": "DKK ordinary (1 ADS = 0.1 ordinary share)",
+      "source": "SEC Form 20-F cover page (CIK 1434265)"
+    }
+  },
+  "keyCaseChecks": [
+    {
+      "ticker": "ASND",
+      "cik": 1612042,
+      "reportingCurrency": "EUR",
+      "adrRatioVerified": true,
+      "ordinaryPerAdr": 1.0,
+      "shareClassNote": "EUR ordinary (1 ADS = 1 ordinary share)",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 616041000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 723848175.0
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 1302570000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 1530519750.0
+        },
+        "borrowings": {
+          "period": "2025-12-31",
+          "orig": 720262000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 846307850.0
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": -162821000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": -191314675.0
+        },
+        "revenue": {
+          "period": "2025-12-31",
+          "orig": 720132000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": 813480550.76
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": -228034000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": -257593363.32
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": 53897000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": 60883506.42
+        }
+      }
+    },
+    {
+      "ticker": "BNTX",
+      "cik": 1776985,
+      "reportingCurrency": "EUR",
+      "adrRatioVerified": true,
+      "ordinaryPerAdr": 1.0,
+      "shareClassNote": "EUR ordinary (1 ADS = 1 ordinary share)",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 7675400000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 9018595000.0
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 21988600000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 25836605000.0
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 19224200000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 22588435000.0
+        },
+        "revenue": {
+          "period": "2025-12-31",
+          "orig": 2869900000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": 3241916527.3
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": -1136100000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": -1283369234.7
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": 456000000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": 515109912.0
+        }
+      }
+    },
+    {
+      "ticker": "NVO",
+      "cik": 353278,
+      "reportingCurrency": "DKK",
+      "adrRatioVerified": true,
+      "ordinaryPerAdr": 1.0,
+      "shareClassNote": "DKK B-share (1 ADR = 1 B share)",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 26464000000.0,
+          "ccy": "DKK",
+          "fxRate": 0.15732,
+          "fxType": "period_end",
+          "usd": 4163316480.0
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 542902000000.0,
+          "ccy": "DKK",
+          "fxRate": 0.15732,
+          "fxType": "period_end",
+          "usd": 85409342640.0
+        },
+        "borrowings": {
+          "period": "2025-12-31",
+          "orig": 130958000000.0,
+          "ccy": "DKK",
+          "fxRate": 0.15732,
+          "fxType": "period_end",
+          "usd": 20602312560.0
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 194047000000.0,
+          "ccy": "DKK",
+          "fxRate": 0.15732,
+          "fxType": "period_end",
+          "usd": 30527474040.0
+        },
+        "revenue": {
+          "period": "2025-12-31",
+          "orig": 309064000000.0,
+          "ccy": "DKK",
+          "fxRate": 0.151354,
+          "fxType": "period_avg",
+          "usd": 46778072656.0
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": 102434000000.0,
+          "ccy": "DKK",
+          "fxRate": 0.151354,
+          "fxType": "period_avg",
+          "usd": 15503795636.0
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": 119102000000.0,
+          "ccy": "DKK",
+          "fxRate": 0.151354,
+          "fxType": "period_avg",
+          "usd": 18026564108.0
+        }
+      }
+    },
+    {
+      "ticker": "SNY",
+      "cik": 1121404,
+      "reportingCurrency": "EUR",
+      "adrRatioVerified": true,
+      "ordinaryPerAdr": 0.5,
+      "shareClassNote": "EUR ordinary (1 ADS = 0.5 ordinary share)",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 7657000000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 8996975000.0
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 126805000000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 148995875000.0
+        },
+        "borrowings": {
+          "period": "2025-12-31",
+          "orig": 18702000000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 21974850000.0
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 71710000000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 84259250000.0
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": 7851000000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": 8868701577.0
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": 10750000000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": 12143490250.0
+        }
+      }
+    }
+  ],
+  "allIssuers": [
+    {
+      "ticker": "ABVX",
+      "cik": 1956827,
+      "reportingCurrency": "EUR",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 516685000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 607104875.0
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 584341000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 686600675.0
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 455205000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 534865875.0
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": -336102000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": -379669893.95
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": -161129000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": -182015668.88
+        }
+      }
+    },
+    {
+      "ticker": "ACIU",
+      "cik": 1651625,
+      "reportingCurrency": "CHF",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 26795000.0,
+          "ccy": "CHF",
+          "fxRate": 1.2615,
+          "fxType": "period_end",
+          "usd": 33801892.5
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 154251000.0,
+          "ccy": "CHF",
+          "fxRate": 1.2615,
+          "fxType": "period_end",
+          "usd": 194587636.5
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 44884000.0,
+          "ccy": "CHF",
+          "fxRate": 1.2615,
+          "fxType": "period_end",
+          "usd": 56621166.0
+        },
+        "revenue": {
+          "period": "2025-12-31",
+          "orig": 3573000.0,
+          "ccy": "CHF",
+          "fxRate": 1.205832,
+          "fxType": "period_avg",
+          "usd": 4308437.74
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": -70447000.0,
+          "ccy": "CHF",
+          "fxRate": 1.205832,
+          "fxType": "period_avg",
+          "usd": -84947246.9
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": -69262000.0,
+          "ccy": "CHF",
+          "fxRate": 1.205832,
+          "fxType": "period_avg",
+          "usd": -83518335.98
+        }
+      }
+    },
+    {
+      "ticker": "ADXN",
+      "cik": 1574232,
+      "reportingCurrency": "CHF",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-06-30",
+          "orig": 2300994.0,
+          "ccy": "CHF",
+          "fxRate": 1.2615,
+          "fxType": "period_end",
+          "usd": 2902703.93
+        },
+        "assets": {
+          "period": "2025-06-30",
+          "orig": 8506015.0,
+          "ccy": "CHF",
+          "fxRate": 1.2615,
+          "fxType": "period_end",
+          "usd": 10730337.92
+        },
+        "equity": {
+          "period": "2025-06-30",
+          "orig": 7212726.0,
+          "ccy": "CHF",
+          "fxRate": 1.2615,
+          "fxType": "period_end",
+          "usd": 9098853.85
+        },
+        "revenue": {
+          "period": "2024-12-31",
+          "orig": 404102.0,
+          "ccy": "CHF",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        },
+        "net_income": {
+          "period": "2024-12-31",
+          "orig": 7055787.0,
+          "ccy": "CHF",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        },
+        "cfo": {
+          "period": "2024-12-31",
+          "orig": -5373554.0,
+          "ccy": "CHF",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        }
+      }
+    },
+    {
+      "ticker": "ASND",
+      "cik": 1612042,
+      "reportingCurrency": "EUR",
+      "adrRatioVerified": true,
+      "ordinaryPerAdr": 1.0,
+      "shareClassNote": "EUR ordinary (1 ADS = 1 ordinary share)",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 616041000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 723848175.0
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 1302570000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 1530519750.0
+        },
+        "borrowings": {
+          "period": "2025-12-31",
+          "orig": 720262000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 846307850.0
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": -162821000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": -191314675.0
+        },
+        "revenue": {
+          "period": "2025-12-31",
+          "orig": 720132000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": 813480550.76
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": -228034000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": -257593363.32
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": 53897000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": 60883506.42
+        }
+      }
+    },
+    {
+      "ticker": "ATHE",
+      "cik": 1131343,
+      "reportingCurrency": "AUD",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-06-30",
+          "orig": 33158642.0,
+          "ccy": "AUD",
+          "fxRate": 0.66834,
+          "fxType": "period_end",
+          "usd": 22161246.79
+        },
+        "assets": {
+          "period": "2025-06-30",
+          "orig": 46026360.0,
+          "ccy": "AUD",
+          "fxRate": 0.66834,
+          "fxType": "period_end",
+          "usd": 30761257.44
+        },
+        "equity": {
+          "period": "2025-06-30",
+          "orig": 42403086.0,
+          "ccy": "AUD",
+          "fxRate": 0.66834,
+          "fxType": "period_end",
+          "usd": 28339678.5
+        },
+        "revenue": {
+          "period": "2018-06-30",
+          "orig": 201174.0,
+          "ccy": "AUD",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        },
+        "net_income": {
+          "period": "2025-06-30",
+          "orig": -12147828.0,
+          "ccy": "AUD",
+          "fxRate": 0.644731,
+          "fxType": "period_avg",
+          "usd": -7832081.29
+        },
+        "cfo": {
+          "period": "2025-06-30",
+          "orig": -11451248.0,
+          "ccy": "AUD",
+          "fxRate": 0.644731,
+          "fxType": "period_avg",
+          "usd": -7382974.57
+        }
+      }
+    },
+    {
+      "ticker": "BNTX",
+      "cik": 1776985,
+      "reportingCurrency": "EUR",
+      "adrRatioVerified": true,
+      "ordinaryPerAdr": 1.0,
+      "shareClassNote": "EUR ordinary (1 ADS = 1 ordinary share)",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 7675400000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 9018595000.0
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 21988600000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 25836605000.0
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 19224200000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 22588435000.0
+        },
+        "revenue": {
+          "period": "2025-12-31",
+          "orig": 2869900000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": 3241916527.3
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": -1136100000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": -1283369234.7
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": 456000000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": 515109912.0
+        }
+      }
+    },
+    {
+      "ticker": "CRDL",
+      "cik": 1702123,
+      "reportingCurrency": "CAD",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 21416684.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 15641889.33
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 23619933.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 17251054.27
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 17877718.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 13057170.12
+        },
+        "revenue": {
+          "period": "2021-12-31",
+          "orig": 78760.0,
+          "ccy": "CAD",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": -33818874.0,
+          "ccy": "CAD",
+          "fxRate": 0.71543,
+          "fxType": "period_avg",
+          "usd": -24195037.03
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": -23854650.0,
+          "ccy": "CAD",
+          "fxRate": 0.71543,
+          "fxType": "period_avg",
+          "usd": -17066332.25
+        }
+      }
+    },
+    {
+      "ticker": "DRUG",
+      "cik": 1827401,
+      "reportingCurrency": "CAD",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2024-09-30",
+          "orig": 5720092.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 4177726.39
+        },
+        "assets": {
+          "period": "2024-09-30",
+          "orig": 6104602.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 4458557.12
+        },
+        "equity": {
+          "period": "2024-09-30",
+          "orig": 5536343.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 4043523.47
+        },
+        "net_income": {
+          "period": "2024-09-30",
+          "orig": -2801946.0,
+          "ccy": "CAD",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        },
+        "cfo": {
+          "period": "2024-09-30",
+          "orig": -1850186.0,
+          "ccy": "CAD",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        }
+      }
+    },
+    {
+      "ticker": "EVO",
+      "cik": 1412558,
+      "reportingCurrency": "EUR",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2024-12-31",
+          "orig": 306387000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 360004725.0
+        },
+        "assets": {
+          "period": "2024-12-31",
+          "orig": 1912502000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 2247189850.0
+        },
+        "borrowings": {
+          "period": "2024-12-31",
+          "orig": 287556000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 337878300.0
+        },
+        "equity": {
+          "period": "2024-12-31",
+          "orig": 952525000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 1119216875.0
+        },
+        "revenue": {
+          "period": "2024-12-31",
+          "orig": 796967000.0,
+          "ccy": "EUR",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        },
+        "net_income": {
+          "period": "2024-12-31",
+          "orig": -196078000.0,
+          "ccy": "EUR",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        },
+        "cfo": {
+          "period": "2024-12-31",
+          "orig": 18220000.0,
+          "ccy": "EUR",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        }
+      }
+    },
+    {
+      "ticker": "GELS",
+      "cik": 1920092,
+      "reportingCurrency": "AUD",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-06-30",
+          "orig": 344648.0,
+          "ccy": "AUD",
+          "fxRate": 0.66834,
+          "fxType": "period_end",
+          "usd": 230342.04
+        },
+        "assets": {
+          "period": "2025-06-30",
+          "orig": 21475155.0,
+          "ccy": "AUD",
+          "fxRate": 0.66834,
+          "fxType": "period_end",
+          "usd": 14352705.09
+        },
+        "borrowings": {
+          "period": "2025-06-30",
+          "orig": 4217405.0,
+          "ccy": "AUD",
+          "fxRate": 0.66834,
+          "fxType": "period_end",
+          "usd": 2818660.46
+        },
+        "equity": {
+          "period": "2025-06-30",
+          "orig": 15804486.0,
+          "ccy": "AUD",
+          "fxRate": 0.66834,
+          "fxType": "period_end",
+          "usd": 10562770.17
+        },
+        "revenue": {
+          "period": "2025-06-30",
+          "orig": 165645.0,
+          "ccy": "AUD",
+          "fxRate": 0.644731,
+          "fxType": "period_avg",
+          "usd": 106796.47
+        },
+        "net_income": {
+          "period": "2025-06-30",
+          "orig": -6645453.0,
+          "ccy": "AUD",
+          "fxRate": 0.644731,
+          "fxType": "period_avg",
+          "usd": -4284529.56
+        },
+        "cfo": {
+          "period": "2025-06-30",
+          "orig": -5521617.0,
+          "ccy": "AUD",
+          "fxRate": 0.644731,
+          "fxType": "period_avg",
+          "usd": -3559957.65
+        }
+      }
+    },
+    {
+      "ticker": "GRFS",
+      "cik": 1438569,
+      "reportingCurrency": "EUR",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2024-12-31",
+          "orig": 979780000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 1151241500.0
+        },
+        "assets": {
+          "period": "2024-12-31",
+          "orig": 21405241000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 25151158175.0
+        },
+        "borrowings": {
+          "period": "2021-12-31",
+          "orig": 330000000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 387750000.0
+        },
+        "equity": {
+          "period": "2024-12-31",
+          "orig": 8607025000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 10113254375.0
+        },
+        "revenue": {
+          "period": "2024-12-31",
+          "orig": 7212382000.0,
+          "ccy": "EUR",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        },
+        "net_income": {
+          "period": "2024-12-31",
+          "orig": 212806000.0,
+          "ccy": "EUR",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        },
+        "cfo": {
+          "period": "2024-12-31",
+          "orig": 902168000.0,
+          "ccy": "EUR",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        }
+      }
+    },
+    {
+      "ticker": "GSK",
+      "cik": 1131399,
+      "reportingCurrency": "GBP",
+      "adrRatioVerified": true,
+      "ordinaryPerAdr": 2.0,
+      "shareClassNote": "GBP ordinary (1 ADS = 2 ordinary shares)",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 3397000000.0,
+          "ccy": "GBP",
+          "fxRate": 1.3466,
+          "fxType": "period_end",
+          "usd": 4574400200.0
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 61118000000.0,
+          "ccy": "GBP",
+          "fxRate": 1.3466,
+          "fxType": "period_end",
+          "usd": 82301498800.0
+        },
+        "borrowings": {
+          "period": "2025-12-31",
+          "orig": 14453000000.0,
+          "ccy": "GBP",
+          "fxRate": 1.3466,
+          "fxType": "period_end",
+          "usd": 19462409800.0
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 15956000000.0,
+          "ccy": "GBP",
+          "fxRate": 1.3466,
+          "fxType": "period_end",
+          "usd": 21486349600.0
+        },
+        "revenue": {
+          "period": "2025-12-31",
+          "orig": 32667000000.0,
+          "ccy": "GBP",
+          "fxRate": 1.318168,
+          "fxType": "period_avg",
+          "usd": 43060594056.0
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": 6289000000.0,
+          "ccy": "GBP",
+          "fxRate": 1.318168,
+          "fxType": "period_avg",
+          "usd": 8289958552.0
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": 7741000000.0,
+          "ccy": "GBP",
+          "fxRate": 1.318168,
+          "fxType": "period_avg",
+          "usd": 10203938488.0
+        }
+      }
+    },
+    {
+      "ticker": "HELP",
+      "cik": 1833141,
+      "reportingCurrency": "CAD",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-03-31",
+          "orig": 135022000.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 98614667.92
+        },
+        "assets": {
+          "period": "2025-03-31",
+          "orig": 258618000.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 188884242.48
+        },
+        "equity": {
+          "period": "2025-03-31",
+          "orig": 237200000.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 173241392.0
+        },
+        "net_income": {
+          "period": "2025-03-31",
+          "orig": -113137000.0,
+          "ccy": "CAD",
+          "fxRate": 0.71543,
+          "fxType": "period_avg",
+          "usd": -80941603.91
+        },
+        "cfo": {
+          "period": "2025-03-31",
+          "orig": -101300000.0,
+          "ccy": "CAD",
+          "fxRate": 0.71543,
+          "fxType": "period_avg",
+          "usd": -72473059.0
+        }
+      }
+    },
+    {
+      "ticker": "HYFT",
+      "cik": 1715925,
+      "reportingCurrency": "CAD",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2026-01-31",
+          "orig": 14198000.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 10369651.28
+        },
+        "assets": {
+          "period": "2026-01-31",
+          "orig": 22987000.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 16788785.32
+        },
+        "equity": {
+          "period": "2026-01-31",
+          "orig": 14860000.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 10853149.6
+        },
+        "revenue": {
+          "period": "2025-04-30",
+          "orig": 24520000.0,
+          "ccy": "CAD",
+          "fxRate": 0.71543,
+          "fxType": "period_avg",
+          "usd": 17542343.6
+        },
+        "net_income": {
+          "period": "2025-04-30",
+          "orig": -30234000.0,
+          "ccy": "CAD",
+          "fxRate": 0.71543,
+          "fxType": "period_avg",
+          "usd": -21630310.62
+        },
+        "cfo": {
+          "period": "2025-04-30",
+          "orig": -6410000.0,
+          "ccy": "CAD",
+          "fxRate": 0.71543,
+          "fxType": "period_avg",
+          "usd": -4585906.3
+        }
+      }
+    },
+    {
+      "ticker": "IFRX",
+      "cik": 1708688,
+      "reportingCurrency": "EUR",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 16022171.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 18826050.93
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 55216297.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 64879148.98
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 41556781.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 48829217.68
+        },
+        "revenue": {
+          "period": "2025-12-31",
+          "orig": 29331.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": 33133.09
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": -45633780.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": -51549150.0
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": -35314328.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": -39892018.4
+        }
+      }
+    },
+    {
+      "ticker": "IMMP",
+      "cik": 1506184,
+      "reportingCurrency": "AUD",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-06-30",
+          "orig": 67408215.0,
+          "ccy": "AUD",
+          "fxRate": 0.66834,
+          "fxType": "period_end",
+          "usd": 45051606.41
+        },
+        "assets": {
+          "period": "2025-06-30",
+          "orig": 156983434.0,
+          "ccy": "AUD",
+          "fxRate": 0.66834,
+          "fxType": "period_end",
+          "usd": 104918308.28
+        },
+        "equity": {
+          "period": "2025-06-30",
+          "orig": 143635363.0,
+          "ccy": "AUD",
+          "fxRate": 0.66834,
+          "fxType": "period_end",
+          "usd": 95997258.51
+        },
+        "revenue": {
+          "period": "2025-06-30",
+          "orig": 10331373.0,
+          "ccy": "AUD",
+          "fxRate": 0.644731,
+          "fxType": "period_avg",
+          "usd": 6660956.45
+        },
+        "net_income": {
+          "period": "2025-06-30",
+          "orig": -61434165.0,
+          "ccy": "AUD",
+          "fxRate": 0.644731,
+          "fxType": "period_avg",
+          "usd": -39608510.63
+        },
+        "cfo": {
+          "period": "2025-06-30",
+          "orig": -62049706.0,
+          "ccy": "AUD",
+          "fxRate": 0.644731,
+          "fxType": "period_avg",
+          "usd": -40005369.0
+        }
+      }
+    },
+    {
+      "ticker": "IMTX",
+      "cik": 1809196,
+      "reportingCurrency": "EUR",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 345918000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 406453650.0
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 562337000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 660745975.0
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 484099000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 568816325.0
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": -196447000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": -221911835.27
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": -176626000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": -199521498.5
+        }
+      }
+    },
+    {
+      "ticker": "INCR",
+      "cik": 1857030,
+      "reportingCurrency": "ILS",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2024-12-31",
+          "orig": 78318000.0,
+          "ccy": "ILS",
+          "fxRate": 0.31358,
+          "fxType": "period_end",
+          "usd": 24558958.44
+        },
+        "assets": {
+          "period": "2024-12-31",
+          "orig": 762574000.0,
+          "ccy": "ILS",
+          "fxRate": 0.31358,
+          "fxType": "period_end",
+          "usd": 239127954.92
+        },
+        "borrowings": {
+          "period": "2024-12-31",
+          "orig": 183000000.0,
+          "ccy": "ILS",
+          "fxRate": 0.31358,
+          "fxType": "period_end",
+          "usd": 57385140.0
+        },
+        "equity": {
+          "period": "2024-12-31",
+          "orig": 397671000.0,
+          "ccy": "ILS",
+          "fxRate": 0.31358,
+          "fxType": "period_end",
+          "usd": 124701672.18
+        },
+        "revenue": {
+          "period": "2024-12-31",
+          "orig": 238845000.0,
+          "ccy": "ILS",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        },
+        "net_income": {
+          "period": "2024-12-31",
+          "orig": -72793000.0,
+          "ccy": "ILS",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        },
+        "cfo": {
+          "period": "2024-12-31",
+          "orig": -66926000.0,
+          "ccy": "ILS",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        }
+      }
+    },
+    {
+      "ticker": "IPHA",
+      "cik": 1598599,
+      "reportingCurrency": "EUR",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 28092000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 33008100.0
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 62719000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 73694825.0
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": -21704000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": -25502200.0
+        },
+        "revenue": {
+          "period": "2025-12-31",
+          "orig": 9005000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": 10172291.13
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": -49177000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": -55551666.98
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": -52755000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": -59593472.38
+        }
+      }
+    },
+    {
+      "ticker": "IVA",
+      "cik": 1756594,
+      "reportingCurrency": "EUR",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-06-30",
+          "orig": 122076000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 143439300.0
+        },
+        "assets": {
+          "period": "2025-06-30",
+          "orig": 178955000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 210272125.0
+        },
+        "borrowings": {
+          "period": "2024-06-30",
+          "orig": 73404000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 86249700.0
+        },
+        "equity": {
+          "period": "2025-06-30",
+          "orig": -8909000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": -10468075.0
+        },
+        "revenue": {
+          "period": "2024-12-31",
+          "orig": 9198000.0,
+          "ccy": "EUR",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        },
+        "net_income": {
+          "period": "2024-12-31",
+          "orig": -184212000.0,
+          "ccy": "EUR",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        },
+        "cfo": {
+          "period": "2024-12-31",
+          "orig": -85928000.0,
+          "ccy": "EUR",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        }
+      }
+    },
+    {
+      "ticker": "KZIA",
+      "cik": 1075880,
+      "reportingCurrency": "AUD",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 69459980.0,
+          "ccy": "AUD",
+          "fxRate": 0.66834,
+          "fxType": "period_end",
+          "usd": 46422883.03
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 71112533.0,
+          "ccy": "AUD",
+          "fxRate": 0.66834,
+          "fxType": "period_end",
+          "usd": 47527350.31
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 46467039.0,
+          "ccy": "AUD",
+          "fxRate": 0.66834,
+          "fxType": "period_end",
+          "usd": 31055780.85
+        },
+        "revenue": {
+          "period": "2025-06-30",
+          "orig": 42000.0,
+          "ccy": "AUD",
+          "fxRate": 0.644731,
+          "fxType": "period_avg",
+          "usd": 27078.7
+        },
+        "net_income": {
+          "period": "2025-06-30",
+          "orig": -20702000.0,
+          "ccy": "AUD",
+          "fxRate": 0.644731,
+          "fxType": "period_avg",
+          "usd": -13347221.16
+        },
+        "cfo": {
+          "period": "2025-06-30",
+          "orig": -13278000.0,
+          "ccy": "AUD",
+          "fxRate": 0.644731,
+          "fxType": "period_avg",
+          "usd": -8560738.22
+        }
+      }
+    },
+    {
+      "ticker": "MOLN",
+      "cik": 1745114,
+      "reportingCurrency": "CHF",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 82653000.0,
+          "ccy": "CHF",
+          "fxRate": 1.2615,
+          "fxType": "period_end",
+          "usd": 104266759.5
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 102107000.0,
+          "ccy": "CHF",
+          "fxRate": 1.2615,
+          "fxType": "period_end",
+          "usd": 128807980.5
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 80334000.0,
+          "ccy": "CHF",
+          "fxRate": 1.2615,
+          "fxType": "period_end",
+          "usd": 101341341.0
+        },
+        "revenue": {
+          "period": "2024-12-31",
+          "orig": 4970000.0,
+          "ccy": "CHF",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": -61651000.0,
+          "ccy": "CHF",
+          "fxRate": 1.205832,
+          "fxType": "period_avg",
+          "usd": -74340748.63
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": -51257000.0,
+          "ccy": "CHF",
+          "fxRate": 1.205832,
+          "fxType": "period_avg",
+          "usd": -61807330.82
+        }
+      }
+    },
+    {
+      "ticker": "NBTX",
+      "cik": 1760854,
+      "reportingCurrency": "EUR",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 52750000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 61981250.0
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 67760000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 79618000.0
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": -84483000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": -99267525.0
+        },
+        "revenue": {
+          "period": "2025-12-31",
+          "orig": 32593000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": 36817932.81
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": -23961000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": -27066992.55
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": -33422000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": -37754393.59
+        }
+      }
+    },
+    {
+      "ticker": "NCNA",
+      "cik": 1709626,
+      "reportingCurrency": "GBP",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 24251000.0,
+          "ccy": "GBP",
+          "fxRate": 1.3466,
+          "fxType": "period_end",
+          "usd": 32656396.6
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 29834000.0,
+          "ccy": "GBP",
+          "fxRate": 1.3466,
+          "fxType": "period_end",
+          "usd": 40174464.4
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 24327000.0,
+          "ccy": "GBP",
+          "fxRate": 1.3466,
+          "fxType": "period_end",
+          "usd": 32758738.2
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": -29353000.0,
+          "ccy": "GBP",
+          "fxRate": 1.318168,
+          "fxType": "period_avg",
+          "usd": -38692185.3
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": -7467000.0,
+          "ccy": "GBP",
+          "fxRate": 1.318168,
+          "fxType": "period_avg",
+          "usd": -9842760.46
+        }
+      }
+    },
+    {
+      "ticker": "NGEN",
+      "cik": 1751912,
+      "reportingCurrency": "CAD",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 22069635.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 16118778.62
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 23209641.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 16951393.4
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 3476926.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 2539407.67
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": -44117305.0,
+          "ccy": "CAD",
+          "fxRate": 0.71543,
+          "fxType": "period_avg",
+          "usd": -31562843.52
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": -19499211.0,
+          "ccy": "CAD",
+          "fxRate": 0.71543,
+          "fxType": "period_avg",
+          "usd": -13950320.53
+        }
+      }
+    },
+    {
+      "ticker": "NVO",
+      "cik": 353278,
+      "reportingCurrency": "DKK",
+      "adrRatioVerified": true,
+      "ordinaryPerAdr": 1.0,
+      "shareClassNote": "DKK B-share (1 ADR = 1 B share)",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 26464000000.0,
+          "ccy": "DKK",
+          "fxRate": 0.15732,
+          "fxType": "period_end",
+          "usd": 4163316480.0
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 542902000000.0,
+          "ccy": "DKK",
+          "fxRate": 0.15732,
+          "fxType": "period_end",
+          "usd": 85409342640.0
+        },
+        "borrowings": {
+          "period": "2025-12-31",
+          "orig": 130958000000.0,
+          "ccy": "DKK",
+          "fxRate": 0.15732,
+          "fxType": "period_end",
+          "usd": 20602312560.0
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 194047000000.0,
+          "ccy": "DKK",
+          "fxRate": 0.15732,
+          "fxType": "period_end",
+          "usd": 30527474040.0
+        },
+        "revenue": {
+          "period": "2025-12-31",
+          "orig": 309064000000.0,
+          "ccy": "DKK",
+          "fxRate": 0.151354,
+          "fxType": "period_avg",
+          "usd": 46778072656.0
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": 102434000000.0,
+          "ccy": "DKK",
+          "fxRate": 0.151354,
+          "fxType": "period_avg",
+          "usd": 15503795636.0
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": 119102000000.0,
+          "ccy": "DKK",
+          "fxRate": 0.151354,
+          "fxType": "period_avg",
+          "usd": 18026564108.0
+        }
+      }
+    },
+    {
+      "ticker": "OCS",
+      "cik": 1953530,
+      "reportingCurrency": "CHF",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 81329000.0,
+          "ccy": "CHF",
+          "fxRate": 1.2615,
+          "fxType": "period_end",
+          "usd": 102596533.5
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 235963000.0,
+          "ccy": "CHF",
+          "fxRate": 1.2615,
+          "fxType": "period_end",
+          "usd": 297667324.5
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 196070000.0,
+          "ccy": "CHF",
+          "fxRate": 1.2615,
+          "fxType": "period_end",
+          "usd": 247342305.0
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": -98957000.0,
+          "ccy": "CHF",
+          "fxRate": 1.205832,
+          "fxType": "period_avg",
+          "usd": -119325517.22
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": -66304000.0,
+          "ccy": "CHF",
+          "fxRate": 1.205832,
+          "fxType": "period_avg",
+          "usd": -79951484.93
+        }
+      }
+    },
+    {
+      "ticker": "OGI",
+      "cik": 1620737,
+      "reportingCurrency": "CAD",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "assets": {
+          "period": "2024-09-30",
+          "orig": 407860000.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 297884629.6
+        },
+        "borrowings": {
+          "period": "2024-09-30",
+          "orig": 25000.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 18259.0
+        },
+        "equity": {
+          "period": "2024-09-30",
+          "orig": 305989000.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 223482126.04
+        },
+        "revenue": {
+          "period": "2024-09-30",
+          "orig": 159841000.0,
+          "ccy": "CAD",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        },
+        "net_income": {
+          "period": "2024-09-30",
+          "orig": -45440000.0,
+          "ccy": "CAD",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        },
+        "cfo": {
+          "period": "2024-09-30",
+          "orig": 3872000.0,
+          "ccy": "CAD",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        }
+      }
+    },
+    {
+      "ticker": "PHVS",
+      "cik": 1830487,
+      "reportingCurrency": "EUR",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 291678888.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 342722693.4
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 301454999.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 354209623.82
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 271274334.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 318747342.45
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": -175699397.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": -198474782.73
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": -137073634.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": -154842077.95
+        }
+      }
+    },
+    {
+      "ticker": "SNY",
+      "cik": 1121404,
+      "reportingCurrency": "EUR",
+      "adrRatioVerified": true,
+      "ordinaryPerAdr": 0.5,
+      "shareClassNote": "EUR ordinary (1 ADS = 0.5 ordinary share)",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 7657000000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 8996975000.0
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 126805000000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 148995875000.0
+        },
+        "borrowings": {
+          "period": "2025-12-31",
+          "orig": 18702000000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 21974850000.0
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 71710000000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 84259250000.0
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": 7851000000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": 8868701577.0
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": 10750000000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": 12143490250.0
+        }
+      }
+    },
+    {
+      "ticker": "TAK",
+      "cik": 1395064,
+      "reportingCurrency": "JPY",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-03-31",
+          "orig": 385113000000.0,
+          "ccy": "JPY",
+          "fxRate": 0.0063827,
+          "fxType": "period_end",
+          "usd": 2458060745.1
+        },
+        "assets": {
+          "period": "2025-03-31",
+          "orig": 14248344000000.0,
+          "ccy": "JPY",
+          "fxRate": 0.0063827,
+          "fxType": "period_end",
+          "usd": 90942905248.8
+        },
+        "borrowings": {
+          "period": "2025-03-31",
+          "orig": 4515265000000.0,
+          "ccy": "JPY",
+          "fxRate": 0.0063827,
+          "fxType": "period_end",
+          "usd": 28819581915.5
+        },
+        "equity": {
+          "period": "2025-03-31",
+          "orig": 6935979000000.0,
+          "ccy": "JPY",
+          "fxRate": 0.0063827,
+          "fxType": "period_end",
+          "usd": 44270273163.3
+        },
+        "revenue": {
+          "period": "2025-03-31",
+          "orig": 4581551000000.0,
+          "ccy": "JPY",
+          "fxRate": 0.006687,
+          "fxType": "period_avg",
+          "usd": 30636831537.0
+        },
+        "net_income": {
+          "period": "2025-03-31",
+          "orig": 108143000000.0,
+          "ccy": "JPY",
+          "fxRate": 0.006687,
+          "fxType": "period_avg",
+          "usd": 723152241.0
+        },
+        "cfo": {
+          "period": "2025-03-31",
+          "orig": 1057182000000.0,
+          "ccy": "JPY",
+          "fxRate": 0.006687,
+          "fxType": "period_avg",
+          "usd": 7069376034.0
+        }
+      }
+    },
+    {
+      "ticker": "VALN",
+      "cik": 1836564,
+      "reportingCurrency": "EUR",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2025-12-31",
+          "orig": 109650000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 128838750.0
+        },
+        "assets": {
+          "period": "2025-12-31",
+          "orig": 398836000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 468632300.0
+        },
+        "borrowings": {
+          "period": "2025-12-31",
+          "orig": 179167000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 210521225.0
+        },
+        "equity": {
+          "period": "2025-12-31",
+          "orig": 106168000.0,
+          "ccy": "EUR",
+          "fxRate": 1.175,
+          "fxType": "period_end",
+          "usd": 124747400.0
+        },
+        "revenue": {
+          "period": "2025-12-31",
+          "orig": 174659000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": 197299522.19
+        },
+        "net_income": {
+          "period": "2025-12-31",
+          "orig": -115192000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": -130123993.38
+        },
+        "cfo": {
+          "period": "2025-12-31",
+          "orig": -52894000.0,
+          "ccy": "EUR",
+          "fxRate": 1.129627,
+          "fxType": "period_avg",
+          "usd": -59750490.54
+        }
+      }
+    },
+    {
+      "ticker": "XRTX",
+      "cik": 1729214,
+      "reportingCurrency": "CAD",
+      "adrRatioVerified": false,
+      "ordinaryPerAdr": null,
+      "shareClassNote": "ADR ratio unverified \u2014 market cap conversion blocked",
+      "metrics": {
+        "cash": {
+          "period": "2021-12-31",
+          "orig": 18851244.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 13768194.57
+        },
+        "assets": {
+          "period": "2021-12-31",
+          "orig": 22035902.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 16094141.38
+        },
+        "equity": {
+          "period": "2021-12-31",
+          "orig": 16737571.0,
+          "ccy": "CAD",
+          "fxRate": 0.73036,
+          "fxType": "period_end",
+          "usd": 12224452.36
+        },
+        "net_income": {
+          "period": "2021-12-31",
+          "orig": -1652282.0,
+          "ccy": "CAD",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        },
+        "cfo": {
+          "period": "2021-12-31",
+          "orig": -6062510.0,
+          "ccy": "CAD",
+          "fxRate": null,
+          "fxType": "period_avg",
+          "usd": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2653 @@
+{
+  "generatedAt": "2026-12-31T14:51:45+00:00",
+  "openQuarantineCount": 324,
+  "resolvedQuarantineCount": 65,
+  "openBySeverity": {
+    "P0": 29,
+    "P1": 153,
+    "P2": 142
+  },
+  "openByRule": {
+    "PARTIAL_DEBT_INCOMPLETE": 138,
+    "STALE_DEBT_GT_180D": 96,
+    "STALE_CASH_GT_180D": 57,
+    "UNCERTAIN_CASH_BASIS": 29,
+    "MARKET_BAR_LAGGING": 4
+  },
+  "criticalRound3Findings": [
+    {
+      "id": "R3-FP-DEBT-5",
+      "severity": "P0",
+      "summary": "5 confirmed Round 2 zero-debt false positives (ADPT .38M, CDT .20M, IOVA .00M, AKTX K, SKYE .8K) revoked/corrected from primary 10-Q Balance Sheets."
+    },
+    {
+      "id": "R3-REVOKED-ZERO-83",
+      "severity": "P0",
+      "summary": "83 of 162 Round 2 verified_zero debt claims revoked to UNKNOWN (68 unclassified/residual >2%; 15 transient www.sec.gov fetch misses awaiting cooldown retry)."
+    },
+    {
+      "id": "R3-SEC-429-PARTIAL",
+      "severity": "P1",
+      "summary": "www.sec.gov/Archives returned HTTP 429 during pass 2 of R3-02/R3-07; 12/29 cash basis issuers resolved on pass 1 before 429, pass 2 recorded 0/29 cleanly without unverified overwrites. Needs cooldown retry."
+    },
+    {
+      "id": "R3-ARWR-STI-DATE",
+      "severity": "P1",
+      "summary": "Golden Dataset caught ARWR short_term_inv_date (2026-03-31) stale vs short_term_inv_usd (.130B from 2026-09-30 10-K). Fixed in code & DB."
+    },
+    {
+      "id": "R3-INST-OVERSTATE",
+      "severity": "P1",
+      "summary": "117 Round 2 active instruments downgraded; 18 reverse-split warnings (units > 1.5x basic shares); 19 retired convertible debts on zero-debt issuers."
+    },
+    {
+      "id": "R3-RIGHTS-BOTTLENECK",
+      "severity": "P0",
+      "summary": "131/221 SEC Tier B/C leads rejected as non-drug agreements (94 financing, 32 unrelated, 5 employment). Only 11 Tier A registry entries + 8 newly structured verbatim-evidence drug agreements verified; 0/670 integrated valuations verified."
+    },
+    {
+      "id": "R3-CI-PIT-UNMERGED",
+      "severity": "P1",
+      "summary": "refresh.yml PIT persistence exists on unmerged feature branches ONLY; live main CI persistence is NOT yet verified."
+    },
+    {
+      "id": "R3-POS-EVIDENCE",
+      "severity": "P2",
+      "summary": "PoS calibration remains INSUFFICIENT_EVIDENCE (0 clinical efficacy readout labels; 1,174 FDA/CT.gov records strictly separated)."
+    }
+  ],
+  "openQuarantineItems": [
+    {
+      "ticker": "ACXP",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "ALDX",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "COCP",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": null,
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "CVM",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "EMIS",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "ENVB",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": null,
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "ERNA",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "GLSI",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "GRML",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "IKT",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "INMB",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "JUNS",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": null,
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "LEXX",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "LFVN",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "LIMN",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": null,
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "MTRI",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "NMAD",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": null,
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "ONCO",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "ORMP",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "OSTX",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "PPCB",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": null,
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "PRGO",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "SPRC",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": null,
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "TRAW",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "TVGN",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "TXMD",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "UPC",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "XCUR",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "ZYBT",
+      "rule_code": "UNCERTAIN_CASH_BASIS",
+      "severity": "P0",
+      "field_name": "cash_basis",
+      "observed_value": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "explanation": "Unclear whether reported cash includes restricted cash; simulation and per-share bridge paused."
+    },
+    {
+      "ticker": "AAPG",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2024-12-31 (721d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "AAPG",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2024-12-31 (total_debt=228583000.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "ABVX",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "ACIU",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "ADAG",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "ADAG",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=6117687.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "ADXN",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "ALVO",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "ALVO",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=1299068000.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "ANL",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2024-12-31 (721d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "ANL",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2024-12-31 (total_debt=26330000.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "APLM",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2024-12-31 (721d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "APLM",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2024-12-31 (total_debt=0.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "ARGX",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "ARGX",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "ASND",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "ATHE",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "AZN",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "AZN",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=29622000000.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "BDRX",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2022-06-30 (1636d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "BDRX",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2022-06-30 (total_debt=167000.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "BGM",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-09-30 (448d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "BGM",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-09-30 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "BLRX",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "BLRX",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "BLTE",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "BLTE",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=0.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "BNTX",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "CANF",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "CANF",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "CGEN",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "CGEN",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=0.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "CLLS",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "CLLS",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "CMMB",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "CMMB",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "CMND",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2026-01-31 (325d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "CMND",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2026-01-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "CRDL",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "CUVL",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2026-06-30 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "CVM",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2026-06-30 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "DRUG",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "ENLV",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "ENLV",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=0.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "EOCN",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2026-06-30 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "EPRX",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "EPRX",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=0.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "EVAX",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "EVAX",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=5537000.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "EVO",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "GDTC",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "GDTC",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "GELS",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "GHRS",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "GHRS",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=0.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "GMAB",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "GMAB",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=5274000000.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "GRFS",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "GSK",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "HCM",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "HCM",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=93160000.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "HELP",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "HKPD",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-09-30 (448d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "HKPD",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-09-30 (total_debt=1690031.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "HYFT",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "IFRX",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "IMMP",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "IMRN",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2024-06-30 (905d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "IMRN",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2024-06-30 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "IMTX",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "INCR",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "IPHA",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "IVA",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "KMDA",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "KMDA",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "KZIA",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "LEGN",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "LEGN",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=319100000.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "LKFT",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "LKFT",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "MENS",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=17459000.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "MENS",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "MESO",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "MESO",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=126870000.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "MOLN",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "MSLE",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "MSLE",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "NBP",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "NBP",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=0.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "NBTX",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "NCEL",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "NCEL",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "NCNA",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "NGEN",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "NRSN",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "NRSN",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=0.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "NSRX",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "NSRX",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=0.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "NVO",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "NVS",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "NVS",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=28729000000.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "OCS",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "OGI",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "OKYO",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-07-31 (509d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "OKYO",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-07-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "PBM",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-09-30 (448d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "PBM",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-09-30 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "PHAR",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "PHAR",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "PHVS",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "PPBT",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "PPBT",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "PRFX",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "PRFX",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "PRQR",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2019-09-30 (2640d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "PRQR",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2019-09-30 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "QGEN",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "QGEN",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=1654428000.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "QNTM",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "QNTM",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=1300549.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "RADX",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-06-30 (540d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "RADX",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-06-30 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "RDHL",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-06-30 (540d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "RDHL",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-06-30 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "RDY",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-03-31 (631d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "RDY",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-03-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "SAEN",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2021-12-31 (1817d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "SAEN",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2021-12-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "SCLX",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2026-06-30 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "SCNI",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "SCNI",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "SHPH",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2026-06-30 (total_debt=0.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "SLBT",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-03-17 (645d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "SLBT",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-03-17 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "SLGL",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "SLGL",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "SNY",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "SPRC",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2020-12-31 (2182d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "SPRC",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2020-12-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "TAK",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "TLSA",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2024-12-31 (721d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "TLSA",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2024-12-31 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "TLX",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "TLX",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=405024000.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "UPC",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-09-30 (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "UPC",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-09-30 (448d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "VALN",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "XRTX",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "XTLB",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2024-12-31 (721d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "XTLB",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2024-12-31 (total_debt=138000.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "ZOAR",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "None (total_debt=None)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "ZYBT",
+      "rule_code": "STALE_DEBT_GT_180D",
+      "severity": "P1",
+      "field_name": "debt_date",
+      "observed_value": "2025-12-31 (total_debt=10675000.0)",
+      "explanation": "SEC debt filing is older than 180 days; excluded from default valuation (never coerced to $0)."
+    },
+    {
+      "ticker": "ZYBT",
+      "rule_code": "STALE_CASH_GT_180D",
+      "severity": "P1",
+      "field_name": "cash_date",
+      "observed_value": "2025-12-31 (356d)",
+      "explanation": "Latest indexed SEC cash balance is older than 180 days; simulation paused unless explicitly overridden."
+    },
+    {
+      "ticker": "ABEO",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ABUS",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ABVC",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ACTU",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ADCT",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_component_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ADRX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "AEON",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "AGEN",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_component_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "AIM",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ALDX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ALLR",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ALNY",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_component_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ALT",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ANNX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "APMD",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ARDX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ARMP",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_component_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ARWR",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_component_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ASBP",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_component_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "AUTL",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "AVLN",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "AYTU",
+      "rule_code": "MARKET_BAR_LAGGING",
+      "severity": "P2",
+      "field_name": "daily.date",
+      "observed_value": "last=2026-12-22, market_latest=2026-12-30",
+      "explanation": "Ticker missing latest completed market bar (possible halt, delisting, or split adjustment delay)."
+    },
+    {
+      "ticker": "BBIO",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "BCRX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "BEAM",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "BFRG",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "BGM",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2025-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "BIIB",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "BLRX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2025-12-31)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "BOLD",
+      "rule_code": "MARKET_BAR_LAGGING",
+      "severity": "P2",
+      "field_name": "daily.date",
+      "observed_value": "last=2026-12-21, market_latest=2026-12-30",
+      "explanation": "Ticker missing latest completed market bar (possible halt, delisting, or split adjustment delay)."
+    },
+    {
+      "ticker": "BSEM",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "BTTC",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_component_only (2026-07-31)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "CADL",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "CATX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "CING",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "CLDI",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "CLNN",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "COLL",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "CPHI",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "CPIX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "CRSP",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "CTOR",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "DBVT",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "DYN",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "EBS",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ELAB",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ELOX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ELUT",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ESYN",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "FBIO",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "FDMT",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "GERN",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "GOSS",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "HCWB",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "HOWL",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "HOWL",
+      "rule_code": "MARKET_BAR_LAGGING",
+      "severity": "P2",
+      "field_name": "daily.date",
+      "observed_value": "last=2026-12-28, market_latest=2026-12-30",
+      "explanation": "Ticker missing latest completed market bar (possible halt, delisting, or split adjustment delay)."
+    },
+    {
+      "ticker": "HROW",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "HRTX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "HUMA",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "HURA",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "IAM",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "IBRX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "IGC",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "IMCR",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "IMNN",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_component_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "INBX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "INVA",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "IONS",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "IRD",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "IRLA",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "IRON",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "IRWD",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "JAGX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_component_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "JNJ",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_component_only (2026-09-27)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "JSPR",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "KYTX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "LFCR",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "LIMN",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "MDCX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "MDGL",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "MGTX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "MIRM",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "MIST",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "MLTX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "MLYS",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "MNKD",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "MRNA",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "NCEL",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2025-12-31)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "NMAD",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "NVAX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "OCUL",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "OGEN",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "OLMA",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "OMER",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_component_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ONCO",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "OSTX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "OTLK",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "PBH",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_component_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "PBLS",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "PBYI",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "PDSB",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "PGEN",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "PLRX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "PLUR",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "PTCT",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "PTHS",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "PULM",
+      "rule_code": "MARKET_BAR_LAGGING",
+      "severity": "P2",
+      "field_name": "daily.date",
+      "observed_value": "last=2026-12-21, market_latest=2026-12-30",
+      "explanation": "Ticker missing latest completed market bar (possible halt, delisting, or split adjustment delay)."
+    },
+    {
+      "ticker": "QTTB",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_component_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "QURE",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "RCKT",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "RCUS",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "REGN",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "REPL",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "RFL",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-10-31)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "RGEN",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "RIGL",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "RNAC",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "RVMD",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "SCLX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_component_only (2026-06-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "SER",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "SNDX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_component_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "SNTI",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "SPRO",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "SPRY",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "SRPT",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "SRRK",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "SXTP",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "TARS",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "TGTX",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "TIL",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "TSHA",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "TVGN",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "UPC",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2025-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "URGN",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "VRCA",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "VRDN",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "VSTM",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "XERS",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ZBIO",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ZLAB",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_st_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ZVRA",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    },
+    {
+      "ticker": "ZYME",
+      "rule_code": "PARTIAL_DEBT_INCOMPLETE",
+      "severity": "P2",
+      "field_name": "debt_completeness",
+      "observed_value": "partial_lt_only (2026-09-30)",
+      "explanation": "Only partial debt components disclosed; excluded from default valuation until complete total is verified."
+    }
+  ]
+}

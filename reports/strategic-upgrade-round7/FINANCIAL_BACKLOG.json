@@ -1,0 +1,704 @@
+{
+  "generatedAt": "2027-01-01T21:57:22+00:00",
+  "secMetrics": {
+    "http_requests": 0,
+    "cache_hits": 67,
+    "http_429": 0,
+    "http_404": 0,
+    "http_other_errors": 0,
+    "circuit_breaker_skips": 0
+  },
+  "backlog": {
+    "1_uncertain_cash_basis": {
+      "historicalTotalFlagged": 31,
+      "alreadyResolvedPriorRounds": 14,
+      "publicSqliteUncertainBeforeSync": 17,
+      "syncedClearedInR7": 12,
+      "pitReopenedForStrictParity": 0,
+      "publicSqliteUncertainAfterSync": 5,
+      "pitQuarantineOpenAfterSync": 5,
+      "remainingOpen": 5,
+      "openTickers": [
+        "COCP",
+        "EMIS",
+        "LEXX",
+        "SPRC",
+        "ZYBT"
+      ],
+      "reconciliationNote": "Prior DB drift resolved: public.sqlite had 17 cash_basis_uncertain=1 rows while pit.sqlite quarantine showed 5 open / 26 resolved. Re-verified strictly against SEC BS+CF HTML: cleared 12 in both DBs, reopened 0 in pit.sqlite; now public.sqlite (5) == pit.sqlite (5) 100% synchronized.",
+      "items": [
+        {
+          "ticker": "ACXP",
+          "cik": 1736243,
+          "accn": "0001104659-26-125761",
+          "form": "10-Q",
+          "cashDate": "2026-09-30",
+          "cashUsd": 9654532.0,
+          "restrictedCashUsdInDb": null,
+          "cashBasisInDb": "includes_restricted",
+          "wasPitResolvedBeforeR7Sync": true,
+          "status": "SYNCED_VERIFIED_UNRESTRICTED_BS_CF (https://www.sec.gov/Archives/edgar/data/1736243/000110465926125761/R2.htm)",
+          "restrictedCashNoteUrl": null,
+          "restrictedCashExcerpts": [],
+          "resolutionType": "AUTO_VERIFIED_BS_CF"
+        },
+        {
+          "ticker": "COCP",
+          "cik": 1412486,
+          "accn": "0001493152-26-051938",
+          "form": "10-Q",
+          "cashDate": "2026-09-30",
+          "cashUsd": 4873000.0,
+          "restrictedCashUsdInDb": 75000.0,
+          "cashBasisInDb": "unknown",
+          "wasPitResolvedBeforeR7Sync": false,
+          "status": "RESTRICTED_CASH_ON_BS_REQUIRES_MANUAL_FOOTNOTE_REVIEW",
+          "restrictedCashNoteUrl": null,
+          "restrictedCashExcerpts": [
+            "30, 2026 Dec. 31, 2025 Current assets: Cash $ 4,873 $ 7,025 Restricted cash 75 75 Government contract receivable 35 Tax credit receivable 105 706 Prepaid e",
+            " activities 5,000 4,337 Net increase (decrease) in cash and restricted cash (2,152) (2,131) Cash and restricted cash at beginning of period 7,100 9,935 Cas",
+            "h and restricted cash at end of period $ 4,948 $ 7,804 X - Definition Proceeds from registered direct"
+          ],
+          "resolutionType": "MANUAL_JUDGMENT_OR_PDF_REQUIRED"
+        },
+        {
+          "ticker": "EMIS",
+          "cik": 2075816,
+          "accn": "0001213900-26-120611",
+          "form": "10-Q",
+          "cashDate": "2026-09-30",
+          "cashUsd": 663459.0,
+          "restrictedCashUsdInDb": null,
+          "cashBasisInDb": "includes_restricted",
+          "wasPitResolvedBeforeR7Sync": false,
+          "status": "MANUAL_FOOTNOTE_REVIEW_REQUIRED",
+          "restrictedCashNoteUrl": null,
+          "restrictedCashExcerpts": [],
+          "resolutionType": "MANUAL_JUDGMENT_OR_PDF_REQUIRED"
+        },
+        {
+          "ticker": "ENVB",
+          "cik": 890821,
+          "accn": "0001493152-26-051729",
+          "form": "10-Q",
+          "cashDate": "2026-09-30",
+          "cashUsd": 5612988.0,
+          "restrictedCashUsdInDb": null,
+          "cashBasisInDb": "unknown",
+          "wasPitResolvedBeforeR7Sync": true,
+          "status": "SYNCED_VERIFIED_UNRESTRICTED_BS_CF (https://www.sec.gov/Archives/edgar/data/890821/000149315226051729/R2.htm)",
+          "restrictedCashNoteUrl": null,
+          "restrictedCashExcerpts": [],
+          "resolutionType": "AUTO_VERIFIED_BS_CF"
+        },
+        {
+          "ticker": "ERNA",
+          "cik": 748592,
+          "accn": "0001493152-26-050501",
+          "form": "10-Q",
+          "cashDate": "2026-09-30",
+          "cashUsd": 5575000.0,
+          "restrictedCashUsdInDb": null,
+          "cashBasisInDb": "includes_restricted",
+          "wasPitResolvedBeforeR7Sync": true,
+          "status": "SYNCED_VERIFIED_UNRESTRICTED_BS_CF (https://www.sec.gov/Archives/edgar/data/748592/000149315226050501/R2.htm)",
+          "restrictedCashNoteUrl": null,
+          "restrictedCashExcerpts": [],
+          "resolutionType": "AUTO_VERIFIED_BS_CF"
+        },
+        {
+          "ticker": "GLSI",
+          "cik": 1799788,
+          "accn": "0001493152-26-052438",
+          "form": "10-Q",
+          "cashDate": "2026-09-30",
+          "cashUsd": 5898582.0,
+          "restrictedCashUsdInDb": null,
+          "cashBasisInDb": "includes_restricted",
+          "wasPitResolvedBeforeR7Sync": true,
+          "status": "SYNCED_VERIFIED_UNRESTRICTED_BS_CF (https://www.sec.gov/Archives/edgar/data/1799788/000149315226052438/R2.htm)",
+          "restrictedCashNoteUrl": null,
+          "restrictedCashExcerpts": [],
+          "resolutionType": "AUTO_VERIFIED_BS_CF"
+        },
+        {
+          "ticker": "JUNS",
+          "cik": 1679628,
+          "accn": "0001493152-26-052540",
+          "form": "10-Q",
+          "cashDate": "2026-09-30",
+          "cashUsd": 300623.0,
+          "restrictedCashUsdInDb": null,
+          "cashBasisInDb": "unknown",
+          "wasPitResolvedBeforeR7Sync": true,
+          "status": "SYNCED_VERIFIED_UNRESTRICTED_BS_CF (https://www.sec.gov/Archives/edgar/data/1679628/000149315226052540/R2.htm)",
+          "restrictedCashNoteUrl": null,
+          "restrictedCashExcerpts": [],
+          "resolutionType": "AUTO_VERIFIED_BS_CF"
+        },
+        {
+          "ticker": "LEXX",
+          "cik": 1348362,
+          "accn": "0001640334-26-001880",
+          "form": "10-K",
+          "cashDate": "2026-08-31",
+          "cashUsd": 4594563.0,
+          "restrictedCashUsdInDb": null,
+          "cashBasisInDb": "includes_restricted",
+          "wasPitResolvedBeforeR7Sync": false,
+          "status": "MANUAL_FOOTNOTE_REVIEW_REQUIRED",
+          "restrictedCashNoteUrl": null,
+          "restrictedCashExcerpts": [],
+          "resolutionType": "MANUAL_JUDGMENT_OR_PDF_REQUIRED"
+        },
+        {
+          "ticker": "LIMN",
+          "cik": 1971387,
+          "accn": "0001104659-26-131161",
+          "form": "10-Q",
+          "cashDate": "2026-09-30",
+          "cashUsd": 1037992.0,
+          "restrictedCashUsdInDb": null,
+          "cashBasisInDb": "unknown",
+          "wasPitResolvedBeforeR7Sync": true,
+          "status": "SYNCED_VERIFIED_UNRESTRICTED_BS_CF (https://www.sec.gov/Archives/edgar/data/1971387/000110465926131161/R2.htm)",
+          "restrictedCashNoteUrl": null,
+          "restrictedCashExcerpts": [],
+          "resolutionType": "AUTO_VERIFIED_BS_CF"
+        },
+        {
+          "ticker": "NMAD",
+          "cik": 1335105,
+          "accn": "0001493152-26-052573",
+          "form": "10-Q",
+          "cashDate": "2026-09-30",
+          "cashUsd": 5649000.0,
+          "restrictedCashUsdInDb": null,
+          "cashBasisInDb": "unknown",
+          "wasPitResolvedBeforeR7Sync": true,
+          "status": "SYNCED_VERIFIED_UNRESTRICTED_BS_CF (https://www.sec.gov/Archives/edgar/data/1335105/000149315226052573/R2.htm)",
+          "restrictedCashNoteUrl": "https://www.sec.gov/Archives/edgar/data/1335105/000149315226052573/R66.htm",
+          "restrictedCashExcerpts": [],
+          "resolutionType": "AUTO_VERIFIED_BS_CF"
+        },
+        {
+          "ticker": "ONCO",
+          "cik": 1782107,
+          "accn": "0001213900-26-120764",
+          "form": "10-Q",
+          "cashDate": "2026-09-30",
+          "cashUsd": 2741657.0,
+          "restrictedCashUsdInDb": null,
+          "cashBasisInDb": "includes_restricted",
+          "wasPitResolvedBeforeR7Sync": true,
+          "status": "SYNCED_VERIFIED_UNRESTRICTED_BS_CF (https://www.sec.gov/Archives/edgar/data/1782107/000121390026120764/R2.htm)",
+          "restrictedCashNoteUrl": null,
+          "restrictedCashExcerpts": [],
+          "resolutionType": "AUTO_VERIFIED_BS_CF"
+        },
+        {
+          "ticker": "OSTX",
+          "cik": 1795091,
+          "accn": "0001213900-26-120639",
+          "form": "10-Q",
+          "cashDate": "2026-09-30",
+          "cashUsd": 431816.0,
+          "restrictedCashUsdInDb": null,
+          "cashBasisInDb": "includes_restricted",
+          "wasPitResolvedBeforeR7Sync": true,
+          "status": "SYNCED_VERIFIED_UNRESTRICTED_BS_CF (https://www.sec.gov/Archives/edgar/data/1795091/000121390026120639/R2.htm)",
+          "restrictedCashNoteUrl": null,
+          "restrictedCashExcerpts": [],
+          "resolutionType": "AUTO_VERIFIED_BS_CF"
+        },
+        {
+          "ticker": "PPCB",
+          "cik": 1517681,
+          "accn": "0001493152-26-051699",
+          "form": "10-Q",
+          "cashDate": "2026-09-30",
+          "cashUsd": 258366.0,
+          "restrictedCashUsdInDb": null,
+          "cashBasisInDb": "unknown",
+          "wasPitResolvedBeforeR7Sync": true,
+          "status": "SYNCED_VERIFIED_UNRESTRICTED_BS_CF (https://www.sec.gov/Archives/edgar/data/1517681/000149315226051699/R2.htm)",
+          "restrictedCashNoteUrl": null,
+          "restrictedCashExcerpts": [],
+          "resolutionType": "AUTO_VERIFIED_BS_CF"
+        },
+        {
+          "ticker": "SPRC",
+          "cik": 1611746,
+          "accn": "0001213900-21-018407",
+          "form": "20-F",
+          "cashDate": "2020-12-31",
+          "cashUsd": 7780000.0,
+          "restrictedCashUsdInDb": null,
+          "cashBasisInDb": "unknown",
+          "wasPitResolvedBeforeR7Sync": false,
+          "status": "LEGACY_FILING_HTML_MISSING_REQUIRES_PDF_MANUAL_REVIEW",
+          "restrictedCashNoteUrl": "https://www.sec.gov/Archives/edgar/data/1611746/000121390021018407/R51.htm",
+          "restrictedCashExcerpts": [
+            "n The cash inflow (outflow) due to a decrease (increase) in restricted cash and cash equivalents. [Refer: Restricted cash and cash equivalents] + Reference"
+          ],
+          "resolutionType": "MANUAL_JUDGMENT_OR_PDF_REQUIRED"
+        },
+        {
+          "ticker": "TVGN",
+          "cik": 1860871,
+          "accn": "0001493152-26-052607",
+          "form": "10-Q",
+          "cashDate": "2026-09-30",
+          "cashUsd": 144713.0,
+          "restrictedCashUsdInDb": null,
+          "cashBasisInDb": "includes_restricted",
+          "wasPitResolvedBeforeR7Sync": true,
+          "status": "SYNCED_VERIFIED_UNRESTRICTED_BS_CF (https://www.sec.gov/Archives/edgar/data/1860871/000149315226052607/R2.htm)",
+          "restrictedCashNoteUrl": null,
+          "restrictedCashExcerpts": [],
+          "resolutionType": "AUTO_VERIFIED_BS_CF"
+        },
+        {
+          "ticker": "UPC",
+          "cik": 1809616,
+          "accn": "0001213900-26-009000",
+          "form": "20-F",
+          "cashDate": "2025-09-30",
+          "cashUsd": 33592025000.0,
+          "restrictedCashUsdInDb": null,
+          "cashBasisInDb": "includes_restricted",
+          "wasPitResolvedBeforeR7Sync": true,
+          "status": "SYNCED_VERIFIED_UNRESTRICTED_BS_CF (https://www.sec.gov/Archives/edgar/data/1809616/000121390026009000/R3.htm)",
+          "restrictedCashNoteUrl": "https://www.sec.gov/Archives/edgar/data/1809616/000121390026009000/R89.htm",
+          "restrictedCashExcerpts": [],
+          "resolutionType": "AUTO_VERIFIED_BS_CF"
+        },
+        {
+          "ticker": "ZYBT",
+          "cik": 1975641,
+          "accn": "0001213900-26-048584",
+          "form": "20-F",
+          "cashDate": "2025-12-31",
+          "cashUsd": 7197000.0,
+          "restrictedCashUsdInDb": null,
+          "cashBasisInDb": "includes_restricted",
+          "wasPitResolvedBeforeR7Sync": false,
+          "status": "RESTRICTED_CASH_ON_BS_REQUIRES_MANUAL_FOOTNOTE_REVIEW",
+          "restrictedCashNoteUrl": "https://www.sec.gov/Archives/edgar/data/1975641/000121390026048584/R98.htm",
+          "restrictedCashExcerpts": [
+            ";) Current assets: Cash &#165; 50,332 $ 7,197 &#165; 18,604 Restricted cash 2 2 Short-term investments 1,560 223 1,433 Notes receivable, net 25,592 Account",
+            " cash (1,285) (190) 168 Net increase (decrease) in cash and restricted cash 31,728 4,536 (8,580) 17,440 Cash and restricted cash at beginning of year 18,60",
+            "6 2,661 27,186 9,746 Cash and restricted cash at end of year 50,334 7,197 18,606 27,186 SUPPLEMENTAL DISCLOSURE OF CASH FLOW ",
+            "929) (275) Net increase in cash 15,474 2,213 144 9 Cash and restricted cash at beginning of year 153 22 9 Cash and restricted cash at end of year &#165; 15"
+          ],
+          "resolutionType": "MANUAL_JUDGMENT_OR_PDF_REQUIRED"
+        }
+      ]
+    },
+    "2_nbix_other_current_liabilities_61_2m": {
+      "ticker": "NBIX",
+      "accn": "0000914475-26-000054",
+      "priorProgress": "R11.htm confirmed no borrowings outstanding; R48.htm confirmed $266.6M noncurrent income taxes payable + $0.2M other.",
+      "reportsScanned": 6,
+      "hitsContaining61_2M": [
+        {
+          "shortName": "CONDENSED CONSOLIDATED BALANCE SHEETS (unaudited)",
+          "url": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/R2.htm",
+          "has61_2": true,
+          "mentionsDebtOrBorrowing": true,
+          "excerpt": "XML 16 R2.htm IDEA: XBRL DOCUMENT v3.26.3 CONDENSED CONSOLIDATED BALANCE SHEETS (unaudited) - USD ($) $ in Millions Sep. 30, 2026 Dec. 31, 2025 Current assets: Cash and cash equivalents $ 641.5 $ 713.0 Available-for-sale debt securities 96.4 767.4 Accounts receivable 957.3 686.8 Inventory 66.1 69.0 Prepaid expenses 212.4 170.7 Other current assets 34.5 115.8 Total current assets 2,008.2 2,522.7 Noncurrent inventory 1"
+        }
+      ],
+      "reportsDetail": [
+        {
+          "shortName": "CONDENSED CONSOLIDATED BALANCE SHEETS (unaudited)",
+          "url": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/R2.htm",
+          "has61_2": true,
+          "mentionsDebtOrBorrowing": true,
+          "excerpt": "XML 16 R2.htm IDEA: XBRL DOCUMENT v3.26.3 CONDENSED CONSOLIDATED BALANCE SHEETS (unaudited) - USD ($) $ in Millions Sep. 30, 2026 Dec. 31, 2025 Current assets: Cash and cash equivalents $ 641.5 $ 713.0 Available-for-sale debt securities 96.4 767.4 Accounts receivable 957.3 686.8 Inventory 66.1 69.0 Prepaid expenses 212.4 170.7 Other current assets 34.5 115.8 Total current assets 2,008.2 2,522.7 Noncurrent inventory 1"
+        },
+        {
+          "shortName": "Debt",
+          "url": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/R11.htm",
+          "has61_2": false,
+          "mentionsDebtOrBorrowing": true,
+          "excerpt": "XML 25 R11.htm IDEA: XBRL DOCUMENT v3.26.3 Debt 9 Months Ended Sep. 30, 2026 Debt Disclosure [Abstract] Debt Debt On May 14, 2026, we entered into a credit agreement with the lenders party thereto and JPMorgan Chase Bank, N.A., as administrative agent, providing for a $1.0 billion senior secured revolving credit facility (the 2026 Credit Facility) that matures on May 14, 2031. Subject to the terms of the credit agree"
+        },
+        {
+          "shortName": "Acquisition of Soleno Therapeutics, Inc. - Preliminary Allocation of Consideration Transferred to the Assets Acquired and Liabilities (Details)",
+          "url": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/R33.htm",
+          "has61_2": false,
+          "mentionsDebtOrBorrowing": false,
+          "excerpt": "XML 47 R33.htm IDEA: XBRL DOCUMENT v3.26.3 Acquisition of Soleno Therapeutics, Inc. - Preliminary Allocation of Consideration Transferred to the Assets Acquired and Liabilities (Details) - USD ($) $ in Millions Sep. 30, 2026 May 18, 2026 Dec. 31, 2025 Business Combination [Line Items] Goodwill $ 500.6 $ 6.1 Soleno Therapeutics, Inc. Business Combination [Line Items] Cash and cash equivalents $ 471.3 Accounts receivab"
+        },
+        {
+          "shortName": "Debt (Details)",
+          "url": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/R41.htm",
+          "has61_2": false,
+          "mentionsDebtOrBorrowing": true,
+          "excerpt": "XML 55 R41.htm IDEA: XBRL DOCUMENT v3.26.3 Debt (Details) - USD ($) $ in Millions 1 Months Ended 3 Months Ended 9 Months Ended May 14, 2026 Jun. 30, 2026 Sep. 30, 2026 Sep. 30, 2026 Sep. 30, 2025 Line of Credit Facility [Line Items] Repayments of principal amount $ 600.0 $ 0.0 Revolving Credit Facility | 2026 Credit Facility Line of Credit Facility [Line Items] Initial commitment fee rate (in percent) 0.15% Revolving"
+        },
+        {
+          "shortName": "Supplemental Financial Information - Accounts Payable and Accrued Liabilities (Details)",
+          "url": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/R47.htm",
+          "has61_2": false,
+          "mentionsDebtOrBorrowing": false,
+          "excerpt": "XML 61 R47.htm IDEA: XBRL DOCUMENT v3.26.3 Supplemental Financial Information - Accounts Payable and Accrued Liabilities (Details) - USD ($) $ in Millions Sep. 30, 2026 Dec. 31, 2025 Other Balance Sheet Details [Abstract] Sales rebates and reserves $ 316.2 $ 226.0 Current income taxes payable 150.1 68.0 Accrued development costs 92.3 101.3 Accrued employee related costs 169.3 128.8 Current branded prescription drug f"
+        },
+        {
+          "shortName": "Sale of Neurocrine Group Limited - Assets And Liabilities Classified as Held For Sale (Details)",
+          "url": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/R57.htm",
+          "has61_2": false,
+          "mentionsDebtOrBorrowing": false,
+          "excerpt": "XML 71 R57.htm IDEA: XBRL DOCUMENT v3.26.3 Sale of Neurocrine Group Limited - Assets And Liabilities Classified as Held For Sale (Details) - Disposal Group, Disposed of by Sale, Not Discontinued Operations - Neurocrine Group Limited $ in Millions Dec. 31, 2025 USD ($) Assets held for sale: Intangible assets, net $ 29.8 Other assets 13.0 Total assets held for sale included in other current assets 42.8 Liabilities rela"
+        }
+      ],
+      "finalDecision": "REMAINS_UNKNOWN_EQUITY_SUPPRESSED",
+      "reason": "61.2M other current liabilities not fully itemized down to zero financial debt in XBRL footnote tables; per financial integrity policy, NBIX equity value & $/sh stay SUPPRESSED rather than assuming zero.",
+      "resolutionType": "MANUAL_ANALYST_10Q_PDF_REVIEW"
+    },
+    "3_rmtx_reverse_split_shares": {
+      "ticker": "RMTX",
+      "cik": 1787297,
+      "confirmedCorporateAction": "1-for-6 reverse stock split & merger effective 2026-11-24 (Form 8-K 0001193125-26-482130 filed 2026-11-30)",
+      "postNov2026Filings": [
+        {
+          "form": "EFFECT",
+          "filed": "2026-12-28",
+          "accn": "9999999995-26-003959",
+          "url": "https://www.sec.gov/Archives/edgar/data/1787297/999999999526003959/xslEFFECTX01/primary_doc.xml"
+        },
+        {
+          "form": "S-1",
+          "filed": "2026-12-18",
+          "accn": "0001193125-26-501706",
+          "url": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/rmtx-20261218.htm"
+        },
+        {
+          "form": "8-K",
+          "filed": "2026-11-30",
+          "accn": "0001193125-26-482130",
+          "url": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526482130/d191677d8k.htm"
+        },
+        {
+          "form": "8-K",
+          "filed": "2026-11-19",
+          "accn": "0001140361-26-044947",
+          "url": "https://www.sec.gov/Archives/edgar/data/1787297/000114036126044947/ef20085976_8k.htm"
+        },
+        {
+          "form": "8-K",
+          "filed": "2026-11-19",
+          "accn": "0001140361-26-044811",
+          "url": "https://www.sec.gov/Archives/edgar/data/1787297/000114036126044811/ef20085895_8k.htm"
+        },
+        {
+          "form": "8-K",
+          "filed": "2026-11-18",
+          "accn": "0001140361-26-044734",
+          "url": "https://www.sec.gov/Archives/edgar/data/1787297/000114036126044734/ef20085890_8k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2026-11-10",
+          "accn": "0001104659-26-124783",
+          "url": "https://www.sec.gov/Archives/edgar/data/1787297/000110465926124783/pasg-20260930x10q.htm"
+        },
+        {
+          "form": "8-K",
+          "filed": "2026-11-06",
+          "accn": "0001140361-26-042222",
+          "url": "https://www.sec.gov/Archives/edgar/data/1787297/000114036126042222/ef20085012_8k.htm"
+        }
+      ],
+      "shareCountReconciliation": {
+        "legacyPreSplit": 51127610,
+        "periodic10QPostSplit": 3217810,
+        "formS1Proposed": 5201899,
+        "status": "AWAITING_POST_OFFERING_424B4_OR_10K_CLOSING_COUNT"
+      },
+      "resolutionType": "PENDING_COMPANY_DISCLOSURE"
+    },
+    "4_pipeline_24_unmapped": {
+      "total": 24,
+      "confirmedNonTherapeuticOrDistributor": 3,
+      "remainingUnmappedPartnerOrPreclinical": 21,
+      "denominatorPolicy": "Denominator NOT shrunk; non-therapeutic entities tagged explicitly for research transparency.",
+      "items": [
+        {
+          "ticker": "ABT",
+          "companyName": "Abbott Laboratories",
+          "classification": "CONFIRMED_NON_THERAPEUTIC_OR_DISTRIBUTOR",
+          "note": "Diversified MedTech / Diagnostics / Nutrition (major pharma trials under diagnostics/devices, not pure Rx)"
+        },
+        {
+          "ticker": "ADPT",
+          "companyName": "Adaptive Biotechnologies Corporation",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "ALEC",
+          "companyName": "Alector Inc.",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "ANIP",
+          "companyName": "ANI Pharmaceuticals Inc.",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "AVXL",
+          "companyName": "Anavex Life Sciences Corp.",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "CAH",
+          "companyName": "Cardinal Health Inc.",
+          "classification": "CONFIRMED_NON_THERAPEUTIC_OR_DISTRIBUTOR",
+          "note": "Pharmaceutical Distributor / Wholesale (Cardinal Health \u2014 non-developer)"
+        },
+        {
+          "ticker": "CGTX",
+          "companyName": "Cognition Therapeutics Inc.",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "CRBU",
+          "companyName": "Caribou Biosciences Inc.",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "CRDF",
+          "companyName": "Cardiff Oncology Inc.",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "DERM",
+          "companyName": "Journey Medical Corporation",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "DWTX",
+          "companyName": "Dogwood Therapeutics Inc.",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "FBLG",
+          "companyName": "FibroBiologics Inc.",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "IMMX",
+          "companyName": "Immix Biopharma Inc.",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "KAPA",
+          "companyName": "Kairos Pharma Ltd.",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "MBIO",
+          "companyName": "Mustang Bio Inc.",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "MREO",
+          "companyName": "Mereo BioPharma Group plc",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "NUS",
+          "companyName": "Nu Skin Enterprises Inc.",
+          "classification": "CONFIRMED_NON_THERAPEUTIC_OR_DISTRIBUTOR",
+          "note": "Consumer beauty & wellness (Nu Skin Enterprises \u2014 non-Rx)"
+        },
+        {
+          "ticker": "PHIO",
+          "companyName": "Phio Pharmaceuticals Corp.",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "PRTA",
+          "companyName": "Prothena Corporation plc",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "SCTX",
+          "companyName": "Scribe Therapeutics Inc.",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "SEPN",
+          "companyName": "Septerna Inc.",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "SIGA",
+          "companyName": "SIGA Technologies Inc.",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "TCRT",
+          "companyName": "Alaunos Therapeutics Inc.",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        },
+        {
+          "ticker": "TRVI",
+          "companyName": "Trevi Therapeutics Inc.",
+          "classification": "REMAINS_UNMAPPED_PARTNER_OR_PRECLINICAL",
+          "note": "No clean INDUSTRY lead-sponsor match in CT.gov v2 (incl. SEC formerNames checked in R6); check Exhibit 21 / partner-sponsored trials."
+        }
+      ]
+    },
+    "5_non_usd_5_no_native_facts": {
+      "total": 5,
+      "resolved": 0,
+      "items": [
+        {
+          "ticker": "AGMB",
+          "cik": 2020932,
+          "sic": "Biological Products, (No Diagnostic Substances)",
+          "annualForms": 1,
+          "ipoForms": 3,
+          "totalRecentForms": 55,
+          "classification": "HTML_ONLY_NO_INLINE_XBRL_COMPANYFACTS"
+        },
+        {
+          "ticker": "OPTH",
+          "cik": 2027329,
+          "sic": "Pharmaceutical Preparations",
+          "annualForms": 0,
+          "ipoForms": 11,
+          "totalRecentForms": 54,
+          "classification": "PRE_ANNUAL_RECENT_IPO"
+        },
+        {
+          "ticker": "VCRE",
+          "cik": 2124403,
+          "sic": "Pharmaceutical Preparations",
+          "annualForms": 0,
+          "ipoForms": 0,
+          "totalRecentForms": 14,
+          "classification": "SHELL_OR_NO_FINANCIAL_FILINGS"
+        },
+        {
+          "ticker": "VRXA",
+          "cik": 2079109,
+          "sic": "Pharmaceutical Preparations",
+          "annualForms": 1,
+          "ipoForms": 5,
+          "totalRecentForms": 76,
+          "classification": "HTML_ONLY_NO_INLINE_XBRL_COMPANYFACTS"
+        },
+        {
+          "ticker": "WWB",
+          "cik": 2145089,
+          "sic": "Biological Products, (No Diagnostic Substances)",
+          "annualForms": 0,
+          "ipoForms": 4,
+          "totalRecentForms": 42,
+          "classification": "PRE_ANNUAL_RECENT_IPO"
+        }
+      ]
+    },
+    "6_unknown_capital_instruments_284": {
+      "total": 284,
+      "withExpirationDate": 0,
+      "expiredBefore2027_01_01": 0,
+      "byType": {
+        "convertible_debt": 58,
+        "rsu_unvested": 61,
+        "stock_options": 57,
+        "warrants": 108
+      },
+      "topIssuers": [
+        {
+          "ticker": "ONCO",
+          "count": 4
+        },
+        {
+          "ticker": "RFL",
+          "count": 3
+        },
+        {
+          "ticker": "NCEL",
+          "count": 3
+        },
+        {
+          "ticker": "LPCN",
+          "count": 3
+        },
+        {
+          "ticker": "KAPA",
+          "count": 3
+        },
+        {
+          "ticker": "ELAB",
+          "count": 3
+        },
+        {
+          "ticker": "CRVS",
+          "count": 3
+        },
+        {
+          "ticker": "VTGN",
+          "count": 2
+        },
+        {
+          "ticker": "VRDN",
+          "count": 2
+        },
+        {
+          "ticker": "UNCY",
+          "count": 2
+        },
+        {
+          "ticker": "TXMD",
+          "count": 2
+        },
+        {
+          "ticker": "TGTX",
+          "count": 2
+        }
+      ],
+      "resolutionType": "ENGINEERING_AND_MANUAL_FOOTNOTE_PARSING (per-issuer warrant/convertible 10-K footnote extraction)"
+    }
+  },
+  "triageSummary": {
+    "solvableByEngineering": [
+      "284 Unknown Status warrant/convertible footnote parser",
+      "Partner/Exhibit 21 trial sponsor mapping for remaining 21 Rx companies",
+      "Post-IPO 20-F XBRL ingestion when filed"
+    ],
+    "requiresManualAnalystJudgment": [
+      "5 UNCERTAIN_CASH_BASIS P0 restricted-cash dollar reconciliations",
+      "NBIX $61.2M other current liabilities confirmation"
+    ],
+    "companyUndisclosedOrPendingFiling": [
+      "RMTX post-offering 424B4/10-K share count",
+      "AGMB/OPTH/VCRE/VRXA/WWB non-reporting/IPO shell CIKs",
+      "3 non-therapeutic/distributor tickers (ABT, CAH, NUS)"
+    ]
+  }
+}

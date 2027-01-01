@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-12-31T23:22:00+00:00",
+  "branch": "feat/strategic-upgrade-round5",
+  "summary": {
+    "openP0": 2,
+    "openP1": 5,
+    "openP2": 4
+  },
+  "issues": [
+    {"id": "R5-OPEN-001", "severity": "P0", "title": "Main branch CI still awaits merge of Draft PR #8 (BRANCH_CI_VERIFIED=true, MAIN_CI_VERIFIED=false)", "detail": "PR #8 (fix/research-refresh-reliability @ d4ee226) passed live GitHub Actions run 53053199802 (9/9 steps). Live main Research data workflow remains unmerged pending user approval."},
+    {"id": "R5-OPEN-002", "severity": "P0", "title": "17 UNCERTAIN_CASH_BASIS issuers remain unresolved", "detail": "Statement of Cash Flows titles checked; remaining 17 filings require full footnote unit/reconciliation review before clearing uncertainty."},
+    {"id": "R5-OPEN-003", "severity": "P1", "title": "24/34 unmapped/incomplete issuers yielded 0 new direct INDUSTRY trials (65 rejected, incl. academic/duplicate/mismatch)", "detail": "Plus 48 MISSING_PIPELINE_DATA issuers (>$1M R&D) yielded 0 clean-query CT.gov matches; require 10-K subsidiary/partner mapping."},
+    {"id": "R5-OPEN-004", "severity": "P1", "title": "NBIX $328M other liabilities and CAPR $90.71M lease liabilities require footnote itemization", "detail": "NBIX keeps debt=UNKNOWN conservatively despite R5-09 14-note check; R&D $1.0157B is now populated."},
+    {"id": "R5-OPEN-005", "severity": "P1", "title": "RMTX Form S-1 (5,201,899) vs 10-Q (3,217,810) and legacy 51,127,610 (~15.89x reverse-split ratio)", "detail": "Periodic 10-Q cover-page count 3,217,810 retained as actual_shares_outstanding; legacy weighted-avg 51.13M requires reverse-split restatement verification."},
+    {"id": "R5-OPEN-006", "severity": "P1", "title": "CGEM/CLN-081 dev cost-share % and ALNY/zilebesiran exact ex-US royalty tier rates remain undisclosed/redacted", "detail": "Modeled transparently inside Migration 004 tables (UNKNOWN / ESTIMATED_RANGE 10-14%) without promoting to global scalar MCTS."},
+    {"id": "R5-OPEN-007", "severity": "P1", "title": "All 8 reconstructed valuations are PARTIAL_SCENARIO (explicit 10Y, no terminal value, unverified pipeline excluded)", "detail": "Zero circular market-cap anchoring; exact formulas exported to .xlsx."},
+    {"id": "R5-OPEN-008", "severity": "P2", "title": "Golden Dataset at 220/300 PASS (0 FAIL, 100.0% accuracy; 240/300 target not yet reached)", "detail": "Remaining 80 gaps: Ownership 14, Debt 13, EV 13, Equity Bridge 13, Instruments 10, Funding Gap 6, STI 4, OCF 2, Catalyst 2, Runway 2, Revenue 1 (NSRX)."},
+    {"id": "R5-OPEN-009", "severity": "P2", "title": "ProductModal RegionalEconomicsPanel fallback when drugFilter does not match", "detail": "Shows first company regional drug (e.g. cilta-cel inside JNJ ICOTYDE modal) instead of asset-specific empty state."},
+    {"id": "R5-OPEN-010", "severity": "P2", "title": "RegionalEconomicsPanel row badge shows USER ASSUMPTION without contract disclosure tag side-by-side", "detail": "Small UI clarity enhancement."},
+    {"id": "R5-OPEN-011", "severity": "P2", "title": "Yahoo Finance daily bars licensing & PoS efficacy readout labeling (INSUFFICIENT_EVIDENCE)", "detail": "Commercial vendor required before paid launch."}
+  ]
+}

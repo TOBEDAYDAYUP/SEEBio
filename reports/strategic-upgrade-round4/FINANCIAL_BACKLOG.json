@@ -1,0 +1,949 @@
+{
+  "generatedAt": "2026-12-31T15:11:17+00:00",
+  "cashBasis29Audited": 29,
+  "cashBasis29Resolved": 12,
+  "debtQueueProcessed": 90,
+  "debtQueueRecovered": 30,
+  "separatedCoverageCounts": {
+    "verifiedCashFresh": 560,
+    "uncertainCashBasisRemaining": 17,
+    "debtByVerificationTier": {
+      "NO_MATERIAL_DEBT_IDENTIFIED": 25,
+      "VERIFIED_EXPLICIT_ZERO": 1,
+      "VERIFIED_POSITIVE_DEBT": 98,
+      "VERIFIED_RECONCILED_ZERO": 101
+    },
+    "completeFreshDebtTotal": 225,
+    "partialDebt": 134,
+    "unknownOrUnavailableDebt": 282,
+    "validStandaloneQOcf": 556,
+    "reliableRunway": 542
+  },
+  "cashResults": [
+    {
+      "ticker": "ACXP",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "UNCERTAIN_CASH_BASIS",
+      "resolved": false,
+      "evidence": "Primary BS does not separate restricted vs unrestricted cash."
+    },
+    {
+      "ticker": "ALDX",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "RESOLVED_UNRESTRICTED",
+      "resolved": true,
+      "evidence": "Primary BS Cash=$40,974,979, Restricted=$0"
+    },
+    {
+      "ticker": "COCP",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "UNCERTAIN_CASH_BASIS",
+      "resolved": false,
+      "evidence": "Primary BS does not separate restricted vs unrestricted cash."
+    },
+    {
+      "ticker": "CVM",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "RESOLVED_UNRESTRICTED",
+      "resolved": true,
+      "evidence": "Primary BS Cash=$6,527,381, Restricted=$0"
+    },
+    {
+      "ticker": "EMIS",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "UNCERTAIN_CASH_BASIS",
+      "resolved": false,
+      "evidence": "Primary BS does not separate restricted vs unrestricted cash."
+    },
+    {
+      "ticker": "ENVB",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "UNCERTAIN_CASH_BASIS",
+      "resolved": false,
+      "evidence": "Primary BS does not separate restricted vs unrestricted cash."
+    },
+    {
+      "ticker": "ERNA",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "UNCERTAIN_CASH_BASIS",
+      "resolved": false,
+      "evidence": "Primary BS does not separate restricted vs unrestricted cash."
+    },
+    {
+      "ticker": "GLSI",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "UNCERTAIN_CASH_BASIS",
+      "resolved": false,
+      "evidence": "Primary BS does not separate restricted vs unrestricted cash."
+    },
+    {
+      "ticker": "GRML",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "RESOLVED_UNRESTRICTED",
+      "resolved": true,
+      "evidence": "Primary BS Cash=$57,393,437, Restricted=$0"
+    },
+    {
+      "ticker": "IKT",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "RESOLVED_UNRESTRICTED",
+      "resolved": true,
+      "evidence": "Primary BS Cash=$51,701,197, Restricted=$0"
+    },
+    {
+      "ticker": "INMB",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "RESOLVED_UNRESTRICTED",
+      "resolved": true,
+      "evidence": "Primary BS Cash=$16,329,000, Restricted=$0"
+    },
+    {
+      "ticker": "JUNS",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "UNCERTAIN_CASH_BASIS",
+      "resolved": false,
+      "evidence": "Primary BS does not separate restricted vs unrestricted cash."
+    },
+    {
+      "ticker": "LEXX",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "UNCERTAIN_CASH_BASIS",
+      "resolved": false,
+      "evidence": "Primary BS does not separate restricted vs unrestricted cash."
+    },
+    {
+      "ticker": "LFVN",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "RESOLVED_UNRESTRICTED",
+      "resolved": true,
+      "evidence": "Primary BS Cash=$13,726,000, Restricted=$0"
+    },
+    {
+      "ticker": "LIMN",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "UNCERTAIN_CASH_BASIS",
+      "resolved": false,
+      "evidence": "Primary BS does not separate restricted vs unrestricted cash."
+    },
+    {
+      "ticker": "MTRI",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "RESOLVED_UNRESTRICTED",
+      "resolved": true,
+      "evidence": "Primary BS Cash=$1,094,488, Restricted=$0"
+    },
+    {
+      "ticker": "NMAD",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "UNCERTAIN_CASH_BASIS",
+      "resolved": false,
+      "evidence": "Primary BS does not separate restricted vs unrestricted cash."
+    },
+    {
+      "ticker": "ONCO",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "UNCERTAIN_CASH_BASIS",
+      "resolved": false,
+      "evidence": "Primary BS does not separate restricted vs unrestricted cash."
+    },
+    {
+      "ticker": "ORMP",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "RESOLVED_UNRESTRICTED",
+      "resolved": true,
+      "evidence": "Primary BS Cash=$28,934,000, Restricted=$0"
+    },
+    {
+      "ticker": "OSTX",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "UNCERTAIN_CASH_BASIS",
+      "resolved": false,
+      "evidence": "Primary BS does not separate restricted vs unrestricted cash."
+    },
+    {
+      "ticker": "PPCB",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "UNCERTAIN_CASH_BASIS",
+      "resolved": false,
+      "evidence": "Primary BS does not separate restricted vs unrestricted cash."
+    },
+    {
+      "ticker": "PRGO",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "RESOLVED_UNRESTRICTED",
+      "resolved": true,
+      "evidence": "Primary BS Cash=$436,600,000, Restricted=$0"
+    },
+    {
+      "ticker": "SPRC",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "UNCERTAIN_CASH_BASIS",
+      "resolved": false,
+      "evidence": "Primary BS does not separate restricted vs unrestricted cash."
+    },
+    {
+      "ticker": "TRAW",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "RESOLVED_UNRESTRICTED",
+      "resolved": true,
+      "evidence": "Primary BS Cash=$2,338,000, Restricted=$0"
+    },
+    {
+      "ticker": "TVGN",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "UNCERTAIN_CASH_BASIS",
+      "resolved": false,
+      "evidence": "Primary BS does not separate restricted vs unrestricted cash."
+    },
+    {
+      "ticker": "TXMD",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "RESOLVED_UNRESTRICTED",
+      "resolved": true,
+      "evidence": "Primary BS Cash=$10,447,000, Restricted=$0"
+    },
+    {
+      "ticker": "UPC",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "UNCERTAIN_CASH_BASIS",
+      "resolved": false,
+      "evidence": "Primary BS does not separate restricted vs unrestricted cash."
+    },
+    {
+      "ticker": "XCUR",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "RESOLVED_UNRESTRICTED",
+      "resolved": true,
+      "evidence": "Primary BS Cash=$1,225,000, Restricted=$0"
+    },
+    {
+      "ticker": "ZYBT",
+      "beforeStatus": "UNCERTAIN_CASH_BASIS",
+      "afterStatus": "UNCERTAIN_CASH_BASIS",
+      "resolved": false,
+      "evidence": "Primary BS does not separate restricted vs unrestricted cash."
+    }
+  ],
+  "debtResults": [
+    {
+      "ticker": "ALNY",
+      "beforeStatus": "partial_component_only",
+      "afterStatus": "partial_component_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$1,745,470,000 or Residual=$1,745,470,000 > tol $87,816,400."
+    },
+    {
+      "ticker": "ARWR",
+      "beforeStatus": "partial_component_only",
+      "afterStatus": "partial_component_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$521,049,000 or Residual=$521,049,000 > tol $33,602,080."
+    },
+    {
+      "ticker": "BIIB",
+      "beforeStatus": "partial_lt_only",
+      "afterStatus": "partial_lt_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$68,204,700,000 or Residual=$198,600,000 > tol $262,640,000."
+    },
+    {
+      "ticker": "CAPR",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "UNKNOWN",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$92,229,961 or Residual=$92,229,961 > tol $2,412,116."
+    },
+    {
+      "ticker": "EPRX",
+      "beforeStatus": "complete",
+      "afterStatus": "complete",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "No fresh periodic filing."
+    },
+    {
+      "ticker": "IONS",
+      "beforeStatus": "partial_st_only",
+      "afterStatus": "partial_st_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$989,909,000 or Residual=$2,314,172,000 > tol $50,379,000."
+    },
+    {
+      "ticker": "JNJ",
+      "beforeStatus": "partial_component_only",
+      "afterStatus": "partial_component_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$12,749,000,000 or Residual=$21,601,000,000 > tol $2,317,920,000."
+    },
+    {
+      "ticker": "MRNA",
+      "beforeStatus": "partial_lt_only",
+      "afterStatus": "partial_lt_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$391,000,000 or Residual=$391,000,000 > tol $132,620,000."
+    },
+    {
+      "ticker": "NBIX",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "UNKNOWN",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$328,000,000 or Residual=$328,000,000 > tol $34,974,000."
+    },
+    {
+      "ticker": "NSRX",
+      "beforeStatus": "complete",
+      "afterStatus": "complete",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "No fresh periodic filing."
+    },
+    {
+      "ticker": "REGN",
+      "beforeStatus": "partial_lt_only",
+      "afterStatus": "partial_lt_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$2,497,400,000 or Residual=$2,497,400,000 > tol $218,134,000."
+    },
+    {
+      "ticker": "RMTX",
+      "beforeStatus": "unavailable",
+      "afterStatus": "unavailable",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$116,000 or Residual=$115,630,000 > tol $5,234,940."
+    },
+    {
+      "ticker": "ASMB",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001193125-26-458441)."
+    },
+    {
+      "ticker": "BGMS",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001493152-26-051452)."
+    },
+    {
+      "ticker": "CAMP",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001628280-26-071054)."
+    },
+    {
+      "ticker": "CBIO",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "UNKNOWN",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$0 or Residual=$1,620,000 > tol $504,480."
+    },
+    {
+      "ticker": "CELZ",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001477932-26-006758)."
+    },
+    {
+      "ticker": "CURX",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "UNKNOWN",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$542,090 or Residual=$539,664 > tol $500,000."
+    },
+    {
+      "ticker": "CVKD",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001213900-26-120837)."
+    },
+    {
+      "ticker": "EDSA",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "UNKNOWN",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$77,736,298 or Residual=$77,736,298 > tol $1,611,946."
+    },
+    {
+      "ticker": "ENVB",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "UNKNOWN",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$599,283 or Residual=$599,283 > tol $500,000."
+    },
+    {
+      "ticker": "KAPA",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001493152-26-051822)."
+    },
+    {
+      "ticker": "LABT",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001213900-26-120790)."
+    },
+    {
+      "ticker": "LEXX",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001640334-26-001880)."
+    },
+    {
+      "ticker": "PEPG",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001193125-26-454407)."
+    },
+    {
+      "ticker": "SILO",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "UNKNOWN",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$0 or Residual=$721,578 > tol $500,000."
+    },
+    {
+      "ticker": "TRAX",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001193125-26-445430)."
+    },
+    {
+      "ticker": "ABCL",
+      "beforeStatus": "unavailable",
+      "afterStatus": "unavailable",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$190,711,000 or Residual=$190,711,000 > tol $8,747,280."
+    },
+    {
+      "ticker": "ABEO",
+      "beforeStatus": "partial_lt_only",
+      "afterStatus": "partial_lt_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$0 or Residual=$7,813,000 > tol $920,960."
+    },
+    {
+      "ticker": "ABUS",
+      "beforeStatus": "partial_lt_only",
+      "afterStatus": "partial_lt_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$233,309,000 or Residual=$233,309,000 > tol $5,079,040."
+    },
+    {
+      "ticker": "ABVC",
+      "beforeStatus": "partial_st_only",
+      "afterStatus": "partial_st_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$18,667 or Residual=$2,313,891 > tol $500,000."
+    },
+    {
+      "ticker": "ACAD",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "UNKNOWN",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$17,123,000 or Residual=$17,123,000 > tol $8,133,240."
+    },
+    {
+      "ticker": "ACET",
+      "beforeStatus": "unavailable",
+      "afterStatus": "VERIFIED_POSITIVE_DEBT",
+      "recovered": true,
+      "newDebtUsd": 806000.0,
+      "evidence": "Recovered via cached primary BS (0001720580-26-000066)."
+    },
+    {
+      "ticker": "ACRS",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "UNKNOWN",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$21,212,000 or Residual=$21,212,000 > tol $987,160."
+    },
+    {
+      "ticker": "ACRV",
+      "beforeStatus": "unavailable",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001193125-26-463419)."
+    },
+    {
+      "ticker": "ACTU",
+      "beforeStatus": "partial_lt_only",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001683168-26-008697)."
+    },
+    {
+      "ticker": "ADCT",
+      "beforeStatus": "partial_component_only",
+      "afterStatus": "partial_component_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$318,607,000 or Residual=$318,607,000 > tol $10,100,720."
+    },
+    {
+      "ticker": "ADRX",
+      "beforeStatus": "partial_lt_only",
+      "afterStatus": "partial_lt_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$7,274,000 or Residual=$7,274,000 > tol $7,093,240."
+    },
+    {
+      "ticker": "AEON",
+      "beforeStatus": "partial_lt_only",
+      "afterStatus": "partial_lt_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$22,000 or Residual=$14,857,000 > tol $500,000."
+    },
+    {
+      "ticker": "AGEN",
+      "beforeStatus": "partial_component_only",
+      "afterStatus": "partial_component_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$238,134,000 or Residual=$238,134,000 > tol $7,143,840."
+    },
+    {
+      "ticker": "AIM",
+      "beforeStatus": "partial_lt_only",
+      "afterStatus": "partial_lt_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$0 or Residual=$9,171,000 > tol $500,000."
+    },
+    {
+      "ticker": "AKTS",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001193125-26-457054)."
+    },
+    {
+      "ticker": "ALDX",
+      "beforeStatus": "partial_st_only",
+      "afterStatus": "partial_st_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$6,000,000 or Residual=$6,000,000 > tol $500,000."
+    },
+    {
+      "ticker": "ALEC",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "UNKNOWN",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$17,083,000 or Residual=$17,083,000 > tol $984,160."
+    },
+    {
+      "ticker": "ALGS",
+      "beforeStatus": "unavailable",
+      "afterStatus": "unavailable",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$5,623,000 or Residual=$5,623,000 > tol $717,660."
+    },
+    {
+      "ticker": "ALLO",
+      "beforeStatus": "unavailable",
+      "afterStatus": "unavailable",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$80,270,000 or Residual=$80,270,000 > tol $2,375,360."
+    },
+    {
+      "ticker": "ALLR",
+      "beforeStatus": "partial_st_only",
+      "afterStatus": "VERIFIED_POSITIVE_DEBT",
+      "recovered": true,
+      "newDebtUsd": 23019000.0,
+      "evidence": "Recovered via cached primary BS (0001437749-26-036661)."
+    },
+    {
+      "ticker": "ALMS",
+      "beforeStatus": "unavailable",
+      "afterStatus": "unavailable",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$220,000 or Residual=$2,391,000 > tol $2,205,720."
+    },
+    {
+      "ticker": "ALT",
+      "beforeStatus": "partial_lt_only",
+      "afterStatus": "partial_lt_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$5,565,000 or Residual=$5,565,000 > tol $1,041,600."
+    },
+    {
+      "ticker": "AMRN",
+      "beforeStatus": "unavailable",
+      "afterStatus": "unavailable",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$9,180,000 or Residual=$9,180,000 > tol $3,793,380."
+    },
+    {
+      "ticker": "ANAB",
+      "beforeStatus": "unavailable",
+      "afterStatus": "unavailable",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$908,296,000 or Residual=$908,296,000 > tol $18,894,000."
+    },
+    {
+      "ticker": "ANIX",
+      "beforeStatus": "unavailable",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001493152-26-041963)."
+    },
+    {
+      "ticker": "ANNX",
+      "beforeStatus": "partial_lt_only",
+      "afterStatus": "VERIFIED_POSITIVE_DEBT",
+      "recovered": true,
+      "newDebtUsd": 49340000.0,
+      "evidence": "Recovered via cached primary BS (0001193125-26-453585)."
+    },
+    {
+      "ticker": "ANTX",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "UNKNOWN",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$1,115,000 or Residual=$1,115,000 > tol $500,000."
+    },
+    {
+      "ticker": "ANVS",
+      "beforeStatus": "unavailable",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001104659-26-127105)."
+    },
+    {
+      "ticker": "APMD",
+      "beforeStatus": "partial_lt_only",
+      "afterStatus": "partial_lt_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$49,356,000 or Residual=$49,356,000 > tol $1,734,660."
+    },
+    {
+      "ticker": "APRE",
+      "beforeStatus": "unavailable",
+      "afterStatus": "unavailable",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$10,609,034 or Residual=$10,609,034 > tol $500,000."
+    },
+    {
+      "ticker": "APUS",
+      "beforeStatus": "unavailable",
+      "afterStatus": "unavailable",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$944,968 or Residual=$0 > tol $500,000."
+    },
+    {
+      "ticker": "APVO",
+      "beforeStatus": "unavailable",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001193125-26-462265)."
+    },
+    {
+      "ticker": "ARCT",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001193125-26-449901)."
+    },
+    {
+      "ticker": "ARDX",
+      "beforeStatus": "partial_lt_only",
+      "afterStatus": "partial_lt_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$27,215,000 or Residual=$27,215,000 > tol $8,469,580."
+    },
+    {
+      "ticker": "ARMP",
+      "beforeStatus": "partial_component_only",
+      "afterStatus": "partial_component_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$43,758,000 or Residual=$110,102,000 > tol $5,172,120."
+    },
+    {
+      "ticker": "ARTL",
+      "beforeStatus": "unavailable",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0.0,
+      "evidence": "Recovered via cached primary BS (0001640334-26-001776)."
+    },
+    {
+      "ticker": "ARTV",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001193125-26-453549)."
+    },
+    {
+      "ticker": "ASBP",
+      "beforeStatus": "partial_component_only",
+      "afterStatus": "partial_component_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$19,079,000 or Residual=$43,057,000 > tol $2,015,120."
+    },
+    {
+      "ticker": "ASPE",
+      "beforeStatus": "unavailable",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0002124080-26-000004)."
+    },
+    {
+      "ticker": "ATNM",
+      "beforeStatus": "unavailable",
+      "afterStatus": "unavailable",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$35,000,000 or Residual=$0 > tol $500,000."
+    },
+    {
+      "ticker": "ATOS",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "UNKNOWN",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$745,000 or Residual=$745,000 > tol $500,000."
+    },
+    {
+      "ticker": "ATRA",
+      "beforeStatus": "unavailable",
+      "afterStatus": "unavailable",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$46,257,000 or Residual=$46,257,000 > tol $1,130,180."
+    },
+    {
+      "ticker": "ATTO",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "UNKNOWN",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$672,000 or Residual=$672,000 > tol $500,000."
+    },
+    {
+      "ticker": "ATYR",
+      "beforeStatus": "unavailable",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001339970-26-000081)."
+    },
+    {
+      "ticker": "AUPH",
+      "beforeStatus": "unavailable",
+      "afterStatus": "VERIFIED_POSITIVE_DEBT",
+      "recovered": true,
+      "newDebtUsd": 55178000.0,
+      "evidence": "Recovered via cached primary BS (0001600620-26-000075)."
+    },
+    {
+      "ticker": "AURA",
+      "beforeStatus": "unavailable",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001193125-26-452636)."
+    },
+    {
+      "ticker": "AUTL",
+      "beforeStatus": "partial_lt_only",
+      "afterStatus": "partial_lt_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$293,787,000 or Residual=$293,787,000 > tol $9,913,260."
+    },
+    {
+      "ticker": "AVBP",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001104659-26-124513)."
+    },
+    {
+      "ticker": "AVIR",
+      "beforeStatus": "unavailable",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001193125-26-453807)."
+    },
+    {
+      "ticker": "AVLN",
+      "beforeStatus": "partial_lt_only",
+      "afterStatus": "VERIFIED_POSITIVE_DEBT",
+      "recovered": true,
+      "newDebtUsd": 14817000.0,
+      "evidence": "Recovered via cached primary BS (0001193125-26-457071)."
+    },
+    {
+      "ticker": "AVRX",
+      "beforeStatus": "unavailable",
+      "afterStatus": "unavailable",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$4,674,000 or Residual=$0 > tol $500,000."
+    },
+    {
+      "ticker": "AVTX",
+      "beforeStatus": "unavailable",
+      "afterStatus": "unavailable",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$2,000,000 or Residual=$2,000,000 > tol $897,680."
+    },
+    {
+      "ticker": "AVXL",
+      "beforeStatus": "UNKNOWN",
+      "afterStatus": "UNKNOWN",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$0 or Residual=$805,000 > tol $500,000."
+    },
+    {
+      "ticker": "AVZO",
+      "beforeStatus": "unavailable",
+      "afterStatus": "NO_MATERIAL_DEBT_IDENTIFIED",
+      "recovered": true,
+      "newDebtUsd": 0,
+      "evidence": "Recovered via cached primary BS (0001628280-26-067422)."
+    },
+    {
+      "ticker": "BBIO",
+      "beforeStatus": "partial_lt_only",
+      "afterStatus": "partial_lt_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$1,097,572,000 or Residual=$3,574,985,000 > tol $76,305,820."
+    },
+    {
+      "ticker": "BCAX",
+      "beforeStatus": "unavailable",
+      "afterStatus": "unavailable",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$0 or Residual=$50,351,000 > tol $1,024,620."
+    },
+    {
+      "ticker": "BCRX",
+      "beforeStatus": "partial_lt_only",
+      "afterStatus": "partial_lt_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$434,521,000 or Residual=$434,521,000 > tol $19,769,080."
+    },
+    {
+      "ticker": "BCTX",
+      "beforeStatus": "unavailable",
+      "afterStatus": "unavailable",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$163,452,564 or Residual=$163,452,564 > tol $3,275,961."
+    },
+    {
+      "ticker": "BCYC",
+      "beforeStatus": "unavailable",
+      "afterStatus": "unavailable",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$887,000 or Residual=$2,074,000 > tol $1,238,040."
+    },
+    {
+      "ticker": "BEAM",
+      "beforeStatus": "partial_lt_only",
+      "afterStatus": "partial_lt_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$244,240,000 or Residual=$244,240,000 > tol $6,327,960."
+    },
+    {
+      "ticker": "BFRG",
+      "beforeStatus": "partial_st_only",
+      "afterStatus": "partial_st_only",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$11,937,400 or Residual=$58,447 > tol $500,000."
+    },
+    {
+      "ticker": "BFRI",
+      "beforeStatus": "unavailable",
+      "afterStatus": "unavailable",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$6,000 or Residual=$7,633,000 > tol $500,000."
+    },
+    {
+      "ticker": "BLSM",
+      "beforeStatus": "unavailable",
+      "afterStatus": "unavailable",
+      "recovered": false,
+      "newDebtUsd": null,
+      "evidence": "Unclassified=$0 or Residual=$0 > tol $500,000."
+    }
+  ]
+}

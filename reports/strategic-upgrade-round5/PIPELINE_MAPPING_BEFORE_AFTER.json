@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-31T23:13:43+00:00",
+  "beforeTrialsTotal": 2112,
+  "afterTrialsTotal": 2147,
+  "trialsAdded": 35,
+  "beforeUniqueSponsors": 371,
+  "afterUniqueSponsors": 381,
+  "sponsorsAdded": 10,
+  "issuersRepairedOutOf34": 10,
+  "newTrialSponsorEdgesInPit": 834,
+  "newEconomicOwnershipRightsGranted": 0,
+  "disclosure": "Sponsor mapping NEVER grants economic rights; ownership remains strictly gated by verified_asset_rights.json."
+}

@@ -1,0 +1,101 @@
+{
+  "generatedAt": "2026-12-31T14:06:13+00:00",
+  "issues": [
+    {
+      "id": "ISS-P0-NSRX-SCALE",
+      "severity": "P0",
+      "category": "SEC Financial Extraction",
+      "affected": [
+        "NSRX"
+      ],
+      "summary": "NSRX shows $1.235B CY2025 revenue vs $1.237M cash (998x ratio), stale 2025-12-31 cash, annual_div4_proxy OCF, and NULL shares. Quarantined as REVENUE_CASH_SCALE_OUTLIER pending direct SEC filing verification.",
+      "status": "OPEN"
+    },
+    {
+      "id": "ISS-P0-OWNERSHIP-COVERAGE",
+      "severity": "P0",
+      "category": "Economic Rights Coverage",
+      "affected": [
+        "305 companies",
+        "1870+ active trials"
+      ],
+      "summary": "Only 22/1921 active trials (1.15%) have verified SEC economic-rights terms; remaining assets are rightly excluded rather than defaulting to 100%.",
+      "status": "OPEN"
+    },
+    {
+      "id": "ISS-P1-MAJOR-CASH-MISSING",
+      "severity": "P1",
+      "category": "SEC Cash Tag Extraction",
+      "affected": [
+        "GILD",
+        "BIIB",
+        "total quarantined: 4"
+      ],
+      "summary": "GILD, BIIB, and other large filers return NULL cash_usd due to alternate XBRL cash tags in SEC companyfacts.",
+      "status": "OPEN"
+    },
+    {
+      "id": "ISS-P1-DEBT-COMPLETENESS",
+      "severity": "P1",
+      "category": "SEC Debt Completeness",
+      "affected": [
+        "522 of 594 financial rows"
+      ],
+      "summary": "Only 72 companies have complete, fresh SEC total debt; partial (157) and unavailable (358) rows are excluded from default equity bridges.",
+      "status": "OPEN"
+    },
+    {
+      "id": "ISS-P1-YAHOO-LICENSE",
+      "severity": "P1",
+      "category": "Commercial Data Licensing",
+      "affected": [
+        "market.sqlite historical daily bars"
+      ],
+      "summary": "Yahoo Finance chart API is unsuitable for commercial redistribution. Must procure licensed EOD/intraday equity data (Polygon/Alpaca commercial/Tiingo/Nasdaq) before charging API/Pro users.",
+      "status": "OPEN"
+    },
+    {
+      "id": "ISS-P1-MARKET-SQLITE-SIZE",
+      "severity": "P1",
+      "category": "Repository Infrastructure",
+      "affected": [
+        "database/market.sqlite (54.9 MB)"
+      ],
+      "summary": "Exceeds GitHub 50 MB warning threshold. Migrate historical market storage to external Postgres/object storage or Git LFS.",
+      "status": "OPEN"
+    },
+    {
+      "id": "ISS-P2-POS-OUTCOMES",
+      "severity": "P2",
+      "category": "Statistical Modeling",
+      "affected": [
+        "lib/calibration.ts"
+      ],
+      "summary": "Historical clinical readout outcome dataset required to train and validate calibrated PoS models beyond historical base rates.",
+      "status": "OPEN"
+    },
+    {
+      "id": "ISS-P2-API-RATE-LIMIT",
+      "severity": "P2",
+      "category": "Security & Commercialization",
+      "affected": [
+        "pages/api/v1/*"
+      ],
+      "summary": "API rate limit headers are advisory only; server-side token-bucket/KV rate limiting and API-key metering are required before opening Professional API.",
+      "status": "OPEN"
+    },
+    {
+      "id": "ISS-P2-LAGGING-NANOCAPS",
+      "severity": "P2",
+      "category": "Market Data",
+      "affected": [
+        "AYTU",
+        "BOLD",
+        "HOWL",
+        "PULM"
+      ],
+      "summary": "4 lagging/halted/split-lagging tickers (AYTU, BOLD, HOWL, PULM) lack 2026-12-30 bar; flagged in quarantine.",
+      "status": "OPEN"
+    }
+  ]
+}

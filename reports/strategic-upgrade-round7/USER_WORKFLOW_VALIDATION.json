@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2027-01-01T22:03:00+00:00",
+  "round": "Round 7",
+  "testEnvironment": "http://localhost:3107 (Next.js production build, desktop 1440x900)",
+  "realHumanUserInterviews": {
+    "conducted": 0,
+    "status": "PENDING_EXTERNAL_ALPHA_USERS",
+    "note": "Automated browser subagent workflow tests are strictly separated from real human user interviews."
+  },
+  "automatedBrowserVerification": {
+    "hostVerifiedOrigin": "http://localhost:3107",
+    "blockedOrigins": [],
+    "latestScreenshot": "/Users/tommy123/.gemini/antigravity/brain/b49703d3-efd8-4385-bd2d-926fd81dcd15/browser_evidence/d9b5f4e4-6c60-45ee-baac-4fd77be57d8f/final_step_39.png",
+    "overallStatus": "6/6_TASKS_COMPLETED_ZERO_CONSOLE_ERRORS_ZERO_HORIZONTAL_OVERFLOW",
+    "tasks": [
+      {
+        "taskId": "TASK_A_NBIX",
+        "taskCompletion": "COMPLETED",
+        "requiredClicks": 1,
+        "dataAvailability": "Product Revenue 98.4% (INGREZZA $2.51B +8.7%, CRENESSITY $301.2M +17617.7%, Unallocated $45.6M); Debt UNKNOWN",
+        "missingData": "$61.2M other current liabilities unitemized -> equity & $/sh correctly suppressed",
+        "sourceTraceability": "PASS (SEC 10-K/10-Q links & provenance badges)",
+        "calculationAccuracy": "PASS (EV $7.14B, Explicit $2.1B, TV $5.04B, $/sh Suppressed)",
+        "exportAccuracy": "N/A (not requested in Task A)",
+        "navigationProblems": "Minor visual clipping on collapsed sidebar logo edge noted",
+        "misleadingLabels": "None",
+        "uiErrors": "0 console errors, 0 horizontal overflow (expected dev aborted /api/iex on route transition)"
+      },
+      {
+        "taskId": "TASK_B_BMY_VS_MRK",
+        "taskCompletion": "COMPLETED",
+        "requiredClicks": 2,
+        "dataAvailability": "BMY 94.3% (18 products), MRK 85.0% (29 products)",
+        "missingData": "BMY 30.2% & MRK 30.9% unknown protection period revenue disclosed honestly",
+        "sourceTraceability": "PASS (Pipeline MCTS REVIEW REQUIRED warning visible on both)",
+        "calculationAccuracy": "PASS (BMY 64.1% 2026-2030 LOE, MRK 52.3% 2026-2030 LOE; minor avg-vs-array UI diff: $49.55 vs $49.63)",
+        "exportAccuracy": "N/A",
+        "navigationProblems": "None",
+        "misleadingLabels": "BMY lifecycle table includes 2 aggregate portfolio rows ('In-line products...') — visual cleanup logged for backlog",
+        "uiErrors": "0 console errors, 0 horizontal overflow"
+      },
+      {
+        "taskId": "TASK_C_ALNY",
+        "taskCompletion": "COMPLETED",
+        "requiredClicks": 2,
+        "dataAvailability": "zilebesiran 9/9 territories loaded (US 50% profit / 40% cost share Roche SEC filing; 8 ex-US tiered royalty ranges)",
+        "missingData": "Exact ex-US royalty % undisclosed (shown honestly as Estimated Range); ALNY debt incomplete -> workbench suppresses $/sh",
+        "sourceTraceability": "PASS ('Show SEC Evidence' drawer verified)",
+        "calculationAccuracy": "PASS ($260M-$280M regional benefit vs $650M legacy scalar)",
+        "exportAccuracy": "N/A",
+        "navigationProblems": "None",
+        "misleadingLabels": "None",
+        "uiErrors": "0 console errors, 0 horizontal overflow"
+      },
+      {
+        "taskId": "TASK_D_IOVA",
+        "taskCompletion": "COMPLETED",
+        "requiredClicks": 1,
+        "dataAvailability": "Cash Runway 252.6 mo ($376.32M cash, -$4.47M Q OCF); 100.0% product coverage (Amtagvi $220.02M +112.5%, Proleukin $43.48M -28.1%)",
+        "missingData": "Early launch steady-state margins disclosed as MODEL_ASSUMPTION",
+        "sourceTraceability": "PASS (PARTIAL VALUATION badge + Brief unverified pipeline notice)",
+        "calculationAccuracy": "PASS ($2.55 Base vs $6.07 Ref; minor avg-vs-array UI diff vs $2.56)",
+        "exportAccuracy": "N/A",
+        "navigationProblems": "None",
+        "misleadingLabels": "Prior-year 'Outside of U.S.' / 'In U.S.' rows appear inside IOVA product table — cleanup logged",
+        "uiErrors": "0 console errors, 0 horizontal overflow"
+      },
+      {
+        "taskId": "TASK_E_PFE",
+        "taskCompletion": "COMPLETED",
+        "requiredClicks": 2,
+        "dataAvailability": "Full 16-tab Excel + SEC bridge ($62.58B rev, $10.94B cash+STI, $62.67B debt)",
+        "missingData": "Product-level GLOBAL coverage 25.35% (remaining in disjoint US/Intl tables)",
+        "sourceTraceability": "PASS ('Equity Bridge & Sources' sub-tab verified)",
+        "calculationAccuracy": "PASS (WACC override 6.1784% -> 8.0% updated Diluted $/sh live: $14.01 -> $7.47)",
+        "exportAccuracy": "PASS (HTTP 200, 23,497B PFE_SEEBIO_R7_Model.xlsx)",
+        "navigationProblems": "None",
+        "misleadingLabels": "None",
+        "uiErrors": "0 console errors, 0 horizontal overflow"
+      },
+      {
+        "taskId": "TASK_F_ABBV",
+        "taskCompletion": "COMPLETED",
+        "requiredClicks": 2,
+        "dataAvailability": "91.59% product coverage, multi-dimensional Reverse DCF & Valuation Gap Attribution",
+        "missingData": "Implied EBIT Margin N/A (outside solver bound for extreme market gap)",
+        "sourceTraceability": "PASS (Diagnostic Only disclaimer explicitly visible)",
+        "calculationAccuracy": "PASS (Sensitivity center cell $96.80 EXACTLY matches main Diluted $/sh $96.80; Implied 5Y Growth 22.96%, Terminal g 5.20%, Y5 FCF $30.5B)",
+        "exportAccuracy": "PASS",
+        "navigationProblems": "None",
+        "misleadingLabels": "None",
+        "uiErrors": "0 console errors, 0 horizontal overflow"
+      }
+    ]
+  }
+}

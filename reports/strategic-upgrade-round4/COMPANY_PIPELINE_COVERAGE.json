@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-31T15:09:16+00:00",
+  "totalCompanies": 670,
+  "companiesWithAnyIndexedTrial": 371,
+  "companiesWithActiveIndexedTrial": 371,
+  "companiesZeroIndexedTrials": 299,
+  "audit89Counts": {
+    "MISSING_PIPELINE_DATA": 48,
+    "KNOWN_PROGRAMS_NOT_MAPPED": 25,
+    "TRIAL_MAPPING_INCOMPLETE": 9,
+    "UNKNOWN": 5,
+    "COMMERCIAL_ONLY": 2
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-12-31T16:51:35+00:00",
+  "cacheDir": "/Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/cache/sec_docs",
+  "manifestDb": "/Users/tommy123/Documents/ChatGPT/SEEBio-r5-1/cache/sec_docs/manifest.sqlite",
+  "cachedDocuments200": 594,
+  "cachedNotFound404": 0,
+  "cachedTotalMb": 104.62,
+  "cachedByDocType": {
+    "companyfacts": 20,
+    "exhibit_htm": 223,
+    "filing_index_htm": 72,
+    "filing_summary_xml": 125,
+    "submissions_json": 20,
+    "xbrl_report_htm": 134
+  },
+  "parserVersion": "r4-sec-client-1.0",
+  "gitignored": true
+}

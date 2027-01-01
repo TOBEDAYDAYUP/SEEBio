@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2027-01-01T22:00:00Z",
+  "round": "Round 7",
+  "billingEnabled": false,
+  "internalAlphaMode": true,
+  "realCheckoutAllowed": false,
+  "allowNonCommercialQuotesDuringTesting": true,
+  "pricingConfigFile": "config/alpha-plans.json",
+  "proposedPlans": {
+    "free": {"monthlyUsd": 0, "annualUsd": 0, "apiReqPerMin": 10, "watchlistCap": 10, "excelExportsPerMonth": 0},
+    "plus": {"monthlyUsd": 9.9, "annualUsd": 99, "apiReqPerMin": 30, "watchlistCap": 50, "excelExportsPerMonth": 0},
+    "pro": {"monthlyUsd": 19.9, "annualUsd": 199, "apiReqPerMin": 60, "watchlistCap": 250, "excelExportsPerMonth": 25},
+    "max": {"monthlyUsd": 69.9, "annualUsd": 699, "apiReqPerMin": 300, "watchlistCap": null, "excelExportsPerMonth": 250}
+  },
+  "readyForInternalAlpha": [
+    "Company Research & Profiles (670 issuers)",
+    "Drug Database & Regulatory Mapping (CDER + FDA Purple Book CBER + subsidiary mappings incl. CARVYKTI, AMTAGVI, IMBRUVICA)",
+    "Clinical Trial Intelligence & Catalyst Calendar",
+    "Cash Runway, Financing Dilution & Debt Completeness Gates (5 P0 cash suppressions strictly enforced)",
+    "Regional Economic Rights (verified subset incl. ALNY/AMGN/JNJ strict matching)",
+    "Product-Level Revenue Intelligence & Patent Cliff Dashboard (370 commercial products, 7,403 SEC observations, 18/19 companies)",
+    "Flagship 9 Institutional Corporate DCF, ROIC Value-Driver TV, Sensitivity Parity & 16-Tab Editable Excel Exports",
+    "Multi-Dimensional Reverse DCF & Neutral Valuation Gap Attribution (diagnostic only)",
+    "Market Quotes & Live IEX Feed (Open during non-paid Alpha/testing via Yahoo Finance & Alpaca IEX; auto-gated once billingEnabled=true)"
+  ],
+  "notReadyForPaidLaunch": [
+    "Standalone Pipeline MCTS (generic Oncology archetype degeneracy — BMY/MRK REVIEW_REQUIRED)",
+    "Paid Market Quotes / Real-Time Price Display (Yahoo Finance & free Alpaca IEX lack commercial redistribution licenses)",
+    "Live Stripe / Billing Checkout (disabled pending explicit authorization)",
+    "Full 670-company product-level SEC revenue disaggregation (19-company flagship/leader universe covered in R7)",
+    "Multi-tenant distributed Redis rate limiting (currently single-node in-memory for Alpha)"
+  ],
+  "top3CommercializationBlockers": [
+    "1. Licensed commercial market-data vendor required to replace Yahoo Finance & free Alpaca IEX before activating paid plans.",
+    "2. Real main-branch CI recovery & production persistence verification (MAIN_CI_VERIFIED=false, PR #8 unmerged).",
+    "3. Replace generic Oncology archetype templates in standalone Pipeline MCTS with asset-specific clinical/commercial inputs (plus expand product-level revenue extraction beyond the 19-company universe)."
+  ]
+}

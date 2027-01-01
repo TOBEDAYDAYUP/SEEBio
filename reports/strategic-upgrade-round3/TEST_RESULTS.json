@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2026-12-31T14:51:45+00:00",
+  "typeCheck": {
+    "cmd": "npx next typegen && npm run check",
+    "status": "PASS",
+    "errors": 0
+  },
+  "typescriptTests": {
+    "cmd": "node --experimental-strip-types --test tests/*.test.ts",
+    "status": "PASS",
+    "total": 127,
+    "passed": 127,
+    "failed": 0
+  },
+  "pythonTests": {
+    "cmd": ".venv/bin/python -m pytest -q tests/",
+    "status": "PASS",
+    "total": 78,
+    "passed": 78,
+    "failed": 0
+  },
+  "ledgerParity": {
+    "status": "PASS",
+    "passed": 5,
+    "total": 5
+  },
+  "ownershipParity": {
+    "status": "PASS",
+    "totalCasesChecked": 2149,
+    "discrepancyCount": 0,
+    "chatgptTev53408ReproFixed": true
+  },
+  "migration003RoundTrip": {
+    "status": "PASS",
+    "upTables": 17,
+    "downTables": 12,
+    "reapplyTables": 17
+  },
+  "pitIdempotency": {
+    "status": "PASS",
+    "firstRunFactsAdded": 206,
+    "secondRunFactsAdded": 0,
+    "secondRunQuarantineAdded": 0
+  },
+  "goldenDataset": {
+    "metrics": [
+      "Cash",
+      "Short-term Investments",
+      "Total Financial Debt",
+      "Cash Runway"
+    ],
+    "pass": 48,
+    "fail": 0,
+    "passRatePct": 100.0
+  },
+  "apiSmokeChecks": {
+    "server": "http://localhost:3103",
+    "passed": 8,
+    "total": 8,
+    "status": "PASS"
+  },
+  "productionBuild": {
+    "cmd": "npm run build",
+    "status": "PASS"
+  },
+  "gitDiffCheck": {
+    "cmd": "git diff --check",
+    "status": "PASS"
+  }
+}

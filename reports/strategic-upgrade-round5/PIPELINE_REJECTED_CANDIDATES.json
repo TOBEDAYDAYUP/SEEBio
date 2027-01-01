@@ -1,0 +1,424 @@
+{
+  "generatedAt": "2026-12-31T23:13:43+00:00",
+  "totalRejected": 65,
+  "byReason": {
+    "sponsor_mismatch_vs_Abbott Laboratories": 1,
+    "observational_study": 4,
+    "sponsor_mismatch_vs_Adaptive Biotechnologies": 5,
+    "sponsor_mismatch_vs_Alector": 1,
+    "sponsor_mismatch_vs_ALX Oncology": 2,
+    "sponsor_mismatch_vs_ANI Pharmaceuticals": 3,
+    "duplicate_already_indexed": 14,
+    "sponsor_mismatch_vs_Arcturus Therapeutics": 1,
+    "sponsor_mismatch_vs_Cardinal Health": 2,
+    "sponsor_mismatch_vs_Cardiff Oncology": 5,
+    "sponsor_mismatch_vs_Cytokinetics": 2,
+    "sponsor_mismatch_vs_Journey Medical": 2,
+    "non_industry_sponsor": 1,
+    "sponsor_mismatch_vs_Harmony Biosciences": 3,
+    "sponsor_mismatch_vs_Immix Biopharma": 2,
+    "sponsor_mismatch_vs_Kairos Pharma": 1,
+    "sponsor_mismatch_vs_Mustang Bio": 2,
+    "sponsor_mismatch_vs_Mereo BioPharma": 1,
+    "sponsor_mismatch_vs_Nu Skin Enterprises": 1,
+    "sponsor_mismatch_vs_Phio Pharmaceuticals": 1,
+    "sponsor_mismatch_vs_Prothena": 3,
+    "sponsor_mismatch_vs_Scribe Therapeutics": 1,
+    "sponsor_mismatch_vs_Supernus": 1,
+    "sponsor_mismatch_vs_Alaunos Therapeutics": 1,
+    "sponsor_mismatch_vs_Tonix Pharmaceuticals": 4,
+    "sponsor_mismatch_vs_Tvardi Therapeutics": 1
+  },
+  "rejected": [
+    {
+      "ticker": "ABT",
+      "nct": "NCT07626658",
+      "leadSponsor": "IMDEA Food",
+      "reason": "sponsor_mismatch_vs_Abbott Laboratories"
+    },
+    {
+      "ticker": "ADPT",
+      "nct": "NCT05255354",
+      "leadSponsor": "Adaptive Biotechnologies",
+      "reason": "observational_study"
+    },
+    {
+      "ticker": "ADPT",
+      "nct": "NCT06557330",
+      "leadSponsor": "Fox Chase Cancer Center",
+      "reason": "sponsor_mismatch_vs_Adaptive Biotechnologies"
+    },
+    {
+      "ticker": "ADPT",
+      "nct": "NCT05271630",
+      "leadSponsor": "H. Lee Moffitt Cancer Center and Research Institute",
+      "reason": "sponsor_mismatch_vs_Adaptive Biotechnologies"
+    },
+    {
+      "ticker": "ADPT",
+      "nct": "NCT06828991",
+      "leadSponsor": "Danielle Wallace",
+      "reason": "sponsor_mismatch_vs_Adaptive Biotechnologies"
+    },
+    {
+      "ticker": "ADPT",
+      "nct": "NCT04419519",
+      "leadSponsor": "Memorial Sloan Kettering Cancer Center",
+      "reason": "sponsor_mismatch_vs_Adaptive Biotechnologies"
+    },
+    {
+      "ticker": "ADPT",
+      "nct": "NCT06252675",
+      "leadSponsor": "University of California, San Francisco",
+      "reason": "sponsor_mismatch_vs_Adaptive Biotechnologies"
+    },
+    {
+      "ticker": "ALEC",
+      "nct": "NCT07105709",
+      "leadSponsor": "GlaxoSmithKline",
+      "reason": "sponsor_mismatch_vs_Alector"
+    },
+    {
+      "ticker": "ALXO",
+      "nct": "NCT05868226",
+      "leadSponsor": "QuantumLeap Healthcare Collaborative",
+      "reason": "sponsor_mismatch_vs_ALX Oncology"
+    },
+    {
+      "ticker": "ALXO",
+      "nct": "NCT05467670",
+      "leadSponsor": "Alexander B Olawaiye, MD",
+      "reason": "sponsor_mismatch_vs_ALX Oncology"
+    },
+    {
+      "ticker": "ANIP",
+      "nct": "NCT07346079",
+      "leadSponsor": "Massachusetts General Hospital",
+      "reason": "sponsor_mismatch_vs_ANI Pharmaceuticals"
+    },
+    {
+      "ticker": "ANIP",
+      "nct": "NCT06539481",
+      "leadSponsor": "Alimera Sciences",
+      "reason": "sponsor_mismatch_vs_ANI Pharmaceuticals"
+    },
+    {
+      "ticker": "ANIP",
+      "nct": "NCT04469595",
+      "leadSponsor": "Alimera Sciences",
+      "reason": "sponsor_mismatch_vs_ANI Pharmaceuticals"
+    },
+    {
+      "ticker": "ANIP",
+      "nct": "NCT07938164",
+      "leadSponsor": "ANI Pharmaceuticals",
+      "reason": "duplicate_already_indexed"
+    },
+    {
+      "ticker": "ARCT",
+      "nct": "NCT07390968",
+      "leadSponsor": "Fred Hutchinson Cancer Center",
+      "reason": "sponsor_mismatch_vs_Arcturus Therapeutics"
+    },
+    {
+      "ticker": "AVXL",
+      "nct": "NCT06245213",
+      "leadSponsor": "Anavex Life Sciences Corp.",
+      "reason": "duplicate_already_indexed"
+    },
+    {
+      "ticker": "CAH",
+      "nct": "NCT05800574",
+      "leadSponsor": "Fox Chase Cancer Center",
+      "reason": "sponsor_mismatch_vs_Cardinal Health"
+    },
+    {
+      "ticker": "CAH",
+      "nct": "NCT00674388",
+      "leadSponsor": "The Society for Pediatric Anesthesia",
+      "reason": "sponsor_mismatch_vs_Cardinal Health"
+    },
+    {
+      "ticker": "CGTX",
+      "nct": "NCT05531656",
+      "leadSponsor": "Cognition Therapeutics",
+      "reason": "duplicate_already_indexed"
+    },
+    {
+      "ticker": "CRBU",
+      "nct": "NCT05722418",
+      "leadSponsor": "Caribou Biosciences, Inc.",
+      "reason": "duplicate_already_indexed"
+    },
+    {
+      "ticker": "CRBU",
+      "nct": "NCT05332054",
+      "leadSponsor": "Caribou Biosciences, Inc.",
+      "reason": "observational_study"
+    },
+    {
+      "ticker": "CRDF",
+      "nct": "NCT05450965",
+      "leadSponsor": "University of Maryland, Baltimore",
+      "reason": "sponsor_mismatch_vs_Cardiff Oncology"
+    },
+    {
+      "ticker": "CRDF",
+      "nct": "NCT05775068",
+      "leadSponsor": "Maastricht Radiation Oncology",
+      "reason": "sponsor_mismatch_vs_Cardiff Oncology"
+    },
+    {
+      "ticker": "CRDF",
+      "nct": "NCT06736717",
+      "leadSponsor": "University of Kansas Medical Center",
+      "reason": "sponsor_mismatch_vs_Cardiff Oncology"
+    },
+    {
+      "ticker": "CRDF",
+      "nct": "NCT04005690",
+      "leadSponsor": "OHSU Knight Cancer Institute",
+      "reason": "sponsor_mismatch_vs_Cardiff Oncology"
+    },
+    {
+      "ticker": "CRDF",
+      "nct": "NCT06106308",
+      "leadSponsor": "Cardiff Oncology",
+      "reason": "duplicate_already_indexed"
+    },
+    {
+      "ticker": "CRDF",
+      "nct": "NCT05383196",
+      "leadSponsor": "Antonio Giordano, MD",
+      "reason": "sponsor_mismatch_vs_Cardiff Oncology"
+    },
+    {
+      "ticker": "CYTK",
+      "nct": "NCT07600177",
+      "leadSponsor": "Oregon Health and Science University",
+      "reason": "sponsor_mismatch_vs_Cytokinetics"
+    },
+    {
+      "ticker": "CYTK",
+      "nct": "NCT07054073",
+      "leadSponsor": "Christopher Kramer",
+      "reason": "sponsor_mismatch_vs_Cytokinetics"
+    },
+    {
+      "ticker": "DERM",
+      "nct": "NCT07462702",
+      "leadSponsor": "Medical University of South Carolina",
+      "reason": "sponsor_mismatch_vs_Journey Medical"
+    },
+    {
+      "ticker": "DERM",
+      "nct": "NCT07111429",
+      "leadSponsor": "Peking University Cancer Hospital & Institute",
+      "reason": "sponsor_mismatch_vs_Journey Medical"
+    },
+    {
+      "ticker": "DWTX",
+      "nct": "NCT06848348",
+      "leadSponsor": "Dogwood Therapeutics Inc.",
+      "reason": "duplicate_already_indexed"
+    },
+    {
+      "ticker": "FBLG",
+      "nct": "NCT07096934",
+      "leadSponsor": "FibroBiologics",
+      "reason": "non_industry_sponsor:OTHER"
+    },
+    {
+      "ticker": "HRMY",
+      "nct": "NCT05536011",
+      "leadSponsor": "Harmony Biosciences Management, Inc.",
+      "reason": "observational_study"
+    },
+    {
+      "ticker": "HRMY",
+      "nct": "NCT07879170",
+      "leadSponsor": "Epygenix",
+      "reason": "sponsor_mismatch_vs_Harmony Biosciences"
+    },
+    {
+      "ticker": "HRMY",
+      "nct": "NCT04462770",
+      "leadSponsor": "Epygenix",
+      "reason": "sponsor_mismatch_vs_Harmony Biosciences"
+    },
+    {
+      "ticker": "HRMY",
+      "nct": "NCT05066217",
+      "leadSponsor": "Epygenix",
+      "reason": "sponsor_mismatch_vs_Harmony Biosciences"
+    },
+    {
+      "ticker": "IMMX",
+      "nct": "NCT06097832",
+      "leadSponsor": "Nexcella Inc.",
+      "reason": "sponsor_mismatch_vs_Immix Biopharma"
+    },
+    {
+      "ticker": "IMMX",
+      "nct": "NCT07709715",
+      "leadSponsor": "Nexcella Inc.",
+      "reason": "sponsor_mismatch_vs_Immix Biopharma"
+    },
+    {
+      "ticker": "KAPA",
+      "nct": "NCT05534646",
+      "leadSponsor": "Edwin Posadas, MD",
+      "reason": "sponsor_mismatch_vs_Kairos Pharma"
+    },
+    {
+      "ticker": "MBIO",
+      "nct": "NCT03277729",
+      "leadSponsor": "Fred Hutchinson Cancer Center",
+      "reason": "sponsor_mismatch_vs_Mustang Bio"
+    },
+    {
+      "ticker": "MBIO",
+      "nct": "NCT02159495",
+      "leadSponsor": "City of Hope Medical Center",
+      "reason": "sponsor_mismatch_vs_Mustang Bio"
+    },
+    {
+      "ticker": "MREO",
+      "nct": "NCT05715216",
+      "leadSponsor": "M.D. Anderson Cancer Center",
+      "reason": "sponsor_mismatch_vs_Mereo BioPharma"
+    },
+    {
+      "ticker": "MREO",
+      "nct": "NCT05125809",
+      "leadSponsor": "Ultragenyx Pharmaceutical Inc",
+      "reason": "duplicate_already_indexed"
+    },
+    {
+      "ticker": "NUS",
+      "nct": "NCT07748468",
+      "leadSponsor": "National University of Singapore",
+      "reason": "sponsor_mismatch_vs_Nu Skin Enterprises"
+    },
+    {
+      "ticker": "PHIO",
+      "nct": "NCT05902520",
+      "leadSponsor": "AgonOx, Inc.",
+      "reason": "sponsor_mismatch_vs_Phio Pharmaceuticals"
+    },
+    {
+      "ticker": "PRTA",
+      "nct": "NCT04777331",
+      "leadSponsor": "Hoffmann-La Roche",
+      "reason": "sponsor_mismatch_vs_Prothena"
+    },
+    {
+      "ticker": "PRTA",
+      "nct": "NCT03100149",
+      "leadSponsor": "Hoffmann-La Roche",
+      "reason": "sponsor_mismatch_vs_Prothena"
+    },
+    {
+      "ticker": "PRTA",
+      "nct": "NCT07174310",
+      "leadSponsor": "Hoffmann-La Roche",
+      "reason": "sponsor_mismatch_vs_Prothena"
+    },
+    {
+      "ticker": "SCTX",
+      "nct": "NCT07428473",
+      "leadSponsor": "Monash University",
+      "reason": "sponsor_mismatch_vs_Scribe Therapeutics"
+    },
+    {
+      "ticker": "SEPN",
+      "nct": "NCT07433179",
+      "leadSponsor": "Septerna, Inc.",
+      "reason": "duplicate_already_indexed"
+    },
+    {
+      "ticker": "SEPN",
+      "nct": "NCT07963007",
+      "leadSponsor": "Septerna, Inc.",
+      "reason": "duplicate_already_indexed"
+    },
+    {
+      "ticker": "SIGA",
+      "nct": "NCT04957485",
+      "leadSponsor": "SIGA Technologies",
+      "reason": "duplicate_already_indexed"
+    },
+    {
+      "ticker": "SUPN",
+      "nct": "NCT01246765",
+      "leadSponsor": "Massachusetts General Hospital",
+      "reason": "sponsor_mismatch_vs_Supernus"
+    },
+    {
+      "ticker": "SUPN",
+      "nct": "NCT07219927",
+      "leadSponsor": "Supernus Pharmaceuticals, Inc.",
+      "reason": "observational_study"
+    },
+    {
+      "ticker": "TCRT",
+      "nct": "NCT01492036",
+      "leadSponsor": "M.D. Anderson Cancer Center",
+      "reason": "sponsor_mismatch_vs_Alaunos Therapeutics"
+    },
+    {
+      "ticker": "TNXP",
+      "nct": "NCT04789148",
+      "leadSponsor": "Elizabeth Austen Lawson",
+      "reason": "sponsor_mismatch_vs_Tonix Pharmaceuticals"
+    },
+    {
+      "ticker": "TNXP",
+      "nct": "NCT07730294",
+      "leadSponsor": "Yale University",
+      "reason": "sponsor_mismatch_vs_Tonix Pharmaceuticals"
+    },
+    {
+      "ticker": "TNXP",
+      "nct": "NCT07204080",
+      "leadSponsor": "Ayman Al Jurdi, MD",
+      "reason": "sponsor_mismatch_vs_Tonix Pharmaceuticals"
+    },
+    {
+      "ticker": "TNXP",
+      "nct": "NCT06636786",
+      "leadSponsor": "University of North Carolina, Chapel Hill",
+      "reason": "sponsor_mismatch_vs_Tonix Pharmaceuticals"
+    },
+    {
+      "ticker": "TRVI",
+      "nct": "NCT07671911",
+      "leadSponsor": "Trevi Therapeutics",
+      "reason": "duplicate_already_indexed"
+    },
+    {
+      "ticker": "TRVI",
+      "nct": "NCT07671924",
+      "leadSponsor": "Trevi Therapeutics",
+      "reason": "duplicate_already_indexed"
+    },
+    {
+      "ticker": "TRVI",
+      "nct": "NCT07868419",
+      "leadSponsor": "Trevi Therapeutics",
+      "reason": "duplicate_already_indexed"
+    },
+    {
+      "ticker": "TRVI",
+      "nct": "NCT07946575",
+      "leadSponsor": "Trevi Therapeutics",
+      "reason": "duplicate_already_indexed"
+    },
+    {
+      "ticker": "TVRD",
+      "nct": "NCT06141031",
+      "leadSponsor": "Washington University School of Medicine",
+      "reason": "sponsor_mismatch_vs_Tvardi Therapeutics"
+    }
+  ]
+}

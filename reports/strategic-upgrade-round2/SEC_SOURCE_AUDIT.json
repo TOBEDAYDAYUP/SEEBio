@@ -1,0 +1,808 @@
+{
+  "generatedAt": "2026-12-31T14:24:30+00:00",
+  "count": 24,
+  "audits": [
+    {
+      "ticker": "ABBV",
+      "cik": 1551152,
+      "form": "10-Q",
+      "filingDate": "2026-11-03",
+      "accessionNumber": "0001551152-26-000037",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/0001551152-26-000037-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "PASS",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 10774000000.0,
+      "dbCashUsd": 10774000000.0,
+      "dbDebtUsd": 80903000000.0,
+      "dbDebtCompleteness": "complete",
+      "dbDebtMethod": "LongTermDebtAndCapitalLeaseObligations+LongTermDebtAndCapitalLeaseObligationsCurrent",
+      "rawSecDebtTags": {
+        "ShortTermBorrowings": {
+          "val": 0.0,
+          "end": "2026-09-30",
+          "accn": "0001551152-26-000037"
+        },
+        "LongTermDebtAndCapitalLeaseObligations": {
+          "val": 72230000000.0,
+          "end": "2026-09-30",
+          "accn": "0001551152-26-000037"
+        },
+        "LongTermDebtAndCapitalLeaseObligationsCurrent": {
+          "val": 8673000000.0,
+          "end": "2026-09-30",
+          "accn": "0001551152-26-000037"
+        }
+      },
+      "evCheck": {
+        "latestClose": 291.989990234375,
+        "shares": 1767616306.0,
+        "marketCapUsd": 516126267927.06,
+        "enterpriseValueUsd": 586255267927.06
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "AMGN",
+      "cik": 318154,
+      "form": "10-Q",
+      "filingDate": "2026-11-04",
+      "accessionNumber": "0000318154-26-000155",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000155/0000318154-26-000155-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "PASS",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 13190000000.0,
+      "dbCashUsd": 13190000000.0,
+      "dbDebtUsd": 54007000000.0,
+      "dbDebtCompleteness": "complete",
+      "dbDebtMethod": "LongTermDebtNoncurrent+LongTermDebtCurrent",
+      "rawSecDebtTags": {
+        "LongTermDebt": {
+          "val": 54007000000.0,
+          "end": "2026-09-30",
+          "accn": "0000318154-26-000155"
+        },
+        "LongTermDebtNoncurrent": {
+          "val": 51609000000.0,
+          "end": "2026-09-30",
+          "accn": "0000318154-26-000155"
+        },
+        "LongTermDebtCurrent": {
+          "val": 2398000000.0,
+          "end": "2026-09-30",
+          "accn": "0000318154-26-000155"
+        }
+      },
+      "evCheck": {
+        "latestClose": 472.8900146484375,
+        "shares": 540911490.0,
+        "marketCapUsd": 255791642429.61,
+        "enterpriseValueUsd": 296608642429.61
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "ARGX",
+      "cik": 1697862,
+      "form": "20-F",
+      "filingDate": "2026-03-19",
+      "accessionNumber": "0001697862-26-000032",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1697862/000169786226000032/0001697862-26-000032-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "UNAVAILABLE",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 3491289000.0,
+      "dbCashUsd": 3491289000.0,
+      "dbDebtUsd": null,
+      "dbDebtCompleteness": "unavailable",
+      "dbDebtMethod": null,
+      "rawSecDebtTags": {},
+      "evCheck": {
+        "latestClose": 1154.760009765625,
+        "shares": 61883306.0,
+        "marketCapUsd": 71460367040.89,
+        "enterpriseValueUsd": null
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "ARWR",
+      "cik": 879407,
+      "form": "10-K",
+      "filingDate": "2026-11-12",
+      "accessionNumber": "0000879407-26-000078",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000078/0000879407-26-000078-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "UNAVAILABLE",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 62735000.0,
+      "dbCashUsd": 62735000.0,
+      "dbDebtUsd": null,
+      "dbDebtCompleteness": "partial_component_only",
+      "dbDebtMethod": "partial_components:ConvertibleDebtNoncurrent+LongTermLineOfCredit+LinesOfCreditCurrent",
+      "rawSecDebtTags": {
+        "ConvertibleDebtNoncurrent": {
+          "val": 683484000.0,
+          "end": "2026-09-30",
+          "accn": "0000879407-26-000078"
+        }
+      },
+      "evCheck": {
+        "latestClose": 43.47999954223633,
+        "shares": 141368004.0,
+        "marketCapUsd": 6146680749.21,
+        "enterpriseValueUsd": null
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "AZN",
+      "cik": 901832,
+      "form": "20-F",
+      "filingDate": "2026-02-24",
+      "accessionNumber": "0001104659-26-019130",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/901832/000110465926019130/0001104659-26-019130-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "UNAVAILABLE",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 5711000000.0,
+      "dbCashUsd": 5711000000.0,
+      "dbDebtUsd": 29622000000.0,
+      "dbDebtCompleteness": "complete",
+      "dbDebtMethod": "ifrs:Borrowings",
+      "rawSecDebtTags": {
+        "Borrowings": {
+          "val": 29622000000.0,
+          "end": "2025-12-31",
+          "accn": "0001104659-26-019130"
+        },
+        "CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings": {
+          "val": 3104000000.0,
+          "end": "2025-12-31",
+          "accn": "0001104659-26-019130"
+        }
+      },
+      "evCheck": {
+        "latestClose": 175.66000366210938,
+        "shares": 1562000000.0,
+        "marketCapUsd": 274380925720.21,
+        "enterpriseValueUsd": null
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "BIIB",
+      "cik": 875045,
+      "form": "10-Q",
+      "filingDate": "2026-10-28",
+      "accessionNumber": "0000875045-26-000096",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000096/0000875045-26-000096-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "UNAVAILABLE",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 1303900000.0,
+      "dbCashUsd": 1303900000.0,
+      "dbDebtUsd": null,
+      "dbDebtCompleteness": "partial_lt_only",
+      "dbDebtMethod": "partial:LongTermDebt",
+      "rawSecDebtTags": {
+        "LongTermDebt": {
+          "val": 7292000000.0,
+          "end": "2026-09-30",
+          "accn": "0000875045-26-000096"
+        }
+      },
+      "evCheck": {
+        "latestClose": 304.3800048828125,
+        "shares": 147820223.0,
+        "marketCapUsd": 44993520198.52,
+        "enterpriseValueUsd": null
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "BMY",
+      "cik": 14272,
+      "form": "10-Q",
+      "filingDate": "2026-10-29",
+      "accessionNumber": "0000014272-26-000024",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/0000014272-26-000024-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "PASS",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 9574000000.0,
+      "dbCashUsd": 9574000000.0,
+      "dbDebtUsd": 42877000000.0,
+      "dbDebtCompleteness": "complete",
+      "dbDebtMethod": "LongTermDebtNoncurrent+DebtCurrent",
+      "rawSecDebtTags": {
+        "LongTermDebt": {
+          "val": 42617000000.0,
+          "end": "2026-09-30",
+          "accn": "0000014272-26-000024"
+        },
+        "LongTermDebtNoncurrent": {
+          "val": 41849000000.0,
+          "end": "2026-09-30",
+          "accn": "0000014272-26-000024"
+        },
+        "DebtCurrent": {
+          "val": 1028000000.0,
+          "end": "2026-09-30",
+          "accn": "0000014272-26-000024"
+        },
+        "LongTermDebtCurrent": {
+          "val": 768000000.0,
+          "end": "2026-09-30",
+          "accn": "0000014272-26-000024"
+        },
+        "ShortTermBorrowings": {
+          "val": 1028000000.0,
+          "end": "2026-09-30",
+          "accn": "0000014272-26-000024"
+        }
+      },
+      "evCheck": {
+        "latestClose": 56.040000915527344,
+        "shares": 2044085831.0,
+        "marketCapUsd": 114550571840.66,
+        "enterpriseValueUsd": 147853571840.66
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "EPRX",
+      "cik": 1581178,
+      "form": "40-F",
+      "filingDate": "2026-03-13",
+      "accessionNumber": "0001193125-26-104765",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1581178/000119312526104765/0001193125-26-104765-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "UNAVAILABLE",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 80563482.0,
+      "dbCashUsd": 80563482.0,
+      "dbDebtUsd": 0.0,
+      "dbDebtCompleteness": "complete",
+      "dbDebtMethod": "verified_zero:balance_sheet_reconciled",
+      "rawSecDebtTags": {},
+      "evCheck": {
+        "latestClose": 2.7100000381469727,
+        "shares": 51939206.0,
+        "marketCapUsd": 140755250.24,
+        "enterpriseValueUsd": null
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "GILD",
+      "cik": 882095,
+      "form": "10-Q",
+      "filingDate": "2026-10-30",
+      "accessionNumber": "0000882095-26-000039",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000039/0000882095-26-000039-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "PASS",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 6437000000.0,
+      "dbCashUsd": 6437000000.0,
+      "dbDebtUsd": 26231000000.0,
+      "dbDebtCompleteness": "complete",
+      "dbDebtMethod": "LongTermDebtNoncurrent+DebtCurrent",
+      "rawSecDebtTags": {
+        "LongTermDebt": {
+          "val": 26231000000.0,
+          "end": "2026-09-30",
+          "accn": "0000882095-26-000039"
+        },
+        "LongTermDebtNoncurrent": {
+          "val": 23815000000.0,
+          "end": "2026-09-30",
+          "accn": "0000882095-26-000039"
+        },
+        "DebtCurrent": {
+          "val": 2416000000.0,
+          "end": "2026-09-30",
+          "accn": "0000882095-26-000039"
+        },
+        "LongTermDebtCurrent": {
+          "val": 2416000000.0,
+          "end": "2026-09-30",
+          "accn": "0000882095-26-000039"
+        }
+      },
+      "evCheck": {
+        "latestClose": 164.58999633789062,
+        "shares": 1240338614.0,
+        "marketCapUsd": 204147327936.0,
+        "enterpriseValueUsd": 223941327936.0
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "IONS",
+      "cik": 874015,
+      "form": "10-Q",
+      "filingDate": "2026-11-09",
+      "accessionNumber": "0000874015-26-000271",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/0000874015-26-000271-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "PASS",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 296303000.0,
+      "dbCashUsd": 296303000.0,
+      "dbDebtUsd": null,
+      "dbDebtCompleteness": "partial_st_only",
+      "dbDebtMethod": "partial:ConvertibleDebtCurrent",
+      "rawSecDebtTags": {},
+      "evCheck": {
+        "latestClose": 26.270000457763672,
+        "shares": 166545100.0,
+        "marketCapUsd": 4375139853.24,
+        "enterpriseValueUsd": null
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "JNJ",
+      "cik": 200406,
+      "form": "10-Q",
+      "filingDate": "2026-10-21",
+      "accessionNumber": "0000200406-26-000197",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/0000200406-26-000197-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "PASS",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 16910000000.0,
+      "dbCashUsd": 16910000000.0,
+      "dbDebtUsd": null,
+      "dbDebtCompleteness": "partial_component_only",
+      "dbDebtMethod": "partial_components:LongTermDebtNoncurrent+ShortTermBorrowings",
+      "rawSecDebtTags": {
+        "LongTermDebtNoncurrent": {
+          "val": 35799000000.0,
+          "end": "2026-09-27",
+          "accn": "0000200406-26-000197"
+        },
+        "ShortTermBorrowings": {
+          "val": 8852000000.0,
+          "end": "2026-09-27",
+          "accn": "0000200406-26-000197"
+        }
+      },
+      "evCheck": {
+        "latestClose": 257.92999267578125,
+        "shares": 2407310266.0,
+        "marketCapUsd": 620917519277.71,
+        "enterpriseValueUsd": null
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "LLY",
+      "cik": 59478,
+      "form": "10-Q",
+      "filingDate": "2026-10-29",
+      "accessionNumber": "0000059478-26-000108",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/0000059478-26-000108-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "PASS",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 4885000000.0,
+      "dbCashUsd": 4885000000.0,
+      "dbDebtUsd": 49503000000.0,
+      "dbDebtCompleteness": "complete",
+      "dbDebtMethod": "LongTermDebtNoncurrent+DebtCurrent",
+      "rawSecDebtTags": {
+        "LongTermDebtNoncurrent": {
+          "val": 46986000000.0,
+          "end": "2026-09-30",
+          "accn": "0000059478-26-000108"
+        },
+        "DebtCurrent": {
+          "val": 2517000000.0,
+          "end": "2026-09-30",
+          "accn": "0000059478-26-000108"
+        }
+      },
+      "evCheck": {
+        "latestClose": 1339.25,
+        "shares": 940745031.0,
+        "marketCapUsd": 1259892782766.75,
+        "enterpriseValueUsd": 1304510782766.75
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "MRK",
+      "cik": 310158,
+      "form": "10-Q",
+      "filingDate": "2026-11-04",
+      "accessionNumber": "0000310158-26-000248",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/0000310158-26-000248-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "PASS",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 9550000000.0,
+      "dbCashUsd": 9550000000.0,
+      "dbDebtUsd": 53777000000.0,
+      "dbDebtCompleteness": "complete",
+      "dbDebtMethod": "LongTermDebtNoncurrent+DebtCurrent",
+      "rawSecDebtTags": {
+        "LongTermDebtNoncurrent": {
+          "val": 49689000000.0,
+          "end": "2026-09-30",
+          "accn": "0000310158-26-000248"
+        },
+        "DebtCurrent": {
+          "val": 4088000000.0,
+          "end": "2026-09-30",
+          "accn": "0000310158-26-000248"
+        }
+      },
+      "evCheck": {
+        "latestClose": 137.1999969482422,
+        "shares": 2465245688.0,
+        "marketCapUsd": 338231700870.27,
+        "enterpriseValueUsd": 382458700870.27
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "MRNA",
+      "cik": 1682852,
+      "form": "10-Q",
+      "filingDate": "2026-11-06",
+      "accessionNumber": "0001682852-26-000197",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/0001682852-26-000197-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "PASS",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 1195000000.0,
+      "dbCashUsd": 1195000000.0,
+      "dbDebtUsd": null,
+      "dbDebtCompleteness": "partial_lt_only",
+      "dbDebtMethod": "partial:ConvertibleLongTermNotesPayable+LongTermLineOfCredit",
+      "rawSecDebtTags": {},
+      "evCheck": {
+        "latestClose": 259.8800048828125,
+        "shares": 404620975.0,
+        "marketCapUsd": 105152900958.69,
+        "enterpriseValueUsd": null
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "NBIX",
+      "cik": 914475,
+      "form": "10-Q",
+      "filingDate": "2026-11-02",
+      "accessionNumber": "0000914475-26-000054",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/0000914475-26-000054-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "PASS",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 641500000.0,
+      "dbCashUsd": 641500000.0,
+      "dbDebtUsd": 0.0,
+      "dbDebtCompleteness": "complete",
+      "dbDebtMethod": "verified_zero:balance_sheet_reconciled",
+      "rawSecDebtTags": {},
+      "evCheck": {
+        "latestClose": 160.47999572753906,
+        "shares": 101218643.0,
+        "marketCapUsd": 16243567396.19,
+        "enterpriseValueUsd": 15602067396.19
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "NSRX",
+      "cik": 2029039,
+      "form": "20-F",
+      "filingDate": "2026-03-25",
+      "accessionNumber": "0001493152-26-012559",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2029039/000149315226012559/0001493152-26-012559-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "PASS",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 1237000.0,
+      "dbCashUsd": 1237000.0,
+      "dbDebtUsd": 0.0,
+      "dbDebtCompleteness": "complete",
+      "dbDebtMethod": "verified_zero:balance_sheet_reconciled",
+      "rawSecDebtTags": {},
+      "evCheck": {
+        "latestClose": 2.1600000858306885,
+        "shares": 9015383.0,
+        "marketCapUsd": 19473228.05,
+        "enterpriseValueUsd": null
+      },
+      "scaleAnomalyFlag": 1
+    },
+    {
+      "ticker": "NVO",
+      "cik": 353278,
+      "form": "20-F",
+      "filingDate": "2026-02-04",
+      "accessionNumber": "0000353278-26-000012",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/353278/000035327826000012/0000353278-26-000012-index.htm",
+      "currency": "DKK",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "UNAVAILABLE",
+      "cashReconStatus": "NON_USD_DKK_EXCLUDED_FROM_USD_COL",
+      "reportedRawCash": 26464000000.0,
+      "dbCashUsd": null,
+      "dbDebtUsd": null,
+      "dbDebtCompleteness": "unavailable",
+      "dbDebtMethod": null,
+      "rawSecDebtTags": {
+        "Borrowings": {
+          "val": 130958000000.0,
+          "end": "2025-12-31",
+          "accn": "0000353278-26-000012"
+        }
+      },
+      "evCheck": null,
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "NVS",
+      "cik": 1114448,
+      "form": "20-F",
+      "filingDate": "2026-02-04",
+      "accessionNumber": "0001114448-26-000004",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1114448/000111444826000004/0001114448-26-000004-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "PASS",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 11435000000.0,
+      "dbCashUsd": 11435000000.0,
+      "dbDebtUsd": 28729000000.0,
+      "dbDebtCompleteness": "complete",
+      "dbDebtMethod": "ifrs:Borrowings",
+      "rawSecDebtTags": {
+        "Borrowings": {
+          "val": 28729000000.0,
+          "end": "2025-12-31",
+          "accn": "0001114448-26-000004"
+        },
+        "OtherCurrentFinancialLiabilities": {
+          "val": 5602000000.0,
+          "end": "2025-12-31",
+          "accn": "0001114448-26-000004"
+        }
+      },
+      "evCheck": {
+        "latestClose": 150.33999633789062,
+        "shares": 1908151679.0,
+        "marketCapUsd": 286871516433.0,
+        "enterpriseValueUsd": null
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "PFE",
+      "cik": 78003,
+      "form": "10-Q",
+      "filingDate": "2026-11-03",
+      "accessionNumber": "0000078003-26-000127",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/0000078003-26-000127-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "PASS",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 1824000000.0,
+      "dbCashUsd": 1824000000.0,
+      "dbDebtUsd": 62671000000.0,
+      "dbDebtCompleteness": "complete",
+      "dbDebtMethod": "LongTermDebtNoncurrent+DebtCurrent",
+      "rawSecDebtTags": {
+        "LongTermDebtNoncurrent": {
+          "val": 59997000000.0,
+          "end": "2026-09-27",
+          "accn": "0000078003-26-000127"
+        },
+        "DebtCurrent": {
+          "val": 2674000000.0,
+          "end": "2026-09-27",
+          "accn": "0000078003-26-000127"
+        },
+        "LongTermDebtCurrent": {
+          "val": 2604000000.0,
+          "end": "2026-09-27",
+          "accn": "0000078003-26-000127"
+        }
+      },
+      "evCheck": {
+        "latestClose": 26.549999237060547,
+        "shares": 5699853733.0,
+        "marketCapUsd": 151331112262.51,
+        "enterpriseValueUsd": 212178112262.51
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "REGN",
+      "cik": 872589,
+      "form": "10-Q",
+      "filingDate": "2026-10-30",
+      "accessionNumber": "0000872589-26-000034",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/0000872589-26-000034-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "PASS",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 3659100000.0,
+      "dbCashUsd": 3659100000.0,
+      "dbDebtUsd": null,
+      "dbDebtCompleteness": "partial_lt_only",
+      "dbDebtMethod": "partial:LongTermDebtNoncurrent",
+      "rawSecDebtTags": {
+        "LongTermDebtNoncurrent": {
+          "val": 1987000000.0,
+          "end": "2026-09-30",
+          "accn": "0000872589-26-000034"
+        }
+      },
+      "evCheck": {
+        "latestClose": 1038.25,
+        "shares": 94410423.0,
+        "marketCapUsd": 98021621679.75,
+        "enterpriseValueUsd": null
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "RMTX",
+      "cik": 1787297,
+      "form": "S-1",
+      "filingDate": "2026-12-18",
+      "accessionNumber": "0001193125-26-501706",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/0001193125-26-501706-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "VARIANCE_CHECK_MEZZ_OR_NCI",
+      "cashFlowStatus": "PASS",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 29264000.0,
+      "dbCashUsd": 29264000.0,
+      "dbDebtUsd": null,
+      "dbDebtCompleteness": "unavailable",
+      "dbDebtMethod": null,
+      "rawSecDebtTags": {},
+      "evCheck": {
+        "latestClose": 35.470001220703125,
+        "shares": 3217810.0,
+        "marketCapUsd": 114135724.63,
+        "enterpriseValueUsd": null
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "SNY",
+      "cik": 1121404,
+      "form": "20-F",
+      "filingDate": "2026-02-17",
+      "accessionNumber": "0001628280-26-008403",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1121404/000162828026008403/0001628280-26-008403-index.htm",
+      "currency": "EUR",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "VARIANCE_OTHER_ADJ",
+      "cashReconStatus": "NON_USD_EUR_EXCLUDED_FROM_USD_COL",
+      "reportedRawCash": 7657000000.0,
+      "dbCashUsd": null,
+      "dbDebtUsd": null,
+      "dbDebtCompleteness": "unavailable",
+      "dbDebtMethod": null,
+      "rawSecDebtTags": {
+        "Borrowings": {
+          "val": 18702000000.0,
+          "end": "2025-12-31",
+          "accn": "0001628280-26-008403"
+        },
+        "CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings": {
+          "val": 4342000000.0,
+          "end": "2025-12-31",
+          "accn": "0001628280-26-008403"
+        }
+      },
+      "evCheck": null,
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "TEVA",
+      "cik": 818686,
+      "form": "10-Q",
+      "filingDate": "2026-11-03",
+      "accessionNumber": "0000818686-26-000006",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/818686/000081868626000006/0000818686-26-000006-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "PASS",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 4085000000.0,
+      "dbCashUsd": 4085000000.0,
+      "dbDebtUsd": 16718000000.0,
+      "dbDebtCompleteness": "complete",
+      "dbDebtMethod": "LongTermNotesAndLoans+DebtCurrent",
+      "rawSecDebtTags": {
+        "DebtCurrent": {
+          "val": 4038000000.0,
+          "end": "2026-09-30",
+          "accn": "0000818686-26-000006"
+        },
+        "LongTermDebtCurrent": {
+          "val": 4038000000.0,
+          "end": "2026-09-30",
+          "accn": "0000818686-26-000006"
+        },
+        "LongTermNotesAndLoans": {
+          "val": 12680000000.0,
+          "end": "2026-09-30",
+          "accn": "0000818686-26-000006"
+        }
+      },
+      "evCheck": {
+        "latestClose": 39.40999984741211,
+        "shares": 1166826784.0,
+        "marketCapUsd": 45984643379.4,
+        "enterpriseValueUsd": 58617643379.4
+      },
+      "scaleAnomalyFlag": 0
+    },
+    {
+      "ticker": "VRTX",
+      "cik": 875320,
+      "form": "10-Q",
+      "filingDate": "2026-11-03",
+      "accessionNumber": "0000875320-26-000291",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/0000875320-26-000291-index.htm",
+      "currency": "USD",
+      "balanceSheetStatus": "PASS",
+      "cashFlowStatus": "PASS",
+      "cashReconStatus": "EXACT_MATCH",
+      "reportedRawCash": 4979300000.0,
+      "dbCashUsd": 4979300000.0,
+      "dbDebtUsd": 4496600000.0,
+      "dbDebtCompleteness": "complete",
+      "dbDebtMethod": "LongTermDebtNoncurrent+LongTermDebtCurrent",
+      "rawSecDebtTags": {
+        "LongTermDebtNoncurrent": {
+          "val": 3497000000.0,
+          "end": "2026-09-30",
+          "accn": "0000875320-26-000291"
+        },
+        "LongTermDebtCurrent": {
+          "val": 999600000.0,
+          "end": "2026-09-30",
+          "accn": "0000875320-26-000291"
+        }
+      },
+      "evCheck": {
+        "latestClose": 513.8499755859375,
+        "shares": 253537674.0,
+        "marketCapUsd": 130280327595.02,
+        "enterpriseValueUsd": 129797627595.02
+      },
+      "scaleAnomalyFlag": 0
+    }
+  ]
+}

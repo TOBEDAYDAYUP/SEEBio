@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "r7-alpha-1.0",
+  "billingEnabled": false,
+  "internalAlphaMode": true,
+  "realCheckoutAllowed": false,
+  "allowNonCommercialQuotesDuringTesting": true,
+  "currency": "USD",
+  "proposedPlans": {
+    "free": {
+      "tier": "free",
+      "label": "Free",
+      "monthlyPriceUsd": 0,
+      "annualPriceUsd": 0,
+      "apiRequestsPerMinute": 10,
+      "maxWatchlistItems": 10,
+      "aiQueriesPerMonth": 0,
+      "excelExportsPerMonth": 0,
+      "dataExportsPerMonth": 0,
+      "summary": "Limited research, basic company profiles, limited catalyst calendar, and limited watchlist."
+    },
+    "plus": {
+      "tier": "plus",
+      "label": "Plus",
+      "monthlyPriceUsd": 9.9,
+      "annualPriceUsd": 99,
+      "apiRequestsPerMinute": 30,
+      "maxWatchlistItems": 50,
+      "aiQueriesPerMonth": 0,
+      "excelExportsPerMonth": 0,
+      "dataExportsPerMonth": 5,
+      "summary": "Full company/drug/trial databases, catalyst calendar, cash runway, financing risk, economic rights, advanced screening, and standard alerts."
+    },
+    "pro": {
+      "tier": "pro",
+      "label": "Pro",
+      "monthlyPriceUsd": 19.9,
+      "annualPriceUsd": 199,
+      "apiRequestsPerMinute": 60,
+      "maxWatchlistItems": 250,
+      "aiQueriesPerMonth": 50,
+      "excelExportsPerMonth": 25,
+      "dataExportsPerMonth": 50,
+      "summary": "All Plus features plus advanced financial models, Corporate DCF, product revenue forecast, Reverse DCF, historical research, editable Excel exports, and limited AI/export quotas."
+    },
+    "max": {
+      "tier": "max",
+      "label": "Max",
+      "monthlyPriceUsd": 69.9,
+      "annualPriceUsd": 699,
+      "apiRequestsPerMinute": 300,
+      "maxWatchlistItems": null,
+      "aiQueriesPerMonth": 300,
+      "excelExportsPerMonth": 250,
+      "dataExportsPerMonth": 500,
+      "summary": "All Pro features plus higher AI/export quotas, API v1 access, MCP access, and advanced data queries."
+    }
+  },
+  "commercialDataLicensingFlags": {
+    "sec_edgar": {
+      "commercialUseAllowed": true,
+      "redistributionAllowed": true,
+      "status": "PUBLIC_DOMAIN_OK",
+      "note": "Official US government public filings (fair-access rate limit required)."
+    },
+    "clinicaltrials_gov": {
+      "commercialUseAllowed": true,
+      "redistributionAllowed": true,
+      "status": "PUBLIC_DOMAIN_OK",
+      "note": "NLM/NIH public clinical registry API v2."
+    },
+    "fda_open_data": {
+      "commercialUseAllowed": true,
+      "redistributionAllowed": true,
+      "status": "PUBLIC_DOMAIN_OK",
+      "note": "Drugs@FDA, Orange Book, and Purple Book public regulatory catalogs."
+    },
+    "yahoo_finance": {
+      "commercialUseAllowed": false,
+      "redistributionAllowed": false,
+      "testingAccessAllowed": true,
+      "status": "OPEN_FOR_TESTING_REPLACE_BEFORE_PAID",
+      "note": "Open for Alpha/testing while billingEnabled=false. Must disable or replace with licensed EOD/delayed vendor before enabling paid subscriptions."
+    },
+    "alpaca_iex_free": {
+      "commercialUseAllowed": false,
+      "redistributionAllowed": false,
+      "testingAccessAllowed": true,
+      "status": "OPEN_FOR_TESTING_REPLACE_BEFORE_PAID",
+      "note": "Open for Alpha/testing while billingEnabled=false. Non-redistributable free IEX quote stream; requires licensed display/redistribution agreement before enabling paid subscriptions."
+    }
+  },
+  "alphaModuleReadiness": {
+    "company_research_basic": "ALPHA_READY",
+    "drug_database_regulatory": "ALPHA_READY",
+    "clinical_trial_intelligence": "ALPHA_READY",
+    "catalyst_calendar": "ALPHA_READY",
+    "cash_runway_budget": "ALPHA_READY_WITH_5_P0_SUPPRESSIONS",
+    "financing_risk": "ALPHA_READY",
+    "economic_rights_regional": "ALPHA_READY_VERIFIED_SUBSET",
+    "product_revenue_intelligence": "ALPHA_READY_WITH_DISCLOSED_COVERAGE",
+    "corporate_dcf_and_excel": "ALPHA_READY_FLAGSHIP_9",
+    "reverse_dcf_gap_attribution": "ALPHA_READY_DIAGNOSTIC_ONLY",
+    "pipeline_mcts_standalone": "NOT_READY_ARCHETYPE_DEGENERACY",
+    "market_quotes_testing": "ALPHA_OPEN_TESTING_ONLY",
+    "commercial_market_quotes_paid": "NOT_READY_LICENSE_REQUIRED",
+    "live_billing_checkout": "DISABLED_NOT_AUTHORIZED"
+  }
+}

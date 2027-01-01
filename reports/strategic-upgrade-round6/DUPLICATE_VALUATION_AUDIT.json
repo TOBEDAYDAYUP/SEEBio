@@ -1,0 +1,311 @@
+{
+  "generatedAt": "2027-01-01T20:38:46+00:00",
+  "rowsScanned": 2688,
+  "completedBaselineTickers": [
+    "BMY",
+    "JNJ",
+    "MRK",
+    "MRNA"
+  ],
+  "duplicateMctsMean": {
+    "baseline:944515041.991940": [
+      "BMY",
+      "MRK"
+    ],
+    "cost:1013967548.506711": [
+      "BMY",
+      "MRK"
+    ],
+    "delay:1015675280.782308": [
+      "BMY",
+      "MRK"
+    ],
+    "tight:944515041.991940": [
+      "BMY",
+      "MRK"
+    ]
+  },
+  "duplicateStaticRnpv": {
+    "baseline:1103454052.608252": [
+      "BMY",
+      "MRK"
+    ],
+    "cost:1064726934.823370": [
+      "BMY",
+      "MRK"
+    ],
+    "delay:1047215729.984193": [
+      "BMY",
+      "MRK"
+    ],
+    "tight:1103454052.608252": [
+      "BMY",
+      "MRK"
+    ]
+  },
+  "duplicateCommercialDcf": {},
+  "duplicatePeakSalesArchetypeClusters": {
+    "baseline:1559250000.00": [
+      [
+        "BMY",
+        "pumitamig"
+      ],
+      [
+        "JNJ",
+        "cilta-cel"
+      ],
+      [
+        "JNJ",
+        "ibrutinib"
+      ],
+      [
+        "MRK",
+        "intismeran"
+      ],
+      [
+        "MRNA",
+        "intismeran"
+      ]
+    ],
+    "cost:1559250000.00": [
+      [
+        "BMY",
+        "pumitamig"
+      ],
+      [
+        "JNJ",
+        "cilta-cel"
+      ],
+      [
+        "JNJ",
+        "ibrutinib"
+      ],
+      [
+        "MRK",
+        "intismeran"
+      ],
+      [
+        "MRNA",
+        "intismeran"
+      ]
+    ],
+    "delay:1559250000.00": [
+      [
+        "BMY",
+        "pumitamig"
+      ],
+      [
+        "JNJ",
+        "cilta-cel"
+      ],
+      [
+        "JNJ",
+        "ibrutinib"
+      ],
+      [
+        "MRK",
+        "intismeran"
+      ],
+      [
+        "MRNA",
+        "intismeran"
+      ]
+    ],
+    "tight:1559250000.00": [
+      [
+        "BMY",
+        "pumitamig"
+      ],
+      [
+        "JNJ",
+        "cilta-cel"
+      ],
+      [
+        "JNJ",
+        "ibrutinib"
+      ],
+      [
+        "MRK",
+        "intismeran"
+      ],
+      [
+        "MRNA",
+        "intismeran"
+      ]
+    ]
+  },
+  "duplicateCumulativePosClusters": {
+    "baseline:49.2800": [
+      [
+        "BMY",
+        "pumitamig"
+      ],
+      [
+        "JNJ",
+        "cilta-cel"
+      ],
+      [
+        "JNJ",
+        "ibrutinib"
+      ],
+      [
+        "MRK",
+        "intismeran"
+      ]
+    ],
+    "cost:49.2800": [
+      [
+        "BMY",
+        "pumitamig"
+      ],
+      [
+        "JNJ",
+        "cilta-cel"
+      ],
+      [
+        "JNJ",
+        "ibrutinib"
+      ],
+      [
+        "MRK",
+        "intismeran"
+      ]
+    ],
+    "delay:49.2800": [
+      [
+        "BMY",
+        "pumitamig"
+      ],
+      [
+        "JNJ",
+        "cilta-cel"
+      ],
+      [
+        "JNJ",
+        "ibrutinib"
+      ],
+      [
+        "MRK",
+        "intismeran"
+      ]
+    ],
+    "tight:49.2800": [
+      [
+        "BMY",
+        "pumitamig"
+      ],
+      [
+        "JNJ",
+        "cilta-cel"
+      ],
+      [
+        "JNJ",
+        "ibrutinib"
+      ],
+      [
+        "MRK",
+        "intismeran"
+      ]
+    ]
+  },
+  "r5EvDuplicates": {},
+  "r5PerShareDuplicates": {},
+  "sharedEconomicAssetsInPit": {
+    "ent:drug:ibrutinib": [
+      {
+        "source_entity_id": "ent:issuer:JNJ",
+        "target_entity_id": "ent:drug:ibrutinib",
+        "economic_share": 0.5,
+        "cost_share": 0.6,
+        "territory": "Worldwide (oncology and non-I&I/non-psychiatric indications)",
+        "accession_number": "0001551152-26-000008"
+      },
+      {
+        "source_entity_id": "ent:issuer:ABBV",
+        "target_entity_id": "ent:drug:ibrutinib",
+        "economic_share": 0.5,
+        "cost_share": 0.4,
+        "territory": "Worldwide (oncology and non-I&I/non-psychiatric indications)",
+        "accession_number": "0001551152-26-000008"
+      }
+    ],
+    "ent:drug:cilta-cel": [
+      {
+        "source_entity_id": "ent:issuer:JNJ",
+        "target_entity_id": "ent:drug:cilta-cel",
+        "economic_share": 0.5,
+        "cost_share": 0.5,
+        "territory": "Worldwide ex-Greater China (50% JNJ / 50% LEGN; Greater China is 30% JNJ / 70% LEGN)",
+        "accession_number": "0001801198-26-000008"
+      },
+      {
+        "source_entity_id": "ent:issuer:LEGN",
+        "target_entity_id": "ent:drug:cilta-cel",
+        "economic_share": 0.5,
+        "cost_share": 0.5,
+        "territory": "Worldwide ex-Greater China (50% LEGN / 50% JNJ; Greater China is 70% LEGN / 30% JNJ)",
+        "accession_number": "0001801198-26-000008"
+      }
+    ],
+    "ent:drug:intismeran": [
+      {
+        "source_entity_id": "ent:issuer:MRK",
+        "target_entity_id": "ent:drug:intismeran",
+        "economic_share": 0.5,
+        "cost_share": 0.5,
+        "territory": "Worldwide",
+        "accession_number": "0000310158-26-000248"
+      },
+      {
+        "source_entity_id": "ent:issuer:MRNA",
+        "target_entity_id": "ent:drug:intismeran",
+        "economic_share": 0.5,
+        "cost_share": 0.5,
+        "territory": "Worldwide",
+        "accession_number": "0001682852-26-000197"
+      }
+    ],
+    "ent:drug:pumitamig": [
+      {
+        "source_entity_id": "ent:issuer:BMY",
+        "target_entity_id": "ent:drug:pumitamig",
+        "economic_share": 0.5,
+        "cost_share": 0.5,
+        "territory": "Worldwide",
+        "accession_number": "0000014272-26-000024"
+      },
+      {
+        "source_entity_id": "ent:issuer:BNTX",
+        "target_entity_id": "ent:drug:pumitamig",
+        "economic_share": 0.5,
+        "cost_share": 0.5,
+        "territory": "Worldwide",
+        "accession_number": "0001776985-26-000017"
+      }
+    ],
+    "ent:drug:milvexian": [
+      {
+        "source_entity_id": "ent:issuer:BMY",
+        "target_entity_id": "ent:drug:milvexian",
+        "economic_share": 0.5,
+        "cost_share": 0.5,
+        "territory": "Worldwide",
+        "accession_number": "0000014272-26-000004"
+      },
+      {
+        "source_entity_id": "ent:issuer:JNJ",
+        "target_entity_id": "ent:drug:milvexian",
+        "economic_share": 0.5,
+        "cost_share": 0.5,
+        "territory": "Worldwide",
+        "accession_number": "0000014272-26-000004"
+      }
+    ]
+  },
+  "economicShareSumViolationsOver100Pct": [],
+  "reviewRequiredFlag": {
+    "BMY": "REVIEW_REQUIRED \u2014 generic Oncology archetype peak sales ($1.56B net/share), not drug-specific consensus",
+    "MRK": "REVIEW_REQUIRED \u2014 generic Oncology archetype peak sales ($1.56B net/share), not drug-specific consensus"
+  },
+  "policyNote": "Zero artificial noise or fake random seeds injected. Identical outputs expose real generic-archetype degeneracy honestly until asset-specific consensus/trial inputs replace the archetype table."
+}

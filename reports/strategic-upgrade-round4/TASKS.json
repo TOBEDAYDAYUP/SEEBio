@@ -1,0 +1,150 @@
+{
+  "generatedAt": "2026-12-31T16:52:00+00:00",
+  "branch": "feat/strategic-upgrade-round4",
+  "stateLegend": {
+    "IMPLEMENTED": "Code/scripts exist on feat/strategic-upgrade-round4",
+    "DATA_POPULATED": "Real outputs persisted into databases/reports on this branch",
+    "INDEPENDENTLY_VERIFIED": "Cross-checked via automated tests, parity checks, or raw SEC evidence",
+    "INTEGRATED": "Wired into UI/APIs/downstream recomputation",
+    "PRODUCTION_VERIFIED": "Merged to main and verified on live CI / production (ALL false by design)"
+  },
+  "tasks": [
+    {
+      "id": "R4-01",
+      "title": "GitHub Actions & Data Refresh Recovery",
+      "IMPLEMENTED": true,
+      "DATA_POPULATED": true,
+      "INDEPENDENTLY_VERIFIED": true,
+      "INTEGRATED": true,
+      "PRODUCTION_VERIFIED": false,
+      "flags": {
+        "LOCAL_REFRESH_VERIFIED": true,
+        "BRANCH_CI_VERIFIED": false,
+        "MAIN_CI_VERIFIED": false,
+        "PRODUCTION_PERSISTENCE_VERIFIED": false
+      },
+      "artifacts": ["CI_FAILURE_ROOT_CAUSE.md", "REFRESH_VALIDATION.json", "DATA_FRESHNESS_REPORT.json", "PERSISTENCE_EVIDENCE.json"]
+    },
+    {
+      "id": "R4-02",
+      "title": "Shared Cached SEC Archive & Ingestion Layer",
+      "IMPLEMENTED": true,
+      "DATA_POPULATED": true,
+      "INDEPENDENTLY_VERIFIED": true,
+      "INTEGRATED": true,
+      "PRODUCTION_VERIFIED": false,
+      "evidence": "594 docs cached (104.62 MB), 0 HTTP 429s, 100% cache hit replay on second R4-09 run (48 hits / 0 HTTP requests)",
+      "artifacts": ["SEC_CACHE_MANIFEST.json", "SEC_INGESTION_HEALTH.json", "SEC_REQUEST_EFFICIENCY.json", "SEC_RETRY_BACKLOG.json"]
+    },
+    {
+      "id": "R4-03",
+      "title": "Deep Process All 82 Remaining Drug Agreements & 20-Pilot Footnotes",
+      "IMPLEMENTED": true,
+      "DATA_POPULATED": true,
+      "INDEPENDENTLY_VERIFIED": true,
+      "INTEGRATED": true,
+      "PRODUCTION_VERIFIED": false,
+      "evidence": "82/82 audited (16 rights, 35 econ), 29 footnote rows (14 rights, 5 econ), ALNY/zilebesiran boilerplate fixed & held out of global scalar MCTS; Tier A stays 11",
+      "artifacts": ["AGREEMENT_82_AUDIT.json", "AGREEMENT_FAILURE_REASONS.json", "CONTRACT_DOSSIERS/", "ECONOMIC_RIGHTS_BEFORE_AFTER.json", "VALUATION_ELIGIBLE_RIGHTS.json"]
+    },
+    {
+      "id": "R4-04",
+      "title": "Zero-Debt Revalidation with Market Cap / Per-Share Materiality",
+      "IMPLEMENTED": true,
+      "DATA_POPULATED": true,
+      "INDEPENDENTLY_VERIFIED": true,
+      "INTEGRATED": true,
+      "PRODUCTION_VERIFIED": false,
+      "evidence": "127 audited, 0 dups, 5/5 R3 false positives propagated; 111 RECONCILED_ZERO_DEBT, 1 EXPLICIT_ZERO_DEBT, 11 NO_MATERIAL_DEBT_IDENTIFIED, 4 DEBT_UPPER_BOUND_ONLY revoked (ACTU, ATYR, ERNA, SNGX)",
+      "artifacts": ["ZERO_DEBT_REVALIDATION.json"]
+    },
+    {
+      "id": "R4-05",
+      "title": "Unified Financial Backlog Recovery",
+      "IMPLEMENTED": true,
+      "DATA_POPULATED": true,
+      "INDEPENDENTLY_VERIFIED": true,
+      "INTEGRATED": true,
+      "PRODUCTION_VERIFIED": false,
+      "evidence": "12/29 UNCERTAIN_CASH_BASIS resolved (17 left), 30 debt rows recovered (net +26 fresh complete after 4 revocations: 195->221), cash_fresh 548->560, runway 532->542",
+      "artifacts": ["FINANCIAL_BACKLOG.json"]
+    },
+    {
+      "id": "R4-06",
+      "title": "Investigate All 89 no_active_programs Issuers",
+      "IMPLEMENTED": true,
+      "DATA_POPULATED": true,
+      "INDEPENDENTLY_VERIFIED": true,
+      "INTEGRATED": true,
+      "PRODUCTION_VERIFIED": false,
+      "evidence": "34/89 missed active CT.gov v2 studies (25 not mapped + 9 incomplete), 48 MISSING_PIPELINE_DATA, 5 UNKNOWN, 2 COMMERCIAL_ONLY, 0 CONFIRMED_NO_ACTIVE_PROGRAMS",
+      "artifacts": ["NO_ACTIVE_PROGRAMS_89_AUDIT.json", "PIPELINE_MAPPING_FAILURES.json", "COMPANY_PIPELINE_COVERAGE.json", "PIPELINE_MAPPING_CORRECTIONS.json"]
+    },
+    {
+      "id": "R4-07",
+      "title": "Instrument Lifecycle Revalidation & Dilution Bucketing",
+      "IMPLEMENTED": true,
+      "DATA_POPULATED": true,
+      "INDEPENDENTLY_VERIFIED": true,
+      "INTEGRATED": true,
+      "PRODUCTION_VERIFIED": false,
+      "evidence": "19/19 unverified Redeemed revoked -> Unknown Status (265->284); 18 reverse-split warnings excluded from confirmed dilution",
+      "artifacts": ["INSTRUMENT_REVALIDATION.json"]
+    },
+    {
+      "id": "R4-08",
+      "title": "20-Company Pilot Upgrade & Auditable Integrated Scenario Valuations",
+      "IMPLEMENTED": true,
+      "DATA_POPULATED": true,
+      "INDEPENDENTLY_VERIFIED": true,
+      "INTEGRATED": true,
+      "PRODUCTION_VERIFIED": false,
+      "evidence": "20 dossiers upgraded; 8 INTEGRATED_SCENARIO_AVAILABLE (PFE, BMY, MRK, ABBV, GILD, VRTX, TEVA, IOVA); integratedValuationVerified=0; strict capitalStructureVerified=10",
+      "artifacts": ["COMPANY_PILOT_20.json", "dossiers/"]
+    },
+    {
+      "id": "R4-09",
+      "title": "Golden Dataset Evidence Queue Completion",
+      "IMPLEMENTED": true,
+      "DATA_POPULATED": true,
+      "INDEPENDENTLY_VERIFIED": true,
+      "INTEGRATED": true,
+      "PRODUCTION_VERIFIED": false,
+      "evidence": "Caught & fixed real PFE -$11.665B FY2023-vs-FY2025 revenue bug; 219 PASS / 0 FAIL / 81 INSUFFICIENT_EVIDENCE (73.0% verification coverage, 95.67% evidence coverage, 100.0% verified accuracy)",
+      "artifacts": ["GOLDEN_DATASET_COMPLETION.json"]
+    },
+    {
+      "id": "R4-10",
+      "title": "12-Scenario Cross-Cycle & Cross-Workspace PIT Persistence Validation",
+      "IMPLEMENTED": true,
+      "DATA_POPULATED": true,
+      "INDEPENDENTLY_VERIFIED": true,
+      "INTEGRATED": true,
+      "PRODUCTION_VERIFIED": false,
+      "evidence": "12/12 PASS (idempotent x3, outage fallback, backup/restore, cold reopen, dual clock public=3341 vs system=0 @ 2022-12-31)",
+      "artifacts": ["PIT_PERSISTENCE_VALIDATION.json"]
+    },
+    {
+      "id": "R4-11",
+      "title": "Targeted UI Accuracy & Interactive Browser Verification",
+      "IMPLEMENTED": true,
+      "DATA_POPULATED": true,
+      "INDEPENDENTLY_VERIFIED": true,
+      "INTEGRATED": true,
+      "PRODUCTION_VERIFIED": false,
+      "evidence": "8/8 representative tickers verified in browser @ http://localhost:3104/workspace (0 console errors, 0 overflow) + 13/13 JSON API 200; AARD Missing Pipeline Mapping, PFE $62.58B, IOVA -$1M, BMY dual-clock PIT & financing raise/reset verified",
+      "artifacts": ["FRONTEND_INTERACTION_VALIDATION.json"]
+    },
+    {
+      "id": "R4-12",
+      "title": "Full Regression Suite, Reports, Commit & Lock Release",
+      "IMPLEMENTED": true,
+      "DATA_POPULATED": true,
+      "INDEPENDENTLY_VERIFIED": true,
+      "INTEGRATED": true,
+      "PRODUCTION_VERIFIED": false,
+      "evidence": "127/127 TS, 85/85 pytest, 5/5 ledger, 2149/2149 ownership, Mig 003 17->12->17, next build PASS, git diff --check PASS",
+      "artifacts": ["FINAL_REPORT.md", "TEST_RESULTS.json", "TASKS.json", "OPEN_ISSUES.json", "NEXT_SESSION_HANDOFF.md", "BEFORE_AFTER.json"]
+    }
+  ]
+}

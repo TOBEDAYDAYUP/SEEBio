@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2027-01-01T22:02:00+00:00",
+  "round": "Round 7",
+  "branch": "feat/strategic-upgrade-round7",
+  "tasks": [
+    {"id": "R7-01", "title": "Independent Round 6 Code Audit & Assumption Registry", "status": "DONE", "deliverables": ["ASSUMPTION_REGISTRY.json", "HARDCODED_INPUT_AUDIT.json", "MODEL_INPUT_PROVENANCE.json"]},
+    {"id": "R7-02", "title": "Fix Valuation Sensitivity Inconsistency & ROIC Reinvestment", "status": "DONE", "deliverables": ["SENSITIVITY_VALIDATION.json", "tests/r7-sensitivity-and-roic.test.ts", "tests/test_r7_valuation_integrity.py"]},
+    {"id": "R7-03", "title": "Product-Level Revenue Database (Migration 005, 19 issuers)", "status": "DONE", "deliverables": ["PRODUCT_REVENUE_DATABASE.json", "scripts/migrations/005_r7_product_revenue_intelligence.sql", "scripts/r7_extract_product_revenues.py"]},
+    {"id": "R7-04", "title": "Product Revenue Reconciliation", "status": "DONE", "deliverables": ["PRODUCT_REVENUE_COVERAGE.json", "PRODUCT_REVENUE_RECONCILIATION.json", "PRODUCT_REVENUE_EXCEPTIONS.json"]},
+    {"id": "R7-05", "title": "Product Commercial Lifecycle & Patent Cliff Dashboard", "status": "DONE", "deliverables": ["PATENT_CLIFF_COVERAGE.json", "scripts/r7_build_lifecycle_and_cliff.py"]},
+    {"id": "R7-06", "title": "Company-Specific Revenue Forecast (3 Modes + Waterfall)", "status": "DONE", "deliverables": ["PRODUCT_LEVEL_FORECASTS.json", "scripts/r7_revenue_forecast.py", "lib/revenue-forecast.ts"]},
+    {"id": "R7-07", "title": "WACC Peer-Group Recalculation & SPY 2Y adjclose Audit", "status": "DONE", "deliverables": ["WACC_RECALCULATION.json", "BETA_PEER_GROUPS.json", "COST_OF_CAPITAL_AUDIT.json"]},
+    {"id": "R7-08", "title": "Recalculate 9 Flagship Valuations, Multi Reverse DCF & Gap Attribution", "status": "DONE", "deliverables": ["VALUATION_COMPARISON_R5_R6_R7.json", "VALUATION_GAP_ATTRIBUTION.json", "EXCEL_VALIDATION.json", "COMPANY_MODELS/"]},
+    {"id": "R7-09", "title": "Resolve Remaining Data Backlog & Sync DB Cash Basis", "status": "DONE", "deliverables": ["FINANCIAL_BACKLOG.json", "GOLDEN_DATASET_RESULTS.json"]},
+    {"id": "R7-10", "title": "Expand FDA CBER (Purple Book) & Subsidiary Mapping", "status": "DONE", "deliverables": ["REGULATORY_MAPPING.json", "scripts/r7_expand_fda_mapping.py"]},
+    {"id": "R7-11", "title": "Frontend Product Revenue Intelligence & Workbench Upgrades", "status": "DONE", "deliverables": ["components/ProductRevenuePanel.tsx", "pages/api/v1/companies/[id]/product-revenues.ts", "components/InstitutionalValuationWorkbench.tsx", "components/Issuer.tsx", "components/ProductModal.tsx"]},
+    {"id": "R7-12", "title": "Alpha Product Readiness & Tier Config (Billing Disabled)", "status": "DONE", "deliverables": ["config/alpha-plans.json", "lib/entitlements.ts", "pages/api/v1/entitlements.ts", "ALPHA_READINESS.json"]},
+    {"id": "R7-13", "title": "Alpha Research Workflow Testing (Tasks A-F)", "status": "IN_PROGRESS", "deliverables": ["USER_WORKFLOW_VALIDATION.json"]},
+    {"id": "R7-14", "title": "PR #8/#9/#10 Dependency Review, Full Regression & Branch CI", "status": "IN_PROGRESS", "deliverables": ["PR_DEPENDENCY_REVIEW.md", "FINAL_REPORT.md", "NEXT_SESSION_HANDOFF.md"]}
+  ]
+}

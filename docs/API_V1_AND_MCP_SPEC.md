@@ -40,7 +40,25 @@ Returns strictly separated clinical & regulatory milestones (excluding `TERMINAT
 | `limit` | integer (1–2000) | `200` | Maximum rows returned |
 
 ### `GET /api/mcts/[symbol]`
-Returns precomputed `p0-v2` simulation scenarios (`baseline`, `cost`, `delay`, `tight`) including `modelStatus`, `budgetBreakdown`, `excludedPrograms`, Wilson 95% confidence bounds, and null metrics for non-completed statuses.
+Returns precomputed `p0-v4` simulation scenarios (`baseline`, `cost`, `delay`, `tight`) including `modelStatus`, `budgetBreakdown`, `excludedPrograms`, `rightsCoverage`, Wilson 95% confidence bounds, and null metrics for non-completed statuses.
+
+### `GET /api/v1/companies/[id]/cash-runway`
+Computes a 12-quarter forward cash budget (`base`, `bear` +20% burn / +6mo delay, `bull` -10% burn) and catalyst funding coverage matrix (`burnMode`, `minCashFloorM`). Excludes unused ATM/shelf capacity, stale OCF, and `annual_div4_proxy` from verified burn.
+
+### `GET /api/v1/companies/[id]/ownership`
+Returns the issuer's verified SEC economic-rights graph (`data/verified_asset_rights.json`), trial rights tier summary, and non-zero-value exclusion disclosure.
+
+### `GET /api/v1/companies/[id]/history?as_of=YYYY-MM-DD`
+Queries bitemporal Point-in-Time facts from additive `database/pit.sqlite` enforcing `effective_at`, `source_published_at`, and `valid_from`/`valid_to` boundaries with explicit `historicalCoverageGap` and `snapshotCaptureGap` disclosures.
+
+### `GET /api/v1/trials/[id]/changes`
+Returns `trial_versions` snapshots and structured non-causal `trial_diffs` records for an `NCT########` identifier from `database/pit.sqlite`.
+
+### `GET /api/v1/sources`
+Returns the live `source_registry` (commercial licensing matrix), PIT table counts, and open `data_quality_quarantine` summary.
+
+### `POST /api/v1/scenarios/implied-probability`
+Accepts `{ marketCapUsd, otherNetAssetValueUsd, targetSuccessValueUsd, targetFailureValueUsd, activeClinicalProgramCount?, historicalBaseRate? }` and returns deterministic market-implied PoS without silent clamping (`<0%` / `>100%` return `null` + diagnostics), multi-asset identifiability notice, and a 2D sensitivity surface.
 
 ---
 

@@ -1,0 +1,160 @@
+name: Branch CI Verify (Read-Only)
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seebio-ci-verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  core-verify:
+    name: Core Verify (DB, Parity, Tests, Excel, Build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: Install core Python test dependencies
+        run: python -m pip install --upgrade pip pytest fastapi httpx
+      - name: "[Tier 1] Database quick_check & cold-start migration round-trip"
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ci-report"
+          python -c "
+          import sqlite3, pathlib, json
+          res = {}
+          for p in sorted(pathlib.Path('database').glob('*.sqlite')):
+              c = sqlite3.connect(f'file:{p}?mode=ro', uri=True)
+              qc = c.execute('PRAGMA quick_check').fetchall()
+              c.close()
+              assert qc == [('ok',)], f'{p}: {qc}'
+              res[p.name] = 'ok'
+          pathlib.Path('$RUNNER_TEMP/ci-report/db_quick_check.json').write_text(json.dumps(res, indent=2) + '\n')
+          print('DB quick_check:', res)
+          "
+          # Cold-start check on an isolated copy (004 & 005 down -> up idempotency)
+          cp database/pit.sqlite "$RUNNER_TEMP/pit_cold_mig.sqlite"
+          python -c "
+          import sqlite3, pathlib, json
+          p = pathlib.Path('$RUNNER_TEMP/pit_cold_mig.sqlite')
+          up4 = pathlib.Path('scripts/migrations/004_r5_regional_economics.sql').read_text()
+          dn4 = pathlib.Path('scripts/migrations/004_r5_regional_economics_down.sql').read_text()
+          up5 = pathlib.Path('scripts/migrations/005_r7_product_revenue_intelligence.sql').read_text()
+          dn5 = pathlib.Path('scripts/migrations/005_r7_product_revenue_intelligence_down.sql').read_text()
+          c = sqlite3.connect(str(p))
+          t_before = sorted(r[0] for r in c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\"))
+          c.executescript(dn5); c.executescript(dn4)
+          t_down = sorted(r[0] for r in c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\"))
+          c.executescript(up4); c.executescript(up5)
+          t_after = sorted(r[0] for r in c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\"))
+          c.close()
+          assert len(t_after) == len(t_before), f'Migration count mismatch: {len(t_before)} vs {len(t_after)}'
+          assert len(t_down) < len(t_before), 'Expected 004+005_down to drop tables'
+          pathlib.Path('$RUNNER_TEMP/ci-report/migration_roundtrip.json').write_text(json.dumps({'before': len(t_before), 'down': len(t_down), 'after': len(t_after)}, indent=2) + '\n')
+          print('Migration 004+005 round-trip OK:', len(t_before), '->', len(t_down), '->', len(t_after))
+          "
+          # Fresh empty SQLite cold-start test for 004+005 DDL
+          python -c "
+          import sqlite3, pathlib
+          c = sqlite3.connect(':memory:')
+          c.execute('CREATE TABLE IF NOT EXISTS schema_migrations (version TEXT PRIMARY KEY, applied_at TEXT)')
+          c.executescript(pathlib.Path('scripts/migrations/004_r5_regional_economics.sql').read_text())
+          c.executescript(pathlib.Path('scripts/migrations/005_r7_product_revenue_intelligence.sql').read_text())
+          tabs = [r[0] for r in c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\")]
+          c.close()
+          assert 'economic_agreements' in tabs and 'commercial_products' in tabs and 'product_revenue_observations' in tabs, tabs
+          print('Cold-start empty DB DDL OK:', len(tabs), 'tables')
+          "
+      - name: "[Tier 2] Isolated refresh simulation, rollback SHA check, & repeated idempotency"
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/iso-before" "$RUNNER_TEMP/iso-after"
+          cp database/*.sqlite "$RUNNER_TEMP/iso-before/"
+          cp database/*.sqlite "$RUNNER_TEMP/iso-after/"
+          python scripts/quality.py "$RUNNER_TEMP/iso-before" "$RUNNER_TEMP/iso-after" --job audit > "$RUNNER_TEMP/ci-report/audit_run1.json"
+          python scripts/quality.py "$RUNNER_TEMP/iso-before" "$RUNNER_TEMP/iso-after" --job audit > "$RUNNER_TEMP/ci-report/audit_run2.json"
+          python -c "
+          import hashlib, shutil, sqlite3, subprocess, sys
+          from pathlib import Path
+          bef = Path('$RUNNER_TEMP/iso-before')
+          aft = Path('$RUNNER_TEMP/iso-after')
+          orig_sha = hashlib.sha256((bef / 'trials.sqlite').read_bytes()).hexdigest()
+          c = sqlite3.connect(str(aft / 'trials.sqlite'))
+          c.execute('DELETE FROM trials WHERE rowid IN (SELECT rowid FROM trials LIMIT 1000)')
+          c.commit(); c.close()
+          r = subprocess.run([sys.executable, 'scripts/quality.py', str(bef), str(aft), '--job', 'trials'], capture_output=True, text=True)
+          assert r.returncode != 0, 'Expected catastrophic drop to fail quality gate!'
+          shutil.copy2(bef / 'trials.sqlite', aft / 'trials.sqlite')
+          restored_sha = hashlib.sha256((aft / 'trials.sqlite').read_bytes()).hexdigest()
+          assert orig_sha == restored_sha, 'Rollback SHA mismatch!'
+          print('Rollback simulation PASSED: sha=', restored_sha[:16])
+          "
+          python scripts/refresh_health.py --db-dir "$RUNNER_TEMP/iso-after" --job audit --status ok > "$RUNNER_TEMP/ci-report/refresh_health.json"
+      - name: "[Tier 1/2] Core Python test suite (lab/torch tests run in optional-lab-tests job)"
+        run: |
+          set -euo pipefail
+          python -m pytest -q \
+            tests/test_handoff.py \
+            tests/test_pit_foundation.py \
+            tests/test_quality.py \
+            tests/test_r2_sec_extraction.py \
+            tests/test_r3_pit_persistence.py \
+            tests/test_r3_zero_debt_audit.py \
+            tests/test_r41_integrity.py \
+            tests/test_r42_ownership_parity.py \
+            tests/test_r43_refresh_reliability.py \
+            tests/test_r4_pit_persistence.py \
+            tests/test_r4_sec_cache_and_quality.py \
+            tests/test_r5_financial_period.py \
+            tests/test_r5_xlsx_and_valuations.py \
+            tests/test_r6_valuation_reference.py \
+            tests/test_r7_valuation_integrity.py \
+            tests/test_sec_ocf.py
+          python scripts/verify_ledger_parity.py
+          python scripts/verify_ownership_parity.py
+          if [ -f scripts/xlsx_evaluator.py ] && [ -d reports/strategic-upgrade-round6/COMPANY_MODELS ]; then
+            python scripts/xlsx_evaluator.py --verify-dir reports/strategic-upgrade-round6/COMPANY_MODELS --out "$RUNNER_TEMP/ci-report/excel_recalc_r6.json"
+          fi
+          if [ -f scripts/xlsx_evaluator.py ] && [ -d reports/strategic-upgrade-round7/COMPANY_MODELS ]; then
+            python scripts/xlsx_evaluator.py --verify-dir reports/strategic-upgrade-round7/COMPANY_MODELS --out "$RUNNER_TEMP/ci-report/excel_recalc_r7.json"
+          fi
+      - name: Node dependencies, typecheck, TS tests, and production build
+        run: |
+          set -euo pipefail
+          npm ci
+          npx next typegen
+          npm run check
+          node --experimental-strip-types --test tests/*.test.ts
+          npm run build
+      - name: Upload CI verification report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-core-verification-report
+          path: ${{ runner.temp }}/ci-report/
+          retention-days: 7
+
+  optional-lab-tests:
+    name: Optional Lab Tests (PyTorch CPU / NumPy)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install optional lab dependencies (CPU-only PyTorch)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest numpy pydantic fastapi httpx
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+      - name: Run optional PyTorch/NumPy lab & archive tests
+        run: python -m pytest -q tests/test_lab.py tests/test_archive.py

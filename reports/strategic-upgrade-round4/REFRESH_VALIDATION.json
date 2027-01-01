@@ -1,0 +1,44 @@
+{
+  "generatedAt": "2026-12-31T15:08:17+00:00",
+  "lastAttempt": "2026-12-31T15:08:17+00:00",
+  "lastSuccess": "2026-12-25T11:45:25Z",
+  "lastSuccessfulMainCiRunId": 51779935820,
+  "lastSuccessfulSnapshot": "2026-12-30",
+  "job": "audit",
+  "status": "ok",
+  "sourceFreshness": {
+    "public": {
+      "companies": 670,
+      "financials": 670,
+      "latestCashDate": "2026-10-31",
+      "catalogAsOf": "2026-12-22"
+    },
+    "market": {
+      "bars": 332614,
+      "latestDate": "2026-12-30",
+      "currentCoverage": 666,
+      "latestFilingDate": "2026-12-23"
+    },
+    "trials": {
+      "total": 2112,
+      "latestUpdated": "2026-12-22"
+    },
+    "pit": {
+      "integrity": "ok",
+      "pitFacts": 19716,
+      "latestCaptured": "2026-12-31T14:27:48+00:00"
+    }
+  },
+  "newRecords": 0,
+  "updatedRecords": 0,
+  "failedSources": [],
+  "retryCount": 0,
+  "currentBacklog": 0,
+  "consecutiveFailures": 8,
+  "verificationFlags": {
+    "LOCAL_REFRESH_VERIFIED": true,
+    "BRANCH_CI_VERIFIED": false,
+    "MAIN_CI_VERIFIED": false,
+    "PRODUCTION_PERSISTENCE_VERIFIED": false
+  }
+}
