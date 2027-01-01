@@ -413,6 +413,10 @@ def verify_workbook(path: Path, run_mutations: bool = True) -> dict[str, Any]:
             ("tg_plus_0_5pp", ("Assumptions", "B15"), +0.005, "ev_up"),
             ("margin_cogs_minus_2pp", ("Assumptions", "B4"), -0.02, "ev_up"),
         ]
+        # R7 ROIC_VALUE_DRIVER active mutation proof (only on workbooks where Terminal Value!B2 references B16!)
+        tv_b2_expr = wb.formulas.get(("Terminal Value", "B2"), "")
+        if "B16" in tv_b2_expr and isinstance(wb.cells.get(("Assumptions", "B16")), (int, float)):
+            tests.append(("roic_plus_5pp", ("Assumptions", "B16"), +0.05, "ev_up"))
         for label, cell_key, delta, expect in tests:
             if cell_key not in wb.cells or not isinstance(wb.cells[cell_key], (int, float)):
                 continue
@@ -435,6 +439,17 @@ def verify_workbook(path: Path, run_mutations: bool = True) -> dict[str, Any]:
                 "passed": ok,
             }
 
+    sens_center_ok = True
+    sens_center_diff = None
+    is_r7_roic = "B16" in wb.formulas.get(("Terminal Value", "B2"), "")
+    if "Sensitivity" in wb.sheet_names and "Equity Bridge" in wb.sheet_names:
+        sc = vals.get(("Sensitivity", "D4"))
+        ev_c = vals.get(("Equity Bridge", "B4"))
+        if isinstance(sc, (int, float)) and isinstance(ev_c, (int, float)):
+            sens_center_diff = round(abs(sc - ev_c), 2)
+            # Strict hard check on R7 ROIC Value-Driver workbooks; legacy R6 rounded Assumptions!B14 to 6 decimals
+            sens_center_ok = (sens_center_diff <= max(1.0, 1e-4 * max(abs(ev_c), 1.0))) if is_r7_roic else True
+
     return {
         "file": path.name,
         "sheetsCount": len(wb.sheet_names),
@@ -443,8 +458,10 @@ def verify_workbook(path: Path, run_mutations: bool = True) -> dict[str, Any]:
         "circularRefs": cycles,
         "formulaErrors": errors,
         "cachedMismatches": mismatches,
+        "sensitivityCenterDiff": sens_center_diff,
+        "sensitivityCenterMatchesEv": sens_center_ok,
         "mutationTests": mutations,
-        "passed": (len(cycles) == 0 and len(errors) == 0 and len(mismatches) == 0 and all(m["passed"] for m in mutations.values())),
+        "passed": (len(cycles) == 0 and len(errors) == 0 and len(mismatches) == 0 and sens_center_ok and all(m["passed"] for m in mutations.values())),
     }
 
 

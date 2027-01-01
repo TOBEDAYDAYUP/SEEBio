@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2027-01-01T22:02:00+00:00",
+  "branch": "feat/strategic-upgrade-round7",
+  "summary": {
+    "openP0": 2,
+    "openP1": 5,
+    "openP2": 3
+  },
+  "issues": [
+    {"id": "R7-OPEN-001", "severity": "P0", "title": "Main branch CI still unmerged (MAIN_CI_VERIFIED=false, PRODUCTION_PERSISTENCE_VERIFIED=false)", "detail": "PR #8 remains unmerged and REQUIRES_CHANGES until expanded to run test_quality.py, TS tests, and cold-start DB check."},
+    {"id": "R7-OPEN-002", "severity": "P0", "title": "5 UNCERTAIN_CASH_BASIS P0 issuers remain open (now 100% synced between public.sqlite and pit.sqlite)", "detail": "Previously public.sqlite held 17 uncertain flags while pit.sqlite quarantine showed 5 open / 26 resolved; R7 strictly re-verified all 17 against SEC BS+CF HTML and synced both DBs identically to 5 open."},
+    {"id": "R7-OPEN-003", "severity": "P1", "title": "Commercial market-data redistribution license blocker (Yahoo Finance & free Alpaca IEX)", "detail": "Flagged RESTRICTED_REPLACE_BEFORE_PAID in config/alpha-plans.json. Must disable or replace with licensed vendor before activating paid plans."},
+    {"id": "R7-OPEN-004", "severity": "P1", "title": "BMY & MRK standalone Pipeline MCTS still shares generic Oncology archetype ($944.5M)", "detail": "Flagged REVIEW_REQUIRED and excluded ($0) from Path A Corporate EV. Corporate valuations now use real product-level revenue & patent cliff forecasts (94.35% BMY, 84.95% MRK), NOT the generic archetype."},
+    {"id": "R7-OPEN-005", "severity": "P1", "title": "NBIX $61.2M other current liabilities remain unitemized (debt=UNKNOWN)", "detail": "Product revenue coverage solved (98.41%: INGREZZA $2,513.7M + CRENESSITY $301.2M). Equity value & $/sh remain suppressed until $61.2M current other liabilities footnote confirms zero financial debt."},
+    {"id": "R7-OPEN-006", "severity": "P1", "title": "TEVA / PFE / JNJ / GSK / SNY / NVS partial product-level disaggregation", "detail": "11/19 companies now achieve 74%-100% product coverage; PFE sits at 25.35% GLOBAL (disjoint tables), TEVA reports by region/therapeutic category in R113, and NVS/SNY/JNJ require MD&A HTML table parsers."},
+    {"id": "R7-OPEN-007", "severity": "P1", "title": "Low 2Y daily OLS R^2 (0.026-0.077) compresses empirical large-pharma WACC (5.82%-6.67%)", "detail": "Defensive pharma decoupled from AI/tech-heavy SPY in 2024-12..2026-12; transparently disclosed alongside leave-one-out peer unlevered/relevered betas rather than injecting hardcoded constants."},
+    {"id": "R7-OPEN-008", "severity": "P2", "title": "24 unmapped pipeline companies (3 confirmed non-therapeutic/distributor: ABT, CAH, NUS; 21 Rx pending Exhibit 21/partner mapping)", "detail": "Denominator preserved honestly."},
+    {"id": "R7-OPEN-009", "severity": "P2", "title": "284 Unknown Status capital instruments & RMTX post-offering 424B4/10-K share count", "detail": "0 of 284 expired before 2027-01-01; RMTX 1-for-6 reverse split confirmed, awaiting closing share count."},
+    {"id": "R7-OPEN-010", "severity": "P2", "title": "5 non-USD shell/IPO CIKs (AGMB, OPTH, VCRE, VRXA, WWB) & Golden Dataset 81 INSUFFICIENT_EVIDENCE cells", "detail": "2 HTML-only, 2 pre-annual IPO, 1 shell; Golden Dataset maintains 100.0% accuracy across verified cells."}
+  ]
+}

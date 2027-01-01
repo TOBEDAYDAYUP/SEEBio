@@ -1,0 +1,703 @@
+{
+  "generatedAt": "2027-01-01T21:51:45+00:00",
+  "riskFreeRate10Y": {
+    "rate": 0.052,
+    "date": "2026-12-31",
+    "source": "Yahoo Finance ^TNX (10Y US Treasury Yield, observed market input)"
+  },
+  "erpAssumption": 0.05,
+  "cases": {
+    "PFE": {
+      "ticker": "PFE",
+      "modelClass": "DIVERSIFIED_LARGE_PHARMA",
+      "currency": "USD",
+      "r6Wacc": 0.072334,
+      "r7Wacc": 0.061784,
+      "waccDeltaBps": -105.5,
+      "riskFreeRate": {
+        "value": 0.052,
+        "date": "2026-12-31",
+        "source": "Yahoo Finance ^TNX (10Y US Treasury Yield, observed market input)",
+        "provenance": "HISTORICAL_OBSERVATION"
+      },
+      "equityRiskPremium": {
+        "value": 0.05,
+        "provenance": "MODEL_ASSUMPTION",
+        "note": "Long-run US ERP modeling assumption"
+      },
+      "raw2yOlsBeta": {
+        "ticker": "PFE",
+        "beta": 0.3488,
+        "rSquared": 0.0652,
+        "observations": 504,
+        "expectedTradingDaysInSpan": 504,
+        "missingDatesCount": 0,
+        "missingDates": [],
+        "dateRange": "2024-12-26 to 2026-12-30",
+        "returnFrequency": "DAILY",
+        "stockPriceSource": "market.sqlite daily.close (https://finance.yahoo.com/quote/PFE/history/) \u2014 note: unadjusted close; jumpAnomalies checked",
+        "benchmarkPriceSource": "SPY indicators.adjclose",
+        "jumpAnomalies": [],
+        "status": "OK"
+      },
+      "peerGroupTickersUsed": [
+        "BMY",
+        "MRK",
+        "ABBV",
+        "GILD",
+        "VRTX",
+        "LLY",
+        "AMGN",
+        "REGN",
+        "JNJ"
+      ],
+      "peerMedianUnleveredBeta": 0.3157,
+      "peerReleveredBeta": 0.4216,
+      "appliedBeta": {
+        "value": 0.4216,
+        "provenance": "VERIFIED_PEER_ESTIMATE",
+        "note": "2Y OLS raw beta (0.3488) outside [0.45, 2.00]; pure leave-one-out peer relevered beta applied (n=7 peers, median Bu=0.3157).",
+        "r6AppliedBeta": 0.72,
+        "r6BetaLabel": "COMPARABLE_ESTIMATE"
+      },
+      "costOfEquity": 0.07308,
+      "costOfDebtPreTax": {
+        "value": 0.0426,
+        "provenance": "CALCULATED_ESTIMATE",
+        "note": "SEC interest expense ($2,671.0M) / verified debt ($62,671.0M)"
+      },
+      "afterTaxCostOfDebt": 0.034506,
+      "taxRate": {
+        "value": 0.19,
+        "provenance": "CALCULATED_ESTIMATE"
+      },
+      "capitalStructure": {
+        "marketCapUsd": 151331112262.51,
+        "financialDebtUsd": 62671000000.0,
+        "debtStatus": "VERIFIED",
+        "equityWeight": 0.7071,
+        "debtWeight": 0.2929,
+        "unleveredBetaImplied": 0.3157
+      },
+      "warnings": []
+    },
+    "BMY": {
+      "ticker": "BMY",
+      "modelClass": "DIVERSIFIED_LARGE_PHARMA",
+      "currency": "USD",
+      "r6Wacc": 0.069636,
+      "r7Wacc": 0.058179,
+      "waccDeltaBps": -114.6,
+      "riskFreeRate": {
+        "value": 0.052,
+        "date": "2026-12-31",
+        "source": "Yahoo Finance ^TNX (10Y US Treasury Yield, observed market input)",
+        "provenance": "HISTORICAL_OBSERVATION"
+      },
+      "equityRiskPremium": {
+        "value": 0.05,
+        "provenance": "MODEL_ASSUMPTION",
+        "note": "Long-run US ERP modeling assumption"
+      },
+      "raw2yOlsBeta": {
+        "ticker": "BMY",
+        "beta": 0.2969,
+        "rSquared": 0.0333,
+        "observations": 504,
+        "expectedTradingDaysInSpan": 504,
+        "missingDatesCount": 0,
+        "missingDates": [],
+        "dateRange": "2024-12-26 to 2026-12-30",
+        "returnFrequency": "DAILY",
+        "stockPriceSource": "market.sqlite daily.close (https://finance.yahoo.com/quote/BMY/history/) \u2014 note: unadjusted close; jumpAnomalies checked",
+        "benchmarkPriceSource": "SPY indicators.adjclose",
+        "jumpAnomalies": [],
+        "status": "OK"
+      },
+      "peerGroupTickersUsed": [
+        "PFE",
+        "MRK",
+        "ABBV",
+        "GILD",
+        "VRTX",
+        "LLY",
+        "AMGN",
+        "REGN",
+        "JNJ"
+      ],
+      "peerMedianUnleveredBeta": 0.3157,
+      "peerReleveredBeta": 0.4051,
+      "appliedBeta": {
+        "value": 0.4051,
+        "provenance": "VERIFIED_PEER_ESTIMATE",
+        "note": "2Y OLS raw beta (0.2969) outside [0.45, 2.00]; pure leave-one-out peer relevered beta applied (n=7 peers, median Bu=0.3157).",
+        "r6AppliedBeta": 0.72,
+        "r6BetaLabel": "COMPARABLE_ESTIMATE"
+      },
+      "costOfEquity": 0.072255,
+      "costOfDebtPreTax": {
+        "value": 0.0272,
+        "provenance": "CALCULATED_ESTIMATE",
+        "note": "SEC interest expense ($1,166.0M) / verified debt ($42,877.0M)"
+      },
+      "afterTaxCostOfDebt": 0.020575,
+      "taxRate": {
+        "value": 0.24356775300171526,
+        "provenance": "CALCULATED_ESTIMATE"
+      },
+      "capitalStructure": {
+        "marketCapUsd": 114550571840.66,
+        "financialDebtUsd": 42877000000.0,
+        "debtStatus": "VERIFIED",
+        "equityWeight": 0.7276,
+        "debtWeight": 0.2724,
+        "unleveredBetaImplied": 0.3157
+      },
+      "warnings": []
+    },
+    "MRK": {
+      "ticker": "MRK",
+      "modelClass": "DIVERSIFIED_LARGE_PHARMA",
+      "currency": "USD",
+      "r6Wacc": 0.082341,
+      "r7Wacc": 0.066741,
+      "waccDeltaBps": -156.0,
+      "riskFreeRate": {
+        "value": 0.052,
+        "date": "2026-12-31",
+        "source": "Yahoo Finance ^TNX (10Y US Treasury Yield, observed market input)",
+        "provenance": "HISTORICAL_OBSERVATION"
+      },
+      "equityRiskPremium": {
+        "value": 0.05,
+        "provenance": "MODEL_ASSUMPTION",
+        "note": "Long-run US ERP modeling assumption"
+      },
+      "raw2yOlsBeta": {
+        "ticker": "MRK",
+        "beta": 0.3203,
+        "rSquared": 0.036,
+        "observations": 504,
+        "expectedTradingDaysInSpan": 504,
+        "missingDatesCount": 0,
+        "missingDates": [],
+        "dateRange": "2024-12-26 to 2026-12-30",
+        "returnFrequency": "DAILY",
+        "stockPriceSource": "market.sqlite daily.close (https://finance.yahoo.com/quote/MRK/history/) \u2014 note: unadjusted close; jumpAnomalies checked",
+        "benchmarkPriceSource": "SPY indicators.adjclose",
+        "jumpAnomalies": [],
+        "status": "OK"
+      },
+      "peerGroupTickersUsed": [
+        "PFE",
+        "BMY",
+        "ABBV",
+        "GILD",
+        "VRTX",
+        "LLY",
+        "AMGN",
+        "REGN",
+        "JNJ"
+      ],
+      "peerMedianUnleveredBeta": 0.3157,
+      "peerReleveredBeta": 0.3584,
+      "appliedBeta": {
+        "value": 0.3584,
+        "provenance": "VERIFIED_PEER_ESTIMATE",
+        "note": "2Y OLS raw beta (0.3203) outside [0.45, 2.00]; pure leave-one-out peer relevered beta applied (n=7 peers, median Bu=0.3157).",
+        "r6AppliedBeta": 0.72,
+        "r6BetaLabel": "COMPARABLE_ESTIMATE"
+      },
+      "costOfEquity": 0.06992,
+      "costOfDebtPreTax": {
+        "value": 0.055,
+        "provenance": "MODEL_ASSUMPTION",
+        "note": "Proxy 5.50% used (interest/debt ratio missing or outside [2.5%, 14%])."
+      },
+      "afterTaxCostOfDebt": 0.04675,
+      "taxRate": {
+        "value": 0.15,
+        "provenance": "CALCULATED_ESTIMATE"
+      },
+      "capitalStructure": {
+        "marketCapUsd": 338231700870.27,
+        "financialDebtUsd": 53777000000.0,
+        "debtStatus": "VERIFIED",
+        "equityWeight": 0.8628,
+        "debtWeight": 0.1372,
+        "unleveredBetaImplied": 0.3157
+      },
+      "warnings": []
+    },
+    "ABBV": {
+      "ticker": "ABBV",
+      "modelClass": "DIVERSIFIED_LARGE_PHARMA",
+      "currency": "USD",
+      "r6Wacc": 0.080005,
+      "r7Wacc": 0.064262,
+      "waccDeltaBps": -157.4,
+      "riskFreeRate": {
+        "value": 0.052,
+        "date": "2026-12-31",
+        "source": "Yahoo Finance ^TNX (10Y US Treasury Yield, observed market input)",
+        "provenance": "HISTORICAL_OBSERVATION"
+      },
+      "equityRiskPremium": {
+        "value": 0.05,
+        "provenance": "MODEL_ASSUMPTION",
+        "note": "Long-run US ERP modeling assumption"
+      },
+      "raw2yOlsBeta": {
+        "ticker": "ABBV",
+        "beta": 0.2344,
+        "rSquared": 0.0264,
+        "observations": 504,
+        "expectedTradingDaysInSpan": 504,
+        "missingDatesCount": 0,
+        "missingDates": [],
+        "dateRange": "2024-12-26 to 2026-12-30",
+        "returnFrequency": "DAILY",
+        "stockPriceSource": "market.sqlite daily.close (https://finance.yahoo.com/quote/ABBV/history/) \u2014 note: unadjusted close; jumpAnomalies checked",
+        "benchmarkPriceSource": "SPY indicators.adjclose",
+        "jumpAnomalies": [],
+        "status": "OK"
+      },
+      "peerGroupTickersUsed": [
+        "PFE",
+        "BMY",
+        "MRK",
+        "GILD",
+        "VRTX",
+        "LLY",
+        "AMGN",
+        "REGN",
+        "JNJ"
+      ],
+      "peerMedianUnleveredBeta": 0.3157,
+      "peerReleveredBeta": 0.3558,
+      "appliedBeta": {
+        "value": 0.3558,
+        "provenance": "VERIFIED_PEER_ESTIMATE",
+        "note": "2Y OLS raw beta (0.2344) outside [0.45, 2.00]; pure leave-one-out peer relevered beta applied (n=7 peers, median Bu=0.3157).",
+        "r6AppliedBeta": 0.72,
+        "r6BetaLabel": "COMPARABLE_ESTIMATE"
+      },
+      "costOfEquity": 0.06979,
+      "costOfDebtPreTax": {
+        "value": 0.0358,
+        "provenance": "CALCULATED_ESTIMATE",
+        "note": "SEC interest expense ($2,893.0M) / verified debt ($80,903.0M)"
+      },
+      "afterTaxCostOfDebt": 0.028998,
+      "taxRate": {
+        "value": 0.19,
+        "provenance": "CALCULATED_ESTIMATE"
+      },
+      "capitalStructure": {
+        "marketCapUsd": 516126267927.06,
+        "financialDebtUsd": 80903000000.0,
+        "debtStatus": "VERIFIED",
+        "equityWeight": 0.8645,
+        "debtWeight": 0.1355,
+        "unleveredBetaImplied": 0.3157
+      },
+      "warnings": []
+    },
+    "GILD": {
+      "ticker": "GILD",
+      "modelClass": "DIVERSIFIED_LARGE_PHARMA",
+      "currency": "USD",
+      "r6Wacc": 0.081464,
+      "r7Wacc": 0.063551,
+      "waccDeltaBps": -179.1,
+      "riskFreeRate": {
+        "value": 0.052,
+        "date": "2026-12-31",
+        "source": "Yahoo Finance ^TNX (10Y US Treasury Yield, observed market input)",
+        "provenance": "HISTORICAL_OBSERVATION"
+      },
+      "equityRiskPremium": {
+        "value": 0.05,
+        "provenance": "MODEL_ASSUMPTION",
+        "note": "Long-run US ERP modeling assumption"
+      },
+      "raw2yOlsBeta": {
+        "ticker": "GILD",
+        "beta": 0.3478,
+        "rSquared": 0.0489,
+        "observations": 504,
+        "expectedTradingDaysInSpan": 504,
+        "missingDatesCount": 0,
+        "missingDates": [],
+        "dateRange": "2024-12-26 to 2026-12-30",
+        "returnFrequency": "DAILY",
+        "stockPriceSource": "market.sqlite daily.close (https://finance.yahoo.com/quote/GILD/history/) \u2014 note: unadjusted close; jumpAnomalies checked",
+        "benchmarkPriceSource": "SPY indicators.adjclose",
+        "jumpAnomalies": [],
+        "status": "OK"
+      },
+      "peerGroupTickersUsed": [
+        "PFE",
+        "BMY",
+        "MRK",
+        "ABBV",
+        "VRTX",
+        "LLY",
+        "AMGN",
+        "REGN",
+        "JNJ"
+      ],
+      "peerMedianUnleveredBeta": 0.2846,
+      "peerReleveredBeta": 0.3157,
+      "appliedBeta": {
+        "value": 0.3157,
+        "provenance": "VERIFIED_PEER_ESTIMATE",
+        "note": "2Y OLS raw beta (0.3478) outside [0.45, 2.00]; pure leave-one-out peer relevered beta applied (n=7 peers, median Bu=0.2846).",
+        "r6AppliedBeta": 0.72,
+        "r6BetaLabel": "COMPARABLE_ESTIMATE"
+      },
+      "costOfEquity": 0.067785,
+      "costOfDebtPreTax": {
+        "value": 0.036,
+        "provenance": "CALCULATED_ESTIMATE",
+        "note": "SEC interest expense ($944.0M) / verified debt ($26,231.0M)"
+      },
+      "afterTaxCostOfDebt": 0.0306,
+      "taxRate": {
+        "value": 0.15,
+        "provenance": "CALCULATED_ESTIMATE"
+      },
+      "capitalStructure": {
+        "marketCapUsd": 204147327936.0,
+        "financialDebtUsd": 26231000000.0,
+        "debtStatus": "VERIFIED",
+        "equityWeight": 0.8861,
+        "debtWeight": 0.1139,
+        "unleveredBetaImplied": 0.2846
+      },
+      "warnings": []
+    },
+    "VRTX": {
+      "ticker": "VRTX",
+      "modelClass": "DIVERSIFIED_LARGE_PHARMA",
+      "currency": "USD",
+      "r6Wacc": 0.086624,
+      "r7Wacc": 0.065981,
+      "waccDeltaBps": -206.4,
+      "riskFreeRate": {
+        "value": 0.052,
+        "date": "2026-12-31",
+        "source": "Yahoo Finance ^TNX (10Y US Treasury Yield, observed market input)",
+        "provenance": "HISTORICAL_OBSERVATION"
+      },
+      "equityRiskPremium": {
+        "value": 0.05,
+        "provenance": "MODEL_ASSUMPTION",
+        "note": "Long-run US ERP modeling assumption"
+      },
+      "raw2yOlsBeta": {
+        "ticker": "VRTX",
+        "beta": 0.4235,
+        "rSquared": 0.0556,
+        "observations": 504,
+        "expectedTradingDaysInSpan": 504,
+        "missingDatesCount": 0,
+        "missingDates": [],
+        "dateRange": "2024-12-26 to 2026-12-30",
+        "returnFrequency": "DAILY",
+        "stockPriceSource": "market.sqlite daily.close (https://finance.yahoo.com/quote/VRTX/history/) \u2014 note: unadjusted close; jumpAnomalies checked",
+        "benchmarkPriceSource": "SPY indicators.adjclose",
+        "jumpAnomalies": [],
+        "status": "OK"
+      },
+      "peerGroupTickersUsed": [
+        "PFE",
+        "BMY",
+        "MRK",
+        "ABBV",
+        "GILD",
+        "LLY",
+        "AMGN",
+        "REGN",
+        "JNJ"
+      ],
+      "peerMedianUnleveredBeta": 0.2846,
+      "peerReleveredBeta": 0.2929,
+      "appliedBeta": {
+        "value": 0.2929,
+        "provenance": "VERIFIED_PEER_ESTIMATE",
+        "note": "2Y OLS raw beta (0.4235) outside [0.45, 2.00]; pure leave-one-out peer relevered beta applied (n=7 peers, median Bu=0.2846).",
+        "r6AppliedBeta": 0.72,
+        "r6BetaLabel": "COMPARABLE_ESTIMATE"
+      },
+      "costOfEquity": 0.066645,
+      "costOfDebtPreTax": {
+        "value": 0.055,
+        "provenance": "MODEL_ASSUMPTION",
+        "note": "Proxy 5.50% used (interest/debt ratio missing or outside [2.5%, 14%])."
+      },
+      "afterTaxCostOfDebt": 0.04675,
+      "taxRate": {
+        "value": 0.15,
+        "provenance": "CALCULATED_ESTIMATE"
+      },
+      "capitalStructure": {
+        "marketCapUsd": 130280327595.02,
+        "financialDebtUsd": 4496600000.0,
+        "debtStatus": "VERIFIED",
+        "equityWeight": 0.9666,
+        "debtWeight": 0.0334,
+        "unleveredBetaImplied": 0.2846
+      },
+      "warnings": []
+    },
+    "TEVA": {
+      "ticker": "TEVA",
+      "modelClass": "SPECIALTY_GENERICS",
+      "currency": "USD",
+      "r6Wacc": 0.08268,
+      "r7Wacc": 0.071845,
+      "waccDeltaBps": -108.4,
+      "riskFreeRate": {
+        "value": 0.052,
+        "date": "2026-12-31",
+        "source": "Yahoo Finance ^TNX (10Y US Treasury Yield, observed market input)",
+        "provenance": "HISTORICAL_OBSERVATION"
+      },
+      "equityRiskPremium": {
+        "value": 0.05,
+        "provenance": "MODEL_ASSUMPTION",
+        "note": "Long-run US ERP modeling assumption"
+      },
+      "raw2yOlsBeta": {
+        "ticker": "TEVA",
+        "beta": -0.1028,
+        "rSquared": 0.001,
+        "observations": 504,
+        "expectedTradingDaysInSpan": 504,
+        "missingDatesCount": 0,
+        "missingDates": [],
+        "dateRange": "2024-12-26 to 2026-12-30",
+        "returnFrequency": "DAILY",
+        "stockPriceSource": "market.sqlite daily.close (https://finance.yahoo.com/quote/TEVA/history/) \u2014 note: unadjusted close; jumpAnomalies checked",
+        "benchmarkPriceSource": "SPY indicators.adjclose",
+        "jumpAnomalies": [
+          {
+            "date": "2025-09-22",
+            "returnPct": 39.66,
+            "prevClose": 14.32,
+            "close": 20.0
+          },
+          {
+            "date": "2025-11-13",
+            "returnPct": 40.54,
+            "prevClose": 18.5,
+            "close": 26.0
+          }
+        ],
+        "status": "OK"
+      },
+      "peerGroupTickersUsed": [
+        "VTRS",
+        "AMRX",
+        "PRGO"
+      ],
+      "peerMedianUnleveredBeta": 0.4696,
+      "peerReleveredBeta": 0.6045,
+      "appliedBeta": {
+        "value": 0.6045,
+        "provenance": "VERIFIED_PEER_ESTIMATE",
+        "note": "2Y OLS raw beta (-0.1028) outside [0.45, 2.00]; pure leave-one-out peer relevered beta applied (n=3 peers, median Bu=0.4696).",
+        "r6AppliedBeta": 0.9,
+        "r6BetaLabel": "COMPARABLE_ESTIMATE"
+      },
+      "costOfEquity": 0.082225,
+      "costOfDebtPreTax": {
+        "value": 0.0548,
+        "provenance": "CALCULATED_ESTIMATE",
+        "note": "SEC interest expense ($916.0M) / verified debt ($16,718.0M)"
+      },
+      "afterTaxCostOfDebt": 0.043292,
+      "taxRate": {
+        "value": 0.21,
+        "provenance": "CALCULATED_ESTIMATE"
+      },
+      "capitalStructure": {
+        "marketCapUsd": 45984643379.4,
+        "financialDebtUsd": 16718000000.0,
+        "debtStatus": "VERIFIED",
+        "equityWeight": 0.7334,
+        "debtWeight": 0.2666,
+        "unleveredBetaImplied": 0.4696
+      },
+      "warnings": []
+    },
+    "IOVA": {
+      "ticker": "IOVA",
+      "modelClass": "COMMERCIAL_BIOTECH",
+      "currency": "USD",
+      "r6Wacc": 0.124241,
+      "r7Wacc": 0.09828,
+      "waccDeltaBps": -259.6,
+      "riskFreeRate": {
+        "value": 0.052,
+        "date": "2026-12-31",
+        "source": "Yahoo Finance ^TNX (10Y US Treasury Yield, observed market input)",
+        "provenance": "HISTORICAL_OBSERVATION"
+      },
+      "equityRiskPremium": {
+        "value": 0.05,
+        "provenance": "MODEL_ASSUMPTION",
+        "note": "Long-run US ERP modeling assumption"
+      },
+      "raw2yOlsBeta": {
+        "ticker": "IOVA",
+        "beta": 1.4164,
+        "rSquared": 0.0562,
+        "observations": 504,
+        "expectedTradingDaysInSpan": 504,
+        "missingDatesCount": 0,
+        "missingDates": [],
+        "dateRange": "2024-12-26 to 2026-12-30",
+        "returnFrequency": "DAILY",
+        "stockPriceSource": "market.sqlite daily.close (https://finance.yahoo.com/quote/IOVA/history/) \u2014 note: unadjusted close; jumpAnomalies checked",
+        "benchmarkPriceSource": "SPY indicators.adjclose",
+        "jumpAnomalies": [
+          {
+            "date": "2025-05-09",
+            "returnPct": -44.79,
+            "prevClose": 3.17,
+            "close": 1.75
+          },
+          {
+            "date": "2026-08-06",
+            "returnPct": 43.09,
+            "prevClose": 4.34,
+            "close": 6.21
+          },
+          {
+            "date": "2026-10-29",
+            "returnPct": -35.45,
+            "prevClose": 14.81,
+            "close": 9.56
+          }
+        ],
+        "status": "OK"
+      },
+      "peerGroupTickersUsed": [
+        "NBIX",
+        "ALNY",
+        "BMRN",
+        "INCY",
+        "UTHR",
+        "EXEL",
+        "IONS",
+        "ACAD"
+      ],
+      "peerMedianUnleveredBeta": 0.4354,
+      "peerReleveredBeta": 0.4355,
+      "appliedBeta": {
+        "value": 0.926,
+        "provenance": "VERIFIED_PEER_ESTIMATE",
+        "note": "50/50 shrinkage of 2Y OLS raw beta (1.4164, 504 obs) + leave-one-out peer relevered beta (0.4355, n=1 peers, median Bu=0.4354).",
+        "r6AppliedBeta": 1.4454,
+        "r6BetaLabel": "HISTORICAL_ESTIMATE"
+      },
+      "costOfEquity": 0.0983,
+      "costOfDebtPreTax": {
+        "value": 0.055,
+        "provenance": "MODEL_ASSUMPTION",
+        "note": "Proxy 5.50% used (interest/debt ratio missing or outside [2.5%, 14%])."
+      },
+      "afterTaxCostOfDebt": 0.04345,
+      "taxRate": {
+        "value": 0.21,
+        "provenance": "CALCULATED_ESTIMATE"
+      },
+      "capitalStructure": {
+        "marketCapUsd": 2808316845.99,
+        "financialDebtUsd": 1000000.0,
+        "debtStatus": "VERIFIED",
+        "equityWeight": 0.9996,
+        "debtWeight": 0.0004,
+        "unleveredBetaImplied": 0.9257
+      },
+      "warnings": []
+    },
+    "NBIX": {
+      "ticker": "NBIX",
+      "modelClass": "COMMERCIAL_BIOTECH",
+      "currency": "USD",
+      "r6Wacc": 0.090665,
+      "r7Wacc": 0.094615,
+      "waccDeltaBps": 39.5,
+      "riskFreeRate": {
+        "value": 0.052,
+        "date": "2026-12-31",
+        "source": "Yahoo Finance ^TNX (10Y US Treasury Yield, observed market input)",
+        "provenance": "HISTORICAL_OBSERVATION"
+      },
+      "equityRiskPremium": {
+        "value": 0.05,
+        "provenance": "MODEL_ASSUMPTION",
+        "note": "Long-run US ERP modeling assumption"
+      },
+      "raw2yOlsBeta": {
+        "ticker": "NBIX",
+        "beta": 0.779,
+        "rSquared": 0.1424,
+        "observations": 504,
+        "expectedTradingDaysInSpan": 504,
+        "missingDatesCount": 0,
+        "missingDates": [],
+        "dateRange": "2024-12-26 to 2026-12-30",
+        "returnFrequency": "DAILY",
+        "stockPriceSource": "market.sqlite daily.close (https://finance.yahoo.com/quote/NBIX/history/) \u2014 note: unadjusted close; jumpAnomalies checked",
+        "benchmarkPriceSource": "SPY indicators.adjclose",
+        "jumpAnomalies": [],
+        "status": "OK"
+      },
+      "peerGroupTickersUsed": [
+        "IOVA",
+        "ALNY",
+        "BMRN",
+        "INCY",
+        "UTHR",
+        "EXEL",
+        "IONS",
+        "ACAD"
+      ],
+      "peerMedianUnleveredBeta": 0.9257,
+      "peerReleveredBeta": 0.9257,
+      "appliedBeta": {
+        "value": 0.8523,
+        "provenance": "VERIFIED_PEER_ESTIMATE",
+        "note": "50/50 shrinkage of 2Y OLS raw beta (0.7790, 504 obs) + leave-one-out peer relevered beta (0.9257, n=2 peers, median Bu=0.9257).",
+        "r6AppliedBeta": 0.7733,
+        "r6BetaLabel": "HISTORICAL_ESTIMATE"
+      },
+      "costOfEquity": 0.094615,
+      "costOfDebtPreTax": {
+        "value": 0.055,
+        "provenance": "MODEL_ASSUMPTION",
+        "note": "Proxy 5.50% used (interest/debt ratio missing or outside [2.5%, 14%])."
+      },
+      "afterTaxCostOfDebt": 0.04345,
+      "taxRate": {
+        "value": 0.21,
+        "provenance": "CALCULATED_ESTIMATE"
+      },
+      "capitalStructure": {
+        "marketCapUsd": 16243567396.19,
+        "financialDebtUsd": null,
+        "debtStatus": "UNKNOWN_WEIGHTED_ZERO_PROVISIONALLY",
+        "equityWeight": 1.0,
+        "debtWeight": 0.0,
+        "unleveredBetaImplied": 0.8523
+      },
+      "warnings": [
+        "NBIX financial debt is UNKNOWN \u2014 equity weight provisionally 100% for EV WACC diagnostic; per-share equity value remains SUPPRESSED."
+      ]
+    }
+  }
+}

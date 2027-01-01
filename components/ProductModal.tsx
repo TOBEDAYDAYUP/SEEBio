@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { RegistryTrial } from "../lib/coverage-types";
 import type { PublicCompany, PublicDrug } from "../lib/public-types";
+import type { ProductRevenueObservation, RegulatoryEntityMapping } from "../lib/revenue-forecast";
 import {
   formatQualityUsd,
   modelCompanyProducts,
@@ -54,10 +55,43 @@ export function ProductModal({
   onCustomizeForecast: (drugName: string) => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const [secObs, setSecObs] = useState<ProductRevenueObservation[]>([]);
+  const [regMap, setRegMap] = useState<RegulatoryEntityMapping | null>(null);
 
   useEffect(() => {
     ref.current?.showModal();
   }, []);
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    setSecObs([]);
+    setRegMap(null);
+    fetch(`/api/v1/companies/${encodeURIComponent(company.ticker)}/product-revenues`, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (ctrl.signal.aborted) return;
+        const row = j?.data?.[0];
+        if (!row) return;
+        const dn = drug.name.toLowerCase();
+        const obs = ((row.observations ?? []) as ProductRevenueObservation[]).filter(
+          (o) =>
+            o.periodType === "ANNUAL" &&
+            o.geographicRegion === "GLOBAL" &&
+            !o.productId.startsWith("stream:") &&
+            (o.brandName.toLowerCase() === dn || dn.includes(o.brandName.toLowerCase()) || o.brandName.toLowerCase().includes(dn)),
+        );
+        setSecObs(obs.slice(0, 5));
+        const rm = ((row.regulatoryMappings ?? []) as RegulatoryEntityMapping[]).find(
+          (m) =>
+            m.applicationNumber === drug.application ||
+            m.productName.toLowerCase() === dn ||
+            dn.includes(m.productName.toLowerCase()),
+        );
+        setRegMap(rm ?? null);
+      })
+      .catch(() => {});
+    return () => ctrl.abort();
+  }, [company.ticker, drug.name, drug.application]);
 
   const modeled = useMemo(() => {
     if (providedModeled) return providedModeled;
@@ -294,6 +328,34 @@ export function ProductModal({
             </p>
           )}
         </section>
+
+        {(secObs.length > 0 || regMap) && (
+          <section className="study-section">
+            <h3>Official SEC Sales &amp; Regulatory Entity Roles</h3>
+            {secObs.length > 0 && (
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", fontSize: "12.5px", marginBottom: "8px" }}>
+                {secObs.map((o) => (
+                  <div key={o.observationId} style={{ padding: "6px 10px", border: "1px solid var(--line)", borderRadius: "6px" }}>
+                    <strong>{o.reportingPeriod}</strong>:{" "}
+                    {o.usdEquivalent !== null
+                      ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 2 }).format(o.usdEquivalent)
+                      : "N/A"}{" "}
+                    <span className="muted">({o.revenueType})</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            {regMap && (
+              <p className="muted" style={{ fontSize: "12px", margin: 0 }}>
+                <strong>FDA Applicant:</strong> {regMap.fdaApplicant || "—"} ·{" "}
+                <strong>Partner:</strong> {regMap.commercialPartner || "—"} ·{" "}
+                <strong>Economic Beneficiary:</strong> {regMap.economicBeneficiary || "UNKNOWN"} ·{" "}
+                <strong>Status:</strong> {regMap.mappingStatus} / <strong>{regMap.economicRightsStatus}</strong>{" "}
+                (FDA applicant identity does NOT prove 100% economic ownership.)
+              </p>
+            )}
+          </section>
+        )}
 
         <section className="study-section">
           <RegionalEconomicsPanel

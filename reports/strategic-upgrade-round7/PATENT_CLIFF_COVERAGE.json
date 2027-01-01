@@ -1,0 +1,720 @@
+{
+  "generatedAt": "2027-01-01T21:57:15+00:00",
+  "totalLifecycleRecords": 318,
+  "byCompany": {
+    "PFE": {
+      "ticker": "PFE",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 62579000000.0,
+      "revenueAtRiskByYear": {
+        "2026": 0.0,
+        "2027": 0.0,
+        "2028": 10323000000.0,
+        "2029": 0.0,
+        "2030": 0.0,
+        "2031": 0.0,
+        "2032": 0.0,
+        "2033": 0.0,
+        "2034": 0.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 10323000000.0,
+      "pctCompanyRevenueExposed2026To2030": 16.5,
+      "unknownProtectionRevenueUsd": 5539061199.0,
+      "unknownProtectionPct": 8.85,
+      "concentration": {
+        "topProduct": "Eliquis",
+        "top1Pct": 12.72,
+        "top3Pct": 20.0,
+        "hhi": 196.5
+      },
+      "knownCompetitionCount": 6,
+      "knownCompetition": [
+        {
+          "brand": "Eliquis",
+          "entryDate": "2028-04-01",
+          "note": "Alliance revenue w/ BMY; US LOE disclosed ~2028 (PFE 10-K)"
+        },
+        {
+          "brand": "Ibrance",
+          "entryDate": "2027-03-01",
+          "note": "US LOE 2027 per PFE 10-K; generic challengers disclosed"
+        },
+        {
+          "brand": "Prevenar 13/Prevnar 13",
+          "entryDate": "2026-01-01",
+          "note": "Pneumococcal vaccine franchise facing newer serotype competition (MRK Capvaxive)"
+        },
+        {
+          "brand": "Prevnar Family",
+          "entryDate": "2026-01-01",
+          "note": "Pneumococcal vaccine franchise facing newer serotype competition (MRK Capvaxive)"
+        },
+        {
+          "brand": "Vyndaqel Family",
+          "entryDate": "2028-12-01",
+          "note": "US regulatory/patent cliffs late 2020s; litigation disclosed (PFE 10-K)"
+        },
+        {
+          "brand": "Vyndaqel/Vyndamax",
+          "entryDate": "2028-12-01",
+          "note": "US regulatory/patent cliffs late 2020s; litigation disclosed (PFE 10-K)"
+        }
+      ],
+      "productsCount": 75,
+      "highConfidenceCount": 1,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    },
+    "BMY": {
+      "ticker": "BMY",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 48194000000.0,
+      "revenueAtRiskByYear": {
+        "2026": 6177000000.0,
+        "2027": 0.0,
+        "2028": 24730000000.0,
+        "2029": 0.0,
+        "2030": 0.0,
+        "2031": 0.0,
+        "2032": 0.0,
+        "2033": 0.0,
+        "2034": 0.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 30907000000.0,
+      "pctCompanyRevenueExposed2026To2030": 64.13,
+      "unknownProtectionRevenueUsd": 14566000000.0,
+      "unknownProtectionPct": 30.22,
+      "concentration": {
+        "topProduct": "Eliquis",
+        "top1Pct": 29.97,
+        "top3Pct": 58.51,
+        "hhi": 1544.9
+      },
+      "knownCompetitionCount": 5,
+      "knownCompetition": [
+        {
+          "brand": "Eliquis",
+          "entryDate": "2028-04-01",
+          "note": "Multiple ANDA settlements; US exclusivity expiry disclosed in BMY 10-K (apixaban)"
+        },
+        {
+          "brand": "Opdivo",
+          "entryDate": "2028-12-31",
+          "note": "US composition/key patent expiry ~late 2028 (BMY 10-K)"
+        },
+        {
+          "brand": "Opdivo Qvantig",
+          "entryDate": "2028-12-31",
+          "note": "US composition/key patent expiry ~late 2028 (BMY 10-K)"
+        },
+        {
+          "brand": "Pomalyst/Imnovid",
+          "entryDate": "2026-01-01",
+          "note": "Generic settlements effective Jan 2026 (BMY 10-K)"
+        },
+        {
+          "brand": "Revlimid",
+          "entryDate": "2022-03-01",
+          "note": "Volume-limited generics entered 2022; full generic entry Jan 2026"
+        }
+      ],
+      "productsCount": 26,
+      "highConfidenceCount": 4,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    },
+    "MRK": {
+      "ticker": "MRK",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 65011000000.0,
+      "revenueAtRiskByYear": {
+        "2026": 1604000000.0,
+        "2027": 0.0,
+        "2028": 31681000000.0,
+        "2029": 716000000.0,
+        "2030": 0.0,
+        "2031": 978000000.0,
+        "2032": 0.0,
+        "2033": 186000000.0,
+        "2034": 0.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 34001000000.0,
+      "pctCompanyRevenueExposed2026To2030": 52.3,
+      "unknownProtectionRevenueUsd": 20060000000.0,
+      "unknownProtectionPct": 30.86,
+      "concentration": {
+        "topProduct": "Keytruda",
+        "top1Pct": 48.67,
+        "top3Pct": 60.49,
+        "hhi": 2486.9
+      },
+      "knownCompetitionCount": 3,
+      "knownCompetition": [
+        {
+          "brand": "Januvia",
+          "entryDate": "2026-05-01",
+          "note": "Generic settlements / US pediatric exclusivity expiry (MRK 10-K)"
+        },
+        {
+          "brand": "Keytruda",
+          "entryDate": "2028-12-01",
+          "note": "Key US compound patent expiry Dec 2028 (MRK 10-K); SC formulation pursued"
+        },
+        {
+          "brand": "Keytruda Qlex",
+          "entryDate": "2028-12-01",
+          "note": "Key US compound patent expiry Dec 2028 (MRK 10-K); SC formulation pursued"
+        }
+      ],
+      "productsCount": 29,
+      "highConfidenceCount": 2,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    },
+    "ABBV": {
+      "ticker": "ABBV",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 61160000000.0,
+      "revenueAtRiskByYear": {
+        "2026": 8368000000.0,
+        "2027": 482000000.0,
+        "2028": 1317000000.0,
+        "2029": 7397000000.0,
+        "2030": 0.0,
+        "2031": 0.0,
+        "2032": 0.0,
+        "2033": 25866000000.0,
+        "2034": 0.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 17564000000.0,
+      "pctCompanyRevenueExposed2026To2030": 28.72,
+      "unknownProtectionRevenueUsd": 9806000000.0,
+      "unknownProtectionPct": 16.03,
+      "concentration": {
+        "topProduct": "Skyrizi",
+        "top1Pct": 28.71,
+        "top3Pct": 49.71,
+        "hhi": 1218.0
+      },
+      "knownCompetitionCount": 2,
+      "knownCompetition": [
+        {
+          "brand": "Humira",
+          "entryDate": "2023-01-31",
+          "note": "Multiple US biosimilars launched starting Jan 2023 (Amjevita etc.)"
+        },
+        {
+          "brand": "Imbruvica",
+          "entryDate": "2029-01-01",
+          "note": "IRA Medicare price negotiation + ongoing patent litigation; co-marketed w/ JNJ"
+        }
+      ],
+      "productsCount": 25,
+      "highConfidenceCount": 4,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    },
+    "GILD": {
+      "ticker": "GILD",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 29443000000.0,
+      "revenueAtRiskByYear": {
+        "2026": 0.0,
+        "2027": 1981000000.0,
+        "2028": 0.0,
+        "2029": 1498000000.0,
+        "2030": 0.0,
+        "2031": 2758000000.0,
+        "2032": 0.0,
+        "2033": 1167000000.0,
+        "2034": 0.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 3479000000.0,
+      "pctCompanyRevenueExposed2026To2030": 11.82,
+      "unknownProtectionRevenueUsd": 5512000000.0,
+      "unknownProtectionPct": 18.72,
+      "concentration": {
+        "topProduct": "Biktarvy",
+        "top1Pct": 48.68,
+        "top3Pct": 63.14,
+        "hhi": 2596.0
+      },
+      "knownCompetitionCount": 1,
+      "knownCompetition": [
+        {
+          "brand": "Genvoya",
+          "entryDate": "2029-05-01",
+          "note": "Multiple HIV patent expiries late 2020s/early 2030s"
+        }
+      ],
+      "productsCount": 22,
+      "highConfidenceCount": 3,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    },
+    "VRTX": {
+      "ticker": "VRTX",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 12001300000.0,
+      "revenueAtRiskByYear": {
+        "2026": 0.0,
+        "2027": 0.0,
+        "2028": 0.0,
+        "2029": 0.0,
+        "2030": 0.0,
+        "2031": 0.0,
+        "2032": 0.0,
+        "2033": 0.0,
+        "2034": 0.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 0.0,
+      "pctCompanyRevenueExposed2026To2030": 0.0,
+      "unknownProtectionRevenueUsd": 0.0,
+      "unknownProtectionPct": 0.0,
+      "concentration": {
+        "topProduct": "TRIKAFTA/KAFTRIO",
+        "top1Pct": 85.93,
+        "top3Pct": 92.91,
+        "hhi": 7432.7
+      },
+      "knownCompetitionCount": 0,
+      "knownCompetition": [],
+      "productsCount": 6,
+      "highConfidenceCount": 2,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    },
+    "TEVA": {
+      "ticker": "TEVA",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 17258000000.0,
+      "revenueAtRiskByYear": {
+        "2026": 0.0,
+        "2027": 0.0,
+        "2028": 0.0,
+        "2029": 0.0,
+        "2030": 0.0,
+        "2031": 0.0,
+        "2032": 0.0,
+        "2033": 0.0,
+        "2034": 0.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 0.0,
+      "pctCompanyRevenueExposed2026To2030": 0.0,
+      "unknownProtectionRevenueUsd": 0.0,
+      "unknownProtectionPct": 0.0,
+      "concentration": {
+        "topProduct": null,
+        "top1Pct": 0.0,
+        "top3Pct": 0.0,
+        "hhi": 0.0
+      },
+      "knownCompetitionCount": 0,
+      "knownCompetition": [],
+      "productsCount": 0,
+      "highConfidenceCount": 0,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    },
+    "IOVA": {
+      "ticker": "IOVA",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 263502000.0,
+      "revenueAtRiskByYear": {
+        "2026": 0.0,
+        "2027": 0.0,
+        "2028": 0.0,
+        "2029": 0.0,
+        "2030": 0.0,
+        "2031": 0.0,
+        "2032": 0.0,
+        "2033": 0.0,
+        "2034": 0.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 0.0,
+      "pctCompanyRevenueExposed2026To2030": 0.0,
+      "unknownProtectionRevenueUsd": 43478000.0,
+      "unknownProtectionPct": 16.5,
+      "concentration": {
+        "topProduct": "Amtagvi",
+        "top1Pct": 83.5,
+        "top3Pct": 100.0,
+        "hhi": 7244.5
+      },
+      "knownCompetitionCount": 0,
+      "knownCompetition": [],
+      "productsCount": 4,
+      "highConfidenceCount": 1,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    },
+    "NBIX": {
+      "ticker": "NBIX",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 2860500000.0,
+      "revenueAtRiskByYear": {
+        "2026": 0.0,
+        "2027": 0.0,
+        "2028": 0.0,
+        "2029": 0.0,
+        "2030": 0.0,
+        "2031": 0.0,
+        "2032": 0.0,
+        "2033": 0.0,
+        "2034": 0.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 0.0,
+      "pctCompanyRevenueExposed2026To2030": 0.0,
+      "unknownProtectionRevenueUsd": 0.0,
+      "unknownProtectionPct": 0.0,
+      "concentration": {
+        "topProduct": "INGREZZA",
+        "top1Pct": 87.88,
+        "top3Pct": 98.41,
+        "hhi": 7833.8
+      },
+      "knownCompetitionCount": 0,
+      "knownCompetition": [],
+      "productsCount": 2,
+      "highConfidenceCount": 2,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    },
+    "LLY": {
+      "ticker": "LLY",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 65179000000.0,
+      "revenueAtRiskByYear": {
+        "2026": 0.0,
+        "2027": 0.0,
+        "2028": 0.0,
+        "2029": 0.0,
+        "2030": 0.0,
+        "2031": 0.0,
+        "2032": 0.0,
+        "2033": 0.0,
+        "2034": 0.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 0.0,
+      "pctCompanyRevenueExposed2026To2030": 0.0,
+      "unknownProtectionRevenueUsd": 3432000000.0,
+      "unknownProtectionPct": 5.27,
+      "concentration": {
+        "topProduct": "Jardiance",
+        "top1Pct": 5.27,
+        "top3Pct": 5.27,
+        "hhi": 27.8
+      },
+      "knownCompetitionCount": 0,
+      "knownCompetition": [],
+      "productsCount": 6,
+      "highConfidenceCount": 0,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    },
+    "NVO": {
+      "ticker": "NVO",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 43809822000.0,
+      "revenueAtRiskByYear": {
+        "2026": 0.0,
+        "2027": 0.0,
+        "2028": 0.0,
+        "2029": 0.0,
+        "2030": 0.0,
+        "2031": 0.0,
+        "2032": 0.0,
+        "2033": 0.0,
+        "2034": 0.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 0.0,
+      "pctCompanyRevenueExposed2026To2030": 0.0,
+      "unknownProtectionRevenueUsd": 42776889750.0,
+      "unknownProtectionPct": 97.64,
+      "concentration": {
+        "topProduct": "Ozempic",
+        "top1Pct": 41.12,
+        "top3Pct": 73.87,
+        "hhi": 2462.9
+      },
+      "knownCompetitionCount": 0,
+      "knownCompetition": [],
+      "productsCount": 19,
+      "highConfidenceCount": 0,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    },
+    "AMGN": {
+      "ticker": "AMGN",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 36751000000.0,
+      "revenueAtRiskByYear": {
+        "2026": 6498000000.0,
+        "2027": 2265000000.0,
+        "2028": 0.0,
+        "2029": 2226000000.0,
+        "2030": 0.0,
+        "2031": 0.0,
+        "2032": 0.0,
+        "2033": 0.0,
+        "2034": 0.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 10989000000.0,
+      "pctCompanyRevenueExposed2026To2030": 29.9,
+      "unknownProtectionRevenueUsd": 16896000000.0,
+      "unknownProtectionPct": 45.97,
+      "concentration": {
+        "topProduct": "Prolia",
+        "top1Pct": 12.01,
+        "top3Pct": 26.38,
+        "hhi": 481.9
+      },
+      "knownCompetitionCount": 3,
+      "knownCompetition": [
+        {
+          "brand": "ENBREL",
+          "entryDate": "2029-04-01",
+          "note": "US patents upheld through ~2029 (AMGN 10-K)"
+        },
+        {
+          "brand": "Prolia",
+          "entryDate": "2025-05-31",
+          "note": "US denosumab biosimilar settlements effective 2025 (AMGN 10-K)"
+        },
+        {
+          "brand": "XGEVA",
+          "entryDate": "2025-05-31",
+          "note": "US denosumab biosimilar settlements effective 2025 (AMGN 10-K)"
+        }
+      ],
+      "productsCount": 14,
+      "highConfidenceCount": 2,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    },
+    "REGN": {
+      "ticker": "REGN",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 14342900000.0,
+      "revenueAtRiskByYear": {
+        "2026": 0.0,
+        "2027": 0.0,
+        "2028": 0.0,
+        "2029": 0.0,
+        "2030": 0.0,
+        "2031": 0.0,
+        "2032": 0.0,
+        "2033": 0.0,
+        "2034": 0.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 0.0,
+      "pctCompanyRevenueExposed2026To2030": 0.0,
+      "unknownProtectionRevenueUsd": 1452200000.0,
+      "unknownProtectionPct": 10.12,
+      "concentration": {
+        "topProduct": "Libtayo",
+        "top1Pct": 10.12,
+        "top3Pct": 10.12,
+        "hhi": 102.4
+      },
+      "knownCompetitionCount": 0,
+      "knownCompetition": [],
+      "productsCount": 1,
+      "highConfidenceCount": 0,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    },
+    "JNJ": {
+      "ticker": "JNJ",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 94193000000.0,
+      "revenueAtRiskByYear": {
+        "2026": 0.0,
+        "2027": 0.0,
+        "2028": 0.0,
+        "2029": 0.0,
+        "2030": 0.0,
+        "2031": 0.0,
+        "2032": 0.0,
+        "2033": 0.0,
+        "2034": 0.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 0.0,
+      "pctCompanyRevenueExposed2026To2030": 0.0,
+      "unknownProtectionRevenueUsd": 0.0,
+      "unknownProtectionPct": 0.0,
+      "concentration": {
+        "topProduct": null,
+        "top1Pct": 0.0,
+        "top3Pct": 0.0,
+        "hhi": 0.0
+      },
+      "knownCompetitionCount": 0,
+      "knownCompetition": [],
+      "productsCount": 0,
+      "highConfidenceCount": 0,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    },
+    "AZN": {
+      "ticker": "AZN",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 58739000000.0,
+      "revenueAtRiskByYear": {
+        "2026": 0.0,
+        "2027": 0.0,
+        "2028": 0.0,
+        "2029": 0.0,
+        "2030": 0.0,
+        "2031": 0.0,
+        "2032": 0.0,
+        "2033": 0.0,
+        "2034": 0.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 0.0,
+      "pctCompanyRevenueExposed2026To2030": 0.0,
+      "unknownProtectionRevenueUsd": 0.0,
+      "unknownProtectionPct": 0.0,
+      "concentration": {
+        "topProduct": null,
+        "top1Pct": 0.0,
+        "top3Pct": 0.0,
+        "hhi": 0.0
+      },
+      "knownCompetitionCount": 0,
+      "knownCompetition": [],
+      "productsCount": 46,
+      "highConfidenceCount": 0,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    },
+    "GSK": {
+      "ticker": "GSK",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 41483823300.0,
+      "revenueAtRiskByYear": {
+        "2026": 0.0,
+        "2027": 0.0,
+        "2028": 0.0,
+        "2029": 0.0,
+        "2030": 0.0,
+        "2031": 0.0,
+        "2032": 0.0,
+        "2033": 0.0,
+        "2034": 0.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 0.0,
+      "pctCompanyRevenueExposed2026To2030": 0.0,
+      "unknownProtectionRevenueUsd": 9553457700.0,
+      "unknownProtectionPct": 23.03,
+      "concentration": {
+        "topProduct": "Respiratory, Immunology & Inflammation",
+        "top1Pct": 11.66,
+        "top3Pct": 23.03,
+        "hhi": 230.5
+      },
+      "knownCompetitionCount": 0,
+      "knownCompetition": [],
+      "productsCount": 8,
+      "highConfidenceCount": 0,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    },
+    "SNY": {
+      "ticker": "SNY",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 0.0,
+      "revenueAtRiskByYear": {
+        "2026": 0.0,
+        "2027": 0.0,
+        "2028": 0.0,
+        "2029": 0.0,
+        "2030": 0.0,
+        "2031": 0.0,
+        "2032": 0.0,
+        "2033": 0.0,
+        "2034": 252208600.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 0.0,
+      "pctCompanyRevenueExposed2026To2030": null,
+      "unknownProtectionRevenueUsd": 42982491700.0,
+      "unknownProtectionPct": null,
+      "concentration": {
+        "topProduct": null,
+        "top1Pct": 0.0,
+        "top3Pct": 0.0,
+        "hhi": 0.0
+      },
+      "knownCompetitionCount": 0,
+      "knownCompetition": [],
+      "productsCount": 31,
+      "highConfidenceCount": 0,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    },
+    "NVS": {
+      "ticker": "NVS",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 0.0,
+      "revenueAtRiskByYear": {
+        "2026": 0.0,
+        "2027": 0.0,
+        "2028": 0.0,
+        "2029": 0.0,
+        "2030": 0.0,
+        "2031": 0.0,
+        "2032": 0.0,
+        "2033": 0.0,
+        "2034": 0.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 0.0,
+      "pctCompanyRevenueExposed2026To2030": null,
+      "unknownProtectionRevenueUsd": 0.0,
+      "unknownProtectionPct": null,
+      "concentration": {
+        "topProduct": null,
+        "top1Pct": 0.0,
+        "top3Pct": 0.0,
+        "hhi": 0.0
+      },
+      "knownCompetitionCount": 0,
+      "knownCompetition": [],
+      "productsCount": 0,
+      "highConfidenceCount": 0,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    },
+    "ALNY": {
+      "ticker": "ALNY",
+      "latestFiscalYear": 2025,
+      "totalReportedRevenueUsd": 3713937000.0,
+      "revenueAtRiskByYear": {
+        "2026": 308487000.0,
+        "2027": 0.0,
+        "2028": 0.0,
+        "2029": 191437000.0,
+        "2030": 0.0,
+        "2031": 0.0,
+        "2032": 172789000.0,
+        "2033": 0.0,
+        "2034": 2313836000.0,
+        "2035": 0.0
+      },
+      "revenueAtRisk2026To2030Usd": 499924000.0,
+      "pctCompanyRevenueExposed2026To2030": 13.46,
+      "unknownProtectionRevenueUsd": 0.0,
+      "unknownProtectionPct": 0.0,
+      "concentration": {
+        "topProduct": "AMVUTTRA",
+        "top1Pct": 62.3,
+        "top3Pct": 75.76,
+        "hhi": 3998.5
+      },
+      "knownCompetitionCount": 0,
+      "knownCompetition": [],
+      "productsCount": 4,
+      "highConfidenceCount": 2,
+      "disclosure": "Separates patent expiry, regulatory exclusivity, legal settlements, expected entry, actual entry, and erosion status. Estimates carry explicit confidence flags."
+    }
+  }
+}

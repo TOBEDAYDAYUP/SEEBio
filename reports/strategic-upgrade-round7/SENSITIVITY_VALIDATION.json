@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2027-01-01T21:48:33+00:00",
+  "allPassed": true,
+  "rootCauseFixed": "Sensitivity matrix now invokes shared evaluateCore() function, preserving Path B incrementalPipelineRnpvUsd, supporting all 4 terminal modes + FCFE, suppressing per-share on unknown debt, and using ROIC_VALUE_DRIVER g/ROIC reinvestment.",
+  "checks": {
+    "PATH_A_GORDON": {
+      "mainEvUsd": 40926654608.9093,
+      "centerEvUsd": 40926654608.9093,
+      "evDiff": 0.0,
+      "mainPerShare": 81.22873452727315,
+      "centerPerShare": 81.22873452727315,
+      "psDiff": 0.0,
+      "pipelineAddonInCenter": 0.0,
+      "axis2Type": "TERMINAL_GROWTH",
+      "reinvestmentMode": "ROIC_VALUE_DRIVER",
+      "reinvestmentRatePct": 13.333333333333334,
+      "pass": true
+    },
+    "PATH_B_GORDON_WITH_PIPELINE": {
+      "mainEvUsd": 41826654608.9093,
+      "centerEvUsd": 41826654608.9093,
+      "evDiff": 0.0,
+      "mainPerShare": 82.99344040962607,
+      "centerPerShare": 82.99344040962607,
+      "psDiff": 0.0,
+      "pipelineAddonInCenter": 900000000.0,
+      "axis2Type": "TERMINAL_GROWTH",
+      "reinvestmentMode": "ROIC_VALUE_DRIVER",
+      "reinvestmentRatePct": 13.333333333333334,
+      "pass": true
+    },
+    "PATH_B_EXIT_MULTIPLE": {
+      "mainEvUsd": 45371291390.36319,
+      "centerEvUsd": 45371291390.36319,
+      "evDiff": 0.0,
+      "mainPerShare": 89.94370860855527,
+      "centerPerShare": 89.94370860855527,
+      "psDiff": 0.0,
+      "pipelineAddonInCenter": 500000000.0,
+      "axis2Type": "EXIT_MULTIPLE",
+      "reinvestmentMode": null,
+      "reinvestmentRatePct": null,
+      "pass": true
+    },
+    "PATH_B_RUNOFF": {
+      "mainEvUsd": 17406377118.031075,
+      "centerEvUsd": 17406377118.031075,
+      "evDiff": 0.0,
+      "mainPerShare": 35.11054336868838,
+      "centerPerShare": 35.11054336868838,
+      "psDiff": 0.0,
+      "pipelineAddonInCenter": 400000000.0,
+      "axis2Type": "RUNOFF_EROSION",
+      "reinvestmentMode": null,
+      "reinvestmentRatePct": 0.0,
+      "pass": true
+    },
+    "PATH_B_NO_TV": {
+      "mainEvUsd": 13006284929.153975,
+      "centerEvUsd": 13006284929.153975,
+      "evDiff": 0.0,
+      "mainPerShare": 26.482911625792106,
+      "centerPerShare": 26.482911625792106,
+      "psDiff": 0.0,
+      "pipelineAddonInCenter": 750000000.0,
+      "axis2Type": "NONE",
+      "reinvestmentMode": null,
+      "reinvestmentRatePct": null,
+      "pass": true
+    },
+    "FCFE_GORDON": {
+      "mainEvUsd": null,
+      "centerEvUsd": null,
+      "evDiff": null,
+      "mainPerShare": 72.12186109043765,
+      "centerPerShare": 72.12186109043765,
+      "psDiff": 0.0,
+      "pipelineAddonInCenter": 0.0,
+      "axis2Type": "TERMINAL_GROWTH",
+      "reinvestmentMode": "DIRECT_FCFF_GROWTH",
+      "reinvestmentRatePct": 13.333333333333334,
+      "pass": true
+    },
+    "UNKNOWN_DEBT_SUPPRESSED": {
+      "mainEvUsd": 40926654608.9093,
+      "centerEvUsd": 40926654608.9093,
+      "evDiff": 0.0,
+      "mainPerShare": null,
+      "centerPerShare": null,
+      "psDiff": null,
+      "pipelineAddonInCenter": 0.0,
+      "axis2Type": "TERMINAL_GROWTH",
+      "reinvestmentMode": "ROIC_VALUE_DRIVER",
+      "reinvestmentRatePct": 13.333333333333334,
+      "pass": true
+    }
+  }
+}

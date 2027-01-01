@@ -761,3 +761,202 @@ export function getRegionalEconomicsByTicker(ticker: string, dbPath?: string) {
     db.close();
   }
 }
+
+export function getProductRevenueIntelligence(ticker: string, dbPath?: string) {
+  const db = openPitReadOnly(dbPath);
+  if (!db) {
+    return {
+      available: false as const,
+      commercialProducts: [],
+      observations: [],
+      regions: [],
+      categories: [],
+      restatements: [],
+      reconciliations: [],
+      lifecycleRecords: [],
+      regulatoryMappings: [],
+    };
+  }
+  try {
+    const tk = ticker.trim().toUpperCase();
+    const hasTbl = (name: string) =>
+      Boolean(db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?").get(name));
+    if (!hasTbl("commercial_products")) {
+      return {
+        available: false as const,
+        commercialProducts: [],
+        observations: [],
+        regions: [],
+        categories: [],
+        restatements: [],
+        reconciliations: [],
+        lifecycleRecords: [],
+        regulatoryMappings: [],
+      };
+    }
+
+    const commercialProducts = (
+      db.prepare("SELECT product_id, brand_name, active_ingredient, drug_id, is_biologic, first_seen_period, last_seen_period FROM commercial_products WHERE upper(ticker)=? ORDER BY brand_name").all(tk) as Record<string, unknown>[]
+    ).map((r) => ({
+      productId: String(r.product_id),
+      brandName: String(r.brand_name),
+      activeIngredient: r.active_ingredient === null ? null : String(r.active_ingredient),
+      drugId: r.drug_id === null ? null : String(r.drug_id),
+      isBiologic: r.is_biologic === null ? null : Number(r.is_biologic),
+      firstSeenPeriod: r.first_seen_period === null ? null : String(r.first_seen_period),
+      lastSeenPeriod: r.last_seen_period === null ? null : String(r.last_seen_period),
+    }));
+
+    const observations = (
+      db.prepare(
+        `SELECT observation_id, product_id, drug_id, brand_name, active_ingredient, reporting_period,
+                fiscal_year, fiscal_quarter, period_type, revenue_type, geographic_region,
+                original_currency, original_unit, reported_value, usd_equivalent,
+                filing_form, filing_date, accession_number, source_url, table_name, verification_status
+         FROM product_revenue_observations
+         WHERE upper(ticker)=? AND is_latest_version=1
+         ORDER BY fiscal_year DESC, period_type ASC, usd_equivalent DESC
+         LIMIT 600`,
+      ).all(tk) as Record<string, unknown>[]
+    ).map((r) => ({
+      observationId: String(r.observation_id),
+      productId: String(r.product_id),
+      drugId: r.drug_id === null ? null : String(r.drug_id),
+      brandName: String(r.brand_name),
+      activeIngredient: r.active_ingredient === null ? null : String(r.active_ingredient),
+      reportingPeriod: String(r.reporting_period),
+      fiscalYear: Number(r.fiscal_year),
+      fiscalQuarter: r.fiscal_quarter === null ? null : String(r.fiscal_quarter),
+      periodType: String(r.period_type),
+      revenueType: String(r.revenue_type),
+      geographicRegion: String(r.geographic_region),
+      originalCurrency: String(r.original_currency),
+      originalUnit: String(r.original_unit),
+      reportedValue: r.reported_value === null ? null : Number(r.reported_value),
+      usdEquivalent: r.usd_equivalent === null ? null : Number(r.usd_equivalent),
+      filingForm: r.filing_form === null ? null : String(r.filing_form),
+      filingDate: r.filing_date === null ? null : String(r.filing_date),
+      accessionNumber: r.accession_number === null ? null : String(r.accession_number),
+      sourceUrl: r.source_url === null ? null : String(r.source_url),
+      tableName: r.table_name === null ? null : String(r.table_name),
+      verificationStatus: String(r.verification_status),
+    }));
+
+    const regions = (
+      db.prepare("SELECT reporting_period, fiscal_year, geographic_region, usd_equivalent, source_url FROM product_revenue_regions WHERE upper(ticker)=? ORDER BY fiscal_year DESC, usd_equivalent DESC LIMIT 120").all(tk) as Record<string, unknown>[]
+    ).map((r) => ({
+      reportingPeriod: String(r.reporting_period),
+      fiscalYear: Number(r.fiscal_year),
+      geographicRegion: String(r.geographic_region),
+      usdEquivalent: r.usd_equivalent === null ? null : Number(r.usd_equivalent),
+      sourceUrl: r.source_url === null ? null : String(r.source_url),
+    }));
+
+    const categories = (
+      db.prepare("SELECT category_name, reporting_period, fiscal_year, usd_equivalent FROM product_revenue_categories WHERE upper(ticker)=? ORDER BY fiscal_year DESC, usd_equivalent DESC LIMIT 120").all(tk) as Record<string, unknown>[]
+    ).map((r) => ({
+      categoryName: String(r.category_name),
+      reportingPeriod: String(r.reporting_period),
+      fiscalYear: Number(r.fiscal_year),
+      usdEquivalent: r.usd_equivalent === null ? null : Number(r.usd_equivalent),
+    }));
+
+    const restatements = (
+      db.prepare("SELECT brand_name, reporting_period, prior_value_usd, revised_value_usd, delta_pct, revised_accn FROM product_sales_restatements WHERE upper(ticker)=? ORDER BY fiscal_year DESC LIMIT 50").all(tk) as Record<string, unknown>[]
+    ).map((r) => ({
+      brandName: String(r.brand_name),
+      reportingPeriod: String(r.reporting_period),
+      priorValueUsd: r.prior_value_usd === null ? null : Number(r.prior_value_usd),
+      revisedValueUsd: r.revised_value_usd === null ? null : Number(r.revised_value_usd),
+      deltaPct: r.delta_pct === null ? null : Number(r.delta_pct),
+      revisedAccn: r.revised_accn === null ? null : String(r.revised_accn),
+    }));
+
+    const reconciliations = (
+      db.prepare("SELECT * FROM product_revenue_reconciliation WHERE upper(ticker)=? ORDER BY fiscal_year DESC").all(tk) as Record<string, unknown>[]
+    ).map((r) => ({
+      reportingPeriod: String(r.reporting_period),
+      fiscalYear: Number(r.fiscal_year),
+      totalReportedRevenueUsd: r.total_reported_revenue_usd === null ? null : Number(r.total_reported_revenue_usd),
+      recognizedProductRevenueUsd: Number(r.recognized_product_revenue_usd ?? 0),
+      allianceRevenueUsd: Number(r.alliance_revenue_usd ?? 0),
+      royaltyRevenueUsd: Number(r.royalty_revenue_usd ?? 0),
+      collaborationRevenueUsd: Number(r.collaboration_revenue_usd ?? 0),
+      otherOperatingRevenueUsd: Number(r.other_operating_revenue_usd ?? 0),
+      unallocatedRevenueUsd: Number(r.unallocated_revenue_usd ?? 0),
+      globalPartnerSalesMemoUsd: Number(r.global_partner_sales_memo_usd ?? 0),
+      reconciliationDiffUsd: Number(r.reconciliation_diff_usd ?? 0),
+      productRevenueCoveragePct: r.product_revenue_coverage_pct === null ? null : Number(r.product_revenue_coverage_pct),
+      classifiedRevenueCoveragePct: r.classified_revenue_coverage_pct === null ? null : Number(r.classified_revenue_coverage_pct),
+      productCount: Number(r.product_count ?? 0),
+      reconciliationStatus: String(r.reconciliation_status),
+      exceptionNotes: r.exception_notes === null ? null : String(r.exception_notes),
+    }));
+
+    const lifecycleRecords = hasTbl("product_lifecycle_records")
+      ? (db.prepare("SELECT * FROM product_lifecycle_records WHERE upper(ticker)=? ORDER BY latest_annual_sales_usd DESC").all(tk) as Record<string, unknown>[]).map((r) => ({
+          lifecycleId: String(r.lifecycle_id),
+          productId: r.product_id === null ? null : String(r.product_id),
+          brandName: String(r.brand_name),
+          activeIngredient: r.active_ingredient === null ? null : String(r.active_ingredient),
+          applicationNumber: r.application_number === null ? null : String(r.application_number),
+          applType: r.appl_type === null ? null : String(r.appl_type),
+          regulatoryPathway: r.regulatory_pathway === null ? null : String(r.regulatory_pathway),
+          isBiologic: r.is_biologic === null ? null : Number(r.is_biologic),
+          initialApprovalDate: r.initial_approval_date === null ? null : String(r.initial_approval_date),
+          latestAnnualSalesUsd: r.latest_annual_sales_usd === null ? null : Number(r.latest_annual_sales_usd),
+          latestSalesYear: r.latest_sales_year === null ? null : Number(r.latest_sales_year),
+          historicalYoyGrowthPct: r.historical_yoy_growth_pct === null ? null : Number(r.historical_yoy_growth_pct),
+          revenueSharePct: r.revenue_share_pct === null ? null : Number(r.revenue_share_pct),
+          patentExpiry: r.patent_expiry === null ? null : String(r.patent_expiry),
+          regulatoryExclusivityExpiry: r.regulatory_exclusivity_expiry === null ? null : String(r.regulatory_exclusivity_expiry),
+          orphanExclusivityExpiry: r.orphan_exclusivity_expiry === null ? null : String(r.orphan_exclusivity_expiry),
+          legalSettlementDate: r.legal_settlement_date === null ? null : String(r.legal_settlement_date),
+          expectedCompetitiveEntry: r.expected_competitive_entry === null ? null : String(r.expected_competitive_entry),
+          actualCompetitiveEntry: r.actual_competitive_entry === null ? null : String(r.actual_competitive_entry),
+          commercialErosionStatus: String(r.commercial_erosion_status),
+          knownCompetition: r.known_competition === null ? null : String(r.known_competition),
+          commercialPartnership: r.commercial_partnership === null ? null : String(r.commercial_partnership),
+          geographicRightsSummary: r.geographic_rights_summary === null ? null : String(r.geographic_rights_summary),
+          evidenceSourcesJson: r.evidence_sources_json === null ? null : String(r.evidence_sources_json),
+          evidenceConfidence: String(r.evidence_confidence),
+        }))
+      : [];
+
+    const regulatoryMappings = hasTbl("regulatory_entity_mappings")
+      ? (db.prepare("SELECT * FROM regulatory_entity_mappings WHERE upper(ticker)=? ORDER BY product_name LIMIT 200").all(tk) as Record<string, unknown>[]).map((r) => ({
+          mappingId: String(r.mapping_id),
+          applicationNumber: String(r.application_number),
+          applType: r.appl_type === null ? null : String(r.appl_type),
+          regulatoryPathway: r.regulatory_pathway === null ? null : String(r.regulatory_pathway),
+          productName: String(r.product_name),
+          activeIngredient: r.active_ingredient === null ? null : String(r.active_ingredient),
+          sourceCatalog: String(r.source_catalog),
+          fdaApplicant: r.fda_applicant === null ? null : String(r.fda_applicant),
+          marketingAuthorizationHolder: r.marketing_authorization_holder === null ? null : String(r.marketing_authorization_holder),
+          drugDeveloper: r.drug_developer === null ? null : String(r.drug_developer),
+          commercialPartner: r.commercial_partner === null ? null : String(r.commercial_partner),
+          economicBeneficiary: r.economic_beneficiary === null ? null : String(r.economic_beneficiary),
+          parentCompany: r.parent_company === null ? null : String(r.parent_company),
+          subsidiaryRelationship: r.subsidiary_relationship === null ? null : String(r.subsidiary_relationship),
+          mappingStatus: String(r.mapping_status),
+          economicRightsStatus: String(r.economic_rights_status),
+          sourceUrl: r.source_url === null ? null : String(r.source_url),
+        }))
+      : [];
+
+    return {
+      available: true as const,
+      commercialProducts,
+      observations,
+      regions,
+      categories,
+      restatements,
+      reconciliations,
+      lifecycleRecords,
+      regulatoryMappings,
+    };
+  } finally {
+    db.close();
+  }
+}

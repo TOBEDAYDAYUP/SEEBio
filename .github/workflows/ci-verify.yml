@@ -40,34 +40,37 @@ jobs:
           pathlib.Path('$RUNNER_TEMP/ci-report/db_quick_check.json').write_text(json.dumps(res, indent=2) + '\n')
           print('DB quick_check:', res)
           "
-          # Cold-start check on an isolated copy (004 down -> up idempotency)
+          # Cold-start check on an isolated copy (004 & 005 down -> up idempotency)
           cp database/pit.sqlite "$RUNNER_TEMP/pit_cold_mig.sqlite"
           python -c "
           import sqlite3, pathlib, json
           p = pathlib.Path('$RUNNER_TEMP/pit_cold_mig.sqlite')
-          up_sql = pathlib.Path('scripts/migrations/004_r5_regional_economics.sql').read_text()
-          dn_sql = pathlib.Path('scripts/migrations/004_r5_regional_economics_down.sql').read_text()
+          up4 = pathlib.Path('scripts/migrations/004_r5_regional_economics.sql').read_text()
+          dn4 = pathlib.Path('scripts/migrations/004_r5_regional_economics_down.sql').read_text()
+          up5 = pathlib.Path('scripts/migrations/005_r7_product_revenue_intelligence.sql').read_text()
+          dn5 = pathlib.Path('scripts/migrations/005_r7_product_revenue_intelligence_down.sql').read_text()
           c = sqlite3.connect(str(p))
           t_before = sorted(r[0] for r in c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\"))
-          c.executescript(dn_sql)
+          c.executescript(dn5); c.executescript(dn4)
           t_down = sorted(r[0] for r in c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\"))
-          c.executescript(up_sql)
+          c.executescript(up4); c.executescript(up5)
           t_after = sorted(r[0] for r in c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\"))
           c.close()
           assert len(t_after) == len(t_before), f'Migration count mismatch: {len(t_before)} vs {len(t_after)}'
-          assert len(t_down) < len(t_before), 'Expected 004_down to drop regional tables'
+          assert len(t_down) < len(t_before), 'Expected 004+005_down to drop tables'
           pathlib.Path('$RUNNER_TEMP/ci-report/migration_roundtrip.json').write_text(json.dumps({'before': len(t_before), 'down': len(t_down), 'after': len(t_after)}, indent=2) + '\n')
-          print('Migration 004 round-trip OK:', len(t_before), '->', len(t_down), '->', len(t_after))
+          print('Migration 004+005 round-trip OK:', len(t_before), '->', len(t_down), '->', len(t_after))
           "
-          # Fresh empty SQLite cold-start test for 004 DDL
+          # Fresh empty SQLite cold-start test for 004+005 DDL
           python -c "
           import sqlite3, pathlib
           c = sqlite3.connect(':memory:')
           c.execute('CREATE TABLE IF NOT EXISTS schema_migrations (version TEXT PRIMARY KEY, applied_at TEXT)')
           c.executescript(pathlib.Path('scripts/migrations/004_r5_regional_economics.sql').read_text())
+          c.executescript(pathlib.Path('scripts/migrations/005_r7_product_revenue_intelligence.sql').read_text())
           tabs = [r[0] for r in c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\")]
           c.close()
-          assert 'economic_agreements' in tabs and 'economic_rights' in tabs, tabs
+          assert 'economic_agreements' in tabs and 'commercial_products' in tabs and 'product_revenue_observations' in tabs, tabs
           print('Cold-start empty DB DDL OK:', len(tabs), 'tables')
           "
       - name: "[Tier 2] Isolated refresh simulation, rollback SHA check, & repeated idempotency"
@@ -113,11 +116,15 @@ jobs:
             tests/test_r5_financial_period.py \
             tests/test_r5_xlsx_and_valuations.py \
             tests/test_r6_valuation_reference.py \
+            tests/test_r7_valuation_integrity.py \
             tests/test_sec_ocf.py
           python scripts/verify_ledger_parity.py
           python scripts/verify_ownership_parity.py
           if [ -f scripts/xlsx_evaluator.py ] && [ -d reports/strategic-upgrade-round6/COMPANY_MODELS ]; then
-            python scripts/xlsx_evaluator.py --verify-dir reports/strategic-upgrade-round6/COMPANY_MODELS --out "$RUNNER_TEMP/ci-report/excel_recalc.json"
+            python scripts/xlsx_evaluator.py --verify-dir reports/strategic-upgrade-round6/COMPANY_MODELS --out "$RUNNER_TEMP/ci-report/excel_recalc_r6.json"
+          fi
+          if [ -f scripts/xlsx_evaluator.py ] && [ -d reports/strategic-upgrade-round7/COMPANY_MODELS ]; then
+            python scripts/xlsx_evaluator.py --verify-dir reports/strategic-upgrade-round7/COMPANY_MODELS --out "$RUNNER_TEMP/ci-report/excel_recalc_r7.json"
           fi
       - name: Node dependencies, typecheck, TS tests, and production build
         run: |

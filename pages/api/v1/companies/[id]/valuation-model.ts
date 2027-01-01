@@ -6,9 +6,11 @@ import { buildVersionedExportEnvelope } from "../../../../../lib/export-api";
 import {
   classifyCompanyValuationModel,
   computeWacc,
+  normalizeProvenance,
   runCorporateDcf,
   runValuationOverlapAudit,
   solveReverseDcfGrowth,
+  solveReverseDcfMulti,
   type CompanyValuationClass,
 } from "../../../../../lib/institutional-valuation";
 import { getRegionalEconomicsByTicker } from "../../../../../lib/pit-db";
@@ -72,14 +74,41 @@ type StoredModelEntry = {
 };
 
 let cachedModels: Record<string, StoredModelEntry> | null = null;
+let cachedGapMap: Record<string, unknown> | null = null;
+let cachedWaccMap: Record<string, unknown> | null = null;
 function loadStoredModels(): Record<string, StoredModelEntry> {
   if (cachedModels) return cachedModels;
-  const p = path.join(process.cwd(), "data", "r6_9_company_models.json");
+  const r7p = path.join(process.cwd(), "data", "r7_9_company_models.json");
+  const r6p = path.join(process.cwd(), "data", "r6_9_company_models.json");
+  const p = existsSync(r7p) ? r7p : r6p;
   if (!existsSync(p)) return {};
   try {
     const raw = JSON.parse(readFileSync(p, "utf-8"));
     cachedModels = raw?.models ?? {};
     return cachedModels!;
+  } catch {
+    return {};
+  }
+}
+function loadGapMap(): Record<string, unknown> {
+  if (cachedGapMap) return cachedGapMap;
+  const p = path.join(process.cwd(), "reports", "strategic-upgrade-round7", "VALUATION_GAP_ATTRIBUTION.json");
+  if (!existsSync(p)) return {};
+  try {
+    const arr = JSON.parse(readFileSync(p, "utf-8"))?.cases ?? [];
+    cachedGapMap = Object.fromEntries(arr.map((x: { ticker: string }) => [x.ticker.toUpperCase(), x]));
+    return cachedGapMap!;
+  } catch {
+    return {};
+  }
+}
+function loadWaccMap(): Record<string, unknown> {
+  if (cachedWaccMap) return cachedWaccMap;
+  const p = path.join(process.cwd(), "reports", "strategic-upgrade-round7", "WACC_RECALCULATION.json");
+  if (!existsSync(p)) return {};
+  try {
+    cachedWaccMap = JSON.parse(readFileSync(p, "utf-8"))?.cases ?? {};
+    return cachedWaccMap!;
   } catch {
     return {};
   }
@@ -178,28 +207,23 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       : null;
 
   const wacc = computeWacc({
-    riskFreeRate: { value: d.riskFreeRate, provenance: "OBSERVED_MARKET_INPUT", asOf: d.riskFreeDate, source: "^TNX 10Y US Treasury Yield" },
+    riskFreeRate: { value: d.riskFreeRate, provenance: normalizeProvenance("HISTORICAL_OBSERVATION"), asOf: d.riskFreeDate, source: "^TNX 10Y US Treasury Yield" },
     equityRiskPremium: { value: d.equityRiskPremium, provenance: "MODEL_ASSUMPTION", source: "Long-run US ERP" },
     leveredBeta: {
       value: d.leveredBeta,
-      provenance:
-        d.betaProvenance === "HISTORICAL_ESTIMATE"
-          ? "HISTORICAL_ESTIMATE"
-          : d.betaProvenance === "COMPARABLE_ESTIMATE"
-            ? "COMPARABLE_ESTIMATE"
-            : "MODEL_ASSUMPTION",
+      provenance: normalizeProvenance(d.betaProvenance),
       note: `Raw 2Y OLS beta: ${d.rawOlsBeta ?? "N/A"}`,
     },
-    costOfDebtPreTax: { value: d.costOfDebtPreTax, provenance: "HISTORICAL_ESTIMATE" },
-    marginalTaxRate: { value: d.taxRate, provenance: "HISTORICAL_ESTIMATE" },
-    equityValueForWeights: { value: mktCap, provenance: mktCap ? "OBSERVED_MARKET_INPUT" : "UNKNOWN" },
-    debtValueForWeights: { value: d.financialDebtUsd ?? 0, provenance: d.debtStatus === "UNKNOWN" ? "UNKNOWN" : "OBSERVED_MARKET_INPUT" },
+    costOfDebtPreTax: { value: d.costOfDebtPreTax, provenance: "CALCULATED_ESTIMATE" },
+    marginalTaxRate: { value: d.taxRate, provenance: "CALCULATED_ESTIMATE" },
+    equityValueForWeights: { value: mktCap, provenance: mktCap ? "HISTORICAL_OBSERVATION" : "UNKNOWN" },
+    debtValueForWeights: { value: d.financialDebtUsd ?? 0, provenance: d.debtStatus === "UNKNOWN" ? "UNKNOWN" : "OFFICIAL_DISCLOSURE" },
   });
 
-  const dcfBase = runCorporateDcf({
+  const dcfInputs = {
     ticker: company.ticker,
-    cashFlowMode: "FCFF",
-    discountRateBasis: "WACC",
+    cashFlowMode: "FCFF" as const,
+    discountRateBasis: "WACC" as const,
     discountRate: d.wacc,
     baseRevenueUsd: d.baseRevenueUsd,
     revenueGrowthRates: d.revenueGrowthRates,
@@ -215,6 +239,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     terminalMode: classification.recommendedTerminalMode,
     longTermGrowthRate: d.terminalGrowthRate,
     terminalRoic: d.terminalRoic,
+    reinvestmentMode: "ROIC_VALUE_DRIVER" as const,
     exitMultiple: d.exitMultiple,
     exitMultipleSource: d.exitMultipleSource,
     eligibleCashUsd: d.eligibleCashUsd,
@@ -230,7 +255,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     sbcUsdAnnualReference: d.sbcUsdAnnualReference,
     omittedOperatingAssetsNote:
       stored?.omittedAssets?.[0] ?? (isFlagship9 ? null : "Non-flagship dynamic baseline; verify 10-K historicals before relying on outputs."),
-  });
+  };
+  const dcfBase = runCorporateDcf(dcfInputs);
+  const reverseDcfMulti = solveReverseDcfMulti(d.marketCloseRefUsd, dcfInputs);
 
   const overlapAudit = runValuationOverlapAudit({
     ticker: company.ticker,
@@ -280,13 +307,24 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         })
       : { impliedAnnualGrowthPct: null, converged: false, note: "Insufficient verified inputs (e.g. debt UNKNOWN or zero commercial revenue) for Reverse DCF." };
 
-  const xlsxFile = path.join(
+  const r7XlsxFile = path.join(
     process.cwd(),
     "reports",
-    "strategic-upgrade-round6",
+    "strategic-upgrade-round7",
     "COMPANY_MODELS",
     `${company.ticker.toUpperCase()}_model.xlsx`,
   );
+  const xlsxFile = existsSync(r7XlsxFile)
+    ? r7XlsxFile
+    : path.join(
+        process.cwd(),
+        "reports",
+        "strategic-upgrade-round6",
+        "COMPANY_MODELS",
+        `${company.ticker.toUpperCase()}_model.xlsx`,
+      );
+  const gapMap = loadGapMap();
+  const waccMap = loadWaccMap();
 
   res.setHeader("Cache-Control", "public, max-age=180");
   res.setHeader("X-API-Version", "1.0");
@@ -298,14 +336,18 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         {
           ticker: company.ticker,
           name: company.name,
+          modelRound: existsSync(r7XlsxFile) ? "R7" : "R6",
           isFlagship16TabWorkbook: existsSync(xlsxFile),
           excelDownloadUrl: `/api/v1/companies/${encodeURIComponent(company.ticker)}/valuation-export`,
           classification,
           defaults: d,
           wacc,
+          waccPeerAudit: waccMap[company.ticker.toUpperCase()] ?? null,
           dcfBase,
           overlapAudit,
           reverseDcf,
+          reverseDcfMulti,
+          gapAttribution: gapMap[company.ticker.toUpperCase()] ?? null,
           archetypeDegeneracyWarning: stored?.archetypeDegeneracyWarning ?? false,
           referencePipelineMctsUsd: stored?.referencePipelineMctsUsd ?? null,
           referencePipelineStatus: stored?.referencePipelineStatus ?? null,

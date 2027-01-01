@@ -14,10 +14,12 @@ import {
   type ErosionCurvePreset,
   type TerminalValueMode,
 } from "../lib/institutional-valuation";
+import { ProductRevenuePanel } from "./ProductRevenuePanel";
 import { RegionalEconomicsPanel } from "./RegionalEconomicsPanel";
 
 type WorkbenchTab =
   | "overview"
+  | "revenues"
   | "dcf"
   | "product"
   | "pipeline"
@@ -82,6 +84,21 @@ type ApiModelPayload = {
   archetypeDegeneracyWarning: boolean;
   referencePipelineMctsUsd: number | null;
   referencePipelineStatus: string | null;
+  reverseDcfMulti?: {
+    targetMarketPriceUsd: number | null;
+    impliedRevenueGrowthPct: number | null;
+    impliedOperatingMarginPct: number | null;
+    impliedTerminalGrowthPct: number | null;
+    impliedYear5FcfUsd: number | null;
+    impliedCommercialPerformanceNote: string;
+  };
+  gapAttribution?: {
+    rawGapPctVsModel: number | null;
+    keyDrivers: string[];
+    missingAssets: string[];
+    structuralUncertainty: string[];
+    disclaimer: string;
+  } | null;
   dcfBase?: {
     outcomeStatus?: string;
     omittedAssets?: string[];
@@ -110,6 +127,7 @@ function fmtPs(v: number | null | undefined) {
 
 const SUB_TABS: Array<[WorkbenchTab, string]> = [
   ["overview", "Overview"],
+  ["revenues", "Product Revenues & Cliff"],
   ["dcf", "Corporate DCF"],
   ["product", "Product DCF"],
   ["pipeline", "Pipeline rNPV"],
@@ -117,7 +135,7 @@ const SUB_TABS: Array<[WorkbenchTab, string]> = [
   ["capital", "Capital Structure"],
   ["regional", "Regional Economics"],
   ["sensitivity", "Scenarios & Sensitivity"],
-  ["reverse", "Reverse DCF"],
+  ["reverse", "Reverse DCF & Gap"],
   ["sources", "Equity Bridge & Sources"],
 ];
 
@@ -568,6 +586,10 @@ export function InstitutionalValuationWorkbench({
         </div>
       )}
 
+      {tab === "revenues" && (
+        <ProductRevenuePanel ticker={company.ticker} />
+      )}
+
       {tab === "dcf" && (
         <div style={{ display: "grid", gap: "12px" }}>
           <div className="tablewrap">
@@ -722,46 +744,94 @@ export function InstitutionalValuationWorkbench({
               </tbody>
             </table>
           </div>
-          {termMode === "GORDON_GROWTH" && (
-            <div className="tablewrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>WACC \ Term g</th>
-                    {dcfBase.sensitivityMatrix[0]?.map((cell) => (
-                      <th key={cell.terminalGrowth} className="num">{fmtPct(cell.terminalGrowth, 2)}</th>
+          <div className="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>WACC \ {dcfBase.sensitivityMatrix[0]?.[0]?.axis2Type === "EXIT_MULTIPLE" ? "Exit EV/EBITDA" : dcfBase.sensitivityMatrix[0]?.[0]?.axis2Type === "RUNOFF_EROSION" ? "Erosion Rate" : dcfBase.sensitivityMatrix[0]?.[0]?.axis2Type === "NONE" ? "No TV" : "Term g"}</th>
+                  {dcfBase.sensitivityMatrix[0]?.map((cell, ci) => (
+                    <th key={ci} className="num">
+                      {cell.axis2Type === "EXIT_MULTIPLE"
+                        ? `${cell.axis2Value.toFixed(1)}x`
+                        : cell.axis2Type === "NONE"
+                          ? "—"
+                          : fmtPct(cell.axis2Value, 2)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody style={{ fontVariantNumeric: "tabular-nums" }}>
+                {dcfBase.sensitivityMatrix.map((row, ri) => (
+                  <tr key={ri}>
+                    <td><strong>{fmtPct(row[0]?.wacc, 2)}</strong></td>
+                    {row.map((cell, ci) => (
+                      <td
+                        key={ci}
+                        className="num"
+                        style={ri === 2 && ci === 2 ? { fontWeight: 700, background: "rgba(120,156,137,0.14)" } : undefined}
+                      >
+                        {cell.valid ? fmtPs(cell.perShareUsd) : "—"}
+                      </td>
                     ))}
                   </tr>
-                </thead>
-                <tbody style={{ fontVariantNumeric: "tabular-nums" }}>
-                  {dcfBase.sensitivityMatrix.map((row, ri) => (
-                    <tr key={ri}>
-                      <td><strong>{fmtPct(row[0]?.wacc, 2)}</strong></td>
-                      {row.map((cell, ci) => (
-                        <td key={ci} className="num">
-                          {cell.valid ? fmtPs(cell.perShareUsd) : "—"}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="muted small" style={{ margin: 0 }}>
+            Center cell (highlighted) uses the exact same core evaluator as the main model ({fmtPs(dcfBase.sensitivityMatrix[2]?.[2]?.perShareUsd)} vs main {fmtPs(dcfBase.dilutedPerShareRawUsd)}) · TV Mode: <strong>{dcfBase.terminal.mode}</strong> · Reinvestment: <strong>{dcfBase.terminal.reinvestmentMode ?? "N/A"}</strong> ({dcfBase.terminal.reinvestmentRatePct !== null ? `${dcfBase.terminal.reinvestmentRatePct.toFixed(1)}%` : "—"}).
+          </p>
         </div>
       )}
 
       {tab === "reverse" && (
-        <div style={{ display: "grid", gap: "8px", fontSize: "13px" }}>
-          <p style={{ margin: 0 }}>
-            <strong>Market-Implied 5Y Annual Revenue Growth:</strong>{" "}
-            {revDcf?.impliedAnnualGrowthPct !== null && revDcf?.impliedAnnualGrowthPct !== undefined
-              ? `${revDcf.impliedAnnualGrowthPct.toFixed(2)}%`
-              : "N/A"}
-          </p>
+        <div style={{ display: "grid", gap: "12px", fontSize: "13px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "10px", paddingBottom: "10px", borderBottom: "1px solid var(--line)" }}>
+            <div>
+              <div className="muted small">Market-Implied 5Y Growth</div>
+              <div style={{ fontSize: "16px", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>
+                {payload.reverseDcfMulti?.impliedRevenueGrowthPct !== null && payload.reverseDcfMulti?.impliedRevenueGrowthPct !== undefined
+                  ? `${payload.reverseDcfMulti.impliedRevenueGrowthPct.toFixed(2)}%`
+                  : revDcf?.impliedAnnualGrowthPct !== null && revDcf?.impliedAnnualGrowthPct !== undefined
+                    ? `${revDcf.impliedAnnualGrowthPct.toFixed(2)}%`
+                    : "N/A"}
+              </div>
+            </div>
+            <div>
+              <div className="muted small">Implied EBIT Margin</div>
+              <div style={{ fontSize: "16px", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>
+                {payload.reverseDcfMulti?.impliedOperatingMarginPct !== null && payload.reverseDcfMulti?.impliedOperatingMarginPct !== undefined
+                  ? `${payload.reverseDcfMulti.impliedOperatingMarginPct.toFixed(1)}%`
+                  : "N/A"}
+              </div>
+            </div>
+            <div>
+              <div className="muted small">Implied Terminal g</div>
+              <div style={{ fontSize: "16px", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>
+                {payload.reverseDcfMulti?.impliedTerminalGrowthPct !== null && payload.reverseDcfMulti?.impliedTerminalGrowthPct !== undefined
+                  ? `${payload.reverseDcfMulti.impliedTerminalGrowthPct.toFixed(2)}%`
+                  : "N/A"}
+              </div>
+            </div>
+            <div>
+              <div className="muted small">Implied Year-5 FCF</div>
+              <div style={{ fontSize: "16px", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>
+                {fmtUsd(payload.reverseDcfMulti?.impliedYear5FcfUsd)}
+              </div>
+            </div>
+          </div>
           <p className="muted" style={{ margin: 0 }}>
-            Reference Market Close: <strong>{fmtPs(pxRef)}</strong> ({d.marketCloseDate || "latest"}). {revDcf?.note || "Reverse DCF is strictly diagnostic — NEVER fed back into forward DCF assumptions."}
+            Reference Market Close: <strong>{fmtPs(pxRef)}</strong> ({d.marketCloseDate || "latest"}). {payload.reverseDcfMulti?.impliedCommercialPerformanceNote || revDcf?.note || "Reverse DCF is strictly diagnostic — NEVER fed back into forward DCF assumptions."}
           </p>
+          {payload.gapAttribution && (
+            <div style={{ display: "grid", gap: "8px", padding: "12px", borderRadius: "8px", border: "1px solid var(--line)", background: "var(--bg)" }}>
+              <strong>Valuation Gap Attribution (Diagnostic Only — NOT a target price or rating)</strong>
+              <div><strong>Key Drivers:</strong> {payload.gapAttribution.keyDrivers.join(" · ")}</div>
+              <div><strong>Missing / Unmodeled Assets:</strong> {payload.gapAttribution.missingAssets.join(" · ")}</div>
+              <div><strong>Structural Uncertainty:</strong> {payload.gapAttribution.structuralUncertainty.join(" · ")}</div>
+              <small className="muted">{payload.gapAttribution.disclaimer}</small>
+            </div>
+          )}
         </div>
       )}
 

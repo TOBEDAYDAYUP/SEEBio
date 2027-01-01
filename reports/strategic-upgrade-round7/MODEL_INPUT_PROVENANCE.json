@@ -1,0 +1,798 @@
+{
+  "generatedAt": "2027-01-01T21:47:55+00:00",
+  "auditBaseline": "data/r6_9_company_models.json (pre-R7 recalculation)",
+  "canonicalProvenanceEnum": [
+    "OFFICIAL_DISCLOSURE",
+    "HISTORICAL_OBSERVATION",
+    "CALCULATED_ESTIMATE",
+    "VERIFIED_PEER_ESTIMATE",
+    "MODEL_ASSUMPTION",
+    "USER_ASSUMPTION",
+    "UNKNOWN"
+  ],
+  "companies": {
+    "PFE": {
+      "baseRevenueUsd": {
+        "value": 62579000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE",
+        "source": "SEC companyfacts CIK 78003"
+      },
+      "revenueGrowthRates": {
+        "value": [
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025
+        ],
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "R6 class template \u2014 superseded in R7-06/R7-08"
+      },
+      "cogsPctOfRev": {
+        "value": 0.2567,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "rdPctOfRev": {
+        "value": 0.1668,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "sgaPctOfRev": {
+        "value": 0.2204,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "riskFreeRate": {
+        "value": 0.052,
+        "r7Provenance": "HISTORICAL_OBSERVATION",
+        "source": "^TNX 10Y UST (2026-12-31)"
+      },
+      "equityRiskPremium": {
+        "value": 0.05,
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "Long-run US ERP scenario"
+      },
+      "leveredBeta": {
+        "value": 0.72,
+        "rawOlsBeta": 0.3497,
+        "r6Label": "COMPARABLE_ESTIMATE",
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "note": "Mislabeled COMPARABLE_ESTIMATE in R6 when fallback triggered; replaced by real peers in R7-07."
+      },
+      "costOfDebtPreTax": {
+        "value": 0.0426,
+        "r7Provenance": "CALCULATED_ESTIMATE"
+      },
+      "terminalGrowthRate": {
+        "value": 0.02,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "terminalRoic": {
+        "value": 0.15,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "exitMultiple": {
+        "value": 11.0,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "eligibleCashUsd": {
+        "value": 1824000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "financialDebtUsd": {
+        "value": 62671000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "basicShares": {
+        "value": 5699853733.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "dilutedShares": {
+        "value": 5739000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "marketCloseRefUsd": {
+        "value": 26.549999237060547,
+        "r7Provenance": "HISTORICAL_OBSERVATION",
+        "asOf": "2026-12-30"
+      }
+    },
+    "BMY": {
+      "baseRevenueUsd": {
+        "value": 48194000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE",
+        "source": "SEC companyfacts CIK 14272"
+      },
+      "revenueGrowthRates": {
+        "value": [
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025
+        ],
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "R6 class template \u2014 superseded in R7-06/R7-08"
+      },
+      "cogsPctOfRev": {
+        "value": 0.2892,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "rdPctOfRev": {
+        "value": 0.2065,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "sgaPctOfRev": {
+        "value": 0.1508,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "riskFreeRate": {
+        "value": 0.052,
+        "r7Provenance": "HISTORICAL_OBSERVATION",
+        "source": "^TNX 10Y UST (2026-12-31)"
+      },
+      "equityRiskPremium": {
+        "value": 0.05,
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "Long-run US ERP scenario"
+      },
+      "leveredBeta": {
+        "value": 0.72,
+        "rawOlsBeta": 0.2972,
+        "r6Label": "COMPARABLE_ESTIMATE",
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "note": "Mislabeled COMPARABLE_ESTIMATE in R6 when fallback triggered; replaced by real peers in R7-07."
+      },
+      "costOfDebtPreTax": {
+        "value": 0.0272,
+        "r7Provenance": "CALCULATED_ESTIMATE"
+      },
+      "terminalGrowthRate": {
+        "value": 0.02,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "terminalRoic": {
+        "value": 0.15,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "exitMultiple": {
+        "value": 11.0,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "eligibleCashUsd": {
+        "value": 9574000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "financialDebtUsd": {
+        "value": 42877000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "basicShares": {
+        "value": 2044085831.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "dilutedShares": {
+        "value": 2049000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "marketCloseRefUsd": {
+        "value": 56.040000915527344,
+        "r7Provenance": "HISTORICAL_OBSERVATION",
+        "asOf": "2026-12-30"
+      }
+    },
+    "MRK": {
+      "baseRevenueUsd": {
+        "value": 65011000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE",
+        "source": "SEC companyfacts CIK 310158"
+      },
+      "revenueGrowthRates": {
+        "value": [
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025
+        ],
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "R6 class template \u2014 superseded in R7-06/R7-08"
+      },
+      "cogsPctOfRev": {
+        "value": 0.252,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "rdPctOfRev": {
+        "value": 0.2429,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "sgaPctOfRev": {
+        "value": 0.1651,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "riskFreeRate": {
+        "value": 0.052,
+        "r7Provenance": "HISTORICAL_OBSERVATION",
+        "source": "^TNX 10Y UST (2026-12-31)"
+      },
+      "equityRiskPremium": {
+        "value": 0.05,
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "Long-run US ERP scenario"
+      },
+      "leveredBeta": {
+        "value": 0.72,
+        "rawOlsBeta": 0.3196,
+        "r6Label": "COMPARABLE_ESTIMATE",
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "note": "Mislabeled COMPARABLE_ESTIMATE in R6 when fallback triggered; replaced by real peers in R7-07."
+      },
+      "costOfDebtPreTax": {
+        "value": 0.055,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "terminalGrowthRate": {
+        "value": 0.02,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "terminalRoic": {
+        "value": 0.15,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "exitMultiple": {
+        "value": 11.0,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "eligibleCashUsd": {
+        "value": 9550000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "financialDebtUsd": {
+        "value": 53777000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "basicShares": {
+        "value": 2465245688.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "dilutedShares": {
+        "value": 2471000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "marketCloseRefUsd": {
+        "value": 137.1999969482422,
+        "r7Provenance": "HISTORICAL_OBSERVATION",
+        "asOf": "2026-12-30"
+      }
+    },
+    "ABBV": {
+      "baseRevenueUsd": {
+        "value": 61160000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE",
+        "source": "SEC companyfacts CIK 1551152"
+      },
+      "revenueGrowthRates": {
+        "value": [
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025
+        ],
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "R6 class template \u2014 superseded in R7-06/R7-08"
+      },
+      "cogsPctOfRev": {
+        "value": 0.2976,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "rdPctOfRev": {
+        "value": 0.1487,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "sgaPctOfRev": {
+        "value": 0.2291,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "riskFreeRate": {
+        "value": 0.052,
+        "r7Provenance": "HISTORICAL_OBSERVATION",
+        "source": "^TNX 10Y UST (2026-12-31)"
+      },
+      "equityRiskPremium": {
+        "value": 0.05,
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "Long-run US ERP scenario"
+      },
+      "leveredBeta": {
+        "value": 0.72,
+        "rawOlsBeta": 0.2385,
+        "r6Label": "COMPARABLE_ESTIMATE",
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "note": "Mislabeled COMPARABLE_ESTIMATE in R6 when fallback triggered; replaced by real peers in R7-07."
+      },
+      "costOfDebtPreTax": {
+        "value": 0.0358,
+        "r7Provenance": "CALCULATED_ESTIMATE"
+      },
+      "terminalGrowthRate": {
+        "value": 0.02,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "terminalRoic": {
+        "value": 0.15,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "exitMultiple": {
+        "value": 11.0,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "eligibleCashUsd": {
+        "value": 10774000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "financialDebtUsd": {
+        "value": 80903000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "basicShares": {
+        "value": 1767616306.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "dilutedShares": {
+        "value": 1772000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "marketCloseRefUsd": {
+        "value": 291.989990234375,
+        "r7Provenance": "HISTORICAL_OBSERVATION",
+        "asOf": "2026-12-30"
+      }
+    },
+    "GILD": {
+      "baseRevenueUsd": {
+        "value": 29443000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE",
+        "source": "SEC companyfacts CIK 882095"
+      },
+      "revenueGrowthRates": {
+        "value": [
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025
+        ],
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "R6 class template \u2014 superseded in R7-06/R7-08"
+      },
+      "cogsPctOfRev": {
+        "value": 0.2117,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "rdPctOfRev": {
+        "value": 0.197,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "sgaPctOfRev": {
+        "value": 0.1961,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "riskFreeRate": {
+        "value": 0.052,
+        "r7Provenance": "HISTORICAL_OBSERVATION",
+        "source": "^TNX 10Y UST (2026-12-31)"
+      },
+      "equityRiskPremium": {
+        "value": 0.05,
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "Long-run US ERP scenario"
+      },
+      "leveredBeta": {
+        "value": 0.72,
+        "rawOlsBeta": 0.3536,
+        "r6Label": "COMPARABLE_ESTIMATE",
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "note": "Mislabeled COMPARABLE_ESTIMATE in R6 when fallback triggered; replaced by real peers in R7-07."
+      },
+      "costOfDebtPreTax": {
+        "value": 0.036,
+        "r7Provenance": "CALCULATED_ESTIMATE"
+      },
+      "terminalGrowthRate": {
+        "value": 0.02,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "terminalRoic": {
+        "value": 0.15,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "exitMultiple": {
+        "value": 11.0,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "eligibleCashUsd": {
+        "value": 6437000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "financialDebtUsd": {
+        "value": 26231000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "basicShares": {
+        "value": 1240338614.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "dilutedShares": {
+        "value": 1242000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "marketCloseRefUsd": {
+        "value": 164.58999633789062,
+        "r7Provenance": "HISTORICAL_OBSERVATION",
+        "asOf": "2026-12-30"
+      }
+    },
+    "VRTX": {
+      "baseRevenueUsd": {
+        "value": 12001300000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE",
+        "source": "SEC companyfacts CIK 875320"
+      },
+      "revenueGrowthRates": {
+        "value": [
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025
+        ],
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "R6 class template \u2014 superseded in R7-06/R7-08"
+      },
+      "cogsPctOfRev": {
+        "value": 0.1376,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "rdPctOfRev": {
+        "value": 0.3258,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "sgaPctOfRev": {
+        "value": 0.1461,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "riskFreeRate": {
+        "value": 0.052,
+        "r7Provenance": "HISTORICAL_OBSERVATION",
+        "source": "^TNX 10Y UST (2026-12-31)"
+      },
+      "equityRiskPremium": {
+        "value": 0.05,
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "Long-run US ERP scenario"
+      },
+      "leveredBeta": {
+        "value": 0.72,
+        "rawOlsBeta": 0.4458,
+        "r6Label": "COMPARABLE_ESTIMATE",
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "note": "Mislabeled COMPARABLE_ESTIMATE in R6 when fallback triggered; replaced by real peers in R7-07."
+      },
+      "costOfDebtPreTax": {
+        "value": 0.055,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "terminalGrowthRate": {
+        "value": 0.02,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "terminalRoic": {
+        "value": 0.15,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "exitMultiple": {
+        "value": 11.0,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "eligibleCashUsd": {
+        "value": 4979300000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "financialDebtUsd": {
+        "value": 4496600000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "basicShares": {
+        "value": 253537674.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "dilutedShares": {
+        "value": 255500000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "marketCloseRefUsd": {
+        "value": 513.8499755859375,
+        "r7Provenance": "HISTORICAL_OBSERVATION",
+        "asOf": "2026-12-30"
+      }
+    },
+    "TEVA": {
+      "baseRevenueUsd": {
+        "value": 17258000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE",
+        "source": "SEC companyfacts CIK 818686"
+      },
+      "revenueGrowthRates": {
+        "value": [
+          0.015,
+          0.015,
+          0.015,
+          0.015,
+          0.015
+        ],
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "R6 class template \u2014 superseded in R7-06/R7-08"
+      },
+      "cogsPctOfRev": {
+        "value": 0.4821,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "rdPctOfRev": {
+        "value": 0.0587,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "sgaPctOfRev": {
+        "value": 0.0746,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "riskFreeRate": {
+        "value": 0.052,
+        "r7Provenance": "HISTORICAL_OBSERVATION",
+        "source": "^TNX 10Y UST (2026-12-31)"
+      },
+      "equityRiskPremium": {
+        "value": 0.05,
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "Long-run US ERP scenario"
+      },
+      "leveredBeta": {
+        "value": 0.9,
+        "rawOlsBeta": -0.1422,
+        "r6Label": "COMPARABLE_ESTIMATE",
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "note": "Mislabeled COMPARABLE_ESTIMATE in R6 when fallback triggered; replaced by real peers in R7-07."
+      },
+      "costOfDebtPreTax": {
+        "value": 0.0548,
+        "r7Provenance": "CALCULATED_ESTIMATE"
+      },
+      "terminalGrowthRate": {
+        "value": 0.015,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "terminalRoic": {
+        "value": 0.11,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "exitMultiple": {
+        "value": 9.0,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "eligibleCashUsd": {
+        "value": 4085000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "financialDebtUsd": {
+        "value": 16718000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "basicShares": {
+        "value": 1166826784.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "dilutedShares": {
+        "value": 1180000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "marketCloseRefUsd": {
+        "value": 39.40999984741211,
+        "r7Provenance": "HISTORICAL_OBSERVATION",
+        "asOf": "2026-12-30"
+      }
+    },
+    "IOVA": {
+      "baseRevenueUsd": {
+        "value": 263502000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE",
+        "source": "SEC companyfacts CIK 1425205"
+      },
+      "revenueGrowthRates": {
+        "value": [
+          0.21,
+          0.21,
+          0.21,
+          0.21,
+          0.21
+        ],
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "R6 class template \u2014 superseded in R7-06/R7-08"
+      },
+      "cogsPctOfRev": {
+        "value": 0.28,
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "IOVA launch target"
+      },
+      "rdPctOfRev": {
+        "value": 0.32,
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "IOVA launch target"
+      },
+      "sgaPctOfRev": {
+        "value": 0.25,
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "IOVA launch target"
+      },
+      "riskFreeRate": {
+        "value": 0.052,
+        "r7Provenance": "HISTORICAL_OBSERVATION",
+        "source": "^TNX 10Y UST (2026-12-31)"
+      },
+      "equityRiskPremium": {
+        "value": 0.05,
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "Long-run US ERP scenario"
+      },
+      "leveredBeta": {
+        "value": 1.4454,
+        "rawOlsBeta": 1.4454,
+        "r6Label": "HISTORICAL_ESTIMATE",
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "note": "Mislabeled COMPARABLE_ESTIMATE in R6 when fallback triggered; replaced by real peers in R7-07."
+      },
+      "costOfDebtPreTax": {
+        "value": 0.055,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "terminalGrowthRate": {
+        "value": 0.025,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "terminalRoic": {
+        "value": 0.12,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "exitMultiple": {
+        "value": 12.0,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "eligibleCashUsd": {
+        "value": 57934000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "financialDebtUsd": {
+        "value": 1000000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "basicShares": {
+        "value": 462655151.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "dilutedShares": {
+        "value": 442683000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "marketCloseRefUsd": {
+        "value": 6.070000171661377,
+        "r7Provenance": "HISTORICAL_OBSERVATION",
+        "asOf": "2026-12-30"
+      }
+    },
+    "NBIX": {
+      "baseRevenueUsd": {
+        "value": 2860500000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE",
+        "source": "SEC companyfacts CIK 914475"
+      },
+      "revenueGrowthRates": {
+        "value": [
+          0.06,
+          0.06,
+          0.06,
+          0.06,
+          0.06
+        ],
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "R6 class template \u2014 superseded in R7-06/R7-08"
+      },
+      "cogsPctOfRev": {
+        "value": 0.0182,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "rdPctOfRev": {
+        "value": 0.3551,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "sgaPctOfRev": {
+        "value": 0.4042,
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "source": "SEC FY ratio"
+      },
+      "riskFreeRate": {
+        "value": 0.052,
+        "r7Provenance": "HISTORICAL_OBSERVATION",
+        "source": "^TNX 10Y UST (2026-12-31)"
+      },
+      "equityRiskPremium": {
+        "value": 0.05,
+        "r7Provenance": "MODEL_ASSUMPTION",
+        "source": "Long-run US ERP scenario"
+      },
+      "leveredBeta": {
+        "value": 0.7733,
+        "rawOlsBeta": 0.7733,
+        "r6Label": "HISTORICAL_ESTIMATE",
+        "r7Provenance": "CALCULATED_ESTIMATE",
+        "note": "Mislabeled COMPARABLE_ESTIMATE in R6 when fallback triggered; replaced by real peers in R7-07."
+      },
+      "costOfDebtPreTax": {
+        "value": 0.055,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "terminalGrowthRate": {
+        "value": 0.025,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "terminalRoic": {
+        "value": 0.16,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "exitMultiple": {
+        "value": 13.0,
+        "r7Provenance": "MODEL_ASSUMPTION"
+      },
+      "eligibleCashUsd": {
+        "value": 641500000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "financialDebtUsd": {
+        "value": null,
+        "r7Provenance": "UNKNOWN"
+      },
+      "basicShares": {
+        "value": 101218643.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "dilutedShares": {
+        "value": 104300000.0,
+        "r7Provenance": "OFFICIAL_DISCLOSURE"
+      },
+      "marketCloseRefUsd": {
+        "value": 160.47999572753906,
+        "r7Provenance": "HISTORICAL_OBSERVATION",
+        "asOf": "2026-12-30"
+      }
+    }
+  }
+}

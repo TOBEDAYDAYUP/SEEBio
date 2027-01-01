@@ -1,0 +1,707 @@
+{
+  "generatedAt": "2027-01-01T21:47:55+00:00",
+  "filesScanned": [
+    "scripts/r6_build_9_models.py",
+    "scripts/r6_valuation_engine.py",
+    "lib/institutional-valuation.ts",
+    "lib/regional-economics.ts",
+    "lib/valuation.ts",
+    "scripts/precompute-mcts.py",
+    "scripts/r6_audit_duplicates.py",
+    "pages/api/v1/companies/[id]/valuation-model.ts",
+    "pages/api/v1/companies/[id]/valuation-export.ts"
+  ],
+  "totalPatternHits": 125,
+  "criticalFindings": [
+    {
+      "id": "R7-AUDIT-001",
+      "title": "Hardcoded sector Beta constants mislabeled as COMPARABLE_ESTIMATE",
+      "file": "scripts/r6_build_9_models.py",
+      "detail": "sector_beta_peer ({0.72, 0.90, 1.05}) had no empirical peer group derivation. Replaced in R7-07."
+    },
+    {
+      "id": "R7-AUDIT-002",
+      "title": "Beta acceptance threshold comment/code mismatch",
+      "file": "scripts/r6_build_9_models.py",
+      "evidence": [
+        {
+          "line": 106,
+          "text": "sector_beta_peer = {"
+        },
+        {
+          "line": 231,
+          "text": "# R7-01 fix: align comment & code threshold [0.50, 1.80] and label fallback honestly as MODEL_ASSUMPTION (not COMPARABLE_ESTIMATE)."
+        },
+        {
+          "line": 232,
+          "text": "if raw_beta is not None and 0.50 <= raw_beta <= 1.80:"
+        },
+        {
+          "line": 237,
+          "text": "beta_used = sector_beta_peer[m_class]"
+        }
+      ],
+      "detail": "Comment states '<0.45 or >2.0' while runtime guard enforces '0.50 <= raw_beta <= 1.80'."
+    },
+    {
+      "id": "R7-AUDIT-003",
+      "title": "Sensitivity matrix omitted Path B Incremental Pipeline rNPV",
+      "file": "lib/institutional-valuation.ts & scripts/r6_valuation_engine.py",
+      "detail": "Main formula had explicitPv + tvD + pipeAddon while sensitivity loop had pvExp + tvD. Fixed in R7-02."
+    },
+    {
+      "id": "R7-AUDIT-004",
+      "title": "Terminal ROIC was diagnostic-only in R6 Gordon Growth TV",
+      "file": "lib/institutional-valuation.ts & scripts/r6_valuation_engine.py",
+      "detail": "g/ROIC was returned as a percentage warning but did NOT enter terminal cash flow reinvestment. Fixed in R7-02 via ROIC_VALUE_DRIVER mode."
+    },
+    {
+      "id": "R7-AUDIT-005",
+      "title": "Uniform 2.5% revenue growth applied across all 6 large pharma issuers",
+      "file": "scripts/r6_build_9_models.py",
+      "detail": "PFE, BMY, MRK, ABBV, GILD, VRTX all used [0.025]*5. Replaced in R7-06 & R7-08."
+    }
+  ],
+  "patternHitsByFile": {
+    "scripts/r6_build_9_models.py": [
+      {
+        "line": 177,
+        "symbol": "rev_growth",
+        "expression": "rev_growth_base = [0.35, 0.28, 0.20, 0.14, 0.08]"
+      },
+      {
+        "line": 181,
+        "symbol": "term_g",
+        "expression": "term_g = 0.025"
+      },
+      {
+        "line": 182,
+        "symbol": "term_roic",
+        "expression": "term_roic = 0.12"
+      },
+      {
+        "line": 183,
+        "symbol": "exit_mult",
+        "expression": "exit_mult = 12.0"
+      },
+      {
+        "line": 185,
+        "symbol": "nwc_pct",
+        "expression": "nwc_pct = 0.10"
+      },
+      {
+        "line": 186,
+        "symbol": "tax_rate",
+        "expression": "tax_rate = 0.21"
+      },
+      {
+        "line": 187,
+        "symbol": "init_nol",
+        "expression": "init_nol = 1_500_000_000.0"
+      },
+      {
+        "line": 189,
+        "symbol": "rev_growth",
+        "expression": "rev_growth_base = [0.025] * 5"
+      },
+      {
+        "line": 191,
+        "symbol": "term_g",
+        "expression": "term_g = 0.020"
+      },
+      {
+        "line": 192,
+        "symbol": "term_roic",
+        "expression": "term_roic = 0.15"
+      },
+      {
+        "line": 193,
+        "symbol": "exit_mult",
+        "expression": "exit_mult = 11.0"
+      },
+      {
+        "line": 195,
+        "symbol": "nwc_pct",
+        "expression": "nwc_pct = 0.08"
+      },
+      {
+        "line": 196,
+        "symbol": "tax_rate",
+        "expression": "tax_rate = max(0.15, min(0.25, (tax_h / pt_h) if (tax_h and pt_h and pt_h > 0 and 0.08 <= tax_h / pt_h <= 0.30) else 0.19))"
+      },
+      {
+        "line": 197,
+        "symbol": "init_nol",
+        "expression": "init_nol = 0.0"
+      },
+      {
+        "line": 199,
+        "symbol": "rev_growth",
+        "expression": "rev_growth_base = [0.015] * 5"
+      },
+      {
+        "line": 201,
+        "symbol": "term_g",
+        "expression": "term_g = 0.015"
+      },
+      {
+        "line": 202,
+        "symbol": "term_roic",
+        "expression": "term_roic = 0.11"
+      },
+      {
+        "line": 203,
+        "symbol": "exit_mult",
+        "expression": "exit_mult = 9.0"
+      },
+      {
+        "line": 205,
+        "symbol": "nwc_pct",
+        "expression": "nwc_pct = 0.08"
+      },
+      {
+        "line": 206,
+        "symbol": "tax_rate",
+        "expression": "tax_rate = 0.21"
+      },
+      {
+        "line": 207,
+        "symbol": "init_nol",
+        "expression": "init_nol = 0.0"
+      },
+      {
+        "line": 209,
+        "symbol": "rev_growth",
+        "expression": "rev_growth_base = [0.08, 0.07, 0.06, 0.05, 0.04]"
+      },
+      {
+        "line": 211,
+        "symbol": "term_g",
+        "expression": "term_g = 0.025"
+      },
+      {
+        "line": 212,
+        "symbol": "term_roic",
+        "expression": "term_roic = 0.16"
+      },
+      {
+        "line": 213,
+        "symbol": "exit_mult",
+        "expression": "exit_mult = 13.0"
+      },
+      {
+        "line": 215,
+        "symbol": "nwc_pct",
+        "expression": "nwc_pct = 0.08"
+      },
+      {
+        "line": 216,
+        "symbol": "tax_rate",
+        "expression": "tax_rate = max(0.15, min(0.25, (tax_h / pt_h) if (tax_h and pt_h and pt_h > 0 and 0.08 <= tax_h / pt_h <= 0.30) else 0.21))"
+      },
+      {
+        "line": 217,
+        "symbol": "init_nol",
+        "expression": "init_nol = 0.0"
+      },
+      {
+        "line": 239,
+        "symbol": "beta",
+        "expression": "beta_note = f\"2Y OLS raw beta ({raw_beta}) outside [0.50, 1.80]; unverified fallback beta {beta_used} applied (superseded in R7-07).\""
+      },
+      {
+        "line": 241,
+        "symbol": "erp",
+        "expression": "erp = 0.05"
+      },
+      {
+        "line": 242,
+        "symbol": "rd_pre",
+        "expression": "rd_pre = round((int_h / debt_val), 4) if (int_h and debt_val and debt_val > 0 and 0.025 <= int_h / debt_val <= 0.14) else 0.055"
+      },
+      {
+        "line": 512,
+        "symbol": "init_nol",
+        "expression": "tax_formula = f\"MAX(0,G{rn}*Assumptions!$B$10)\" if init_nol == 0 else f\"MAX(0,(G{rn}-MIN(G{rn},{nol_u:.2f}))*Assumptions!$B$10)\""
+      },
+      {
+        "line": 556,
+        "symbol": "beta",
+        "expression": "beta_u = beta_used / (1.0 + (1.0 - tax_rate) * d_to_e)"
+      },
+      {
+        "line": 826,
+        "symbol": "ERP",
+        "expression": "11. **Cost of Capital (WACC)**: **`{wacc_base*100:.2f}%`** (`Rf={rf_obs*100:.2f}%` observed `{rf_date}`, `ERP={erp*100:.1f}%`, applied \u03b2=`{beta_used}` [{beta_prov}, raw 2Y OLS \u03b2=`{"
+      },
+      {
+        "line": 828,
+        "symbol": "ROIC",
+        "expression": "13. **Terminal Value (Gordon Growth)**: Undiscounted `{fmt_usd(gg_undisc)}`, **Discounted `{fmt_usd(tv_pv)}`** (`g={term_g*100:.2f}%`, `ROIC={term_roic*100:.1f}%`, reinvestment `{r"
+      }
+    ],
+    "scripts/r6_valuation_engine.py": [
+      {
+        "line": 105,
+        "symbol": "beta",
+        "expression": "beta_u = beta_l / (1.0 + (1.0 - max(0.0, min(0.6, tax_rate))) * d_to_e)"
+      },
+      {
+        "line": 309,
+        "symbol": "tax_rate",
+        "expression": "tax_rate: float = 0.21,"
+      }
+    ],
+    "lib/institutional-valuation.ts": [
+      {
+        "line": 265,
+        "symbol": "BETA",
+        "expression": "warnings.push(`BETA_OUTLIER: Levered beta ${betaL.toFixed(2)} is outside typical pharma/biotech bounds.`);"
+      },
+      {
+        "line": 337,
+        "symbol": "ROIC",
+        "expression": "terminalYearNopatUsd?: number | null; // Required for ROIC_VALUE_DRIVER: TV = NOPAT*(1+g)*(1 - g/ROIC)/(r-g)"
+      },
+      {
+        "line": 430,
+        "symbol": "Growth",
+        "expression": "errorMessage: `Invalid Gordon Growth: discount rate (${(r * 100).toFixed(2)}%) <= terminal growth (${(g * 100).toFixed(2)}%).`,"
+      },
+      {
+        "line": 525,
+        "symbol": "growth",
+        "expression": "// Implied perpetuity growth: TV = FCF_n*(1+g)/(r-g) => g = (TV*r - FCF_n)/(TV + FCF_n)"
+      }
+    ],
+    "lib/regional-economics.ts": [],
+    "lib/valuation.ts": [
+      {
+        "line": 29,
+        "symbol": "eligiblePatients",
+        "expression": "eligiblePatients: 165_000,"
+      },
+      {
+        "line": 30,
+        "symbol": "treatedSharePct",
+        "expression": "treatedSharePct: 14,"
+      },
+      {
+        "line": 31,
+        "symbol": "annualPriceUsd",
+        "expression": "annualPriceUsd: 135_000,"
+      },
+      {
+        "line": 32,
+        "symbol": "margin",
+        "expression": "marginPct: 36,"
+      },
+      {
+        "line": 33,
+        "symbol": "decayAfterCliff",
+        "expression": "decayAfterCliff: 0.42,"
+      },
+      {
+        "line": 34,
+        "symbol": "stagePos",
+        "expression": "stagePos: [0.58, 0.31, 0.56, 0.88],"
+      },
+      {
+        "line": 35,
+        "symbol": "stageCostUsd",
+        "expression": "stageCostUsd: [28e6, 75e6, 210e6, 25e6],"
+      },
+      {
+        "line": 40,
+        "symbol": "eligiblePatients",
+        "expression": "eligiblePatients: 420_000,"
+      },
+      {
+        "line": 41,
+        "symbol": "treatedSharePct",
+        "expression": "treatedSharePct: 11,"
+      },
+      {
+        "line": 42,
+        "symbol": "annualPriceUsd",
+        "expression": "annualPriceUsd: 58_000,"
+      },
+      {
+        "line": 43,
+        "symbol": "margin",
+        "expression": "marginPct: 38,"
+      },
+      {
+        "line": 44,
+        "symbol": "decayAfterCliff",
+        "expression": "decayAfterCliff: 0.35,"
+      },
+      {
+        "line": 45,
+        "symbol": "stagePos",
+        "expression": "stagePos: [0.68, 0.38, 0.64, 0.9],"
+      },
+      {
+        "line": 46,
+        "symbol": "stageCostUsd",
+        "expression": "stageCostUsd: [24e6, 62e6, 175e6, 24e6],"
+      },
+      {
+        "line": 51,
+        "symbol": "eligiblePatients",
+        "expression": "eligiblePatients: 18_000,"
+      },
+      {
+        "line": 52,
+        "symbol": "treatedSharePct",
+        "expression": "treatedSharePct: 28,"
+      },
+      {
+        "line": 53,
+        "symbol": "annualPriceUsd",
+        "expression": "annualPriceUsd: 245_000,"
+      },
+      {
+        "line": 54,
+        "symbol": "margin",
+        "expression": "marginPct: 42,"
+      },
+      {
+        "line": 55,
+        "symbol": "decayAfterCliff",
+        "expression": "decayAfterCliff: 0.25,"
+      },
+      {
+        "line": 56,
+        "symbol": "stagePos",
+        "expression": "stagePos: [0.72, 0.44, 0.68, 0.91],"
+      },
+      {
+        "line": 57,
+        "symbol": "stageCostUsd",
+        "expression": "stageCostUsd: [22e6, 48e6, 115e6, 22e6],"
+      },
+      {
+        "line": 62,
+        "symbol": "eligiblePatients",
+        "expression": "eligiblePatients: 2_400_000,"
+      },
+      {
+        "line": 63,
+        "symbol": "treatedSharePct",
+        "expression": "treatedSharePct: 7.5,"
+      },
+      {
+        "line": 64,
+        "symbol": "annualPriceUsd",
+        "expression": "annualPriceUsd: 8_400,"
+      },
+      {
+        "line": 65,
+        "symbol": "margin",
+        "expression": "marginPct: 32,"
+      },
+      {
+        "line": 66,
+        "symbol": "decayAfterCliff",
+        "expression": "decayAfterCliff: 0.45,"
+      },
+      {
+        "line": 67,
+        "symbol": "stagePos",
+        "expression": "stagePos: [0.64, 0.34, 0.61, 0.87],"
+      },
+      {
+        "line": 68,
+        "symbol": "stageCostUsd",
+        "expression": "stageCostUsd: [30e6, 85e6, 260e6, 28e6],"
+      },
+      {
+        "line": 73,
+        "symbol": "eligiblePatients",
+        "expression": "eligiblePatients: 540_000,"
+      },
+      {
+        "line": 74,
+        "symbol": "treatedSharePct",
+        "expression": "treatedSharePct: 9,"
+      },
+      {
+        "line": 75,
+        "symbol": "annualPriceUsd",
+        "expression": "annualPriceUsd: 24_000,"
+      },
+      {
+        "line": 76,
+        "symbol": "margin",
+        "expression": "marginPct: 30,"
+      },
+      {
+        "line": 77,
+        "symbol": "decayAfterCliff",
+        "expression": "decayAfterCliff: 0.45,"
+      },
+      {
+        "line": 78,
+        "symbol": "stagePos",
+        "expression": "stagePos: [0.55, 0.28, 0.52, 0.84],"
+      },
+      {
+        "line": 79,
+        "symbol": "stageCostUsd",
+        "expression": "stageCostUsd: [26e6, 70e6, 200e6, 25e6],"
+      },
+      {
+        "line": 84,
+        "symbol": "eligiblePatients",
+        "expression": "eligiblePatients: 3_200_000,"
+      },
+      {
+        "line": 85,
+        "symbol": "treatedSharePct",
+        "expression": "treatedSharePct: 16,"
+      },
+      {
+        "line": 86,
+        "symbol": "annualPriceUsd",
+        "expression": "annualPriceUsd: 1_900,"
+      },
+      {
+        "line": 87,
+        "symbol": "margin",
+        "expression": "marginPct: 27,"
+      },
+      {
+        "line": 88,
+        "symbol": "decayAfterCliff",
+        "expression": "decayAfterCliff: 0.32,"
+      },
+      {
+        "line": 89,
+        "symbol": "stagePos",
+        "expression": "stagePos: [0.72, 0.45, 0.7, 0.92],"
+      },
+      {
+        "line": 90,
+        "symbol": "stageCostUsd",
+        "expression": "stageCostUsd: [20e6, 55e6, 165e6, 22e6],"
+      },
+      {
+        "line": 95,
+        "symbol": "eligiblePatients",
+        "expression": "eligiblePatients: 1_400_000,"
+      },
+      {
+        "line": 96,
+        "symbol": "treatedSharePct",
+        "expression": "treatedSharePct: 20,"
+      },
+      {
+        "line": 97,
+        "symbol": "annualPriceUsd",
+        "expression": "annualPriceUsd: 420,"
+      },
+      {
+        "line": 98,
+        "symbol": "margin",
+        "expression": "marginPct: 18,"
+      },
+      {
+        "line": 99,
+        "symbol": "decayAfterCliff",
+        "expression": "decayAfterCliff: 0.15,"
+      },
+      {
+        "line": 100,
+        "symbol": "stagePos",
+        "expression": "stagePos: [0.92, 0.9, 0.88, 0.95],"
+      },
+      {
+        "line": 101,
+        "symbol": "stageCostUsd",
+        "expression": "stageCostUsd: [2e6, 4e6, 8e6, 3e6],"
+      },
+      {
+        "line": 106,
+        "symbol": "eligiblePatients",
+        "expression": "eligiblePatients: 320_000,"
+      },
+      {
+        "line": 107,
+        "symbol": "treatedSharePct",
+        "expression": "treatedSharePct: 11,"
+      },
+      {
+        "line": 108,
+        "symbol": "annualPriceUsd",
+        "expression": "annualPriceUsd: 16_500,"
+      },
+      {
+        "line": 109,
+        "symbol": "margin",
+        "expression": "marginPct: 29,"
+      },
+      {
+        "line": 110,
+        "symbol": "decayAfterCliff",
+        "expression": "decayAfterCliff: 0.4,"
+      },
+      {
+        "line": 111,
+        "symbol": "stagePos",
+        "expression": "stagePos: [0.65, 0.36, 0.6, 0.88],"
+      },
+      {
+        "line": 112,
+        "symbol": "stageCostUsd",
+        "expression": "stageCostUsd: [22e6, 58e6, 160e6, 22e6],"
+      },
+      {
+        "line": 304,
+        "symbol": "margin",
+        "expression": "const margin = (z * Math.sqrt((p * (1 - p) + z2 / (4 * n)) / n)) / denom;"
+      }
+    ],
+    "scripts/precompute-mcts.py": [
+      {
+        "line": 22,
+        "symbol": "eligiblePatients",
+        "expression": "name=\"Oncology\", eligiblePatients=165_000, treatedSharePct=14.0, annualPriceUsd=135_000.0,"
+      },
+      {
+        "line": 23,
+        "symbol": "margin",
+        "expression": "marginPct=36.0, decayAfterCliff=0.42,"
+      },
+      {
+        "line": 24,
+        "symbol": "stagePos",
+        "expression": "stagePos=(0.58, 0.31, 0.56, 0.88), stageCostUsd=(28e6, 75e6, 210e6, 25e6), stageDurationQ=(4, 6, 9, 4),"
+      },
+      {
+        "line": 27,
+        "symbol": "eligiblePatients",
+        "expression": "name=\"Immunology\", eligiblePatients=420_000, treatedSharePct=11.0, annualPriceUsd=58_000.0,"
+      },
+      {
+        "line": 28,
+        "symbol": "margin",
+        "expression": "marginPct=38.0, decayAfterCliff=0.35,"
+      },
+      {
+        "line": 29,
+        "symbol": "stagePos",
+        "expression": "stagePos=(0.68, 0.38, 0.64, 0.90), stageCostUsd=(24e6, 62e6, 175e6, 24e6), stageDurationQ=(4, 6, 8, 4),"
+      },
+      {
+        "line": 32,
+        "symbol": "eligiblePatients",
+        "expression": "name=\"Rare / Orphan\", eligiblePatients=18_000, treatedSharePct=28.0, annualPriceUsd=245_000.0,"
+      },
+      {
+        "line": 33,
+        "symbol": "margin",
+        "expression": "marginPct=42.0, decayAfterCliff=0.25,"
+      },
+      {
+        "line": 34,
+        "symbol": "stagePos",
+        "expression": "stagePos=(0.72, 0.44, 0.68, 0.91), stageCostUsd=(22e6, 48e6, 115e6, 22e6), stageDurationQ=(4, 5, 8, 4),"
+      },
+      {
+        "line": 37,
+        "symbol": "eligiblePatients",
+        "expression": "name=\"Cardiometabolic\", eligiblePatients=2_400_000, treatedSharePct=7.5, annualPriceUsd=8_400.0,"
+      },
+      {
+        "line": 38,
+        "symbol": "margin",
+        "expression": "marginPct=32.0, decayAfterCliff=0.45,"
+      },
+      {
+        "line": 39,
+        "symbol": "stagePos",
+        "expression": "stagePos=(0.64, 0.34, 0.61, 0.87), stageCostUsd=(30e6, 85e6, 260e6, 28e6), stageDurationQ=(4, 6, 10, 4),"
+      },
+      {
+        "line": 42,
+        "symbol": "eligiblePatients",
+        "expression": "name=\"Neurology / CNS\", eligiblePatients=540_000, treatedSharePct=9.0, annualPriceUsd=24_000.0,"
+      },
+      {
+        "line": 43,
+        "symbol": "margin",
+        "expression": "marginPct=30.0, decayAfterCliff=0.45,"
+      },
+      {
+        "line": 44,
+        "symbol": "stagePos",
+        "expression": "stagePos=(0.55, 0.28, 0.52, 0.84), stageCostUsd=(26e6, 70e6, 200e6, 25e6), stageDurationQ=(4, 7, 9, 4),"
+      },
+      {
+        "line": 47,
+        "symbol": "eligiblePatients",
+        "expression": "name=\"Infectious / Vaccines\", eligiblePatients=3_200_000, treatedSharePct=16.0, annualPriceUsd=1_900.0,"
+      },
+      {
+        "line": 48,
+        "symbol": "margin",
+        "expression": "marginPct=27.0, decayAfterCliff=0.32,"
+      },
+      {
+        "line": 49,
+        "symbol": "stagePos",
+        "expression": "stagePos=(0.72, 0.45, 0.70, 0.92), stageCostUsd=(20e6, 55e6, 165e6, 22e6), stageDurationQ=(3, 5, 7, 3),"
+      },
+      {
+        "line": 52,
+        "symbol": "eligiblePatients",
+        "expression": "name=\"Generic (ANDA)\", eligiblePatients=1_400_000, treatedSharePct=20.0, annualPriceUsd=420.0,"
+      },
+      {
+        "line": 53,
+        "symbol": "margin",
+        "expression": "marginPct=18.0, decayAfterCliff=0.15,"
+      },
+      {
+        "line": 54,
+        "symbol": "stagePos",
+        "expression": "stagePos=(0.92, 0.90, 0.88, 0.95), stageCostUsd=(2e6, 4e6, 8e6, 3e6), stageDurationQ=(2, 2, 3, 2),"
+      },
+      {
+        "line": 57,
+        "symbol": "eligiblePatients",
+        "expression": "name=\"Specialty Pharma\", eligiblePatients=320_000, treatedSharePct=11.0, annualPriceUsd=16_500.0,"
+      },
+      {
+        "line": 58,
+        "symbol": "margin",
+        "expression": "marginPct=29.0, decayAfterCliff=0.40,"
+      },
+      {
+        "line": 59,
+        "symbol": "stagePos",
+        "expression": "stagePos=(0.65, 0.36, 0.60, 0.88), stageCostUsd=(22e6, 58e6, 160e6, 22e6), stageDurationQ=(4, 6, 8, 4),"
+      },
+      {
+        "line": 188,
+        "symbol": "margin",
+        "expression": "margin = min(sec_margin, 22.0) if is_gen else (min(sec_margin, 24.0) if is_biosim else sec_margin)"
+      },
+      {
+        "line": 190,
+        "symbol": "margin",
+        "expression": "margin = min(arch[\"marginPct\"], 24.0) if is_biosim else arch[\"marginPct\"]"
+      }
+    ],
+    "scripts/r6_audit_duplicates.py": [
+      {
+        "line": 263,
+        "symbol": "stagePos",
+        "expression": "2. **Same default model parameters?** **YES (Primary Cause)** \u2014 Both map to the single generic `Oncology` archetype template (`165,000` patients, `14%` share, `$135,000/yr`, `36%` "
+      }
+    ],
+    "pages/api/v1/companies/[id]/valuation-model.ts": [],
+    "pages/api/v1/companies/[id]/valuation-export.ts": []
+  }
+}

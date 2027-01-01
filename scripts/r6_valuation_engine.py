@@ -127,6 +127,32 @@ def compute_wacc(
     }
 
 
+CANONICAL_PROVENANCE = (
+    "OFFICIAL_DISCLOSURE",
+    "HISTORICAL_OBSERVATION",
+    "CALCULATED_ESTIMATE",
+    "VERIFIED_PEER_ESTIMATE",
+    "MODEL_ASSUMPTION",
+    "USER_ASSUMPTION",
+    "UNKNOWN",
+)
+
+
+def normalize_provenance(p: str | None) -> str:
+    return {
+        "OFFICIAL_DISCLOSURE": "OFFICIAL_DISCLOSURE",
+        "COMPANY_REPORTED": "OFFICIAL_DISCLOSURE",
+        "HISTORICAL_OBSERVATION": "HISTORICAL_OBSERVATION",
+        "OBSERVED_MARKET_INPUT": "HISTORICAL_OBSERVATION",
+        "CALCULATED_ESTIMATE": "CALCULATED_ESTIMATE",
+        "HISTORICAL_ESTIMATE": "CALCULATED_ESTIMATE",
+        "VERIFIED_PEER_ESTIMATE": "VERIFIED_PEER_ESTIMATE",
+        "MODEL_ASSUMPTION": "MODEL_ASSUMPTION",
+        "COMPARABLE_ESTIMATE": "MODEL_ASSUMPTION",
+        "USER_ASSUMPTION": "USER_ASSUMPTION",
+    }.get(p or "", "UNKNOWN")
+
+
 def compute_terminal_value(
     mode: str,
     terminal_fcff: float,
@@ -134,6 +160,8 @@ def compute_terminal_value(
     forecast_years: int,
     long_term_growth: float | None = None,
     terminal_roic: float | None = None,
+    terminal_year_nopat: float | None = None,
+    reinvestment_mode: str = "ROIC_VALUE_DRIVER",
     terminal_ebitda: float | None = None,
     terminal_ebit: float | None = None,
     exit_multiple: float | None = None,
@@ -147,8 +175,9 @@ def compute_terminal_value(
 
     if mode == "NO_TERMINAL_VALUE":
         return {
-            "mode": mode, "status": "NOT_APPLICABLE",
+            "mode": mode, "reinvestmentMode": None, "status": "NOT_APPLICABLE",
             "tvUndiscountedUsd": 0.0, "tvDiscountedUsd": 0.0,
+            "directFcffTvDiscountedUsd": 0.0, "impliedTerminalFcffNextUsd": 0.0,
             "reinvestmentRatePct": None, "impliedGrowthRate": None,
             "runoffYears": 0, "warnings": ["Terminal value explicitly omitted."], "errorMessage": None,
         }
@@ -156,28 +185,60 @@ def compute_terminal_value(
     if mode == "GORDON_GROWTH":
         if long_term_growth is None or not math.isfinite(long_term_growth):
             return {
-                "mode": mode, "status": "MISSING_INPUTS",
+                "mode": mode, "reinvestmentMode": None, "status": "MISSING_INPUTS",
                 "tvUndiscountedUsd": None, "tvDiscountedUsd": None,
+                "directFcffTvDiscountedUsd": None, "impliedTerminalFcffNextUsd": None,
                 "reinvestmentRatePct": None, "impliedGrowthRate": None,
                 "runoffYears": 0, "warnings": warnings, "errorMessage": "longTermGrowthRate required.",
             }
         if discount_rate <= long_term_growth:
             return {
-                "mode": mode, "status": "INVALID_WACC_LE_G",
+                "mode": mode, "reinvestmentMode": None, "status": "INVALID_WACC_LE_G",
                 "tvUndiscountedUsd": None, "tvDiscountedUsd": None,
+                "directFcffTvDiscountedUsd": None, "impliedTerminalFcffNextUsd": None,
                 "reinvestmentRatePct": None, "impliedGrowthRate": None,
                 "runoffYears": 0, "warnings": ["WACC must be strictly > g."],
                 "errorMessage": f"discount_rate ({discount_rate:.4f}) <= g ({long_term_growth:.4f})",
             }
         if long_term_growth > 0.04:
             warnings.append(f"HIGH_TERMINAL_GROWTH: {long_term_growth*100:.2f}% > 4%.")
-        reinv_pct = (long_term_growth / terminal_roic) * 100.0 if (terminal_roic and terminal_roic > 0) else None
-        if reinv_pct and reinv_pct > 90:
-            warnings.append(f"HIGH_REINVESTMENT: {reinv_pct:.1f}%.")
-        tv_u = (terminal_fcff * (1.0 + long_term_growth)) / (discount_rate - long_term_growth)
+        direct_fcff_next = terminal_fcff * (1.0 + long_term_growth)
+        direct_tv_u = direct_fcff_next / (discount_rate - long_term_growth)
+        direct_tv_d = direct_tv_u / df_n
+
+        has_roic = terminal_roic is not None and terminal_roic > 0
+        has_nopat = terminal_year_nopat is not None and math.isfinite(terminal_year_nopat)
+        active_reinv = (
+            "DIRECT_FCFF_GROWTH"
+            if (reinvestment_mode == "DIRECT_FCFF_GROWTH" or not has_roic or not has_nopat)
+            else "ROIC_VALUE_DRIVER"
+        )
+        reinv_pct = None
+        if has_roic:
+            reinv_ratio = (long_term_growth / terminal_roic) if long_term_growth > 0 else 0.0
+            reinv_pct = reinv_ratio * 100.0
+            if reinv_ratio >= 1.0:
+                warnings.append(f"REINVESTMENT_EXCEEDS_100PCT: {reinv_pct:.1f}%.")
+            elif reinv_pct > 90:
+                warnings.append(f"HIGH_REINVESTMENT: {reinv_pct:.1f}%.")
+            if long_term_growth > 0 and terminal_roic < discount_rate:
+                warnings.append("VALUE_DESTRUCTIVE_GROWTH: Terminal ROIC < WACC.")
+            if active_reinv == "ROIC_VALUE_DRIVER":
+                fcff_next = terminal_year_nopat * (1.0 + long_term_growth) * (1.0 - reinv_ratio)
+                tv_u = fcff_next / (discount_rate - long_term_growth)
+                if terminal_year_nopat <= 0:
+                    warnings.append("NEGATIVE_TERMINAL_NOPAT: Value-Driver TV is non-positive.")
+            else:
+                fcff_next = direct_fcff_next
+                tv_u = direct_tv_u
+        else:
+            fcff_next = direct_fcff_next
+            tv_u = direct_tv_u
+
         return {
-            "mode": mode, "status": "VALID",
+            "mode": mode, "reinvestmentMode": active_reinv, "status": "VALID",
             "tvUndiscountedUsd": tv_u, "tvDiscountedUsd": tv_u / df_n,
+            "directFcffTvDiscountedUsd": direct_tv_d, "impliedTerminalFcffNextUsd": fcff_next,
             "reinvestmentRatePct": reinv_pct, "impliedGrowthRate": long_term_growth,
             "runoffYears": 0, "warnings": warnings, "errorMessage": None,
         }
@@ -186,8 +247,9 @@ def compute_terminal_value(
         mv = terminal_ebit if exit_metric == "EBIT" else terminal_ebitda
         if exit_multiple is None or mv is None or not math.isfinite(exit_multiple) or not math.isfinite(mv):
             return {
-                "mode": mode, "status": "MISSING_INPUTS",
+                "mode": mode, "reinvestmentMode": None, "status": "MISSING_INPUTS",
                 "tvUndiscountedUsd": None, "tvDiscountedUsd": None,
+                "directFcffTvDiscountedUsd": None, "impliedTerminalFcffNextUsd": None,
                 "reinvestmentRatePct": None, "impliedGrowthRate": None,
                 "runoffYears": 0, "warnings": warnings, "errorMessage": "Exit multiple and EBITDA/EBIT required.",
             }
@@ -197,8 +259,9 @@ def compute_terminal_value(
         denom = tv_u + terminal_fcff
         imp_g = (tv_u * discount_rate - terminal_fcff) / denom if denom > 0 else None
         return {
-            "mode": mode, "status": "VALID",
+            "mode": mode, "reinvestmentMode": None, "status": "VALID",
             "tvUndiscountedUsd": tv_u, "tvDiscountedUsd": tv_u / df_n,
+            "directFcffTvDiscountedUsd": None, "impliedTerminalFcffNextUsd": None,
             "reinvestmentRatePct": None, "impliedGrowthRate": imp_g,
             "runoffYears": 0, "warnings": warnings, "errorMessage": None,
         }
@@ -219,8 +282,9 @@ def compute_terminal_value(
         if abs(cf) < 1.0:
             break
     return {
-        "mode": mode, "status": "VALID",
+        "mode": mode, "reinvestmentMode": None, "status": "VALID",
         "tvUndiscountedUsd": cum_u, "tvDiscountedUsd": cum_d / df_n,
+        "directFcffTvDiscountedUsd": None, "impliedTerminalFcffNextUsd": None,
         "reinvestmentRatePct": 0.0, "impliedGrowthRate": -er,
         "runoffYears": yrs, "warnings": ["Explicit product run-off omits perpetual pipeline replacement."], "errorMessage": None,
     }
@@ -249,6 +313,7 @@ def run_corporate_dcf(
     terminal_mode: str = "GORDON_GROWTH",
     long_term_growth: float | None = 0.02,
     terminal_roic: float | None = 0.14,
+    reinvestment_mode: str | None = None,
     exit_multiple: float | None = None,
     exit_metric: str = "EBITDA",
     exit_source: str | None = None,
@@ -321,44 +386,59 @@ def run_corporate_dcf(
         prev_rev = rev
 
     last = years[-1] if years else None
-    term = compute_terminal_value(
-        mode=terminal_mode,
-        terminal_fcff=last["cashFlowUsd"] if last else 0.0,
-        discount_rate=discount_rate,
-        forecast_years=len(years),
-        long_term_growth=long_term_growth,
-        terminal_roic=terminal_roic,
-        terminal_ebitda=last["ebitdaUsd"] if last else None,
-        terminal_ebit=last["ebitUsd"] if last else None,
-        exit_multiple=exit_multiple,
-        exit_metric=exit_metric,
-        exit_source=exit_source,
-        runoff_erosion=runoff_erosion,
-    )
-    warnings.extend(term["warnings"])
-
     pipe_used = incremental_pipeline_rnpv_usd
     if valuation_path == "PATH_A_INTEGRATED_CORPORATE_DCF" and pipe_used > 0:
         warnings.append("OVERLAP_BLOCKED: Path A excludes standalone pipeline rNPV.")
         pipe_used = 0.0
 
-    ev = (explicit_pv + term["tvDiscountedUsd"] + pipe_used) if (cash_flow_mode == "FCFF" and term["tvDiscountedUsd"] is not None) else None
+    debt_valid = debt_status in ("VERIFIED_POSITIVE", "VERIFIED_ZERO")
+    debt_used = (financial_debt_usd or 0.0) if debt_valid else None
+    eff_reinv = reinvestment_mode or ("ROIC_VALUE_DRIVER" if cash_flow_mode == "FCFF" else "DIRECT_FCFF_GROWTH")
+
+    # Shared core evaluator called identically by main valuation AND every sensitivity cell (R7-02).
+    def _eval_core(disc_rate: float, *, g_ovr: float | None = None, g_set: bool = False, mult_ovr: float | None = None, mult_set: bool = False, erosion_ovr: float | None = None) -> dict[str, Any]:
+        pv_exp = sum(y["cashFlowUsd"] / ((1.0 + disc_rate) ** y["year"]) for y in years)
+        tv = compute_terminal_value(
+            mode=terminal_mode,
+            terminal_fcff=last["cashFlowUsd"] if last else 0.0,
+            terminal_year_nopat=(last["nopatUsd"] if (cash_flow_mode == "FCFF" and last) else None),
+            reinvestment_mode=eff_reinv,
+            discount_rate=disc_rate,
+            forecast_years=len(years),
+            long_term_growth=(g_ovr if g_set else long_term_growth),
+            terminal_roic=terminal_roic,
+            terminal_ebitda=last["ebitdaUsd"] if last else None,
+            terminal_ebit=last["ebitUsd"] if last else None,
+            exit_multiple=(mult_ovr if mult_set else exit_multiple),
+            exit_metric=exit_metric,
+            exit_source=exit_source,
+            runoff_erosion=(erosion_ovr if erosion_ovr is not None else runoff_erosion),
+        )
+        ev_c = (pv_exp + tv["tvDiscountedUsd"] + pipe_used) if (cash_flow_mode == "FCFF" and tv["tvDiscountedUsd"] is not None) else None
+        if cash_flow_mode == "FCFE":
+            eq_raw = (pv_exp + tv["tvDiscountedUsd"]) if tv["tvDiscountedUsd"] is not None else None
+        elif ev_c is not None and eligible_cash_usd is not None and debt_used is not None:
+            eq_raw = ev_c + eligible_cash_usd + non_op_investments_usd + other_non_op_assets_usd - debt_used - preferred_claims_usd - minority_interest_usd - other_senior_claims_usd
+        else:
+            eq_raw = None
+        eq_fl = max(0.0, eq_raw) if eq_raw is not None else None
+        ps_r = (eq_raw / diluted_shares) if (eq_raw is not None and diluted_shares > 0) else None
+        return {"pvExp": pv_exp, "tv": tv, "ev": ev_c, "eqRaw": eq_raw, "eqFloor": eq_fl, "psRaw": ps_r}
+
+    main_core = _eval_core(discount_rate)
+    explicit_pv = main_core["pvExp"]
+    term = main_core["tv"]
+    warnings.extend(term["warnings"])
+
+    ev = main_core["ev"]
     tv_share_pct = (term["tvDiscountedUsd"] / ev * 100.0) if (ev not in (None, 0.0) and term["tvDiscountedUsd"] is not None) else None
     if tv_share_pct is not None and tv_share_pct > 80.0:
         warnings.append(f"TERMINAL_VALUE_DOMINANT: {tv_share_pct:.1f}%")
 
-    debt_valid = debt_status in ("VERIFIED_POSITIVE", "VERIFIED_ZERO")
-    debt_used = (financial_debt_usd or 0.0) if debt_valid else None
-    if cash_flow_mode == "FCFE":
-        raw_eq = (explicit_pv + term["tvDiscountedUsd"]) if term["tvDiscountedUsd"] is not None else None
-    elif ev is not None and eligible_cash_usd is not None and debt_used is not None:
-        raw_eq = ev + eligible_cash_usd + non_op_investments_usd + other_non_op_assets_usd - debt_used - preferred_claims_usd - minority_interest_usd - other_senior_claims_usd
-    else:
-        raw_eq = None
-
-    floor_eq = max(0.0, raw_eq) if raw_eq is not None else None
+    raw_eq = main_core["eqRaw"]
+    floor_eq = main_core["eqFloor"]
     ps_basic = (raw_eq / basic_shares) if (raw_eq is not None and basic_shares > 0) else None
-    ps_dil_raw = (raw_eq / diluted_shares) if (raw_eq is not None and diluted_shares > 0) else None
+    ps_dil_raw = main_core["psRaw"]
     ps_dil_floor = (floor_eq / diluted_shares) if (floor_eq is not None and diluted_shares > 0) else None
 
     omitted = []
@@ -388,22 +468,49 @@ def run_corporate_dcf(
     else:
         status = "COMPLETE_SCENARIO"
 
-    # 5x5 WACC x g matrix
-    wacc_steps = [max(0.02, discount_rate + d) for d in (-0.015, -0.0075, 0.0, 0.0075, 0.015)]
-    base_g = long_term_growth if long_term_growth is not None else 0.02
-    g_steps = [base_g + d for d in (-0.01, -0.005, 0.0, 0.005, 0.01)]
+    # 5x5 Sensitivity Matrix using IDENTICAL _eval_core() across ALL terminal & cash flow modes (R7-02).
+    wacc_steps = [discount_rate if d == 0.0 else max(0.02, discount_rate + d) for d in (-0.015, -0.0075, 0.0, 0.0075, 0.015)]
+    if terminal_mode == "GORDON_GROWTH":
+        axis2_type = "TERMINAL_GROWTH"
+        base_g = long_term_growth if long_term_growth is not None else 0.02
+        axis2_steps = [base_g if d == 0.0 else base_g + d for d in (-0.01, -0.005, 0.0, 0.005, 0.01)]
+    elif terminal_mode == "EXIT_MULTIPLE":
+        axis2_type = "EXIT_MULTIPLE"
+        base_m = exit_multiple if exit_multiple is not None else 10.0
+        axis2_steps = [base_m if d == 0.0 else max(1.0, base_m + d) for d in (-2.0, -1.0, 0.0, 1.0, 2.0)]
+    elif terminal_mode == "EXPLICIT_PRODUCT_RUNOFF":
+        axis2_type = "RUNOFF_EROSION"
+        axis2_steps = [runoff_erosion if d == 0.0 else max(0.05, min(0.90, runoff_erosion + d)) for d in (-0.10, -0.05, 0.0, 0.05, 0.10)]
+    else:
+        axis2_type = "NONE"
+        axis2_steps = [0.0, 0.0, 0.0, 0.0, 0.0]
+
     sens = []
     for ws in wacc_steps:
         row = []
-        for gs in g_steps:
-            if terminal_mode != "GORDON_GROWTH" or ws <= gs or cash_flow_mode != "FCFF":
-                row.append({"wacc": ws, "g": gs, "evUsd": None, "perShareUsd": None, "valid": False})
-            else:
-                pv_e = sum(y["cashFlowUsd"] / ((1.0 + ws) ** y["year"]) for y in years)
-                tv_d = (last["cashFlowUsd"] * (1.0 + gs)) / (ws - gs) / ((1.0 + ws) ** len(years)) if last else 0.0
-                ev_s = pv_e + tv_d
-                ps_s = (ev_s + eligible_cash_usd + non_op_investments_usd + other_non_op_assets_usd - debt_used - preferred_claims_usd - minority_interest_usd - other_senior_claims_usd) / diluted_shares if (eligible_cash_usd is not None and debt_used is not None and diluted_shares > 0) else None
-                row.append({"wacc": ws, "g": gs, "evUsd": ev_s, "perShareUsd": ps_s, "valid": True})
+        for a2 in axis2_steps:
+            cell = _eval_core(
+                ws,
+                g_ovr=a2 if axis2_type == "TERMINAL_GROWTH" else None,
+                g_set=(axis2_type == "TERMINAL_GROWTH"),
+                mult_ovr=a2 if axis2_type == "EXIT_MULTIPLE" else None,
+                mult_set=(axis2_type == "EXIT_MULTIPLE"),
+                erosion_ovr=a2 if axis2_type == "RUNOFF_EROSION" else None,
+            )
+            valid = (
+                cell["tv"]["status"] not in ("INVALID_WACC_LE_G", "MISSING_INPUTS")
+                and (cell["eqRaw"] is not None if cash_flow_mode == "FCFE" else cell["ev"] is not None)
+            )
+            row.append({
+                "wacc": ws,
+                "g": a2 if axis2_type == "TERMINAL_GROWTH" else (long_term_growth or 0.0),
+                "axis2Type": axis2_type,
+                "axis2Value": a2,
+                "evUsd": cell["ev"] if valid else None,
+                "perShareUsd": cell["psRaw"] if (valid and (cash_flow_mode == "FCFE" or debt_valid)) else None,
+                "pipelineAddonUsd": pipe_used,
+                "valid": valid,
+            })
         sens.append(row)
 
     return {
@@ -511,3 +618,104 @@ def solve_reverse_dcf_growth(
         else:
             hi = mid
     return {"impliedAnnualGrowthPct": 0.5 * (lo + hi) * 100.0, "converged": True}
+
+
+def _bisect_solve(fn, target: float, lo_init: float, hi_init: float) -> tuple[float | None, bool]:
+    lo, hi = lo_init, hi_init
+    f_lo, f_hi = fn(lo), fn(hi)
+    if f_lo is None or f_hi is None or not math.isfinite(f_lo) or not math.isfinite(f_hi):
+        return None, False
+    inc = f_hi >= f_lo
+    if (target < f_lo or target > f_hi) if inc else (target > f_lo or target < f_hi):
+        return None, False
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        fm = fn(mid)
+        if fm is None or not math.isfinite(fm):
+            return None, False
+        if abs(fm - target) < 0.01:
+            return mid, True
+        if (fm < target) if inc else (fm > target):
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi), True
+
+
+def solve_reverse_dcf_multi(target_price: float | None, **base_kwargs: Any) -> dict[str, Any]:
+    """R7-08 multi-dimensional Reverse DCF (strictly diagnostic, never fed back into base DCF)."""
+    base_out = run_corporate_dcf(**base_kwargs)
+    if (
+        target_price is None
+        or not math.isfinite(target_price)
+        or target_price <= 0
+        or base_kwargs.get("diluted_shares", 0) <= 0
+        or base_out["dilutedPerShareRawUsd"] is None
+    ):
+        return {
+            "targetMarketPriceUsd": target_price,
+            "impliedRevenueGrowthPct": None,
+            "impliedOperatingMarginPct": None,
+            "impliedTerminalGrowthPct": None,
+            "impliedYear5FcfUsd": None,
+            "modelBasePerShareUsd": base_out["dilutedPerShareRawUsd"],
+            "impliedGrowthConverged": False,
+            "impliedMarginConverged": False,
+            "impliedTerminalGConverged": False,
+            "impliedCommercialPerformanceNote": "Insufficient verified inputs for Reverse DCF.",
+            "diagnosticOnly": True,
+        }
+
+    horizon = len(base_kwargs.get("revenue_growth_rates", [0.0] * 5))
+    kw_no_g = {k: v for k, v in base_kwargs.items() if k != "revenue_growth_rates"}
+    g_val, g_ok = _bisect_solve(
+        lambda g: run_corporate_dcf(revenue_growth_rates=[g] * horizon, **kw_no_g)["dilutedPerShareRawUsd"],
+        target_price, -0.30, 0.60,
+    )
+    oth = base_kwargs.get("other_opex_pct", 0.0)
+    cogs = base_kwargs["cogs_pct"]
+    rd = base_kwargs["rd_pct"]
+    base_margin = 1.0 - cogs - rd - base_kwargs["sga_pct"] - oth
+    kw_no_sga = {k: v for k, v in base_kwargs.items() if k != "sga_pct"}
+    m_val, m_ok = _bisect_solve(
+        lambda m: run_corporate_dcf(sga_pct=max(0.0, 1.0 - cogs - rd - oth - m), **kw_no_sga)["dilutedPerShareRawUsd"],
+        target_price, -0.10, 0.75,
+    )
+    tg_val, tg_ok = (None, False)
+    if base_kwargs.get("terminal_mode", "GORDON_GROWTH") == "GORDON_GROWTH":
+        kw_no_tg = {k: v for k, v in base_kwargs.items() if k != "long_term_growth"}
+        t_max = max(0.005, base_kwargs["discount_rate"] - 0.005)
+        tg_val, tg_ok = _bisect_solve(
+            lambda tg: run_corporate_dcf(long_term_growth=tg, **kw_no_tg)["dilutedPerShareRawUsd"],
+            target_price, -0.05, t_max,
+        )
+    imp_y5_fcf = None
+    if g_ok and g_val is not None:
+        g_out = run_corporate_dcf(revenue_growth_rates=[g_val] * horizon, **kw_no_g)
+        imp_y5_fcf = g_out["years"][-1]["cashFlowUsd"] if g_out["years"] else None
+
+    parts = []
+    if g_ok and g_val is not None:
+        parts.append(f"5Y rev growth {g_val * 100:.1f}%/yr")
+    if m_ok and m_val is not None:
+        parts.append(f"EBIT margin {m_val * 100:.1f}% (vs model {base_margin * 100:.1f}%)")
+    if tg_ok and tg_val is not None:
+        parts.append(f"terminal g {tg_val * 100:.2f}%")
+    note = (
+        f"Diagnostic only (never fed back into model): market reference ${target_price:.2f} aligns with {', or '.join(parts)} holding other assumptions fixed."
+        if parts
+        else f"Reference price ${target_price:.2f} lies outside single-variable solver bounds."
+    )
+    return {
+        "targetMarketPriceUsd": target_price,
+        "impliedRevenueGrowthPct": g_val * 100.0 if g_val is not None else None,
+        "impliedOperatingMarginPct": m_val * 100.0 if m_val is not None else None,
+        "impliedTerminalGrowthPct": tg_val * 100.0 if tg_val is not None else None,
+        "impliedYear5FcfUsd": imp_y5_fcf,
+        "modelBasePerShareUsd": base_out["dilutedPerShareRawUsd"],
+        "impliedGrowthConverged": g_ok,
+        "impliedMarginConverged": m_ok,
+        "impliedTerminalGConverged": tg_ok,
+        "impliedCommercialPerformanceNote": note,
+        "diagnosticOnly": True,
+    }

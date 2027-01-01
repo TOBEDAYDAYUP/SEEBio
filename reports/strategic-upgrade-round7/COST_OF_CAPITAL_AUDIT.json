@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2027-01-01T21:51:45+00:00",
+  "spyAudit": {
+    "source": "Yahoo Finance SPY chart JSON (cache/market_benchmarks/spy_daily.json)",
+    "adjustedPriceUsed": true,
+    "priceSeriesField": "indicators.adjclose[0].adjclose",
+    "fullFileBars": 753,
+    "fullFileDateRange": "2024-01-02 to 2026-12-31",
+    "fullFileReturnsCount": 752,
+    "r6DiscrepancyExplanation": "R6 called the cached SPY file '752\u65e5 SPY' (3Y window: 2024-01-02..2026-12-31, 753 bars = 752 returns), while market.sqlite daily holds ~2.07Y (2024-12-03..2026-12-30, 520 bars = 519 returns). R7 strictly enforces an exact trailing 2Y window (<= 504 trading days) using SPY adjclose!"
+  },
+  "discountRateConsistency": "FCFF discounted strictly at WACC (USD); FCFE discounted strictly at Cost of Equity (USD).",
+  "hardcodedBetaFallbackRemoved": true,
+  "thresholdCommentCodeAligned": "[0.45, 2.00]",
+  "corporateActionJumpFlags": {
+    "IOVA": [
+      {
+        "date": "2025-05-09",
+        "returnPct": -44.79,
+        "prevClose": 3.17,
+        "close": 1.75
+      },
+      {
+        "date": "2026-08-06",
+        "returnPct": 43.09,
+        "prevClose": 4.34,
+        "close": 6.21
+      },
+      {
+        "date": "2026-10-29",
+        "returnPct": -35.45,
+        "prevClose": 14.81,
+        "close": 9.56
+      }
+    ],
+    "TEVA": [
+      {
+        "date": "2025-09-22",
+        "returnPct": 39.66,
+        "prevClose": 14.32,
+        "close": 20.0
+      },
+      {
+        "date": "2025-11-13",
+        "returnPct": 40.54,
+        "prevClose": 18.5,
+        "close": 26.0
+      }
+    ]
+  }
+}

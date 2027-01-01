@@ -34,18 +34,23 @@ test("diffTrialSnapshots classifies critical/material/moderate shifts with non-c
   assert.match(byField.status.uncertaintyNote, /do not by themselves establish efficacy failure/i);
 });
 
-test("server-side entitlement matrix enforces all 6 tiers when billing is enabled", () => {
-  assert.equal(Object.keys(PLAN_ENTITLEMENTS).length, 6);
+test("server-side entitlement matrix enforces Alpha tiers and legacy aliases when billing is enabled", () => {
+  // 4 canonical Round 7 Alpha tiers (free/plus/pro/max) + 4 legacy aliases
+  assert.equal(Object.keys(PLAN_ENTITLEMENTS).length, 8);
   // Open in dev/evaluation mode
   assert.equal(checkEntitlement("free", "api_v1_access", false).allowed, true);
   // Enforced when billing is on
   assert.equal(checkEntitlement("free", "cash_runway_budget", true).allowed, false);
+  assert.equal(checkEntitlement("plus", "cash_runway_budget", true).allowed, true);
+  assert.equal(checkEntitlement("plus", "corporate_dcf", true).allowed, false);
   assert.equal(checkEntitlement("individual", "cash_runway_budget", true).allowed, true);
   assert.equal(checkEntitlement("individual", "implied_probability", true).allowed, false);
   assert.equal(checkEntitlement("pro", "implied_probability", true).allowed, true);
-  assert.equal(checkEntitlement("pro", "pit_history", true).allowed, false);
+  assert.equal(checkEntitlement("pro", "pit_history", true).allowed, true);
+  assert.equal(checkEntitlement("pro", "api_v1_access", true).allowed, false);
   assert.equal(checkEntitlement("analyst", "pit_history", true).allowed, true);
   assert.equal(checkEntitlement("analyst", "api_v1_access", true).allowed, false);
+  assert.equal(checkEntitlement("max", "api_v1_access", true).allowed, true);
   assert.equal(checkEntitlement("professional_api", "api_v1_access", true).allowed, true);
   assert.equal(checkEntitlement("professional_api", "sso_team_audit", true).allowed, false);
   assert.equal(checkEntitlement("enterprise", "sso_team_audit", true).allowed, true);

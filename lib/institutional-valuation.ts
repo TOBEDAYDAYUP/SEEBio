@@ -33,12 +33,49 @@ export type TerminalValueMode =
 export type CashFlowMode = "FCFF" | "FCFE";
 
 export type InputProvenance =
+  | "OFFICIAL_DISCLOSURE"
+  | "HISTORICAL_OBSERVATION"
+  | "CALCULATED_ESTIMATE"
+  | "VERIFIED_PEER_ESTIMATE"
+  | "MODEL_ASSUMPTION"
+  | "USER_ASSUMPTION"
+  | "UNKNOWN"
+  // Legacy R6 aliases retained for backward compatibility; prefer normalizeProvenance().
   | "OBSERVED_MARKET_INPUT"
   | "HISTORICAL_ESTIMATE"
-  | "COMPARABLE_ESTIMATE"
+  | "COMPARABLE_ESTIMATE";
+
+export type CanonicalInputProvenance =
+  | "OFFICIAL_DISCLOSURE"
+  | "HISTORICAL_OBSERVATION"
+  | "CALCULATED_ESTIMATE"
+  | "VERIFIED_PEER_ESTIMATE"
   | "MODEL_ASSUMPTION"
   | "USER_ASSUMPTION"
   | "UNKNOWN";
+
+export function normalizeProvenance(p: InputProvenance | string | null | undefined): CanonicalInputProvenance {
+  switch (p) {
+    case "OFFICIAL_DISCLOSURE":
+    case "COMPANY_REPORTED":
+      return "OFFICIAL_DISCLOSURE";
+    case "HISTORICAL_OBSERVATION":
+    case "OBSERVED_MARKET_INPUT":
+      return "HISTORICAL_OBSERVATION";
+    case "CALCULATED_ESTIMATE":
+    case "HISTORICAL_ESTIMATE":
+      return "CALCULATED_ESTIMATE";
+    case "VERIFIED_PEER_ESTIMATE":
+      return "VERIFIED_PEER_ESTIMATE";
+    case "MODEL_ASSUMPTION":
+    case "COMPARABLE_ESTIMATE":
+      return "MODEL_ASSUMPTION";
+    case "USER_ASSUMPTION":
+      return "USER_ASSUMPTION";
+    default:
+      return "UNKNOWN";
+  }
+}
 
 export type ProvenancedNumber = {
   value: number | null;
@@ -292,9 +329,12 @@ export function computeWacc(inputs: WaccInputs): WaccOutput {
 /* R6-06: Terminal Value Engine (4 Modes + ROIC Reinvestment + WACC×g Matrix) */
 /* -------------------------------------------------------------------------- */
 
+export type ReinvestmentMode = "ROIC_VALUE_DRIVER" | "DIRECT_FCFF_GROWTH";
+
 export type TerminalValueInputs = {
   mode: TerminalValueMode;
   terminalYearFcffUsd: number;
+  terminalYearNopatUsd?: number | null; // Required for ROIC_VALUE_DRIVER: TV = NOPAT*(1+g)*(1 - g/ROIC)/(r-g)
   terminalYearEbitdaUsd?: number | null;
   terminalYearEbitUsd?: number | null;
   terminalMarginPct?: number | null;
@@ -302,6 +342,7 @@ export type TerminalValueInputs = {
   forecastYears: number;
   longTermGrowthRate?: number | null; // required for GORDON_GROWTH
   terminalRoic?: number | null; // for reinvestment = g / ROIC consistency
+  reinvestmentMode?: ReinvestmentMode; // defaults to ROIC_VALUE_DRIVER when terminalYearNopatUsd & ROIC > 0
   exitMultiple?: number | null; // sourced EV/EBITDA or EV/EBIT
   exitMultipleMetric?: "EBITDA" | "EBIT";
   exitMultipleSource?: string | null;
@@ -311,9 +352,12 @@ export type TerminalValueInputs = {
 
 export type TerminalValueOutput = {
   mode: TerminalValueMode;
+  reinvestmentMode: ReinvestmentMode | null;
   status: "VALID" | "INVALID_WACC_LE_G" | "MISSING_INPUTS" | "NOT_APPLICABLE";
   terminalValueUndiscountedUsd: number | null;
   discountedTerminalValueUsd: number | null;
+  directFcffTvDiscountedUsd: number | null; // Side-by-side diagnostic when ROIC_VALUE_DRIVER is active
+  impliedTerminalFcffNextUsd: number | null;
   reinvestmentRatePct: number | null;
   impliedGrowthRate: number | null;
   longTermGrowthPct: number | null;
@@ -332,9 +376,12 @@ export function computeTerminalValue(inp: TerminalValueInputs): TerminalValueOut
   if (inp.mode === "NO_TERMINAL_VALUE") {
     return {
       mode: inp.mode,
+      reinvestmentMode: null,
       status: "NOT_APPLICABLE",
       terminalValueUndiscountedUsd: 0,
       discountedTerminalValueUsd: 0,
+      directFcffTvDiscountedUsd: 0,
+      impliedTerminalFcffNextUsd: 0,
       reinvestmentRatePct: null,
       impliedGrowthRate: null,
       longTermGrowthPct: null,
@@ -350,9 +397,12 @@ export function computeTerminalValue(inp: TerminalValueInputs): TerminalValueOut
     if (g === null || g === undefined || !Number.isFinite(g)) {
       return {
         mode: inp.mode,
+        reinvestmentMode: null,
         status: "MISSING_INPUTS",
         terminalValueUndiscountedUsd: null,
         discountedTerminalValueUsd: null,
+        directFcffTvDiscountedUsd: null,
+        impliedTerminalFcffNextUsd: null,
         reinvestmentRatePct: null,
         impliedGrowthRate: null,
         longTermGrowthPct: null,
@@ -365,9 +415,12 @@ export function computeTerminalValue(inp: TerminalValueInputs): TerminalValueOut
     if (r <= g) {
       return {
         mode: inp.mode,
+        reinvestmentMode: null,
         status: "INVALID_WACC_LE_G",
         terminalValueUndiscountedUsd: null,
         discountedTerminalValueUsd: null,
+        directFcffTvDiscountedUsd: null,
+        impliedTerminalFcffNextUsd: null,
         reinvestmentRatePct: null,
         impliedGrowthRate: null,
         longTermGrowthPct: g * 100,
@@ -380,27 +433,58 @@ export function computeTerminalValue(inp: TerminalValueInputs): TerminalValueOut
     if (g > 0.04) {
       warnings.push(`HIGH_TERMINAL_GROWTH: g=${(g * 100).toFixed(2)}% exceeds typical long-run GDP/inflation range.`);
     }
-    if (inp.terminalYearFcffUsd <= 0) {
-      warnings.push("NEGATIVE_TERMINAL_FCFF: Terminal year FCFF is <= 0; Gordon Growth produces non-positive TV.");
-    }
+    const directFcffNext = inp.terminalYearFcffUsd * (1 + g);
+    const directTvUndisc = directFcffNext / (r - g);
+    const directTvDisc = directTvUndisc / dfN;
+
+    const hasRoic = inp.terminalRoic !== null && inp.terminalRoic !== undefined && inp.terminalRoic > 0;
+    const hasNopat = inp.terminalYearNopatUsd !== null && inp.terminalYearNopatUsd !== undefined && Number.isFinite(inp.terminalYearNopatUsd);
+    const activeReinvMode: ReinvestmentMode =
+      inp.reinvestmentMode === "DIRECT_FCFF_GROWTH" || !hasRoic || !hasNopat
+        ? "DIRECT_FCFF_GROWTH"
+        : "ROIC_VALUE_DRIVER";
+
     let reinvPct: number | null = null;
-    if (inp.terminalRoic !== null && inp.terminalRoic !== undefined && inp.terminalRoic > 0) {
-      reinvPct = (g / inp.terminalRoic) * 100;
-      if (reinvPct > 90) {
+    let tvUndisc: number;
+    let fcffNext: number;
+    if (hasRoic) {
+      // Floor reinvestment ratio at 0 for negative growth to avoid phantom cash release.
+      const reinvRatio = g > 0 ? g / inp.terminalRoic! : 0;
+      reinvPct = reinvRatio * 100;
+      if (reinvRatio >= 1) {
+        warnings.push(`REINVESTMENT_EXCEEDS_100PCT: g/ROIC implies ${reinvPct.toFixed(1)}% reinvestment rate.`);
+      } else if (reinvPct > 90) {
         warnings.push(`HIGH_REINVESTMENT: g/ROIC implies ${reinvPct.toFixed(1)}% reinvestment rate.`);
       }
-      if (g > 0 && inp.terminalRoic < r) {
+      if (g > 0 && inp.terminalRoic! < r) {
         warnings.push("VALUE_DESTRUCTIVE_GROWTH: Terminal ROIC < WACC; growth destroys value.");
       }
+      if (activeReinvMode === "ROIC_VALUE_DRIVER") {
+        fcffNext = inp.terminalYearNopatUsd! * (1 + g) * (1 - reinvRatio);
+        tvUndisc = fcffNext / (r - g);
+        if (inp.terminalYearNopatUsd! <= 0) {
+          warnings.push("NEGATIVE_TERMINAL_NOPAT: Terminal year NOPAT is <= 0; Value-Driver TV is non-positive.");
+        }
+      } else {
+        fcffNext = directFcffNext;
+        tvUndisc = directTvUndisc;
+      }
+    } else {
+      fcffNext = directFcffNext;
+      tvUndisc = directTvUndisc;
     }
-    const fcffNext = inp.terminalYearFcffUsd * (1 + g);
-    const tvUndisc = fcffNext / (r - g);
-    const tvDisc = tvUndisc / dfN;
+
+    if (activeReinvMode === "DIRECT_FCFF_GROWTH" && inp.terminalYearFcffUsd <= 0) {
+      warnings.push("NEGATIVE_TERMINAL_FCFF: Terminal year FCFF is <= 0; Gordon Growth produces non-positive TV.");
+    }
     return {
       mode: inp.mode,
+      reinvestmentMode: activeReinvMode,
       status: "VALID",
       terminalValueUndiscountedUsd: tvUndisc,
-      discountedTerminalValueUsd: tvDisc,
+      discountedTerminalValueUsd: tvUndisc / dfN,
+      directFcffTvDiscountedUsd: directTvDisc,
+      impliedTerminalFcffNextUsd: fcffNext,
       reinvestmentRatePct: reinvPct,
       impliedGrowthRate: g,
       longTermGrowthPct: g * 100,
@@ -418,9 +502,12 @@ export function computeTerminalValue(inp: TerminalValueInputs): TerminalValueOut
     if (mult === null || mult === undefined || !Number.isFinite(mult) || metricVal === null || metricVal === undefined || !Number.isFinite(metricVal)) {
       return {
         mode: inp.mode,
+        reinvestmentMode: null,
         status: "MISSING_INPUTS",
         terminalValueUndiscountedUsd: null,
         discountedTerminalValueUsd: null,
+        directFcffTvDiscountedUsd: null,
+        impliedTerminalFcffNextUsd: null,
         reinvestmentRatePct: null,
         impliedGrowthRate: null,
         longTermGrowthPct: null,
@@ -443,9 +530,12 @@ export function computeTerminalValue(inp: TerminalValueInputs): TerminalValueOut
     }
     return {
       mode: inp.mode,
+      reinvestmentMode: null,
       status: "VALID",
       terminalValueUndiscountedUsd: tvUndisc,
       discountedTerminalValueUsd: tvDisc,
+      directFcffTvDiscountedUsd: null,
+      impliedTerminalFcffNextUsd: null,
       reinvestmentRatePct: null,
       impliedGrowthRate: impliedG,
       longTermGrowthPct: impliedG !== null ? impliedG * 100 : null,
@@ -474,9 +564,12 @@ export function computeTerminalValue(inp: TerminalValueInputs): TerminalValueOut
   }
   return {
     mode: inp.mode,
+    reinvestmentMode: null,
     status: "VALID",
     terminalValueUndiscountedUsd: cumUndisc,
     discountedTerminalValueUsd: cumDiscAtN / dfN,
+    directFcffTvDiscountedUsd: null,
+    impliedTerminalFcffNextUsd: null,
     reinvestmentRatePct: 0,
     impliedGrowthRate: -erosion,
     longTermGrowthPct: -erosion * 100,
@@ -515,6 +608,7 @@ export type CorporateDcfInputs = {
   terminalMode: TerminalValueMode;
   longTermGrowthRate?: number | null;
   terminalRoic?: number | null;
+  reinvestmentMode?: ReinvestmentMode;
   exitMultiple?: number | null;
   exitMultipleMetric?: "EBITDA" | "EBIT";
   exitMultipleSource?: string | null;
@@ -568,8 +662,11 @@ export type DcfYearRow = {
 export type SensitivityCell = {
   wacc: number;
   terminalGrowth: number;
+  axis2Type: "TERMINAL_GROWTH" | "EXIT_MULTIPLE" | "RUNOFF_EROSION" | "NONE";
+  axis2Value: number;
   evUsd: number | null;
   perShareUsd: number | null;
+  pipelineAddonUsd: number;
   valid: boolean;
 };
 
@@ -679,26 +776,6 @@ export function runCorporateDcf(inp: CorporateDcfInputs): CorporateDcfOutput {
     prevRev = rev;
   }
 
-  const last = years[years.length - 1];
-  const termMarginPct = last && last.revenueUsd > 0 ? (last.ebitUsd / last.revenueUsd) * 100 : null;
-  const terminal = computeTerminalValue({
-    mode: inp.terminalMode,
-    terminalYearFcffUsd: last ? last.cashFlowUsd : 0,
-    terminalYearEbitdaUsd: last ? last.ebitdaUsd : null,
-    terminalYearEbitUsd: last ? last.ebitUsd : null,
-    terminalMarginPct: termMarginPct,
-    discountRate: r,
-    forecastYears: years.length,
-    longTermGrowthRate: inp.longTermGrowthRate,
-    terminalRoic: inp.terminalRoic,
-    exitMultiple: inp.exitMultiple,
-    exitMultipleMetric: inp.exitMultipleMetric,
-    exitMultipleSource: inp.exitMultipleSource,
-    runoffErosionRate: inp.runoffErosionRate,
-  });
-  warnings.push(...terminal.warnings);
-
-  // Path A forbids adding standalone pipeline rNPV on top of integrated corporate TV!
   const valPath = inp.valuationPath ?? "PATH_A_INTEGRATED_CORPORATE_DCF";
   let pipeAddon = inp.incrementalPipelineRnpvUsd ?? 0;
   if (valPath === "PATH_A_INTEGRATED_CORPORATE_DCF" && pipeAddon > 0) {
@@ -708,13 +785,66 @@ export function runCorporateDcf(inp: CorporateDcfInputs): CorporateDcfOutput {
     pipeAddon = 0;
   }
 
-  const operatingEv =
-    terminal.discountedTerminalValueUsd === null
-      ? null
-      : inp.cashFlowMode === "FCFF"
-        ? explicitPv + terminal.discountedTerminalValueUsd + pipeAddon
-        : null; // FCFE discounts directly to equity value!
+  const cash = inp.eligibleCashUsd;
+  const nonOpInv = inp.nonOperatingInvestmentsUsd ?? 0;
+  const otherNonOp = inp.otherNonOperatingAssetsUsd ?? 0;
+  const pref = inp.preferredClaimsUsd ?? 0;
+  const mi = inp.minorityInterestUsd ?? 0;
+  const otherSenior = inp.otherSeniorClaimsUsd ?? 0;
+  const debtValid = inp.debtStatus === "VERIFIED_POSITIVE" || inp.debtStatus === "VERIFIED_ZERO";
+  const debtUsed = debtValid ? (inp.financialDebtUsd ?? 0) : null;
+  const last = years[years.length - 1];
+  const termMarginPct = last && last.revenueUsd > 0 ? (last.ebitUsd / last.revenueUsd) * 100 : null;
+  const effectiveReinvMode: ReinvestmentMode =
+    inp.reinvestmentMode ?? (inp.cashFlowMode === "FCFF" ? "ROIC_VALUE_DRIVER" : "DIRECT_FCFF_GROWTH");
 
+  // Shared core evaluator called identically by main valuation AND every sensitivity matrix cell (R7-02).
+  const evaluateCore = (
+    discRate: number,
+    overrides?: { g?: number | null; exitMult?: number | null; runoffErosion?: number },
+  ) => {
+    let pvExp = 0;
+    for (const y of years) pvExp += y.cashFlowUsd / Math.pow(1 + discRate, y.year);
+    const tv = computeTerminalValue({
+      mode: inp.terminalMode,
+      terminalYearFcffUsd: last ? last.cashFlowUsd : 0,
+      terminalYearNopatUsd: inp.cashFlowMode === "FCFF" && last ? last.nopatUsd : null,
+      terminalYearEbitdaUsd: last ? last.ebitdaUsd : null,
+      terminalYearEbitUsd: last ? last.ebitUsd : null,
+      terminalMarginPct: termMarginPct,
+      discountRate: discRate,
+      forecastYears: years.length,
+      longTermGrowthRate: overrides?.g !== undefined ? overrides.g : inp.longTermGrowthRate,
+      terminalRoic: inp.terminalRoic,
+      reinvestmentMode: effectiveReinvMode,
+      exitMultiple: overrides?.exitMult !== undefined ? overrides.exitMult : inp.exitMultiple,
+      exitMultipleMetric: inp.exitMultipleMetric,
+      exitMultipleSource: inp.exitMultipleSource,
+      runoffErosionRate: overrides?.runoffErosion !== undefined ? overrides.runoffErosion : inp.runoffErosionRate,
+    });
+    const ev =
+      tv.discountedTerminalValueUsd === null
+        ? null
+        : inp.cashFlowMode === "FCFF"
+          ? pvExp + tv.discountedTerminalValueUsd + pipeAddon
+          : null;
+    let eqRaw: number | null = null;
+    if (inp.cashFlowMode === "FCFE") {
+      eqRaw = tv.discountedTerminalValueUsd === null ? null : pvExp + tv.discountedTerminalValueUsd;
+    } else if (ev !== null && cash !== null && debtUsed !== null) {
+      eqRaw = ev + cash + nonOpInv + otherNonOp - debtUsed - pref - mi - otherSenior;
+    }
+    const eqFloor = eqRaw !== null ? Math.max(0, eqRaw) : null;
+    const psRaw = eqRaw !== null && inp.dilutedShares > 0 ? eqRaw / inp.dilutedShares : null;
+    return { pvExp, tv, ev, eqRaw, eqFloor, psRaw };
+  };
+
+  const mainCore = evaluateCore(r);
+  explicitPv = mainCore.pvExp;
+  const terminal = mainCore.tv;
+  warnings.push(...terminal.warnings);
+
+  const operatingEv = mainCore.ev;
   const tvShareOfEvPct =
     operatingEv !== null && operatingEv !== 0 && terminal.discountedTerminalValueUsd !== null
       ? (terminal.discountedTerminalValueUsd / operatingEv) * 100
@@ -724,27 +854,10 @@ export function runCorporateDcf(inp: CorporateDcfInputs): CorporateDcfOutput {
     warnings.push(`TERMINAL_VALUE_DOMINANT: TV accounts for ${tvShareOfEvPct.toFixed(1)}% of Enterprise Value.`);
   }
 
-  // Equity Bridge
-  const cash = inp.eligibleCashUsd;
-  const nonOpInv = inp.nonOperatingInvestmentsUsd ?? 0;
-  const otherNonOp = inp.otherNonOperatingAssetsUsd ?? 0;
-  const pref = inp.preferredClaimsUsd ?? 0;
-  const mi = inp.minorityInterestUsd ?? 0;
-  const otherSenior = inp.otherSeniorClaimsUsd ?? 0;
-
-  const debtValid = inp.debtStatus === "VERIFIED_POSITIVE" || inp.debtStatus === "VERIFIED_ZERO";
-  const debtUsed = debtValid ? (inp.financialDebtUsd ?? 0) : null;
-
-  let rawEquity: number | null = null;
-  if (inp.cashFlowMode === "FCFE") {
-    rawEquity = terminal.discountedTerminalValueUsd === null ? null : explicitPv + terminal.discountedTerminalValueUsd;
-  } else if (operatingEv !== null && cash !== null && debtUsed !== null) {
-    rawEquity = operatingEv + cash + nonOpInv + otherNonOp - debtUsed - pref - mi - otherSenior;
-  }
-
-  const floorEquity = rawEquity !== null ? Math.max(0, rawEquity) : null;
+  const rawEquity = mainCore.eqRaw;
+  const floorEquity = mainCore.eqFloor;
   const basicPs = rawEquity !== null && inp.basicShares > 0 ? rawEquity / inp.basicShares : null;
-  const dilPsRaw = rawEquity !== null && inp.dilutedShares > 0 ? rawEquity / inp.dilutedShares : null;
+  const dilPsRaw = mainCore.psRaw;
   const dilPsFloor = floorEquity !== null && inp.dilutedShares > 0 ? floorEquity / inp.dilutedShares : null;
 
   // Honest Negative Equity & Partial Valuation Classification (R6-10)
@@ -808,24 +921,47 @@ export function runCorporateDcf(inp: CorporateDcfInputs): CorporateDcfOutput {
     { line: "Implied Normalized Unlevered FCFF", amountUsd: reconciledFcff, note: "Reconciled baseline cross-check against modeled Year-1 FCFF." },
   ];
 
-  // 5x5 WACC x Terminal Growth Sensitivity Matrix
-  const waccSteps = [-0.015, -0.0075, 0, 0.0075, 0.015].map((d) => Math.max(0.02, r + d));
-  const baseG = inp.longTermGrowthRate ?? 0.02;
-  const gSteps = [-0.01, -0.005, 0, 0.005, 0.01].map((d) => baseG + d);
+  // 5x5 Sensitivity Matrix using IDENTICAL evaluateCore() across ALL terminal & cash flow modes (R7-02).
+  // Center cell [2][2] is guaranteed to equal main valuation EV & diluted $/sh!
+  const waccSteps = [-0.015, -0.0075, 0, 0.0075, 0.015].map((d) => (d === 0 ? r : Math.max(0.02, r + d)));
+  const axis2Type: SensitivityCell["axis2Type"] =
+    inp.terminalMode === "GORDON_GROWTH"
+      ? "TERMINAL_GROWTH"
+      : inp.terminalMode === "EXIT_MULTIPLE"
+        ? "EXIT_MULTIPLE"
+        : inp.terminalMode === "EXPLICIT_PRODUCT_RUNOFF"
+          ? "RUNOFF_EROSION"
+          : "NONE";
+  const axis2Steps: number[] =
+    axis2Type === "TERMINAL_GROWTH"
+      ? [-0.01, -0.005, 0, 0.005, 0.01].map((d) => (d === 0 ? (inp.longTermGrowthRate ?? 0.02) : (inp.longTermGrowthRate ?? 0.02) + d))
+      : axis2Type === "EXIT_MULTIPLE"
+        ? [-2, -1, 0, 1, 2].map((d) => (d === 0 ? (inp.exitMultiple ?? 10) : Math.max(1, (inp.exitMultiple ?? 10) + d)))
+        : axis2Type === "RUNOFF_EROSION"
+          ? [-0.1, -0.05, 0, 0.05, 0.1].map((d) => (d === 0 ? (inp.runoffErosionRate ?? 0.25) : Math.max(0.05, Math.min(0.9, (inp.runoffErosionRate ?? 0.25) + d))))
+          : [0, 0, 0, 0, 0];
+
   const sensitivityMatrix: SensitivityCell[][] = waccSteps.map((wStep) =>
-    gSteps.map((gStep) => {
-      if (inp.terminalMode !== "GORDON_GROWTH" || wStep <= gStep || inp.cashFlowMode !== "FCFF") {
-        return { wacc: wStep, terminalGrowth: gStep, evUsd: null, perShareUsd: null, valid: false };
-      }
-      let pvExp = 0;
-      for (const y of years) pvExp += y.cashFlowUsd / Math.pow(1 + wStep, y.year);
-      const lastCf = last ? last.cashFlowUsd : 0;
-      const tvD = (lastCf * (1 + gStep)) / (wStep - gStep) / Math.pow(1 + wStep, years.length);
-      const ev = pvExp + tvD;
-      const ps = cash !== null && debtUsed !== null && inp.dilutedShares > 0
-        ? (ev + cash + nonOpInv + otherNonOp - debtUsed - pref - mi - otherSenior) / inp.dilutedShares
-        : null;
-      return { wacc: wStep, terminalGrowth: gStep, evUsd: ev, perShareUsd: ps, valid: true };
+    axis2Steps.map((a2) => {
+      const cellCore = evaluateCore(wStep, {
+        g: axis2Type === "TERMINAL_GROWTH" ? a2 : undefined,
+        exitMult: axis2Type === "EXIT_MULTIPLE" ? a2 : undefined,
+        runoffErosion: axis2Type === "RUNOFF_EROSION" ? a2 : undefined,
+      });
+      const valid =
+        cellCore.tv.status !== "INVALID_WACC_LE_G" &&
+        cellCore.tv.status !== "MISSING_INPUTS" &&
+        (inp.cashFlowMode === "FCFE" ? cellCore.eqRaw !== null : cellCore.ev !== null);
+      return {
+        wacc: wStep,
+        terminalGrowth: axis2Type === "TERMINAL_GROWTH" ? a2 : (inp.longTermGrowthRate ?? 0),
+        axis2Type,
+        axis2Value: a2,
+        evUsd: valid ? cellCore.ev : null,
+        perShareUsd: valid && (inp.cashFlowMode === "FCFE" || debtValid) ? cellCore.psRaw : null,
+        pipelineAddonUsd: pipeAddon,
+        valid,
+      };
     }),
   );
 
@@ -1143,5 +1279,130 @@ export function solveReverseDcfGrowth(
     impliedAnnualGrowthPct: ((lo + hi) / 2) * 100,
     converged: true,
     note: "Converged within tolerance (diagnostic only — NOT fed back into DCF assumptions).",
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/* R7-08: Multi-Dimensional Reverse DCF & Valuation Gap Attribution           */
+/* -------------------------------------------------------------------------- */
+
+export type MultiReverseDcfResult = {
+  targetMarketPriceUsd: number | null;
+  impliedRevenueGrowthPct: number | null;
+  impliedOperatingMarginPct: number | null;
+  impliedTerminalGrowthPct: number | null;
+  impliedYear5FcfUsd: number | null;
+  modelBasePerShareUsd: number | null;
+  impliedGrowthConverged: boolean;
+  impliedMarginConverged: boolean;
+  impliedTerminalGConverged: boolean;
+  impliedCommercialPerformanceNote: string;
+  diagnosticOnly: true;
+};
+
+function bisectSolve(fn: (x: number) => number | null, target: number, loInit: number, hiInit: number): { value: number | null; converged: boolean } {
+  let lo = loInit;
+  let hi = hiInit;
+  const fLo = fn(lo);
+  const fHi = fn(hi);
+  if (fLo === null || fHi === null || !Number.isFinite(fLo) || !Number.isFinite(fHi)) {
+    return { value: null, converged: false };
+  }
+  const inc = fHi >= fLo;
+  if (inc ? target < fLo || target > fHi : target > fLo || target < fHi) {
+    return { value: null, converged: false };
+  }
+  for (let i = 0; i < 60; i++) {
+    const mid = 0.5 * (lo + hi);
+    const fm = fn(mid);
+    if (fm === null || !Number.isFinite(fm)) return { value: null, converged: false };
+    if (Math.abs(fm - target) < 0.01) return { value: mid, converged: true };
+    if (inc ? fm < target : fm > target) lo = mid;
+    else hi = mid;
+  }
+  return { value: 0.5 * (lo + hi), converged: true };
+}
+
+export function solveReverseDcfMulti(
+  targetMarketPriceUsd: number | null,
+  baseInputs: CorporateDcfInputs,
+): MultiReverseDcfResult {
+  const baseOut = runCorporateDcf(baseInputs);
+  if (
+    targetMarketPriceUsd === null ||
+    !Number.isFinite(targetMarketPriceUsd) ||
+    targetMarketPriceUsd <= 0 ||
+    baseInputs.dilutedShares <= 0 ||
+    baseOut.dilutedPerShareRawUsd === null
+  ) {
+    return {
+      targetMarketPriceUsd,
+      impliedRevenueGrowthPct: null,
+      impliedOperatingMarginPct: null,
+      impliedTerminalGrowthPct: null,
+      impliedYear5FcfUsd: null,
+      modelBasePerShareUsd: baseOut.dilutedPerShareRawUsd,
+      impliedGrowthConverged: false,
+      impliedMarginConverged: false,
+      impliedTerminalGConverged: false,
+      impliedCommercialPerformanceNote: "Insufficient verified inputs (e.g., debt UNKNOWN, zero shares, or missing reference price) for Reverse DCF.",
+      diagnosticOnly: true,
+    };
+  }
+
+  const horizon = baseInputs.revenueGrowthRates.length || 5;
+  const gSolve = bisectSolve(
+    (g) => runCorporateDcf({ ...baseInputs, revenueGrowthRates: Array(horizon).fill(g) }).dilutedPerShareRawUsd,
+    targetMarketPriceUsd,
+    -0.30,
+    0.60,
+  );
+  const baseOtherOpEx = baseInputs.otherOpExPctOfRev ?? 0;
+  const baseEbitMargin = 1 - baseInputs.cogsPctOfRev - baseInputs.rdPctOfRev - baseInputs.sgaPctOfRev - baseOtherOpEx;
+  const mSolve = bisectSolve(
+    (targetMargin) => {
+      const sgaNew = Math.max(0.0, 1 - baseInputs.cogsPctOfRev - baseInputs.rdPctOfRev - baseOtherOpEx - targetMargin);
+      return runCorporateDcf({ ...baseInputs, sgaPctOfRev: sgaNew }).dilutedPerShareRawUsd;
+    },
+    targetMarketPriceUsd,
+    -0.10,
+    0.75,
+  );
+  const tMax = Math.max(0.005, baseInputs.discountRate - 0.005);
+  const tgSolve =
+    baseInputs.terminalMode === "GORDON_GROWTH"
+      ? bisectSolve(
+          (tg) => runCorporateDcf({ ...baseInputs, longTermGrowthRate: tg }).dilutedPerShareRawUsd,
+          targetMarketPriceUsd,
+          -0.05,
+          tMax,
+        )
+      : { value: null, converged: false };
+
+  let impliedY5Fcf: number | null = null;
+  if (gSolve.converged && gSolve.value !== null) {
+    const gOut = runCorporateDcf({ ...baseInputs, revenueGrowthRates: Array(horizon).fill(gSolve.value) });
+    impliedY5Fcf = gOut.years[gOut.years.length - 1]?.cashFlowUsd ?? null;
+  }
+
+  const parts: string[] = [];
+  if (gSolve.converged && gSolve.value !== null) parts.push(`5Y rev growth ${(gSolve.value * 100).toFixed(1)}%/yr`);
+  if (mSolve.converged && mSolve.value !== null) parts.push(`EBIT margin ${(mSolve.value * 100).toFixed(1)}% (vs model ${(baseEbitMargin * 100).toFixed(1)}%)`);
+  if (tgSolve.converged && tgSolve.value !== null) parts.push(`terminal g ${(tgSolve.value * 100).toFixed(2)}%`);
+
+  return {
+    targetMarketPriceUsd,
+    impliedRevenueGrowthPct: gSolve.value !== null ? gSolve.value * 100 : null,
+    impliedOperatingMarginPct: mSolve.value !== null ? mSolve.value * 100 : null,
+    impliedTerminalGrowthPct: tgSolve.value !== null ? tgSolve.value * 100 : null,
+    impliedYear5FcfUsd: impliedY5Fcf,
+    modelBasePerShareUsd: baseOut.dilutedPerShareRawUsd,
+    impliedGrowthConverged: gSolve.converged,
+    impliedMarginConverged: mSolve.converged,
+    impliedTerminalGConverged: tgSolve.converged,
+    impliedCommercialPerformanceNote: parts.length
+      ? `Diagnostic only (never fed back into model): market reference $${targetMarketPriceUsd.toFixed(2)} aligns with ${parts.join(", or ")} holding other assumptions fixed.`
+      : `Reference price $${targetMarketPriceUsd.toFixed(2)} lies outside single-variable solver bounds; multi-factor gap includes assumptions, WACC, or unmodeled pipeline/M&A.`,
+    diagnosticOnly: true,
   };
 }

@@ -102,7 +102,7 @@ def main() -> None:
         Cell("Bear $/sh", style=1), Cell("Base $/sh", style=1), Cell("Bull $/sh", style=1), Cell("Mkt Ref $/sh", style=1),
     ]]
 
-    # Sector-peer conservative floor/comparable beta policy (transparently disclosed alongside raw 2Y OLS!)
+    # Deprecation notice (R7-01): unverified hardcoded fallbacks — superseded by empirical peers in scripts/r7_recalculate_wacc.py!
     sector_beta_peer = {
         "DIVERSIFIED_LARGE_PHARMA": 0.72,
         "SPECIALTY_GENERICS": 0.90,
@@ -228,15 +228,15 @@ def main() -> None:
         mkt_cap = (mkt_px * sh_basic) if (mkt_px and sh_basic > 0) else None
 
         raw_beta = hd["historicalBeta"]["beta"]
-        # Use transparent comparable sector beta when raw 2Y OLS beta is anomalous (<0.45 or >2.0) — BOTH disclosed!
+        # R7-01 fix: align comment & code threshold [0.50, 1.80] and label fallback honestly as MODEL_ASSUMPTION (not COMPARABLE_ESTIMATE).
         if raw_beta is not None and 0.50 <= raw_beta <= 1.80:
             beta_used = raw_beta
-            beta_prov = "HISTORICAL_ESTIMATE"
+            beta_prov = "CALCULATED_ESTIMATE"
             beta_note = hd["historicalBeta"]["source"]
         else:
             beta_used = sector_beta_peer[m_class]
-            beta_prov = "COMPARABLE_ESTIMATE"
-            beta_note = f"2Y OLS raw beta ({raw_beta}) outside normal sector range; peer-group beta {beta_used} applied for WACC (raw beta disclosed)."
+            beta_prov = "MODEL_ASSUMPTION"
+            beta_note = f"2Y OLS raw beta ({raw_beta}) outside [0.50, 1.80]; unverified fallback beta {beta_used} applied (superseded in R7-07)."
 
         erp = 0.05
         rd_pre = round((int_h / debt_val), 4) if (int_h and debt_val and debt_val > 0 and 0.025 <= int_h / debt_val <= 0.14) else 0.055

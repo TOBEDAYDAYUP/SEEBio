@@ -119,16 +119,24 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(404).json({ error: `Company '${key}' not found.` });
   }
   const tk = company.ticker.toUpperCase();
-  const prebuiltPath = path.join(
+  const r7Path = path.join(
+    process.cwd(),
+    "reports",
+    "strategic-upgrade-round7",
+    "COMPANY_MODELS",
+    `${tk}_model.xlsx`,
+  );
+  const r6Path = path.join(
     process.cwd(),
     "reports",
     "strategic-upgrade-round6",
     "COMPANY_MODELS",
     `${tk}_model.xlsx`,
   );
+  const prebuiltPath = existsSync(r7Path) ? r7Path : r6Path;
 
   let buf: Buffer;
-  let filename = `${tk}_model.xlsx`;
+  let filename = existsSync(r7Path) ? `${tk}_SEEBIO_R7_Model.xlsx` : `${tk}_model.xlsx`;
   if (existsSync(prebuiltPath)) {
     buf = readFileSync(prebuiltPath);
   } else {

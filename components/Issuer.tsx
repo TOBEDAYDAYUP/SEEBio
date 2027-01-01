@@ -29,6 +29,7 @@ import Icon from "./Icon";
 import { useLiveQuote } from "./IexQuote";
 import { PriceChart, move, percent, price } from "./PriceChart";
 import { ProductModal } from "./ProductModal";
+import { ProductRevenuePanel } from "./ProductRevenuePanel";
 import { SpotIllustration } from "./SpotIllustration";
 import { StudyModal } from "./StudyModal";
 import { TrialHistoryPanel } from "./TrialHistoryPanel";
@@ -220,6 +221,9 @@ function Products({
   return (
     <section className={"panel " + styles.card}>
       <h2>Approved Drugs &amp; Patent Protection</h2>
+      <div style={{ marginBottom: 14 }}>
+        <ProductRevenuePanel ticker={company.ticker} compact />
+      </div>
       {company.drugs.length > 0 && (
         <>
           <div className="toolbar">
